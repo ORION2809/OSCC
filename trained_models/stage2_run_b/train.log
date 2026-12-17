@@ -1,0 +1,1153 @@
+==================================================
+Experiment: stage2_grading_v1_lightning_run_b
+Backbone: uni (frozen=True)
+Trainable last blocks: 2
+Classes: ['normal', 'osmf', 'wd', 'md', 'pd']
+Dataset: model/data/manifests/orchid_kaggle.json
+==================================================
+
+[DATASET DISTRIBUTION]
+  train: normal=1045 / osmf=2095 / wd=2790 / md=2699 / pd=1599
+  val: normal=294 / osmf=592 / wd=788 / md=760 / pd=451
+  test: normal=163 / osmf=328 / wd=433 / md=421 / pd=247
+  train max/min ratio = 2.670
+  imbalance handling = weighted_sampler
+[IMBALANCE] Using WeightedRandomSampler.
+Loading weights:   0%|          | 0/294 [00:00<?, ?it/s]Loading weights: 100%|██████████| 294/294 [00:00<00:00, 9219.35it/s]
+[transformers] [1mTimmWrapperModel LOAD REPORT[0m from: mahmoodlab/UNI
+Key                                  | Status     |  | 
+-------------------------------------+------------+--+-
+timm_model.blocks.{0...23}.ls2.gamma | UNEXPECTED |  | 
+timm_model.blocks.{0...23}.ls1.gamma | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[MODEL] actual_backbone=uni trainable_backbone_modules=['timm_model.blocks.22', 'timm_model.blocks.23', 'timm_model.norm'] params=trainable 26,249,221 / total 304,356,357
+[OPTIMIZER] head: lr=0.0003 params=1054725 / backbone: lr=1e-05 params=25194496
+Epoch 001 batch 1/640 loss=1.7230
+Epoch 001 batch 25/640 loss=1.4837
+Epoch 001 batch 50/640 loss=1.6530
+Epoch 001 batch 75/640 loss=1.6714
+Epoch 001 batch 100/640 loss=1.7234
+Epoch 001 batch 125/640 loss=1.6166
+Epoch 001 batch 150/640 loss=1.6967
+Epoch 001 batch 175/640 loss=1.6454
+Epoch 001 batch 200/640 loss=1.5036
+Epoch 001 batch 225/640 loss=1.5466
+Epoch 001 batch 250/640 loss=1.5208
+Epoch 001 batch 275/640 loss=1.4708
+Epoch 001 batch 300/640 loss=1.5060
+Epoch 001 batch 325/640 loss=1.5649
+Epoch 001 batch 350/640 loss=1.6042
+Epoch 001 batch 375/640 loss=1.5310
+Epoch 001 batch 400/640 loss=1.4834
+Epoch 001 batch 425/640 loss=1.5454
+Epoch 001 batch 450/640 loss=1.5678
+Epoch 001 batch 475/640 loss=1.6139
+Epoch 001 batch 500/640 loss=1.5328
+Epoch 001 batch 525/640 loss=1.4383
+Epoch 001 batch 550/640 loss=1.5657
+Epoch 001 batch 575/640 loss=1.5591
+Epoch 001 batch 600/640 loss=1.3407
+Epoch 001 batch 625/640 loss=1.6110
+Epoch 001 val per_class | normal:p=0.156,r=0.745,f1=0.258 | osmf:p=0.559,r=0.032,f1=0.061 | wd:p=0.000,r=0.000,f1=0.000 | md:p=0.000,r=0.000,f1=0.000 | pd:p=0.232,r=0.743,f1=0.353
+Epoch 001 val low_recall_warning | osmf=0.032 / wd=0.000 / md=0.000
+Epoch 001 | train_loss=1.5893 val_acc=0.1986 val_macro_f1=0.1343 val_weighted_f1=0.0939
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 002 batch 1/640 loss=1.5039
+Epoch 002 batch 25/640 loss=1.4591
+Epoch 002 batch 50/640 loss=1.5651
+Epoch 002 batch 75/640 loss=1.4935
+Epoch 002 batch 100/640 loss=1.5558
+Epoch 002 batch 125/640 loss=1.5996
+Epoch 002 batch 150/640 loss=1.5552
+Epoch 002 batch 175/640 loss=1.4064
+Epoch 002 batch 200/640 loss=1.5175
+Epoch 002 batch 225/640 loss=1.4989
+Epoch 002 batch 250/640 loss=1.5014
+Epoch 002 batch 275/640 loss=1.5494
+Epoch 002 batch 300/640 loss=1.4169
+Epoch 002 batch 325/640 loss=1.6805
+Epoch 002 batch 350/640 loss=1.4085
+Epoch 002 batch 375/640 loss=1.5636
+Epoch 002 batch 400/640 loss=1.5434
+Epoch 002 batch 425/640 loss=1.5964
+Epoch 002 batch 450/640 loss=1.4629
+Epoch 002 batch 475/640 loss=1.4585
+Epoch 002 batch 500/640 loss=1.5370
+Epoch 002 batch 525/640 loss=1.5658
+Epoch 002 batch 550/640 loss=1.4727
+Epoch 002 batch 575/640 loss=1.5437
+Epoch 002 batch 600/640 loss=1.6451
+Epoch 002 batch 625/640 loss=1.4573
+Epoch 002 val per_class | normal:p=0.245,r=0.524,f1=0.334 | osmf:p=0.465,r=0.179,f1=0.259 | wd:p=0.696,r=0.020,f1=0.039 | md:p=0.315,r=0.795,f1=0.451 | pd:p=0.352,r=0.069,f1=0.115
+Epoch 002 val low_recall_warning | osmf=0.179 / wd=0.020 / pd=0.069
+Epoch 002 | train_loss=1.5300 val_acc=0.3158 val_macro_f1=0.2396 val_weighted_f1=0.2347
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 003 batch 1/640 loss=1.4014
+Epoch 003 batch 25/640 loss=1.4116
+Epoch 003 batch 50/640 loss=1.3500
+Epoch 003 batch 75/640 loss=1.4842
+Epoch 003 batch 100/640 loss=1.5617
+Epoch 003 batch 125/640 loss=1.6640
+Epoch 003 batch 150/640 loss=1.4391
+Epoch 003 batch 175/640 loss=1.4180
+Epoch 003 batch 200/640 loss=1.5496
+Epoch 003 batch 225/640 loss=1.5740
+Epoch 003 batch 250/640 loss=1.4940
+Epoch 003 batch 275/640 loss=1.5145
+Epoch 003 batch 300/640 loss=1.6721
+Epoch 003 batch 325/640 loss=1.6088
+Epoch 003 batch 350/640 loss=1.5444
+Epoch 003 batch 375/640 loss=1.4262
+Epoch 003 batch 400/640 loss=1.4502
+Epoch 003 batch 425/640 loss=1.6532
+Epoch 003 batch 450/640 loss=1.2233
+Epoch 003 batch 475/640 loss=1.5689
+Epoch 003 batch 500/640 loss=1.4710
+Epoch 003 batch 525/640 loss=1.3184
+Epoch 003 batch 550/640 loss=1.8231
+Epoch 003 batch 575/640 loss=1.5202
+Epoch 003 batch 600/640 loss=1.6448
+Epoch 003 batch 625/640 loss=1.5009
+Epoch 003 val per_class | normal:p=0.182,r=0.721,f1=0.291 | osmf:p=0.355,r=0.483,f1=0.409 | wd:p=0.350,r=0.221,f1=0.271 | md:p=0.560,r=0.018,f1=0.036 | pd:p=0.369,r=0.324,f1=0.345
+Epoch 003 val low_recall_warning | md=0.018
+Epoch 003 | train_loss=1.5091 val_acc=0.2884 val_macro_f1=0.2704 val_weighted_f1=0.2510
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 004 batch 1/640 loss=1.5145
+Epoch 004 batch 25/640 loss=1.4962
+Epoch 004 batch 50/640 loss=1.2828
+Epoch 004 batch 75/640 loss=1.3757
+Epoch 004 batch 100/640 loss=1.3783
+Epoch 004 batch 125/640 loss=1.4020
+Epoch 004 batch 150/640 loss=1.4647
+Epoch 004 batch 175/640 loss=1.4407
+Epoch 004 batch 200/640 loss=1.5443
+Epoch 004 batch 225/640 loss=1.6129
+Epoch 004 batch 250/640 loss=1.5643
+Epoch 004 batch 275/640 loss=1.3530
+Epoch 004 batch 300/640 loss=1.5106
+Epoch 004 batch 325/640 loss=1.5024
+Epoch 004 batch 350/640 loss=1.5333
+Epoch 004 batch 375/640 loss=1.5396
+Epoch 004 batch 400/640 loss=1.3414
+Epoch 004 batch 425/640 loss=1.5025
+Epoch 004 batch 450/640 loss=1.5909
+Epoch 004 batch 475/640 loss=1.5883
+Epoch 004 batch 500/640 loss=1.4839
+Epoch 004 batch 525/640 loss=1.4215
+Epoch 004 batch 550/640 loss=1.4588
+Epoch 004 batch 575/640 loss=1.6707
+Epoch 004 batch 600/640 loss=1.5579
+Epoch 004 batch 625/640 loss=1.4463
+Epoch 004 val per_class | normal:p=0.227,r=0.582,f1=0.327 | osmf:p=0.443,r=0.443,f1=0.443 | wd:p=0.556,r=0.044,f1=0.082 | md:p=0.209,r=0.012,f1=0.022 | pd:p=0.243,r=0.774,f1=0.370
+Epoch 004 val low_recall_warning | wd=0.044 / md=0.012
+Epoch 004 | train_loss=1.4808 val_acc=0.2863 val_macro_f1=0.2489 val_weighted_f1=0.2104
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 005 batch 1/640 loss=1.5794
+Epoch 005 batch 25/640 loss=1.5706
+Epoch 005 batch 50/640 loss=1.4952
+Epoch 005 batch 75/640 loss=1.5995
+Epoch 005 batch 100/640 loss=1.6782
+Epoch 005 batch 125/640 loss=1.3727
+Epoch 005 batch 150/640 loss=1.3785
+Epoch 005 batch 175/640 loss=1.5570
+Epoch 005 batch 200/640 loss=1.5732
+Epoch 005 batch 225/640 loss=1.3644
+Epoch 005 batch 250/640 loss=1.4412
+Epoch 005 batch 275/640 loss=1.4651
+Epoch 005 batch 300/640 loss=1.3799
+Epoch 005 batch 325/640 loss=1.3219
+Epoch 005 batch 350/640 loss=1.2042
+Epoch 005 batch 375/640 loss=1.5226
+Epoch 005 batch 400/640 loss=1.4777
+Epoch 005 batch 425/640 loss=1.4731
+Epoch 005 batch 450/640 loss=1.4359
+Epoch 005 batch 475/640 loss=1.4851
+Epoch 005 batch 500/640 loss=1.4775
+Epoch 005 batch 525/640 loss=1.4476
+Epoch 005 batch 550/640 loss=1.8058
+Epoch 005 batch 575/640 loss=1.5844
+Epoch 005 batch 600/640 loss=1.5614
+Epoch 005 batch 625/640 loss=1.4191
+Epoch 005 val per_class | normal:p=0.212,r=0.748,f1=0.330 | osmf:p=0.455,r=0.238,f1=0.313 | wd:p=0.439,r=0.308,f1=0.362 | md:p=0.415,r=0.125,f1=0.192 | pd:p=0.299,r=0.499,f1=0.374
+Epoch 005 val low_recall_warning | md=0.125
+Epoch 005 | train_loss=1.4749 val_acc=0.3203 val_macro_f1=0.3141 val_weighted_f1=0.3057
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 006 batch 1/640 loss=1.2981
+Epoch 006 batch 25/640 loss=1.6861
+Epoch 006 batch 50/640 loss=1.5612
+Epoch 006 batch 75/640 loss=1.6335
+Epoch 006 batch 100/640 loss=1.4845
+Epoch 006 batch 125/640 loss=1.6407
+Epoch 006 batch 150/640 loss=1.2869
+Epoch 006 batch 175/640 loss=1.4685
+Epoch 006 batch 200/640 loss=1.3781
+Epoch 006 batch 225/640 loss=1.4555
+Epoch 006 batch 250/640 loss=1.4918
+Epoch 006 batch 275/640 loss=1.5803
+Epoch 006 batch 300/640 loss=1.3803
+Epoch 006 batch 325/640 loss=1.4711
+Epoch 006 batch 350/640 loss=1.4584
+Epoch 006 batch 375/640 loss=1.6704
+Epoch 006 batch 400/640 loss=1.4130
+Epoch 006 batch 425/640 loss=1.3916
+Epoch 006 batch 450/640 loss=1.5686
+Epoch 006 batch 475/640 loss=1.4207
+Epoch 006 batch 500/640 loss=1.3906
+Epoch 006 batch 525/640 loss=1.5896
+Epoch 006 batch 550/640 loss=1.2923
+Epoch 006 batch 575/640 loss=1.5672
+Epoch 006 batch 600/640 loss=1.3041
+Epoch 006 batch 625/640 loss=1.4587
+Epoch 006 val per_class | normal:p=0.272,r=0.561,f1=0.367 | osmf:p=0.527,r=0.247,f1=0.336 | wd:p=0.494,r=0.160,f1=0.242 | md:p=0.351,r=0.218,f1=0.269 | pd:p=0.241,r=0.681,f1=0.356
+Epoch 006 val low_recall_warning | wd=0.160
+Epoch 006 | train_loss=1.4557 val_acc=0.3154 val_macro_f1=0.3139 val_weighted_f1=0.2989
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 007 batch 1/640 loss=1.7979
+Epoch 007 batch 25/640 loss=1.3000
+Epoch 007 batch 50/640 loss=1.3911
+Epoch 007 batch 75/640 loss=1.3381
+Epoch 007 batch 100/640 loss=1.2182
+Epoch 007 batch 125/640 loss=1.3196
+Epoch 007 batch 150/640 loss=1.3675
+Epoch 007 batch 175/640 loss=1.4679
+Epoch 007 batch 200/640 loss=1.5562
+Epoch 007 batch 225/640 loss=1.5096
+Epoch 007 batch 250/640 loss=1.5289
+Epoch 007 batch 275/640 loss=1.4187
+Epoch 007 batch 300/640 loss=1.3899
+Epoch 007 batch 325/640 loss=1.4519
+Epoch 007 batch 350/640 loss=1.5283
+Epoch 007 batch 375/640 loss=1.4223
+Epoch 007 batch 400/640 loss=1.4127
+Epoch 007 batch 425/640 loss=1.5647
+Epoch 007 batch 450/640 loss=1.5930
+Epoch 007 batch 475/640 loss=1.3831
+Epoch 007 batch 500/640 loss=1.4218
+Epoch 007 batch 525/640 loss=1.5256
+Epoch 007 batch 550/640 loss=1.4957
+Epoch 007 batch 575/640 loss=1.4835
+Epoch 007 batch 600/640 loss=1.6288
+Epoch 007 batch 625/640 loss=1.4770
+Epoch 007 val per_class | normal:p=0.285,r=0.602,f1=0.387 | osmf:p=0.489,r=0.387,f1=0.432 | wd:p=0.459,r=0.303,f1=0.365 | md:p=0.378,r=0.332,f1=0.353 | pd:p=0.320,r=0.432,f1=0.368
+Epoch 007 | train_loss=1.4450 val_acc=0.3785 val_macro_f1=0.3811 val_weighted_f1=0.3784
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 008 batch 1/640 loss=1.6374
+Epoch 008 batch 25/640 loss=1.4136
+Epoch 008 batch 50/640 loss=1.4003
+Epoch 008 batch 75/640 loss=1.2089
+Epoch 008 batch 100/640 loss=1.4696
+Epoch 008 batch 125/640 loss=1.4201
+Epoch 008 batch 150/640 loss=1.4252
+Epoch 008 batch 175/640 loss=1.5814
+Epoch 008 batch 200/640 loss=1.2991
+Epoch 008 batch 225/640 loss=1.4716
+Epoch 008 batch 250/640 loss=1.2824
+Epoch 008 batch 275/640 loss=1.2937
+Epoch 008 batch 300/640 loss=1.2538
+Epoch 008 batch 325/640 loss=1.3101
+Epoch 008 batch 350/640 loss=1.3961
+Epoch 008 batch 375/640 loss=1.5120
+Epoch 008 batch 400/640 loss=1.4720
+Epoch 008 batch 425/640 loss=1.3180
+Epoch 008 batch 450/640 loss=1.3951
+Epoch 008 batch 475/640 loss=1.5257
+Epoch 008 batch 500/640 loss=1.5973
+Epoch 008 batch 525/640 loss=1.4333
+Epoch 008 batch 550/640 loss=1.3511
+Epoch 008 batch 575/640 loss=1.3650
+Epoch 008 batch 600/640 loss=1.2605
+Epoch 008 batch 625/640 loss=1.2668
+Epoch 008 val per_class | normal:p=0.260,r=0.456,f1=0.331 | osmf:p=0.522,r=0.613,f1=0.564 | wd:p=0.543,r=0.202,f1=0.294 | md:p=0.361,r=0.058,f1=0.100 | pd:p=0.266,r=0.741,f1=0.391
+Epoch 008 val low_recall_warning | md=0.058
+Epoch 008 | train_loss=1.4319 val_acc=0.3584 val_macro_f1=0.3359 val_weighted_f1=0.3171
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 009 batch 1/640 loss=1.3247
+Epoch 009 batch 25/640 loss=1.7047
+Epoch 009 batch 50/640 loss=1.3466
+Epoch 009 batch 75/640 loss=1.2331
+Epoch 009 batch 100/640 loss=1.5142
+Epoch 009 batch 125/640 loss=1.3382
+Epoch 009 batch 150/640 loss=1.1022
+Epoch 009 batch 175/640 loss=1.5946
+Epoch 009 batch 200/640 loss=1.2961
+Epoch 009 batch 225/640 loss=1.3501
+Epoch 009 batch 250/640 loss=1.4988
+Epoch 009 batch 275/640 loss=1.4651
+Epoch 009 batch 300/640 loss=1.3606
+Epoch 009 batch 325/640 loss=1.3664
+Epoch 009 batch 350/640 loss=1.4059
+Epoch 009 batch 375/640 loss=1.3825
+Epoch 009 batch 400/640 loss=1.3409
+Epoch 009 batch 425/640 loss=1.4330
+Epoch 009 batch 450/640 loss=1.1253
+Epoch 009 batch 475/640 loss=1.5716
+Epoch 009 batch 500/640 loss=1.4049
+Epoch 009 batch 525/640 loss=1.2650
+Epoch 009 batch 550/640 loss=1.3734
+Epoch 009 batch 575/640 loss=1.1944
+Epoch 009 batch 600/640 loss=1.3732
+Epoch 009 batch 625/640 loss=1.3551
+Epoch 009 val per_class | normal:p=0.254,r=0.714,f1=0.375 | osmf:p=0.433,r=0.323,f1=0.370 | wd:p=0.494,r=0.326,f1=0.393 | md:p=0.400,r=0.314,f1=0.352 | pd:p=0.374,r=0.415,f1=0.393
+Epoch 009 | train_loss=1.4017 val_acc=0.3757 val_macro_f1=0.3766 val_weighted_f1=0.3757
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 010 batch 1/640 loss=1.5993
+Epoch 010 batch 25/640 loss=1.5809
+Epoch 010 batch 50/640 loss=1.2389
+Epoch 010 batch 75/640 loss=1.3968
+Epoch 010 batch 100/640 loss=1.3621
+Epoch 010 batch 125/640 loss=1.6030
+Epoch 010 batch 150/640 loss=1.3819
+Epoch 010 batch 175/640 loss=1.4034
+Epoch 010 batch 200/640 loss=1.2782
+Epoch 010 batch 225/640 loss=1.2690
+Epoch 010 batch 250/640 loss=1.2945
+Epoch 010 batch 275/640 loss=1.5102
+Epoch 010 batch 300/640 loss=1.3909
+Epoch 010 batch 325/640 loss=1.3207
+Epoch 010 batch 350/640 loss=1.3190
+Epoch 010 batch 375/640 loss=1.3163
+Epoch 010 batch 400/640 loss=1.4571
+Epoch 010 batch 425/640 loss=1.2880
+Epoch 010 batch 450/640 loss=1.4508
+Epoch 010 batch 475/640 loss=1.4424
+Epoch 010 batch 500/640 loss=1.5165
+Epoch 010 batch 525/640 loss=1.3996
+Epoch 010 batch 550/640 loss=1.2925
+Epoch 010 batch 575/640 loss=1.2484
+Epoch 010 batch 600/640 loss=1.5439
+Epoch 010 batch 625/640 loss=1.4586
+Epoch 010 val per_class | normal:p=0.300,r=0.711,f1=0.422 | osmf:p=0.579,r=0.193,f1=0.289 | wd:p=0.554,r=0.190,f1=0.283 | md:p=0.357,r=0.789,f1=0.492 | pd:p=0.425,r=0.038,f1=0.069
+Epoch 010 val low_recall_warning | osmf=0.193 / wd=0.190 / pd=0.038
+Epoch 010 | train_loss=1.3822 val_acc=0.3778 val_macro_f1=0.3110 val_weighted_f1=0.3200
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 011 batch 1/640 loss=1.7932
+Epoch 011 batch 25/640 loss=1.1776
+Epoch 011 batch 50/640 loss=1.3572
+Epoch 011 batch 75/640 loss=1.2744
+Epoch 011 batch 100/640 loss=1.4587
+Epoch 011 batch 125/640 loss=1.2112
+Epoch 011 batch 150/640 loss=1.3144
+Epoch 011 batch 175/640 loss=1.5407
+Epoch 011 batch 200/640 loss=1.2804
+Epoch 011 batch 225/640 loss=1.1628
+Epoch 011 batch 250/640 loss=1.3929
+Epoch 011 batch 275/640 loss=1.4707
+Epoch 011 batch 300/640 loss=1.3900
+Epoch 011 batch 325/640 loss=1.4073
+Epoch 011 batch 350/640 loss=1.4642
+Epoch 011 batch 375/640 loss=1.4427
+Epoch 011 batch 400/640 loss=1.5241
+Epoch 011 batch 425/640 loss=1.3757
+Epoch 011 batch 450/640 loss=1.4438
+Epoch 011 batch 475/640 loss=1.2627
+Epoch 011 batch 500/640 loss=1.4430
+Epoch 011 batch 525/640 loss=1.4317
+Epoch 011 batch 550/640 loss=1.3824
+Epoch 011 batch 575/640 loss=1.1973
+Epoch 011 batch 600/640 loss=1.2120
+Epoch 011 batch 625/640 loss=1.1355
+Epoch 011 val per_class | normal:p=0.275,r=0.745,f1=0.402 | osmf:p=0.524,r=0.296,f1=0.378 | wd:p=0.525,r=0.236,f1=0.326 | md:p=0.428,r=0.137,f1=0.207 | pd:p=0.273,r=0.701,f1=0.393
+Epoch 011 val low_recall_warning | md=0.137
+Epoch 011 | train_loss=1.3684 val_acc=0.3466 val_macro_f1=0.3412 val_weighted_f1=0.3235
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 012 batch 1/640 loss=1.5006
+Epoch 012 batch 25/640 loss=1.3688
+Epoch 012 batch 50/640 loss=1.4386
+Epoch 012 batch 75/640 loss=1.1283
+Epoch 012 batch 100/640 loss=1.3976
+Epoch 012 batch 125/640 loss=1.2343
+Epoch 012 batch 150/640 loss=1.2747
+Epoch 012 batch 175/640 loss=1.3571
+Epoch 012 batch 200/640 loss=1.4930
+Epoch 012 batch 225/640 loss=1.2827
+Epoch 012 batch 250/640 loss=1.4848
+Epoch 012 batch 275/640 loss=1.3475
+Epoch 012 batch 300/640 loss=0.9608
+Epoch 012 batch 325/640 loss=1.2877
+Epoch 012 batch 350/640 loss=1.4389
+Epoch 012 batch 375/640 loss=1.5217
+Epoch 012 batch 400/640 loss=1.3480
+Epoch 012 batch 425/640 loss=1.4533
+Epoch 012 batch 450/640 loss=1.5971
+Epoch 012 batch 475/640 loss=1.2085
+Epoch 012 batch 500/640 loss=1.4481
+Epoch 012 batch 525/640 loss=1.1363
+Epoch 012 batch 550/640 loss=1.3230
+Epoch 012 batch 575/640 loss=1.4081
+Epoch 012 batch 600/640 loss=1.1739
+Epoch 012 batch 625/640 loss=1.5315
+Epoch 012 val per_class | normal:p=0.273,r=0.718,f1=0.395 | osmf:p=0.553,r=0.395,f1=0.461 | wd:p=0.486,r=0.311,f1=0.379 | md:p=0.424,r=0.262,f1=0.324 | pd:p=0.333,r=0.528,f1=0.408
+Epoch 012 | train_loss=1.3472 val_acc=0.3906 val_macro_f1=0.3935 val_weighted_f1=0.3876
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 013 batch 1/640 loss=1.4172
+Epoch 013 batch 25/640 loss=1.2086
+Epoch 013 batch 50/640 loss=1.3863
+Epoch 013 batch 75/640 loss=1.1596
+Epoch 013 batch 100/640 loss=1.1590
+Epoch 013 batch 125/640 loss=1.2309
+Epoch 013 batch 150/640 loss=1.2782
+Epoch 013 batch 175/640 loss=1.2297
+Epoch 013 batch 200/640 loss=1.3352
+Epoch 013 batch 225/640 loss=1.3334
+Epoch 013 batch 250/640 loss=1.2929
+Epoch 013 batch 275/640 loss=1.1880
+Epoch 013 batch 300/640 loss=1.3147
+Epoch 013 batch 325/640 loss=1.2489
+Epoch 013 batch 350/640 loss=1.2803
+Epoch 013 batch 375/640 loss=1.1777
+Epoch 013 batch 400/640 loss=1.2776
+Epoch 013 batch 425/640 loss=1.3628
+Epoch 013 batch 450/640 loss=1.3311
+Epoch 013 batch 475/640 loss=1.2689
+Epoch 013 batch 500/640 loss=1.7976
+Epoch 013 batch 525/640 loss=1.4302
+Epoch 013 batch 550/640 loss=1.2970
+Epoch 013 batch 575/640 loss=1.2902
+Epoch 013 batch 600/640 loss=1.4650
+Epoch 013 batch 625/640 loss=1.2068
+Epoch 013 val per_class | normal:p=0.277,r=0.680,f1=0.394 | osmf:p=0.521,r=0.519,f1=0.520 | wd:p=0.494,r=0.430,f1=0.460 | md:p=0.450,r=0.166,f1=0.242 | pd:p=0.348,r=0.470,f1=0.400
+Epoch 013 val low_recall_warning | md=0.166
+Epoch 013 | train_loss=1.3277 val_acc=0.4104 val_macro_f1=0.4033 val_weighted_f1=0.3988
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 014 batch 1/640 loss=1.4829
+Epoch 014 batch 25/640 loss=1.4075
+Epoch 014 batch 50/640 loss=1.2294
+Epoch 014 batch 75/640 loss=1.6435
+Epoch 014 batch 100/640 loss=1.2573
+Epoch 014 batch 125/640 loss=1.2985
+Epoch 014 batch 150/640 loss=1.2462
+Epoch 014 batch 175/640 loss=1.4295
+Epoch 014 batch 200/640 loss=1.2228
+Epoch 014 batch 225/640 loss=1.3235
+Epoch 014 batch 250/640 loss=1.3877
+Epoch 014 batch 275/640 loss=1.4457
+Epoch 014 batch 300/640 loss=1.2354
+Epoch 014 batch 325/640 loss=1.2222
+Epoch 014 batch 350/640 loss=1.2317
+Epoch 014 batch 375/640 loss=1.2346
+Epoch 014 batch 400/640 loss=1.4473
+Epoch 014 batch 425/640 loss=1.4126
+Epoch 014 batch 450/640 loss=1.4110
+Epoch 014 batch 475/640 loss=1.1909
+Epoch 014 batch 500/640 loss=1.2190
+Epoch 014 batch 525/640 loss=1.1911
+Epoch 014 batch 550/640 loss=1.4019
+Epoch 014 batch 575/640 loss=1.4150
+Epoch 014 batch 600/640 loss=1.2763
+Epoch 014 batch 625/640 loss=1.0934
+Epoch 014 val per_class | normal:p=0.252,r=0.881,f1=0.392 | osmf:p=0.513,r=0.242,f1=0.328 | wd:p=0.500,r=0.443,f1=0.470 | md:p=0.480,r=0.145,f1=0.222 | pd:p=0.355,r=0.512,f1=0.420
+Epoch 014 val low_recall_warning | md=0.145
+Epoch 014 | train_loss=1.3008 val_acc=0.3785 val_macro_f1=0.3663 val_weighted_f1=0.3598
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 015 batch 1/640 loss=1.1643
+Epoch 015 batch 25/640 loss=1.3966
+Epoch 015 batch 50/640 loss=1.3592
+Epoch 015 batch 75/640 loss=1.0282
+Epoch 015 batch 100/640 loss=1.2875
+Epoch 015 batch 125/640 loss=1.1316
+Epoch 015 batch 150/640 loss=1.5612
+Epoch 015 batch 175/640 loss=1.3602
+Epoch 015 batch 200/640 loss=1.3435
+Epoch 015 batch 225/640 loss=1.2115
+Epoch 015 batch 250/640 loss=1.3815
+Epoch 015 batch 275/640 loss=1.1778
+Epoch 015 batch 300/640 loss=1.2550
+Epoch 015 batch 325/640 loss=1.3964
+Epoch 015 batch 350/640 loss=1.1413
+Epoch 015 batch 375/640 loss=1.3202
+Epoch 015 batch 400/640 loss=1.2457
+Epoch 015 batch 425/640 loss=1.3883
+Epoch 015 batch 450/640 loss=1.2582
+Epoch 015 batch 475/640 loss=1.3578
+Epoch 015 batch 500/640 loss=1.3561
+Epoch 015 batch 525/640 loss=1.2375
+Epoch 015 batch 550/640 loss=1.1885
+Epoch 015 batch 575/640 loss=1.4495
+Epoch 015 batch 600/640 loss=1.3481
+Epoch 015 batch 625/640 loss=1.1983
+Epoch 015 val per_class | normal:p=0.370,r=0.752,f1=0.496 | osmf:p=0.605,r=0.189,f1=0.288 | wd:p=0.520,r=0.392,f1=0.447 | md:p=0.405,r=0.363,f1=0.383 | pd:p=0.297,r=0.543,f1=0.384
+Epoch 015 val low_recall_warning | osmf=0.189
+Epoch 015 | train_loss=1.2972 val_acc=0.4031 val_macro_f1=0.3995 val_weighted_f1=0.3926
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 016 batch 1/640 loss=1.1324
+Epoch 016 batch 25/640 loss=1.2686
+Epoch 016 batch 50/640 loss=1.2069
+Epoch 016 batch 75/640 loss=1.2037
+Epoch 016 batch 100/640 loss=1.0370
+Epoch 016 batch 125/640 loss=1.2486
+Epoch 016 batch 150/640 loss=1.1994
+Epoch 016 batch 175/640 loss=1.5330
+Epoch 016 batch 200/640 loss=1.2875
+Epoch 016 batch 225/640 loss=1.5941
+Epoch 016 batch 250/640 loss=1.4452
+Epoch 016 batch 275/640 loss=1.3490
+Epoch 016 batch 300/640 loss=1.1852
+Epoch 016 batch 325/640 loss=1.4613
+Epoch 016 batch 350/640 loss=1.2029
+Epoch 016 batch 375/640 loss=1.2396
+Epoch 016 batch 400/640 loss=1.1499
+Epoch 016 batch 425/640 loss=1.3322
+Epoch 016 batch 450/640 loss=1.3526
+Epoch 016 batch 475/640 loss=1.3842
+Epoch 016 batch 500/640 loss=1.7512
+Epoch 016 batch 525/640 loss=1.1419
+Epoch 016 batch 550/640 loss=1.3087
+Epoch 016 batch 575/640 loss=1.1231
+Epoch 016 batch 600/640 loss=1.2149
+Epoch 016 batch 625/640 loss=1.4303
+Epoch 016 val per_class | normal:p=0.285,r=0.827,f1=0.424 | osmf:p=0.580,r=0.307,f1=0.402 | wd:p=0.514,r=0.461,f1=0.486 | md:p=0.510,r=0.064,f1=0.114 | pd:p=0.313,r=0.636,f1=0.420
+Epoch 016 val low_recall_warning | md=0.064
+Epoch 016 | train_loss=1.2878 val_acc=0.3896 val_macro_f1=0.3692 val_weighted_f1=0.3541
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 017 batch 1/640 loss=1.2253
+Epoch 017 batch 25/640 loss=1.3817
+Epoch 017 batch 50/640 loss=1.1225
+Epoch 017 batch 75/640 loss=1.3982
+Epoch 017 batch 100/640 loss=1.2563
+Epoch 017 batch 125/640 loss=1.2253
+Epoch 017 batch 150/640 loss=1.3933
+Epoch 017 batch 175/640 loss=1.2480
+Epoch 017 batch 200/640 loss=1.3797
+Epoch 017 batch 225/640 loss=1.4038
+Epoch 017 batch 250/640 loss=1.1593
+Epoch 017 batch 275/640 loss=1.1288
+Epoch 017 batch 300/640 loss=1.3047
+Epoch 017 batch 325/640 loss=1.3005
+Epoch 017 batch 350/640 loss=1.4240
+Epoch 017 batch 375/640 loss=1.0782
+Epoch 017 batch 400/640 loss=1.3084
+Epoch 017 batch 425/640 loss=1.3176
+Epoch 017 batch 450/640 loss=0.9892
+Epoch 017 batch 475/640 loss=1.0514
+Epoch 017 batch 500/640 loss=1.1871
+Epoch 017 batch 525/640 loss=1.2739
+Epoch 017 batch 550/640 loss=1.2094
+Epoch 017 batch 575/640 loss=1.2909
+Epoch 017 batch 600/640 loss=1.1182
+Epoch 017 batch 625/640 loss=1.4794
+Epoch 017 val per_class | normal:p=0.328,r=0.813,f1=0.468 | osmf:p=0.515,r=0.282,f1=0.365 | wd:p=0.521,r=0.433,f1=0.473 | md:p=0.526,r=0.120,f1=0.195 | pd:p=0.304,r=0.678,f1=0.420
+Epoch 017 val low_recall_warning | md=0.120
+Epoch 017 | train_loss=1.2770 val_acc=0.3965 val_macro_f1=0.3841 val_weighted_f1=0.3687
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 018 batch 1/640 loss=1.2101
+Epoch 018 batch 25/640 loss=1.2964
+Epoch 018 batch 50/640 loss=1.3297
+Epoch 018 batch 75/640 loss=1.2584
+Epoch 018 batch 100/640 loss=1.0721
+Epoch 018 batch 125/640 loss=1.3189
+Epoch 018 batch 150/640 loss=1.3463
+Epoch 018 batch 175/640 loss=1.3306
+Epoch 018 batch 200/640 loss=1.2838
+Epoch 018 batch 225/640 loss=1.2449
+Epoch 018 batch 250/640 loss=1.3443
+Epoch 018 batch 275/640 loss=1.6633
+Epoch 018 batch 300/640 loss=1.4216
+Epoch 018 batch 325/640 loss=1.3382
+Epoch 018 batch 350/640 loss=0.9645
+Epoch 018 batch 375/640 loss=1.6955
+Epoch 018 batch 400/640 loss=1.0451
+Epoch 018 batch 425/640 loss=1.3915
+Epoch 018 batch 450/640 loss=1.4241
+Epoch 018 batch 475/640 loss=1.4924
+Epoch 018 batch 500/640 loss=1.2231
+Epoch 018 batch 525/640 loss=1.4369
+Epoch 018 batch 550/640 loss=1.6451
+Epoch 018 batch 575/640 loss=1.2347
+Epoch 018 batch 600/640 loss=1.2368
+Epoch 018 batch 625/640 loss=1.2269
+Epoch 018 val per_class | normal:p=0.451,r=0.592,f1=0.512 | osmf:p=0.592,r=0.512,f1=0.549 | wd:p=0.517,r=0.448,f1=0.480 | md:p=0.479,r=0.147,f1=0.225 | pd:p=0.292,r=0.692,f1=0.410
+Epoch 018 val low_recall_warning | md=0.147
+Epoch 018 | train_loss=1.2624 val_acc=0.4347 val_macro_f1=0.4352 val_weighted_f1=0.4194
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 019 batch 1/640 loss=1.1590
+Epoch 019 batch 25/640 loss=1.2857
+Epoch 019 batch 50/640 loss=1.1728
+Epoch 019 batch 75/640 loss=1.1534
+Epoch 019 batch 100/640 loss=1.3172
+Epoch 019 batch 125/640 loss=1.3578
+Epoch 019 batch 150/640 loss=1.0957
+Epoch 019 batch 175/640 loss=1.6493
+Epoch 019 batch 200/640 loss=1.2553
+Epoch 019 batch 225/640 loss=1.3540
+Epoch 019 batch 250/640 loss=1.3584
+Epoch 019 batch 275/640 loss=1.4235
+Epoch 019 batch 300/640 loss=1.4466
+Epoch 019 batch 325/640 loss=1.1259
+Epoch 019 batch 350/640 loss=1.0500
+Epoch 019 batch 375/640 loss=1.1789
+Epoch 019 batch 400/640 loss=1.2861
+Epoch 019 batch 425/640 loss=1.2601
+Epoch 019 batch 450/640 loss=1.0203
+Epoch 019 batch 475/640 loss=1.3953
+Epoch 019 batch 500/640 loss=1.1521
+Epoch 019 batch 525/640 loss=1.1056
+Epoch 019 batch 550/640 loss=1.2989
+Epoch 019 batch 575/640 loss=1.5456
+Epoch 019 batch 600/640 loss=1.1593
+Epoch 019 batch 625/640 loss=1.1109
+Epoch 019 val per_class | normal:p=0.369,r=0.673,f1=0.477 | osmf:p=0.594,r=0.541,f1=0.566 | wd:p=0.508,r=0.529,f1=0.518 | md:p=0.475,r=0.254,f1=0.331 | pd:p=0.381,r=0.492,f1=0.430
+Epoch 019 | train_loss=1.2571 val_acc=0.4679 val_macro_f1=0.4643 val_weighted_f1=0.4607
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 020 batch 1/640 loss=1.2473
+Epoch 020 batch 25/640 loss=1.3716
+Epoch 020 batch 50/640 loss=1.3822
+Epoch 020 batch 75/640 loss=1.2109
+Epoch 020 batch 100/640 loss=1.2327
+Epoch 020 batch 125/640 loss=1.3103
+Epoch 020 batch 150/640 loss=1.1243
+Epoch 020 batch 175/640 loss=1.2590
+Epoch 020 batch 200/640 loss=1.4467
+Epoch 020 batch 225/640 loss=1.3512
+Epoch 020 batch 250/640 loss=1.1381
+Epoch 020 batch 275/640 loss=1.2745
+Epoch 020 batch 300/640 loss=1.3256
+Epoch 020 batch 325/640 loss=1.0934
+Epoch 020 batch 350/640 loss=1.3970
+Epoch 020 batch 375/640 loss=1.1414
+Epoch 020 batch 400/640 loss=1.1175
+Epoch 020 batch 425/640 loss=0.9166
+Epoch 020 batch 450/640 loss=1.0699
+Epoch 020 batch 475/640 loss=1.3819
+Epoch 020 batch 500/640 loss=1.3329
+Epoch 020 batch 525/640 loss=1.2368
+Epoch 020 batch 550/640 loss=1.2887
+Epoch 020 batch 575/640 loss=1.3539
+Epoch 020 batch 600/640 loss=1.2099
+Epoch 020 batch 625/640 loss=1.1052
+Epoch 020 val per_class | normal:p=0.398,r=0.718,f1=0.512 | osmf:p=0.547,r=0.412,f1=0.470 | wd:p=0.494,r=0.543,f1=0.517 | md:p=0.484,r=0.205,f1=0.288 | pd:p=0.344,r=0.550,f1=0.424
+Epoch 020 | train_loss=1.2512 val_acc=0.4461 val_macro_f1=0.4423 val_weighted_f1=0.4321
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 021 batch 1/640 loss=1.2472
+Epoch 021 batch 25/640 loss=1.3031
+Epoch 021 batch 50/640 loss=1.4241
+Epoch 021 batch 75/640 loss=1.3914
+Epoch 021 batch 100/640 loss=1.0175
+Epoch 021 batch 125/640 loss=1.3932
+Epoch 021 batch 150/640 loss=1.1253
+Epoch 021 batch 175/640 loss=1.1662
+Epoch 021 batch 200/640 loss=1.1870
+Epoch 021 batch 225/640 loss=1.1715
+Epoch 021 batch 250/640 loss=1.3790
+Epoch 021 batch 275/640 loss=1.4770
+Epoch 021 batch 300/640 loss=1.1025
+Epoch 021 batch 325/640 loss=1.2224
+Epoch 021 batch 350/640 loss=1.3346
+Epoch 021 batch 375/640 loss=1.3113
+Epoch 021 batch 400/640 loss=1.0323
+Epoch 021 batch 425/640 loss=1.4874
+Epoch 021 batch 450/640 loss=1.2338
+Epoch 021 batch 475/640 loss=1.4727
+Epoch 021 batch 500/640 loss=1.2318
+Epoch 021 batch 525/640 loss=1.2890
+Epoch 021 batch 550/640 loss=1.1152
+Epoch 021 batch 575/640 loss=1.2744
+Epoch 021 batch 600/640 loss=1.2461
+Epoch 021 batch 625/640 loss=1.2824
+Epoch 021 val per_class | normal:p=0.377,r=0.782,f1=0.509 | osmf:p=0.590,r=0.338,f1=0.430 | wd:p=0.603,r=0.274,f1=0.377 | md:p=0.408,r=0.583,f1=0.480 | pd:p=0.389,r=0.424,f1=0.406
+Epoch 021 | train_loss=1.2415 val_acc=0.4437 val_macro_f1=0.4401 val_weighted_f1=0.4327
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 022 batch 1/640 loss=1.0868
+Epoch 022 batch 25/640 loss=1.1841
+Epoch 022 batch 50/640 loss=1.1025
+Epoch 022 batch 75/640 loss=1.3588
+Epoch 022 batch 100/640 loss=0.9918
+Epoch 022 batch 125/640 loss=1.1093
+Epoch 022 batch 150/640 loss=1.1417
+Epoch 022 batch 175/640 loss=1.2167
+Epoch 022 batch 200/640 loss=1.2881
+Epoch 022 batch 225/640 loss=1.1586
+Epoch 022 batch 250/640 loss=1.1726
+Epoch 022 batch 275/640 loss=1.3629
+Epoch 022 batch 300/640 loss=1.1192
+Epoch 022 batch 325/640 loss=1.2726
+Epoch 022 batch 350/640 loss=1.2638
+Epoch 022 batch 375/640 loss=1.2694
+Epoch 022 batch 400/640 loss=1.3479
+Epoch 022 batch 425/640 loss=1.2698
+Epoch 022 batch 450/640 loss=1.2321
+Epoch 022 batch 475/640 loss=1.4291
+Epoch 022 batch 500/640 loss=1.2069
+Epoch 022 batch 525/640 loss=1.0889
+Epoch 022 batch 550/640 loss=1.3159
+Epoch 022 batch 575/640 loss=1.0874
+Epoch 022 batch 600/640 loss=1.4270
+Epoch 022 batch 625/640 loss=1.1511
+Epoch 022 val per_class | normal:p=0.397,r=0.765,f1=0.523 | osmf:p=0.608,r=0.382,f1=0.469 | wd:p=0.555,r=0.433,f1=0.486 | md:p=0.490,r=0.253,f1=0.333 | pd:p=0.315,r=0.656,f1=0.426
+Epoch 022 | train_loss=1.2208 val_acc=0.4437 val_macro_f1=0.4474 val_weighted_f1=0.4367
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 023 batch 1/640 loss=1.1906
+Epoch 023 batch 25/640 loss=1.3321
+Epoch 023 batch 50/640 loss=1.2446
+Epoch 023 batch 75/640 loss=0.9601
+Epoch 023 batch 100/640 loss=1.0811
+Epoch 023 batch 125/640 loss=1.2492
+Epoch 023 batch 150/640 loss=1.0320
+Epoch 023 batch 175/640 loss=1.2634
+Epoch 023 batch 200/640 loss=0.9987
+Epoch 023 batch 225/640 loss=1.5777
+Epoch 023 batch 250/640 loss=1.4523
+Epoch 023 batch 275/640 loss=1.2617
+Epoch 023 batch 300/640 loss=1.1786
+Epoch 023 batch 325/640 loss=1.1142
+Epoch 023 batch 350/640 loss=1.3873
+Epoch 023 batch 375/640 loss=1.3716
+Epoch 023 batch 400/640 loss=1.2060
+Epoch 023 batch 425/640 loss=1.1987
+Epoch 023 batch 450/640 loss=1.0742
+Epoch 023 batch 475/640 loss=1.1151
+Epoch 023 batch 500/640 loss=1.3248
+Epoch 023 batch 525/640 loss=1.0657
+Epoch 023 batch 550/640 loss=1.2307
+Epoch 023 batch 575/640 loss=1.0798
+Epoch 023 batch 600/640 loss=1.3018
+Epoch 023 batch 625/640 loss=1.2313
+Epoch 023 val per_class | normal:p=0.407,r=0.765,f1=0.531 | osmf:p=0.622,r=0.404,f1=0.490 | wd:p=0.526,r=0.490,f1=0.507 | md:p=0.459,r=0.364,f1=0.406 | pd:p=0.375,r=0.508,f1=0.431
+Epoch 023 | train_loss=1.2115 val_acc=0.4700 val_macro_f1=0.4732 val_weighted_f1=0.4677
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 024 batch 1/640 loss=1.2351
+Epoch 024 batch 25/640 loss=1.2683
+Epoch 024 batch 50/640 loss=1.3015
+Epoch 024 batch 75/640 loss=1.0929
+Epoch 024 batch 100/640 loss=1.1183
+Epoch 024 batch 125/640 loss=1.2072
+Epoch 024 batch 150/640 loss=1.1063
+Epoch 024 batch 175/640 loss=1.1957
+Epoch 024 batch 200/640 loss=1.2952
+Epoch 024 batch 225/640 loss=1.1297
+Epoch 024 batch 250/640 loss=1.3028
+Epoch 024 batch 275/640 loss=1.3663
+Epoch 024 batch 300/640 loss=1.1923
+Epoch 024 batch 325/640 loss=1.0708
+Epoch 024 batch 350/640 loss=1.1635
+Epoch 024 batch 375/640 loss=1.2296
+Epoch 024 batch 400/640 loss=1.1632
+Epoch 024 batch 425/640 loss=1.1969
+Epoch 024 batch 450/640 loss=1.0714
+Epoch 024 batch 475/640 loss=1.2611
+Epoch 024 batch 500/640 loss=1.1521
+Epoch 024 batch 525/640 loss=1.3483
+Epoch 024 batch 550/640 loss=0.9932
+Epoch 024 batch 575/640 loss=1.0345
+Epoch 024 batch 600/640 loss=0.9459
+Epoch 024 batch 625/640 loss=1.1576
+Epoch 024 val per_class | normal:p=0.486,r=0.636,f1=0.551 | osmf:p=0.594,r=0.598,f1=0.596 | wd:p=0.516,r=0.524,f1=0.520 | md:p=0.492,r=0.159,f1=0.241 | pd:p=0.331,r=0.630,f1=0.434
+Epoch 024 val low_recall_warning | md=0.159
+Epoch 024 | train_loss=1.2120 val_acc=0.4711 val_macro_f1=0.4683 val_weighted_f1=0.4517
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 025 batch 1/640 loss=1.5200
+Epoch 025 batch 25/640 loss=1.1564
+Epoch 025 batch 50/640 loss=1.3640
+Epoch 025 batch 75/640 loss=1.2599
+Epoch 025 batch 100/640 loss=1.1349
+Epoch 025 batch 125/640 loss=1.5339
+Epoch 025 batch 150/640 loss=1.2482
+Epoch 025 batch 175/640 loss=1.3815
+Epoch 025 batch 200/640 loss=1.1367
+Epoch 025 batch 225/640 loss=1.2008
+Epoch 025 batch 250/640 loss=1.5528
+Epoch 025 batch 275/640 loss=1.0569
+Epoch 025 batch 300/640 loss=1.1411
+Epoch 025 batch 325/640 loss=1.1639
+Epoch 025 batch 350/640 loss=1.3672
+Epoch 025 batch 375/640 loss=1.2510
+Epoch 025 batch 400/640 loss=1.4249
+Epoch 025 batch 425/640 loss=1.1925
+Epoch 025 batch 450/640 loss=1.1162
+Epoch 025 batch 475/640 loss=1.0439
+Epoch 025 batch 500/640 loss=1.1512
+Epoch 025 batch 525/640 loss=1.2171
+Epoch 025 batch 550/640 loss=1.2997
+Epoch 025 batch 575/640 loss=1.1223
+Epoch 025 batch 600/640 loss=1.0523
+Epoch 025 batch 625/640 loss=1.0058
+Epoch 025 val per_class | normal:p=0.410,r=0.769,f1=0.535 | osmf:p=0.613,r=0.427,f1=0.503 | wd:p=0.523,r=0.553,f1=0.538 | md:p=0.482,r=0.353,f1=0.407 | pd:p=0.393,r=0.463,f1=0.425
+Epoch 025 | train_loss=1.2028 val_acc=0.4825 val_macro_f1=0.4818 val_weighted_f1=0.4785
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 026 batch 1/640 loss=1.1675
+Epoch 026 batch 25/640 loss=1.1945
+Epoch 026 batch 50/640 loss=1.1800
+Epoch 026 batch 75/640 loss=1.0992
+Epoch 026 batch 100/640 loss=1.0731
+Epoch 026 batch 125/640 loss=1.1776
+Epoch 026 batch 150/640 loss=1.2082
+Epoch 026 batch 175/640 loss=1.2213
+Epoch 026 batch 200/640 loss=1.2883
+Epoch 026 batch 225/640 loss=1.2248
+Epoch 026 batch 250/640 loss=1.1945
+Epoch 026 batch 275/640 loss=1.2627
+Epoch 026 batch 300/640 loss=0.9273
+Epoch 026 batch 325/640 loss=1.0542
+Epoch 026 batch 350/640 loss=1.1104
+Epoch 026 batch 375/640 loss=1.4494
+Epoch 026 batch 400/640 loss=1.1759
+Epoch 026 batch 425/640 loss=1.0344
+Epoch 026 batch 450/640 loss=1.2002
+Epoch 026 batch 475/640 loss=1.0215
+Epoch 026 batch 500/640 loss=1.1403
+Epoch 026 batch 525/640 loss=1.2935
+Epoch 026 batch 550/640 loss=1.2059
+Epoch 026 batch 575/640 loss=1.3793
+Epoch 026 batch 600/640 loss=1.1706
+Epoch 026 batch 625/640 loss=1.7245
+Epoch 026 val per_class | normal:p=0.386,r=0.711,f1=0.501 | osmf:p=0.608,r=0.539,f1=0.571 | wd:p=0.539,r=0.555,f1=0.547 | md:p=0.519,r=0.229,f1=0.318 | pd:p=0.371,r=0.554,f1=0.445
+Epoch 026 | train_loss=1.2024 val_acc=0.4815 val_macro_f1=0.4762 val_weighted_f1=0.4708
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 027 batch 1/640 loss=0.8908
+Epoch 027 batch 25/640 loss=1.1340
+Epoch 027 batch 50/640 loss=1.4135
+Epoch 027 batch 75/640 loss=1.2030
+Epoch 027 batch 100/640 loss=1.1049
+Epoch 027 batch 125/640 loss=1.1515
+Epoch 027 batch 150/640 loss=1.2384
+Epoch 027 batch 175/640 loss=0.9912
+Epoch 027 batch 200/640 loss=1.0655
+Epoch 027 batch 225/640 loss=1.5144
+Epoch 027 batch 250/640 loss=1.1178
+Epoch 027 batch 275/640 loss=1.1644
+Epoch 027 batch 300/640 loss=1.1820
+Epoch 027 batch 325/640 loss=1.3261
+Epoch 027 batch 350/640 loss=1.2575
+Epoch 027 batch 375/640 loss=1.2872
+Epoch 027 batch 400/640 loss=1.2477
+Epoch 027 batch 425/640 loss=1.2258
+Epoch 027 batch 450/640 loss=0.9814
+Epoch 027 batch 475/640 loss=1.0255
+Epoch 027 batch 500/640 loss=1.0899
+Epoch 027 batch 525/640 loss=1.3927
+Epoch 027 batch 550/640 loss=1.1877
+Epoch 027 batch 575/640 loss=1.5819
+Epoch 027 batch 600/640 loss=1.2045
+Epoch 027 batch 625/640 loss=1.1176
+Epoch 027 val per_class | normal:p=0.469,r=0.721,f1=0.568 | osmf:p=0.646,r=0.534,f1=0.585 | wd:p=0.546,r=0.481,f1=0.511 | md:p=0.476,r=0.392,f1=0.430 | pd:p=0.388,r=0.537,f1=0.450
+Epoch 027 | train_loss=1.1875 val_acc=0.5016 val_macro_f1=0.5089 val_weighted_f1=0.5013
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 028 batch 1/640 loss=1.3468
+Epoch 028 batch 25/640 loss=1.0173
+Epoch 028 batch 50/640 loss=0.9858
+Epoch 028 batch 75/640 loss=1.1008
+Epoch 028 batch 100/640 loss=1.2452
+Epoch 028 batch 125/640 loss=1.2873
+Epoch 028 batch 150/640 loss=0.9228
+Epoch 028 batch 175/640 loss=1.2882
+Epoch 028 batch 200/640 loss=1.2685
+Epoch 028 batch 225/640 loss=1.3127
+Epoch 028 batch 250/640 loss=1.1259
+Epoch 028 batch 275/640 loss=1.0960
+Epoch 028 batch 300/640 loss=1.1022
+Epoch 028 batch 325/640 loss=1.0592
+Epoch 028 batch 350/640 loss=1.3543
+Epoch 028 batch 375/640 loss=1.2182
+Epoch 028 batch 400/640 loss=1.1619
+Epoch 028 batch 425/640 loss=1.1480
+Epoch 028 batch 450/640 loss=1.2047
+Epoch 028 batch 475/640 loss=1.1726
+Epoch 028 batch 500/640 loss=1.1016
+Epoch 028 batch 525/640 loss=1.1794
+Epoch 028 batch 550/640 loss=1.2485
+Epoch 028 batch 575/640 loss=1.2015
+Epoch 028 batch 600/640 loss=1.0724
+Epoch 028 batch 625/640 loss=1.2896
+Epoch 028 val per_class | normal:p=0.419,r=0.663,f1=0.514 | osmf:p=0.594,r=0.606,f1=0.600 | wd:p=0.552,r=0.524,f1=0.538 | md:p=0.511,r=0.249,f1=0.335 | pd:p=0.367,r=0.568,f1=0.446
+Epoch 028 | train_loss=1.1831 val_acc=0.4894 val_macro_f1=0.4864 val_weighted_f1=0.4802
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 029 batch 1/640 loss=1.3151
+Epoch 029 batch 25/640 loss=1.1152
+Epoch 029 batch 50/640 loss=1.2248
+Epoch 029 batch 75/640 loss=1.3589
+Epoch 029 batch 100/640 loss=1.1750
+Epoch 029 batch 125/640 loss=1.4724
+Epoch 029 batch 150/640 loss=0.9852
+Epoch 029 batch 175/640 loss=1.3034
+Epoch 029 batch 200/640 loss=1.2510
+Epoch 029 batch 225/640 loss=1.1772
+Epoch 029 batch 250/640 loss=1.1899
+Epoch 029 batch 275/640 loss=1.0267
+Epoch 029 batch 300/640 loss=1.2473
+Epoch 029 batch 325/640 loss=1.0360
+Epoch 029 batch 350/640 loss=0.9165
+Epoch 029 batch 375/640 loss=1.1024
+Epoch 029 batch 400/640 loss=1.2223
+Epoch 029 batch 425/640 loss=1.1922
+Epoch 029 batch 450/640 loss=1.2370
+Epoch 029 batch 475/640 loss=1.1872
+Epoch 029 batch 500/640 loss=1.0764
+Epoch 029 batch 525/640 loss=1.0676
+Epoch 029 batch 550/640 loss=1.2407
+Epoch 029 batch 575/640 loss=1.2636
+Epoch 029 batch 600/640 loss=0.9958
+Epoch 029 batch 625/640 loss=1.3278
+Epoch 029 val per_class | normal:p=0.415,r=0.728,f1=0.528 | osmf:p=0.587,r=0.569,f1=0.578 | wd:p=0.555,r=0.522,f1=0.538 | md:p=0.527,r=0.245,f1=0.334 | pd:p=0.368,r=0.572,f1=0.448
+Epoch 029 | train_loss=1.1896 val_acc=0.4873 val_macro_f1=0.4852 val_weighted_f1=0.4774
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 030 batch 1/640 loss=1.3457
+Epoch 030 batch 25/640 loss=1.1636
+Epoch 030 batch 50/640 loss=1.2208
+Epoch 030 batch 75/640 loss=0.9211
+Epoch 030 batch 100/640 loss=1.1085
+Epoch 030 batch 125/640 loss=0.9695
+Epoch 030 batch 150/640 loss=1.2608
+Epoch 030 batch 175/640 loss=1.2653
+Epoch 030 batch 200/640 loss=1.0678
+Epoch 030 batch 225/640 loss=1.2304
+Epoch 030 batch 250/640 loss=1.1214
+Epoch 030 batch 275/640 loss=1.3729
+Epoch 030 batch 300/640 loss=1.1976
+Epoch 030 batch 325/640 loss=1.1974
+Epoch 030 batch 350/640 loss=1.1433
+Epoch 030 batch 375/640 loss=1.3102
+Epoch 030 batch 400/640 loss=1.0804
+Epoch 030 batch 425/640 loss=0.9460
+Epoch 030 batch 450/640 loss=1.2862
+Epoch 030 batch 475/640 loss=1.1912
+Epoch 030 batch 500/640 loss=1.2545
+Epoch 030 batch 525/640 loss=1.2550
+Epoch 030 batch 550/640 loss=0.9867
+Epoch 030 batch 575/640 loss=1.1071
+Epoch 030 batch 600/640 loss=1.2609
+Epoch 030 batch 625/640 loss=0.9614
+Epoch 030 val per_class | normal:p=0.421,r=0.735,f1=0.535 | osmf:p=0.582,r=0.554,f1=0.567 | wd:p=0.559,r=0.503,f1=0.529 | md:p=0.487,r=0.296,f1=0.368 | pd:p=0.378,r=0.534,f1=0.443
+Epoch 030 | train_loss=1.1863 val_acc=0.4873 val_macro_f1=0.4886 val_weighted_f1=0.4818
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 031 batch 1/640 loss=1.2483
+Epoch 031 batch 25/640 loss=1.0429
+Epoch 031 batch 50/640 loss=1.5670
+Epoch 031 batch 75/640 loss=1.0363
+Epoch 031 batch 100/640 loss=1.2429
+Epoch 031 batch 125/640 loss=1.1060
+Epoch 031 batch 150/640 loss=1.1662
+Epoch 031 batch 175/640 loss=1.1763
+Epoch 031 batch 200/640 loss=1.1275
+Epoch 031 batch 225/640 loss=1.4501
+Epoch 031 batch 250/640 loss=1.2539
+Epoch 031 batch 275/640 loss=1.2163
+Epoch 031 batch 300/640 loss=1.2194
+Epoch 031 batch 325/640 loss=1.3947
+Epoch 031 batch 350/640 loss=0.9835
+Epoch 031 batch 375/640 loss=1.1245
+Epoch 031 batch 400/640 loss=1.0768
+Epoch 031 batch 425/640 loss=1.2130
+Epoch 031 batch 450/640 loss=0.9344
+Epoch 031 batch 475/640 loss=1.0169
+Epoch 031 batch 500/640 loss=0.8808
+Epoch 031 batch 525/640 loss=1.1892
+Epoch 031 batch 550/640 loss=1.2394
+Epoch 031 batch 575/640 loss=1.2363
+Epoch 031 batch 600/640 loss=1.2690
+Epoch 031 batch 625/640 loss=1.1510
+Epoch 031 val per_class | normal:p=0.460,r=0.667,f1=0.544 | osmf:p=0.593,r=0.613,f1=0.603 | wd:p=0.531,r=0.539,f1=0.535 | md:p=0.503,r=0.284,f1=0.363 | pd:p=0.391,r=0.534,f1=0.451
+Epoch 031 | train_loss=1.1813 val_acc=0.4995 val_macro_f1=0.4994 val_weighted_f1=0.4916
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 032 batch 1/640 loss=1.1406
+Epoch 032 batch 25/640 loss=1.2475
+Epoch 032 batch 50/640 loss=1.0953
+Epoch 032 batch 75/640 loss=1.0337
+Epoch 032 batch 100/640 loss=1.3715
+Epoch 032 batch 125/640 loss=1.1756
+Epoch 032 batch 150/640 loss=1.1374
+Epoch 032 batch 175/640 loss=1.1792
+Epoch 032 batch 200/640 loss=1.1893
+Epoch 032 batch 225/640 loss=1.2395
+Epoch 032 batch 250/640 loss=1.5137
+Epoch 032 batch 275/640 loss=1.0768
+Epoch 032 batch 300/640 loss=0.9517
+Epoch 032 batch 325/640 loss=1.0764
+Epoch 032 batch 350/640 loss=1.2170
+Epoch 032 batch 375/640 loss=1.0925
+Epoch 032 batch 400/640 loss=1.3988
+Epoch 032 batch 425/640 loss=1.1143
+Epoch 032 batch 450/640 loss=1.2340
+Epoch 032 batch 475/640 loss=1.2163
+Epoch 032 batch 500/640 loss=1.4028
+Epoch 032 batch 525/640 loss=0.7235
+Epoch 032 batch 550/640 loss=0.8410
+Epoch 032 batch 575/640 loss=1.2376
+Epoch 032 batch 600/640 loss=1.4264
+Epoch 032 batch 625/640 loss=1.1658
+Epoch 032 val per_class | normal:p=0.448,r=0.701,f1=0.546 | osmf:p=0.606,r=0.573,f1=0.589 | wd:p=0.550,r=0.494,f1=0.520 | md:p=0.505,r=0.275,f1=0.356 | pd:p=0.362,r=0.599,f1=0.452
+Epoch 032 | train_loss=1.1640 val_acc=0.4898 val_macro_f1=0.4927 val_weighted_f1=0.4831
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 033 batch 1/640 loss=0.8527
+Epoch 033 batch 25/640 loss=1.3550
+Epoch 033 batch 50/640 loss=0.9619
+Epoch 033 batch 75/640 loss=1.6032
+Epoch 033 batch 100/640 loss=1.2233
+Epoch 033 batch 125/640 loss=1.1301
+Epoch 033 batch 150/640 loss=1.2075
+Epoch 033 batch 175/640 loss=1.0753
+Epoch 033 batch 200/640 loss=0.9589
+Epoch 033 batch 225/640 loss=1.2964
+Epoch 033 batch 250/640 loss=1.2758
+Epoch 033 batch 275/640 loss=1.1625
+Epoch 033 batch 300/640 loss=1.3284
+Epoch 033 batch 325/640 loss=1.1303
+Epoch 033 batch 350/640 loss=1.7496
+Epoch 033 batch 375/640 loss=1.0973
+Epoch 033 batch 400/640 loss=1.1153
+Epoch 033 batch 425/640 loss=1.0356
+Epoch 033 batch 450/640 loss=0.9510
+Epoch 033 batch 475/640 loss=1.0935
+Epoch 033 batch 500/640 loss=1.3034
+Epoch 033 batch 525/640 loss=1.1291
+Epoch 033 batch 550/640 loss=1.0355
+Epoch 033 batch 575/640 loss=1.2958
+Epoch 033 batch 600/640 loss=0.9788
+Epoch 033 batch 625/640 loss=1.1499
+Epoch 033 val per_class | normal:p=0.436,r=0.707,f1=0.540 | osmf:p=0.605,r=0.571,f1=0.587 | wd:p=0.561,r=0.494,f1=0.525 | md:p=0.511,r=0.276,f1=0.359 | pd:p=0.364,r=0.601,f1=0.453
+Epoch 033 | train_loss=1.1694 val_acc=0.4908 val_macro_f1=0.4928 val_weighted_f1=0.4843
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 034 batch 1/640 loss=1.1600
+Epoch 034 batch 25/640 loss=1.0285
+Epoch 034 batch 50/640 loss=1.2264
+Epoch 034 batch 75/640 loss=1.1096
+Epoch 034 batch 100/640 loss=1.0454
+Epoch 034 batch 125/640 loss=1.2196
+Epoch 034 batch 150/640 loss=1.1474
+Epoch 034 batch 175/640 loss=1.4620
+Epoch 034 batch 200/640 loss=1.1575
+Epoch 034 batch 225/640 loss=1.2007
+Epoch 034 batch 250/640 loss=1.1420
+Epoch 034 batch 275/640 loss=1.2648
+Epoch 034 batch 300/640 loss=1.2704
+Epoch 034 batch 325/640 loss=1.2284
+Epoch 034 batch 350/640 loss=1.1251
+Epoch 034 batch 375/640 loss=1.2415
+Epoch 034 batch 400/640 loss=1.2955
+Epoch 034 batch 425/640 loss=1.2417
+Epoch 034 batch 450/640 loss=1.1463
+Epoch 034 batch 475/640 loss=1.2038
+Epoch 034 batch 500/640 loss=1.2026
+Epoch 034 batch 525/640 loss=1.2180
+Epoch 034 batch 550/640 loss=0.9660
+Epoch 034 batch 575/640 loss=0.8575
+Epoch 034 batch 600/640 loss=0.9658
+Epoch 034 batch 625/640 loss=1.3430
+Epoch 034 val per_class | normal:p=0.440,r=0.714,f1=0.545 | osmf:p=0.608,r=0.561,f1=0.583 | wd:p=0.551,r=0.497,f1=0.523 | md:p=0.499,r=0.283,f1=0.361 | pd:p=0.369,r=0.588,f1=0.453
+Epoch 034 | train_loss=1.1664 val_acc=0.4901 val_macro_f1=0.4930 val_weighted_f1=0.4839
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Epoch 035 batch 1/640 loss=1.3190
+Epoch 035 batch 25/640 loss=0.9218
+Epoch 035 batch 50/640 loss=0.9773
+Epoch 035 batch 75/640 loss=1.4395
+Epoch 035 batch 100/640 loss=1.1656
+Epoch 035 batch 125/640 loss=1.0181
+Epoch 035 batch 150/640 loss=1.0820
+Epoch 035 batch 175/640 loss=1.3350
+Epoch 035 batch 200/640 loss=1.2889
+Epoch 035 batch 225/640 loss=1.3652
+Epoch 035 batch 250/640 loss=1.3663
+Epoch 035 batch 275/640 loss=1.1543
+Epoch 035 batch 300/640 loss=1.1781
+Epoch 035 batch 325/640 loss=1.1218
+Epoch 035 batch 350/640 loss=1.2627
+Epoch 035 batch 375/640 loss=1.1414
+Epoch 035 batch 400/640 loss=1.3998
+Epoch 035 batch 425/640 loss=1.1428
+Epoch 035 batch 450/640 loss=1.0414
+Epoch 035 batch 475/640 loss=1.0014
+Epoch 035 batch 500/640 loss=1.0257
+Epoch 035 batch 525/640 loss=1.3308
+Epoch 035 batch 550/640 loss=1.4573
+Epoch 035 batch 575/640 loss=1.4247
+Epoch 035 batch 600/640 loss=1.1377
+Epoch 035 batch 625/640 loss=1.1231
+Epoch 035 val per_class | normal:p=0.435,r=0.718,f1=0.542 | osmf:p=0.612,r=0.556,f1=0.582 | wd:p=0.558,r=0.495,f1=0.525 | md:p=0.500,r=0.284,f1=0.362 | pd:p=0.364,r=0.590,f1=0.450
+Epoch 035 | train_loss=1.1743 val_acc=0.4894 val_macro_f1=0.4922 val_weighted_f1=0.4838
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_last.pt
+Early stopping after 35 epochs.
+Test per_class | normal:p=0.413,r=0.718,f1=0.525 | osmf:p=0.591,r=0.555,f1=0.572 | wd:p=0.531,r=0.460,f1=0.493 | md:p=0.529,r=0.299,f1=0.382 | pd:p=0.363,r=0.571,f1=0.444
+
+Training complete.
+Best checkpoint: /home/zeus/oralpath_runs/stage2_run_b/checkpoints/stage2_best.pt
+Report: /home/zeus/oralpath_runs/stage2_run_b/logs/stage2_report.json
+{
+  "test": {
+    "loss": 1.1820198374986648,
+    "accuracy": 0.4805276381909548,
+    "weighted_f1": 0.4756336807196561,
+    "macro_f1": 0.4832114077697657,
+    "confusion_matrix": [
+      [
+        117,
+        31,
+        3,
+        4,
+        8
+      ],
+      [
+        100,
+        182,
+        29,
+        10,
+        7
+      ],
+      [
+        36,
+        54,
+        199,
+        56,
+        88
+      ],
+      [
+        25,
+        26,
+        100,
+        126,
+        144
+      ],
+      [
+        5,
+        15,
+        44,
+        42,
+        141
+      ]
+    ],
+    "classification_report": {
+      "normal": {
+        "precision": 0.4134275618374558,
+        "recall": 0.7177914110429447,
+        "f1-score": 0.5246636771300448,
+        "support": 163.0
+      },
+      "osmf": {
+        "precision": 0.5909090909090909,
+        "recall": 0.5548780487804879,
+        "f1-score": 0.5723270440251572,
+        "support": 328.0
+      },
+      "wd": {
+        "precision": 0.5306666666666666,
+        "recall": 0.45958429561200925,
+        "f1-score": 0.49257425742574257,
+        "support": 433.0
+      },
+      "md": {
+        "precision": 0.5294117647058824,
+        "recall": 0.2992874109263658,
+        "f1-score": 0.38239757207890746,
+        "support": 421.0
+      },
+      "pd": {
+        "precision": 0.3634020618556701,
+        "recall": 0.5708502024291497,
+        "f1-score": 0.4440944881889764,
+        "support": 247.0
+      },
+      "accuracy": 0.4805276381909548,
+      "macro avg": {
+        "precision": 0.48556342919495316,
+        "recall": 0.5204782737581916,
+        "f1-score": 0.4832114077697657,
+        "support": 1592.0
+      },
+      "weighted avg": {
+        "precision": 0.504791584977312,
+        "recall": 0.4805276381909548,
+        "f1-score": 0.4756336807196561,
+        "support": 1592.0
+      }
+    }
+  }
+}

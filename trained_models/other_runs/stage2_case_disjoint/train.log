@@ -1,0 +1,3270 @@
+==================================================
+Experiment: stage2_grading_case_disjoint_lightning_v1
+Backbone: uni (frozen=True)
+Trainable last blocks: 0
+Classes: ['normal', 'osmf', 'wd', 'md', 'pd']
+Dataset: model/data/manifests/orchid_case_disjoint_lightning.json
+==================================================
+
+[DATASET DISTRIBUTION]
+  train: normal=1010 / osmf=2172 / wd=2814 / md=2514 / pd=1615
+  val: normal=279 / osmf=340 / wd=604 / md=616 / pd=316
+  test: normal=213 / osmf=503 / wd=440 / md=597 / pd=366
+  train max/min ratio = 2.786
+  imbalance handling = weighted_loss
+Loading weights:   0%|          | 0/294 [00:00<?, ?it/s]Loading weights: 100%|██████████| 294/294 [00:00<00:00, 16592.11it/s]
+[transformers] [1mTimmWrapperModel LOAD REPORT[0m from: mahmoodlab/UNI
+Key                                  | Status     |  | 
+-------------------------------------+------------+--+-
+timm_model.blocks.{0...23}.ls1.gamma | UNEXPECTED |  | 
+timm_model.blocks.{0...23}.ls2.gamma | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[MODEL] actual_backbone=uni trainable_backbone_modules=['none'] params=trainable 527,365 / total 303,828,997
+[IMBALANCE] Using weighted CrossEntropyLoss. weights=[1.753730058670044, 0.8155005574226379, 0.6294482350349426, 0.7045613527297974, 1.0967599153518677]
+[LOSS] Using cross entropy. label_smoothing=0.1
+[OPTIMIZER] head: lr=0.0001 params=527365
+[SCHEDULER] Warmup cosine: warmup=5, total=50
+Epoch 001 batch 1/317 loss=1.6902
+Epoch 001 batch 25/317 loss=1.6803
+Epoch 001 batch 50/317 loss=1.6922
+Epoch 001 batch 75/317 loss=1.7153
+Epoch 001 batch 100/317 loss=1.6058
+Epoch 001 batch 125/317 loss=1.5977
+Epoch 001 batch 150/317 loss=1.5692
+Epoch 001 batch 175/317 loss=1.6789
+Epoch 001 batch 200/317 loss=1.6683
+Epoch 001 batch 225/317 loss=1.6071
+Epoch 001 batch 250/317 loss=1.6062
+Epoch 001 batch 275/317 loss=1.5881
+Epoch 001 batch 300/317 loss=1.6654
+Epoch 001 val per_class | normal:p=0.261,r=0.659,f1=0.374 | osmf:p=0.129,r=0.053,f1=0.075 | wd:p=0.391,r=0.341,f1=0.364 | md:p=0.000,r=0.000,f1=0.000 | pd:p=0.137,r=0.339,f1=0.195
+Epoch 001 val low_recall_warning | osmf=0.053 / wd=0.341 / md=0.000 / pd=0.339
+Epoch 001 | train_loss=1.6362 val_acc=0.2390 val_macro_f1=0.2016 val_weighted_f1=0.1909
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 002 batch 1/317 loss=1.6256
+Epoch 002 batch 25/317 loss=1.6116
+Epoch 002 batch 50/317 loss=1.5951
+Epoch 002 batch 75/317 loss=1.6172
+Epoch 002 batch 100/317 loss=1.6515
+Epoch 002 batch 125/317 loss=1.5841
+Epoch 002 batch 150/317 loss=1.5767
+Epoch 002 batch 175/317 loss=1.5644
+Epoch 002 batch 200/317 loss=1.6088
+Epoch 002 batch 225/317 loss=1.5762
+Epoch 002 batch 250/317 loss=1.5360
+Epoch 002 batch 275/317 loss=1.5736
+Epoch 002 batch 300/317 loss=1.5669
+Epoch 002 val per_class | normal:p=0.292,r=0.498,f1=0.368 | osmf:p=0.158,r=0.085,f1=0.111 | wd:p=0.400,r=0.349,f1=0.373 | md:p=0.200,r=0.006,f1=0.013 | pd:p=0.122,r=0.367,f1=0.184
+Epoch 002 val low_recall_warning | normal=0.498 / osmf=0.085 / wd=0.349 / md=0.006 / pd=0.367
+Epoch 002 | train_loss=1.6056 val_acc=0.2316 val_macro_f1=0.2096 val_weighted_f1=0.2002
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 003 batch 1/317 loss=1.5526
+Epoch 003 batch 25/317 loss=1.6116
+Epoch 003 batch 50/317 loss=1.5116
+Epoch 003 batch 75/317 loss=1.5247
+Epoch 003 batch 100/317 loss=1.6014
+Epoch 003 batch 125/317 loss=1.5861
+Epoch 003 batch 150/317 loss=1.5982
+Epoch 003 batch 175/317 loss=1.5488
+Epoch 003 batch 200/317 loss=1.5948
+Epoch 003 batch 225/317 loss=1.6086
+Epoch 003 batch 250/317 loss=1.5303
+Epoch 003 batch 275/317 loss=1.6408
+Epoch 003 batch 300/317 loss=1.6181
+Epoch 003 val per_class | normal:p=0.220,r=0.763,f1=0.342 | osmf:p=0.211,r=0.082,f1=0.118 | wd:p=1.000,r=0.005,f1=0.010 | md:p=0.256,r=0.086,f1=0.129 | pd:p=0.137,r=0.367,f1=0.200
+Epoch 003 val low_recall_warning | osmf=0.082 / wd=0.005 / md=0.086 / pd=0.367
+Epoch 003 | train_loss=1.5838 val_acc=0.1916 val_macro_f1=0.1597 val_weighted_f1=0.1318
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 004 batch 1/317 loss=1.5564
+Epoch 004 batch 25/317 loss=1.5700
+Epoch 004 batch 50/317 loss=1.5337
+Epoch 004 batch 75/317 loss=1.6239
+Epoch 004 batch 100/317 loss=1.5504
+Epoch 004 batch 125/317 loss=1.5485
+Epoch 004 batch 150/317 loss=1.5489
+Epoch 004 batch 175/317 loss=1.6616
+Epoch 004 batch 200/317 loss=1.4981
+Epoch 004 batch 225/317 loss=1.5781
+Epoch 004 batch 250/317 loss=1.6404
+Epoch 004 batch 275/317 loss=1.6217
+Epoch 004 batch 300/317 loss=1.5317
+Epoch 004 val per_class | normal:p=0.242,r=0.695,f1=0.360 | osmf:p=0.262,r=0.244,f1=0.253 | wd:p=0.485,r=0.106,f1=0.174 | md:p=0.246,r=0.055,f1=0.090 | pd:p=0.145,r=0.351,f1=0.205
+Epoch 004 val low_recall_warning | osmf=0.244 / wd=0.106 / md=0.055 / pd=0.351
+Epoch 004 | train_loss=1.5771 val_acc=0.2255 val_macro_f1=0.2162 val_weighted_f1=0.1910
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 005 batch 1/317 loss=1.5522
+Epoch 005 batch 25/317 loss=1.5110
+Epoch 005 batch 50/317 loss=1.6374
+Epoch 005 batch 75/317 loss=1.6120
+Epoch 005 batch 100/317 loss=1.5328
+Epoch 005 batch 125/317 loss=1.5644
+Epoch 005 batch 150/317 loss=1.4902
+Epoch 005 batch 175/317 loss=1.7364
+Epoch 005 batch 200/317 loss=1.5490
+Epoch 005 batch 225/317 loss=1.5480
+Epoch 005 batch 250/317 loss=1.6133
+Epoch 005 batch 275/317 loss=1.5538
+Epoch 005 batch 300/317 loss=1.6158
+Epoch 005 val per_class | normal:p=0.356,r=0.244,f1=0.289 | osmf:p=0.278,r=0.203,f1=0.235 | wd:p=0.368,r=0.470,f1=0.413 | md:p=0.376,r=0.119,f1=0.180 | pd:p=0.134,r=0.320,f1=0.189
+Epoch 005 val low_recall_warning | normal=0.244 / osmf=0.203 / wd=0.470 / md=0.119 / pd=0.320
+Epoch 005 | train_loss=1.5652 val_acc=0.2761 val_macro_f1=0.2613 val_weighted_f1=0.2696
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 006 batch 1/317 loss=1.6950
+Epoch 006 batch 25/317 loss=1.5450
+Epoch 006 batch 50/317 loss=1.6150
+Epoch 006 batch 75/317 loss=1.5056
+Epoch 006 batch 100/317 loss=1.5465
+Epoch 006 batch 125/317 loss=1.5373
+Epoch 006 batch 150/317 loss=1.6161
+Epoch 006 batch 175/317 loss=1.5802
+Epoch 006 batch 200/317 loss=1.6097
+Epoch 006 batch 225/317 loss=1.5084
+Epoch 006 batch 250/317 loss=1.4903
+Epoch 006 batch 275/317 loss=1.4871
+Epoch 006 batch 300/317 loss=1.5852
+Epoch 006 val per_class | normal:p=0.222,r=0.835,f1=0.351 | osmf:p=0.277,r=0.182,f1=0.220 | wd:p=0.512,r=0.104,f1=0.173 | md:p=0.366,r=0.250,f1=0.297 | pd:p=0.134,r=0.142,f1=0.138
+Epoch 006 val low_recall_warning | osmf=0.182 / wd=0.104 / md=0.250 / pd=0.142
+Epoch 006 | train_loss=1.5589 val_acc=0.2585 val_macro_f1=0.2357 val_weighted_f1=0.2338
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 007 batch 1/317 loss=1.5603
+Epoch 007 batch 25/317 loss=1.5079
+Epoch 007 batch 50/317 loss=1.5293
+Epoch 007 batch 75/317 loss=1.4936
+Epoch 007 batch 100/317 loss=1.5133
+Epoch 007 batch 125/317 loss=1.5247
+Epoch 007 batch 150/317 loss=1.5043
+Epoch 007 batch 175/317 loss=1.5623
+Epoch 007 batch 200/317 loss=1.4981
+Epoch 007 batch 225/317 loss=1.5907
+Epoch 007 batch 250/317 loss=1.3969
+Epoch 007 batch 275/317 loss=1.5200
+Epoch 007 batch 300/317 loss=1.5393
+Epoch 007 val per_class | normal:p=0.265,r=0.685,f1=0.382 | osmf:p=0.259,r=0.212,f1=0.233 | wd:p=0.429,r=0.290,f1=0.346 | md:p=0.111,r=0.002,f1=0.003 | pd:p=0.175,r=0.408,f1=0.245
+Epoch 007 val low_recall_warning | osmf=0.212 / wd=0.290 / md=0.002 / pd=0.408
+Epoch 007 | train_loss=1.5454 val_acc=0.2636 val_macro_f1=0.2417 val_weighted_f1=0.2199
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 008 batch 1/317 loss=1.5642
+Epoch 008 batch 25/317 loss=1.5634
+Epoch 008 batch 50/317 loss=1.5973
+Epoch 008 batch 75/317 loss=1.6570
+Epoch 008 batch 100/317 loss=1.5692
+Epoch 008 batch 125/317 loss=1.5337
+Epoch 008 batch 150/317 loss=1.5442
+Epoch 008 batch 175/317 loss=1.6419
+Epoch 008 batch 200/317 loss=1.5696
+Epoch 008 batch 225/317 loss=1.4982
+Epoch 008 batch 250/317 loss=1.5645
+Epoch 008 batch 275/317 loss=1.3680
+Epoch 008 batch 300/317 loss=1.5942
+Epoch 008 val per_class | normal:p=0.241,r=0.806,f1=0.371 | osmf:p=0.219,r=0.147,f1=0.176 | wd:p=0.498,r=0.175,f1=0.259 | md:p=0.326,r=0.093,f1=0.144 | pd:p=0.145,r=0.278,f1=0.191
+Epoch 008 val low_recall_warning | osmf=0.147 / wd=0.175 / md=0.093 / pd=0.278
+Epoch 008 | train_loss=1.5496 val_acc=0.2441 val_macro_f1=0.2283 val_weighted_f1=0.2178
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 009 batch 1/317 loss=1.3969
+Epoch 009 batch 25/317 loss=1.4323
+Epoch 009 batch 50/317 loss=1.5179
+Epoch 009 batch 75/317 loss=1.6438
+Epoch 009 batch 100/317 loss=1.5217
+Epoch 009 batch 125/317 loss=1.5665
+Epoch 009 batch 150/317 loss=1.5145
+Epoch 009 batch 175/317 loss=1.6215
+Epoch 009 batch 200/317 loss=1.4716
+Epoch 009 batch 225/317 loss=1.5263
+Epoch 009 batch 250/317 loss=1.4973
+Epoch 009 batch 275/317 loss=1.5833
+Epoch 009 batch 300/317 loss=1.5854
+Epoch 009 val per_class | normal:p=0.268,r=0.566,f1=0.364 | osmf:p=0.276,r=0.406,f1=0.329 | wd:p=0.456,r=0.252,f1=0.324 | md:p=0.400,r=0.143,f1=0.211 | pd:p=0.150,r=0.244,f1=0.186
+Epoch 009 val low_recall_warning | osmf=0.406 / wd=0.252 / md=0.143 / pd=0.244
+Epoch 009 | train_loss=1.5417 val_acc=0.2845 val_macro_f1=0.2826 val_weighted_f1=0.2773
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 010 batch 1/317 loss=1.5092
+Epoch 010 batch 25/317 loss=1.5359
+Epoch 010 batch 50/317 loss=1.4556
+Epoch 010 batch 75/317 loss=1.4819
+Epoch 010 batch 100/317 loss=1.4553
+Epoch 010 batch 125/317 loss=1.4200
+Epoch 010 batch 150/317 loss=1.6086
+Epoch 010 batch 175/317 loss=1.4700
+Epoch 010 batch 200/317 loss=1.4903
+Epoch 010 batch 225/317 loss=1.5409
+Epoch 010 batch 250/317 loss=1.5063
+Epoch 010 batch 275/317 loss=1.6148
+Epoch 010 batch 300/317 loss=1.6683
+Epoch 010 val per_class | normal:p=0.174,r=0.398,f1=0.242 | osmf:p=0.256,r=0.691,f1=0.374 | wd:p=0.531,r=0.084,f1=0.146 | md:p=0.318,r=0.127,f1=0.181 | pd:p=0.158,r=0.130,f1=0.142
+Epoch 010 val low_recall_warning | normal=0.398 / wd=0.084 / md=0.127 / pd=0.130
+Epoch 010 | train_loss=1.5333 val_acc=0.2394 val_macro_f1=0.2171 val_weighted_f1=0.2039
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 011 batch 1/317 loss=1.5529
+Epoch 011 batch 25/317 loss=1.6321
+Epoch 011 batch 50/317 loss=1.5182
+Epoch 011 batch 75/317 loss=1.4414
+Epoch 011 batch 100/317 loss=1.5478
+Epoch 011 batch 125/317 loss=1.6021
+Epoch 011 batch 150/317 loss=1.4848
+Epoch 011 batch 175/317 loss=1.4953
+Epoch 011 batch 200/317 loss=1.4333
+Epoch 011 batch 225/317 loss=1.4947
+Epoch 011 batch 250/317 loss=1.5266
+Epoch 011 batch 275/317 loss=1.6236
+Epoch 011 batch 300/317 loss=1.4002
+Epoch 011 val per_class | normal:p=0.247,r=0.728,f1=0.368 | osmf:p=0.248,r=0.276,f1=0.261 | wd:p=0.515,r=0.169,f1=0.254 | md:p=0.275,r=0.018,f1=0.034 | pd:p=0.176,r=0.399,f1=0.244
+Epoch 011 val low_recall_warning | osmf=0.276 / wd=0.169 / md=0.018 / pd=0.399
+Epoch 011 | train_loss=1.5325 val_acc=0.2487 val_macro_f1=0.2324 val_weighted_f1=0.2057
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 012 batch 1/317 loss=1.5042
+Epoch 012 batch 25/317 loss=1.5520
+Epoch 012 batch 50/317 loss=1.4762
+Epoch 012 batch 75/317 loss=1.4163
+Epoch 012 batch 100/317 loss=1.4941
+Epoch 012 batch 125/317 loss=1.4856
+Epoch 012 batch 150/317 loss=1.4177
+Epoch 012 batch 175/317 loss=1.6721
+Epoch 012 batch 200/317 loss=1.5328
+Epoch 012 batch 225/317 loss=1.5617
+Epoch 012 batch 250/317 loss=1.5447
+Epoch 012 batch 275/317 loss=1.5204
+Epoch 012 batch 300/317 loss=1.5879
+Epoch 012 val per_class | normal:p=0.263,r=0.756,f1=0.390 | osmf:p=0.270,r=0.121,f1=0.167 | wd:p=0.593,r=0.053,f1=0.097 | md:p=0.355,r=0.253,f1=0.295 | pd:p=0.149,r=0.332,f1=0.205
+Epoch 012 val low_recall_warning | osmf=0.121 / wd=0.053 / md=0.253 / pd=0.332
+Epoch 012 | train_loss=1.5355 val_acc=0.2529 val_macro_f1=0.2310 val_weighted_f1=0.2187
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 013 batch 1/317 loss=1.5123
+Epoch 013 batch 25/317 loss=1.5940
+Epoch 013 batch 50/317 loss=1.5503
+Epoch 013 batch 75/317 loss=1.5480
+Epoch 013 batch 100/317 loss=1.4364
+Epoch 013 batch 125/317 loss=1.4841
+Epoch 013 batch 150/317 loss=1.5535
+Epoch 013 batch 175/317 loss=1.5674
+Epoch 013 batch 200/317 loss=1.5153
+Epoch 013 batch 225/317 loss=1.5683
+Epoch 013 batch 250/317 loss=1.4712
+Epoch 013 batch 275/317 loss=1.4696
+Epoch 013 batch 300/317 loss=1.4644
+Epoch 013 val per_class | normal:p=0.258,r=0.659,f1=0.371 | osmf:p=0.308,r=0.450,f1=0.366 | wd:p=0.629,r=0.073,f1=0.131 | md:p=0.360,r=0.304,f1=0.329 | pd:p=0.140,r=0.158,f1=0.149
+Epoch 013 val low_recall_warning | osmf=0.450 / wd=0.073 / md=0.304 / pd=0.158
+Epoch 013 | train_loss=1.5327 val_acc=0.2868 val_macro_f1=0.2691 val_weighted_f1=0.2583
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 014 batch 1/317 loss=1.5360
+Epoch 014 batch 25/317 loss=1.5096
+Epoch 014 batch 50/317 loss=1.4923
+Epoch 014 batch 75/317 loss=1.5429
+Epoch 014 batch 100/317 loss=1.6324
+Epoch 014 batch 125/317 loss=1.5495
+Epoch 014 batch 150/317 loss=1.6303
+Epoch 014 batch 175/317 loss=1.6112
+Epoch 014 batch 200/317 loss=1.4796
+Epoch 014 batch 225/317 loss=1.5302
+Epoch 014 batch 250/317 loss=1.5812
+Epoch 014 batch 275/317 loss=1.6492
+Epoch 014 batch 300/317 loss=1.5408
+Epoch 014 val per_class | normal:p=0.236,r=0.803,f1=0.365 | osmf:p=0.307,r=0.271,f1=0.287 | wd:p=0.549,r=0.131,f1=0.211 | md:p=0.312,r=0.114,f1=0.167 | pd:p=0.162,r=0.275,f1=0.204
+Epoch 014 val low_recall_warning | osmf=0.271 / wd=0.131 / md=0.114 / pd=0.275
+Epoch 014 | train_loss=1.5245 val_acc=0.2561 val_macro_f1=0.2468 val_weighted_f1=0.2293
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 015 batch 1/317 loss=1.5914
+Epoch 015 batch 25/317 loss=1.4675
+Epoch 015 batch 50/317 loss=1.4713
+Epoch 015 batch 75/317 loss=1.4634
+Epoch 015 batch 100/317 loss=1.4405
+Epoch 015 batch 125/317 loss=1.5090
+Epoch 015 batch 150/317 loss=1.5114
+Epoch 015 batch 175/317 loss=1.5008
+Epoch 015 batch 200/317 loss=1.5785
+Epoch 015 batch 225/317 loss=1.6126
+Epoch 015 batch 250/317 loss=1.5020
+Epoch 015 batch 275/317 loss=1.6170
+Epoch 015 batch 300/317 loss=1.6214
+Epoch 015 val per_class | normal:p=0.197,r=0.896,f1=0.323 | osmf:p=0.265,r=0.206,f1=0.232 | wd:p=0.662,r=0.071,f1=0.129 | md:p=0.238,r=0.032,f1=0.057 | pd:p=0.189,r=0.282,f1=0.226
+Epoch 015 val low_recall_warning | osmf=0.206 / wd=0.071 / md=0.032 / pd=0.282
+Epoch 015 | train_loss=1.5204 val_acc=0.2190 val_macro_f1=0.1932 val_weighted_f1=0.1638
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 016 batch 1/317 loss=1.4861
+Epoch 016 batch 25/317 loss=1.6742
+Epoch 016 batch 50/317 loss=1.4644
+Epoch 016 batch 75/317 loss=1.6328
+Epoch 016 batch 100/317 loss=1.5759
+Epoch 016 batch 125/317 loss=1.5341
+Epoch 016 batch 150/317 loss=1.4937
+Epoch 016 batch 175/317 loss=1.4627
+Epoch 016 batch 200/317 loss=1.6125
+Epoch 016 batch 225/317 loss=1.4846
+Epoch 016 batch 250/317 loss=1.5949
+Epoch 016 batch 275/317 loss=1.4654
+Epoch 016 batch 300/317 loss=1.4997
+Epoch 016 val per_class | normal:p=0.319,r=0.477,f1=0.382 | osmf:p=0.298,r=0.515,f1=0.377 | wd:p=0.432,r=0.301,f1=0.355 | md:p=0.298,r=0.023,f1=0.042 | pd:p=0.166,r=0.358,f1=0.226
+Epoch 016 val low_recall_warning | normal=0.477 / wd=0.301 / md=0.023 / pd=0.358
+Epoch 016 | train_loss=1.5213 val_acc=0.2863 val_macro_f1=0.2766 val_weighted_f1=0.2538
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 017 batch 1/317 loss=1.3882
+Epoch 017 batch 25/317 loss=1.4946
+Epoch 017 batch 50/317 loss=1.5885
+Epoch 017 batch 75/317 loss=1.5771
+Epoch 017 batch 100/317 loss=1.5152
+Epoch 017 batch 125/317 loss=1.6162
+Epoch 017 batch 150/317 loss=1.7152
+Epoch 017 batch 175/317 loss=1.5182
+Epoch 017 batch 200/317 loss=1.6053
+Epoch 017 batch 225/317 loss=1.5429
+Epoch 017 batch 250/317 loss=1.4431
+Epoch 017 batch 275/317 loss=1.5417
+Epoch 017 batch 300/317 loss=1.5622
+Epoch 017 val per_class | normal:p=0.285,r=0.620,f1=0.390 | osmf:p=0.303,r=0.518,f1=0.382 | wd:p=0.459,r=0.293,f1=0.358 | md:p=0.305,r=0.075,f1=0.120 | pd:p=0.152,r=0.206,f1=0.174
+Epoch 017 val low_recall_warning | wd=0.293 / md=0.075 / pd=0.206
+Epoch 017 | train_loss=1.5123 val_acc=0.2956 val_macro_f1=0.2849 val_weighted_f1=0.2709
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 018 batch 1/317 loss=1.4155
+Epoch 018 batch 25/317 loss=1.4231
+Epoch 018 batch 50/317 loss=1.4825
+Epoch 018 batch 75/317 loss=1.4595
+Epoch 018 batch 100/317 loss=1.4816
+Epoch 018 batch 125/317 loss=1.6125
+Epoch 018 batch 150/317 loss=1.5482
+Epoch 018 batch 175/317 loss=1.5669
+Epoch 018 batch 200/317 loss=1.5223
+Epoch 018 batch 225/317 loss=1.6241
+Epoch 018 batch 250/317 loss=1.5045
+Epoch 018 batch 275/317 loss=1.5974
+Epoch 018 batch 300/317 loss=1.5567
+Epoch 018 val per_class | normal:p=0.265,r=0.835,f1=0.403 | osmf:p=0.212,r=0.115,f1=0.149 | wd:p=0.469,r=0.262,f1=0.336 | md:p=0.261,r=0.029,f1=0.053 | pd:p=0.176,r=0.383,f1=0.241
+Epoch 018 val low_recall_warning | osmf=0.115 / wd=0.262 / md=0.029 / pd=0.383
+Epoch 018 | train_loss=1.5146 val_acc=0.2640 val_macro_f1=0.2363 val_weighted_f1=0.2202
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 019 batch 1/317 loss=1.4604
+Epoch 019 batch 25/317 loss=1.4857
+Epoch 019 batch 50/317 loss=1.5567
+Epoch 019 batch 75/317 loss=1.4399
+Epoch 019 batch 100/317 loss=1.5038
+Epoch 019 batch 125/317 loss=1.6469
+Epoch 019 batch 150/317 loss=1.4054
+Epoch 019 batch 175/317 loss=1.4975
+Epoch 019 batch 200/317 loss=1.5562
+Epoch 019 batch 225/317 loss=1.4719
+Epoch 019 batch 250/317 loss=1.4312
+Epoch 019 batch 275/317 loss=1.4787
+Epoch 019 batch 300/317 loss=1.5005
+Epoch 019 val per_class | normal:p=0.307,r=0.688,f1=0.425 | osmf:p=0.280,r=0.238,f1=0.258 | wd:p=0.408,r=0.411,f1=0.409 | md:p=0.353,r=0.125,f1=0.185 | pd:p=0.147,r=0.193,f1=0.167
+Epoch 019 val low_recall_warning | osmf=0.238 / wd=0.411 / md=0.125 / pd=0.193
+Epoch 019 | train_loss=1.5106 val_acc=0.3058 val_macro_f1=0.2886 val_weighted_f1=0.2876
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 020 batch 1/317 loss=1.5003
+Epoch 020 batch 25/317 loss=1.5366
+Epoch 020 batch 50/317 loss=1.4944
+Epoch 020 batch 75/317 loss=1.5934
+Epoch 020 batch 100/317 loss=1.5914
+Epoch 020 batch 125/317 loss=1.6066
+Epoch 020 batch 150/317 loss=1.4254
+Epoch 020 batch 175/317 loss=1.4383
+Epoch 020 batch 200/317 loss=1.4079
+Epoch 020 batch 225/317 loss=1.5188
+Epoch 020 batch 250/317 loss=1.4840
+Epoch 020 batch 275/317 loss=1.4858
+Epoch 020 batch 300/317 loss=1.3912
+Epoch 020 val per_class | normal:p=0.261,r=0.871,f1=0.402 | osmf:p=0.268,r=0.165,f1=0.204 | wd:p=0.491,r=0.187,f1=0.271 | md:p=0.330,r=0.119,f1=0.174 | pd:p=0.158,r=0.282,f1=0.202
+Epoch 020 val low_recall_warning | osmf=0.165 / wd=0.187 / md=0.119 / pd=0.282
+Epoch 020 | train_loss=1.5157 val_acc=0.2664 val_macro_f1=0.2507 val_weighted_f1=0.2397
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 021 batch 1/317 loss=1.4090
+Epoch 021 batch 25/317 loss=1.4756
+Epoch 021 batch 50/317 loss=1.6089
+Epoch 021 batch 75/317 loss=1.5091
+Epoch 021 batch 100/317 loss=1.5089
+Epoch 021 batch 125/317 loss=1.6045
+Epoch 021 batch 150/317 loss=1.4782
+Epoch 021 batch 175/317 loss=1.5954
+Epoch 021 batch 200/317 loss=1.6395
+Epoch 021 batch 225/317 loss=1.5847
+Epoch 021 batch 250/317 loss=1.4584
+Epoch 021 batch 275/317 loss=1.3911
+Epoch 021 batch 300/317 loss=1.5541
+Epoch 021 val per_class | normal:p=0.268,r=0.810,f1=0.403 | osmf:p=0.261,r=0.209,f1=0.232 | wd:p=0.485,r=0.137,f1=0.214 | md:p=0.337,r=0.268,f1=0.299 | pd:p=0.134,r=0.161,f1=0.147
+Epoch 021 val low_recall_warning | osmf=0.209 / wd=0.137 / md=0.268 / pd=0.161
+Epoch 021 | train_loss=1.5098 val_acc=0.2766 val_macro_f1=0.2589 val_weighted_f1=0.2557
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 022 batch 1/317 loss=1.4594
+Epoch 022 batch 25/317 loss=1.4818
+Epoch 022 batch 50/317 loss=1.5292
+Epoch 022 batch 75/317 loss=1.4594
+Epoch 022 batch 100/317 loss=1.5365
+Epoch 022 batch 125/317 loss=1.6036
+Epoch 022 batch 150/317 loss=1.5613
+Epoch 022 batch 175/317 loss=1.5794
+Epoch 022 batch 200/317 loss=1.5775
+Epoch 022 batch 225/317 loss=1.4505
+Epoch 022 batch 250/317 loss=1.5151
+Epoch 022 batch 275/317 loss=1.3819
+Epoch 022 batch 300/317 loss=1.4133
+Epoch 022 val per_class | normal:p=0.304,r=0.703,f1=0.425 | osmf:p=0.342,r=0.388,f1=0.364 | wd:p=0.462,r=0.240,f1=0.316 | md:p=0.346,r=0.136,f1=0.196 | pd:p=0.153,r=0.275,f1=0.197
+Epoch 022 val low_recall_warning | osmf=0.388 / wd=0.240 / md=0.136 / pd=0.275
+Epoch 022 | train_loss=1.5093 val_acc=0.2988 val_macro_f1=0.2993 val_weighted_f1=0.2857
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 023 batch 1/317 loss=1.4898
+Epoch 023 batch 25/317 loss=1.4911
+Epoch 023 batch 50/317 loss=1.4481
+Epoch 023 batch 75/317 loss=1.4926
+Epoch 023 batch 100/317 loss=1.4863
+Epoch 023 batch 125/317 loss=1.5476
+Epoch 023 batch 150/317 loss=1.4831
+Epoch 023 batch 175/317 loss=1.6058
+Epoch 023 batch 200/317 loss=1.5858
+Epoch 023 batch 225/317 loss=1.6385
+Epoch 023 batch 250/317 loss=1.3996
+Epoch 023 batch 275/317 loss=1.4655
+Epoch 023 batch 300/317 loss=1.4513
+Epoch 023 val per_class | normal:p=0.308,r=0.656,f1=0.419 | osmf:p=0.301,r=0.315,f1=0.307 | wd:p=0.410,r=0.397,f1=0.403 | md:p=0.350,r=0.089,f1=0.142 | pd:p=0.141,r=0.206,f1=0.167
+Epoch 023 val low_recall_warning | osmf=0.315 / wd=0.397 / md=0.089 / pd=0.206
+Epoch 023 | train_loss=1.4997 val_acc=0.3016 val_macro_f1=0.2879 val_weighted_f1=0.2810
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 024 batch 1/317 loss=1.5975
+Epoch 024 batch 25/317 loss=1.4045
+Epoch 024 batch 50/317 loss=1.5032
+Epoch 024 batch 75/317 loss=1.4827
+Epoch 024 batch 100/317 loss=1.5062
+Epoch 024 batch 125/317 loss=1.5829
+Epoch 024 batch 150/317 loss=1.4993
+Epoch 024 batch 175/317 loss=1.4909
+Epoch 024 batch 200/317 loss=1.5536
+Epoch 024 batch 225/317 loss=1.6648
+Epoch 024 batch 250/317 loss=1.4521
+Epoch 024 batch 275/317 loss=1.5107
+Epoch 024 batch 300/317 loss=1.5141
+Epoch 024 val per_class | normal:p=0.288,r=0.810,f1=0.425 | osmf:p=0.223,r=0.115,f1=0.151 | wd:p=0.437,r=0.237,f1=0.307 | md:p=0.365,r=0.148,f1=0.210 | pd:p=0.153,r=0.301,f1=0.203
+Epoch 024 val low_recall_warning | osmf=0.115 / wd=0.237 / md=0.148 / pd=0.301
+Epoch 024 | train_loss=1.5048 val_acc=0.2756 val_macro_f1=0.2595 val_weighted_f1=0.2550
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 025 batch 1/317 loss=1.6042
+Epoch 025 batch 25/317 loss=1.4708
+Epoch 025 batch 50/317 loss=1.6473
+Epoch 025 batch 75/317 loss=1.4397
+Epoch 025 batch 100/317 loss=1.5365
+Epoch 025 batch 125/317 loss=1.4737
+Epoch 025 batch 150/317 loss=1.5986
+Epoch 025 batch 175/317 loss=1.5652
+Epoch 025 batch 200/317 loss=1.3680
+Epoch 025 batch 225/317 loss=1.5819
+Epoch 025 batch 250/317 loss=1.4435
+Epoch 025 batch 275/317 loss=1.3705
+Epoch 025 batch 300/317 loss=1.4319
+Epoch 025 val per_class | normal:p=0.321,r=0.724,f1=0.445 | osmf:p=0.219,r=0.082,f1=0.120 | wd:p=0.403,r=0.412,f1=0.408 | md:p=0.274,r=0.028,f1=0.050 | pd:p=0.155,r=0.351,f1=0.215
+Epoch 025 val low_recall_warning | osmf=0.082 / wd=0.412 / md=0.028 / pd=0.351
+Epoch 025 | train_loss=1.5033 val_acc=0.2817 val_macro_f1=0.2474 val_weighted_f1=0.2365
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 026 batch 1/317 loss=1.5129
+Epoch 026 batch 25/317 loss=1.6701
+Epoch 026 batch 50/317 loss=1.4351
+Epoch 026 batch 75/317 loss=1.5209
+Epoch 026 batch 100/317 loss=1.3957
+Epoch 026 batch 125/317 loss=1.5717
+Epoch 026 batch 150/317 loss=1.4878
+Epoch 026 batch 175/317 loss=1.3818
+Epoch 026 batch 200/317 loss=1.5394
+Epoch 026 batch 225/317 loss=1.4281
+Epoch 026 batch 250/317 loss=1.4234
+Epoch 026 batch 275/317 loss=1.3787
+Epoch 026 batch 300/317 loss=1.5813
+Epoch 026 val per_class | normal:p=0.322,r=0.717,f1=0.444 | osmf:p=0.242,r=0.135,f1=0.174 | wd:p=0.420,r=0.333,f1=0.371 | md:p=0.344,r=0.117,f1=0.175 | pd:p=0.150,r=0.310,f1=0.202
+Epoch 026 val low_recall_warning | osmf=0.135 / wd=0.333 / md=0.117 / pd=0.310
+Epoch 026 | train_loss=1.4962 val_acc=0.2863 val_macro_f1=0.2730 val_weighted_f1=0.2684
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 027 batch 1/317 loss=1.5418
+Epoch 027 batch 25/317 loss=1.4179
+Epoch 027 batch 50/317 loss=1.4589
+Epoch 027 batch 75/317 loss=1.4187
+Epoch 027 batch 100/317 loss=1.5009
+Epoch 027 batch 125/317 loss=1.5388
+Epoch 027 batch 150/317 loss=1.4776
+Epoch 027 batch 175/317 loss=1.5262
+Epoch 027 batch 200/317 loss=1.5038
+Epoch 027 batch 225/317 loss=1.4773
+Epoch 027 batch 250/317 loss=1.4981
+Epoch 027 batch 275/317 loss=1.4753
+Epoch 027 batch 300/317 loss=1.5299
+Epoch 027 val per_class | normal:p=0.304,r=0.366,f1=0.332 | osmf:p=0.291,r=0.638,f1=0.400 | wd:p=0.443,r=0.318,f1=0.370 | md:p=0.344,r=0.101,f1=0.156 | pd:p=0.156,r=0.228,f1=0.185
+Epoch 027 val low_recall_warning | normal=0.366 / wd=0.318 / md=0.101 / pd=0.228
+Epoch 027 | train_loss=1.5003 val_acc=0.2993 val_macro_f1=0.2887 val_weighted_f1=0.2816
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 028 batch 1/317 loss=1.5648
+Epoch 028 batch 25/317 loss=1.5773
+Epoch 028 batch 50/317 loss=1.5331
+Epoch 028 batch 75/317 loss=1.6119
+Epoch 028 batch 100/317 loss=1.5272
+Epoch 028 batch 125/317 loss=1.5601
+Epoch 028 batch 150/317 loss=1.4828
+Epoch 028 batch 175/317 loss=1.3572
+Epoch 028 batch 200/317 loss=1.3752
+Epoch 028 batch 225/317 loss=1.3597
+Epoch 028 batch 250/317 loss=1.6044
+Epoch 028 batch 275/317 loss=1.6046
+Epoch 028 batch 300/317 loss=1.5710
+Epoch 028 val per_class | normal:p=0.360,r=0.505,f1=0.420 | osmf:p=0.310,r=0.362,f1=0.334 | wd:p=0.390,r=0.349,f1=0.369 | md:p=0.351,r=0.138,f1=0.198 | pd:p=0.144,r=0.266,f1=0.187
+Epoch 028 val low_recall_warning | osmf=0.362 / wd=0.349 / md=0.138 / pd=0.266
+Epoch 028 | train_loss=1.5038 val_acc=0.2988 val_macro_f1=0.3015 val_weighted_f1=0.2944
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 029 batch 1/317 loss=1.4894
+Epoch 029 batch 25/317 loss=1.5356
+Epoch 029 batch 50/317 loss=1.4223
+Epoch 029 batch 75/317 loss=1.4173
+Epoch 029 batch 100/317 loss=1.4881
+Epoch 029 batch 125/317 loss=1.3946
+Epoch 029 batch 150/317 loss=1.4429
+Epoch 029 batch 175/317 loss=1.4579
+Epoch 029 batch 200/317 loss=1.3838
+Epoch 029 batch 225/317 loss=1.5503
+Epoch 029 batch 250/317 loss=1.4403
+Epoch 029 batch 275/317 loss=1.4207
+Epoch 029 batch 300/317 loss=1.4432
+Epoch 029 val per_class | normal:p=0.328,r=0.692,f1=0.445 | osmf:p=0.324,r=0.329,f1=0.327 | wd:p=0.425,r=0.235,f1=0.303 | md:p=0.317,r=0.140,f1=0.194 | pd:p=0.149,r=0.291,f1=0.197
+Epoch 029 val low_recall_warning | osmf=0.329 / wd=0.235 / md=0.140 / pd=0.291
+Epoch 029 | train_loss=1.4923 val_acc=0.2900 val_macro_f1=0.2932 val_weighted_f1=0.2784
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 030 batch 1/317 loss=1.6032
+Epoch 030 batch 25/317 loss=1.4932
+Epoch 030 batch 50/317 loss=1.4103
+Epoch 030 batch 75/317 loss=1.4334
+Epoch 030 batch 100/317 loss=1.4154
+Epoch 030 batch 125/317 loss=1.4671
+Epoch 030 batch 150/317 loss=1.4439
+Epoch 030 batch 175/317 loss=1.5050
+Epoch 030 batch 200/317 loss=1.5903
+Epoch 030 batch 225/317 loss=1.6140
+Epoch 030 batch 250/317 loss=1.4954
+Epoch 030 batch 275/317 loss=1.3835
+Epoch 030 batch 300/317 loss=1.5011
+Epoch 030 val per_class | normal:p=0.378,r=0.387,f1=0.382 | osmf:p=0.317,r=0.403,f1=0.355 | wd:p=0.368,r=0.530,f1=0.434 | md:p=0.367,r=0.112,f1=0.172 | pd:p=0.134,r=0.161,f1=0.147
+Epoch 030 val low_recall_warning | normal=0.387 / osmf=0.403 / md=0.112 / pd=0.161
+Epoch 030 | train_loss=1.4887 val_acc=0.3179 val_macro_f1=0.2980 val_weighted_f1=0.2978
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 031 batch 1/317 loss=1.7367
+Epoch 031 batch 25/317 loss=1.4868
+Epoch 031 batch 50/317 loss=1.5150
+Epoch 031 batch 75/317 loss=1.5258
+Epoch 031 batch 100/317 loss=1.5384
+Epoch 031 batch 125/317 loss=1.6126
+Epoch 031 batch 150/317 loss=1.4387
+Epoch 031 batch 175/317 loss=1.4925
+Epoch 031 batch 200/317 loss=1.4495
+Epoch 031 batch 225/317 loss=1.5464
+Epoch 031 batch 250/317 loss=1.5753
+Epoch 031 batch 275/317 loss=1.5434
+Epoch 031 batch 300/317 loss=1.4167
+Epoch 031 val per_class | normal:p=0.324,r=0.659,f1=0.434 | osmf:p=0.303,r=0.359,f1=0.328 | wd:p=0.426,r=0.336,f1=0.376 | md:p=0.356,r=0.146,f1=0.207 | pd:p=0.143,r=0.206,f1=0.169
+Epoch 031 val low_recall_warning | osmf=0.359 / wd=0.336 / md=0.146 / pd=0.206
+Epoch 031 | train_loss=1.4975 val_acc=0.3081 val_macro_f1=0.3029 val_weighted_f1=0.2973
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 032 batch 1/317 loss=1.4489
+Epoch 032 batch 25/317 loss=1.4350
+Epoch 032 batch 50/317 loss=1.3866
+Epoch 032 batch 75/317 loss=1.5379
+Epoch 032 batch 100/317 loss=1.5475
+Epoch 032 batch 125/317 loss=1.4536
+Epoch 032 batch 150/317 loss=1.5017
+Epoch 032 batch 175/317 loss=1.5355
+Epoch 032 batch 200/317 loss=1.4469
+Epoch 032 batch 225/317 loss=1.4595
+Epoch 032 batch 250/317 loss=1.5196
+Epoch 032 batch 275/317 loss=1.5732
+Epoch 032 batch 300/317 loss=1.4503
+Epoch 032 val per_class | normal:p=0.331,r=0.609,f1=0.429 | osmf:p=0.293,r=0.353,f1=0.320 | wd:p=0.423,r=0.316,f1=0.362 | md:p=0.353,r=0.106,f1=0.163 | pd:p=0.150,r=0.282,f1=0.195
+Epoch 032 val low_recall_warning | osmf=0.353 / wd=0.316 / md=0.106 / pd=0.282
+Epoch 032 | train_loss=1.4949 val_acc=0.2947 val_macro_f1=0.2937 val_weighted_f1=0.2825
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 033 batch 1/317 loss=1.5050
+Epoch 033 batch 25/317 loss=1.5537
+Epoch 033 batch 50/317 loss=1.5047
+Epoch 033 batch 75/317 loss=1.4727
+Epoch 033 batch 100/317 loss=1.4539
+Epoch 033 batch 125/317 loss=1.5446
+Epoch 033 batch 150/317 loss=1.3909
+Epoch 033 batch 175/317 loss=1.5295
+Epoch 033 batch 200/317 loss=1.4650
+Epoch 033 batch 225/317 loss=1.4930
+Epoch 033 batch 250/317 loss=1.5904
+Epoch 033 batch 275/317 loss=1.4577
+Epoch 033 batch 300/317 loss=1.4821
+Epoch 033 val per_class | normal:p=0.295,r=0.677,f1=0.411 | osmf:p=0.309,r=0.353,f1=0.330 | wd:p=0.413,r=0.326,f1=0.364 | md:p=0.320,r=0.115,f1=0.169 | pd:p=0.140,r=0.190,f1=0.161
+Epoch 033 val low_recall_warning | osmf=0.353 / wd=0.326 / md=0.115 / pd=0.190
+Epoch 033 | train_loss=1.4940 val_acc=0.2956 val_macro_f1=0.2872 val_weighted_f1=0.2795
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 034 batch 1/317 loss=1.4876
+Epoch 034 batch 25/317 loss=1.4662
+Epoch 034 batch 50/317 loss=1.5330
+Epoch 034 batch 75/317 loss=1.4450
+Epoch 034 batch 100/317 loss=1.5733
+Epoch 034 batch 125/317 loss=1.4265
+Epoch 034 batch 150/317 loss=1.5168
+Epoch 034 batch 175/317 loss=1.5683
+Epoch 034 batch 200/317 loss=1.5236
+Epoch 034 batch 225/317 loss=1.5339
+Epoch 034 batch 250/317 loss=1.5203
+Epoch 034 batch 275/317 loss=1.4481
+Epoch 034 batch 300/317 loss=1.4296
+Epoch 034 val per_class | normal:p=0.349,r=0.416,f1=0.380 | osmf:p=0.294,r=0.491,f1=0.368 | wd:p=0.401,r=0.371,f1=0.385 | md:p=0.337,r=0.143,f1=0.201 | pd:p=0.147,r=0.203,f1=0.170
+Epoch 034 val low_recall_warning | normal=0.416 / osmf=0.491 / wd=0.371 / md=0.143 / pd=0.203
+Epoch 034 | train_loss=1.4999 val_acc=0.3058 val_macro_f1=0.3008 val_weighted_f1=0.2975
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 035 batch 1/317 loss=1.6068
+Epoch 035 batch 25/317 loss=1.4276
+Epoch 035 batch 50/317 loss=1.4327
+Epoch 035 batch 75/317 loss=1.3178
+Epoch 035 batch 100/317 loss=1.5512
+Epoch 035 batch 125/317 loss=1.4616
+Epoch 035 batch 150/317 loss=1.4963
+Epoch 035 batch 175/317 loss=1.4251
+Epoch 035 batch 200/317 loss=1.5243
+Epoch 035 batch 225/317 loss=1.4114
+Epoch 035 batch 250/317 loss=1.6208
+Epoch 035 batch 275/317 loss=1.5186
+Epoch 035 batch 300/317 loss=1.4657
+Epoch 035 val per_class | normal:p=0.338,r=0.523,f1=0.411 | osmf:p=0.295,r=0.321,f1=0.307 | wd:p=0.392,r=0.411,f1=0.401 | md:p=0.374,r=0.258,f1=0.305 | pd:p=0.115,r=0.108,f1=0.111
+Epoch 035 val low_recall_warning | osmf=0.321 / wd=0.411 / md=0.258 / pd=0.108
+Epoch 035 | train_loss=1.4920 val_acc=0.3230 val_macro_f1=0.3071 val_weighted_f1=0.3177
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 036 batch 1/317 loss=1.4555
+Epoch 036 batch 25/317 loss=1.4476
+Epoch 036 batch 50/317 loss=1.4910
+Epoch 036 batch 75/317 loss=1.5867
+Epoch 036 batch 100/317 loss=1.4961
+Epoch 036 batch 125/317 loss=1.4413
+Epoch 036 batch 150/317 loss=1.5679
+Epoch 036 batch 175/317 loss=1.4079
+Epoch 036 batch 200/317 loss=1.4214
+Epoch 036 batch 225/317 loss=1.3959
+Epoch 036 batch 250/317 loss=1.5381
+Epoch 036 batch 275/317 loss=1.5145
+Epoch 036 batch 300/317 loss=1.5043
+Epoch 036 val per_class | normal:p=0.271,r=0.756,f1=0.399 | osmf:p=0.270,r=0.274,f1=0.272 | wd:p=0.451,r=0.242,f1=0.315 | md:p=0.312,r=0.112,f1=0.165 | pd:p=0.145,r=0.225,f1=0.177
+Epoch 036 val low_recall_warning | osmf=0.274 / wd=0.242 / md=0.112 / pd=0.225
+Epoch 036 | train_loss=1.4905 val_acc=0.2738 val_macro_f1=0.2655 val_weighted_f1=0.2558
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 037 batch 1/317 loss=1.6247
+Epoch 037 batch 25/317 loss=1.5517
+Epoch 037 batch 50/317 loss=1.5024
+Epoch 037 batch 75/317 loss=1.4848
+Epoch 037 batch 100/317 loss=1.4177
+Epoch 037 batch 125/317 loss=1.6091
+Epoch 037 batch 150/317 loss=1.5205
+Epoch 037 batch 175/317 loss=1.4926
+Epoch 037 batch 200/317 loss=1.5500
+Epoch 037 batch 225/317 loss=1.5234
+Epoch 037 batch 250/317 loss=1.5243
+Epoch 037 batch 275/317 loss=1.6322
+Epoch 037 batch 300/317 loss=1.4072
+Epoch 037 val per_class | normal:p=0.319,r=0.663,f1=0.431 | osmf:p=0.284,r=0.285,f1=0.285 | wd:p=0.417,r=0.341,f1=0.375 | md:p=0.368,r=0.188,f1=0.249 | pd:p=0.141,r=0.190,f1=0.162
+Epoch 037 val low_recall_warning | osmf=0.285 / wd=0.341 / md=0.188 / pd=0.190
+Epoch 037 | train_loss=1.4933 val_acc=0.3081 val_macro_f1=0.3004 val_weighted_f1=0.3009
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 038 batch 1/317 loss=1.5728
+Epoch 038 batch 25/317 loss=1.4901
+Epoch 038 batch 50/317 loss=1.4359
+Epoch 038 batch 75/317 loss=1.6282
+Epoch 038 batch 100/317 loss=1.4894
+Epoch 038 batch 125/317 loss=1.5545
+Epoch 038 batch 150/317 loss=1.5309
+Epoch 038 batch 175/317 loss=1.5068
+Epoch 038 batch 200/317 loss=1.4585
+Epoch 038 batch 225/317 loss=1.5688
+Epoch 038 batch 250/317 loss=1.5218
+Epoch 038 batch 275/317 loss=1.4126
+Epoch 038 batch 300/317 loss=1.4477
+Epoch 038 val per_class | normal:p=0.301,r=0.674,f1=0.416 | osmf:p=0.299,r=0.306,f1=0.302 | wd:p=0.426,r=0.364,f1=0.393 | md:p=0.338,r=0.117,f1=0.174 | pd:p=0.135,r=0.193,f1=0.159
+Epoch 038 val low_recall_warning | osmf=0.306 / wd=0.364 / md=0.117 / pd=0.193
+Epoch 038 | train_loss=1.4888 val_acc=0.2993 val_macro_f1=0.2887 val_weighted_f1=0.2845
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 039 batch 1/317 loss=1.5495
+Epoch 039 batch 25/317 loss=1.6797
+Epoch 039 batch 50/317 loss=1.4938
+Epoch 039 batch 75/317 loss=1.4709
+Epoch 039 batch 100/317 loss=1.4319
+Epoch 039 batch 125/317 loss=1.3992
+Epoch 039 batch 150/317 loss=1.6741
+Epoch 039 batch 175/317 loss=1.4833
+Epoch 039 batch 200/317 loss=1.6767
+Epoch 039 batch 225/317 loss=1.4955
+Epoch 039 batch 250/317 loss=1.4535
+Epoch 039 batch 275/317 loss=1.4923
+Epoch 039 batch 300/317 loss=1.4566
+Epoch 039 val per_class | normal:p=0.291,r=0.699,f1=0.411 | osmf:p=0.300,r=0.338,f1=0.318 | wd:p=0.452,r=0.280,f1=0.346 | md:p=0.308,r=0.097,f1=0.148 | pd:p=0.150,r=0.253,f1=0.189
+Epoch 039 val low_recall_warning | osmf=0.338 / wd=0.280 / md=0.097 / pd=0.253
+Epoch 039 | train_loss=1.4925 val_acc=0.2872 val_macro_f1=0.2822 val_weighted_f1=0.2702
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 040 batch 1/317 loss=1.4375
+Epoch 040 batch 25/317 loss=1.3506
+Epoch 040 batch 50/317 loss=1.3595
+Epoch 040 batch 75/317 loss=1.5199
+Epoch 040 batch 100/317 loss=1.5721
+Epoch 040 batch 125/317 loss=1.5702
+Epoch 040 batch 150/317 loss=1.4346
+Epoch 040 batch 175/317 loss=1.5297
+Epoch 040 batch 200/317 loss=1.4258
+Epoch 040 batch 225/317 loss=1.4929
+Epoch 040 batch 250/317 loss=1.5381
+Epoch 040 batch 275/317 loss=1.4725
+Epoch 040 batch 300/317 loss=1.5384
+Epoch 040 val per_class | normal:p=0.313,r=0.670,f1=0.427 | osmf:p=0.289,r=0.300,f1=0.294 | wd:p=0.411,r=0.344,f1=0.375 | md:p=0.335,r=0.110,f1=0.166 | pd:p=0.151,r=0.237,f1=0.185
+Epoch 040 val low_recall_warning | osmf=0.300 / wd=0.344 / md=0.110 / pd=0.237
+Epoch 040 | train_loss=1.4885 val_acc=0.2970 val_macro_f1=0.2894 val_weighted_f1=0.2813
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 041 batch 1/317 loss=1.4665
+Epoch 041 batch 25/317 loss=1.4577
+Epoch 041 batch 50/317 loss=1.4837
+Epoch 041 batch 75/317 loss=1.5525
+Epoch 041 batch 100/317 loss=1.4143
+Epoch 041 batch 125/317 loss=1.5834
+Epoch 041 batch 150/317 loss=1.5518
+Epoch 041 batch 175/317 loss=1.3928
+Epoch 041 batch 200/317 loss=1.6298
+Epoch 041 batch 225/317 loss=1.4801
+Epoch 041 batch 250/317 loss=1.5986
+Epoch 041 batch 275/317 loss=1.6066
+Epoch 041 batch 300/317 loss=1.5498
+Epoch 041 val per_class | normal:p=0.286,r=0.749,f1=0.413 | osmf:p=0.272,r=0.256,f1=0.264 | wd:p=0.412,r=0.318,f1=0.359 | md:p=0.341,r=0.096,f1=0.150 | pd:p=0.142,r=0.209,f1=0.169
+Epoch 041 val low_recall_warning | osmf=0.256 / wd=0.318 / md=0.096 / pd=0.209
+Epoch 041 | train_loss=1.4840 val_acc=0.2845 val_macro_f1=0.2710 val_weighted_f1=0.2633
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 042 batch 1/317 loss=1.3349
+Epoch 042 batch 25/317 loss=1.3947
+Epoch 042 batch 50/317 loss=1.4308
+Epoch 042 batch 75/317 loss=1.5916
+Epoch 042 batch 100/317 loss=1.5288
+Epoch 042 batch 125/317 loss=1.3972
+Epoch 042 batch 150/317 loss=1.5174
+Epoch 042 batch 175/317 loss=1.4780
+Epoch 042 batch 200/317 loss=1.6136
+Epoch 042 batch 225/317 loss=1.5155
+Epoch 042 batch 250/317 loss=1.4659
+Epoch 042 batch 275/317 loss=1.5659
+Epoch 042 batch 300/317 loss=1.4832
+Epoch 042 val per_class | normal:p=0.311,r=0.688,f1=0.428 | osmf:p=0.275,r=0.256,f1=0.265 | wd:p=0.418,r=0.331,f1=0.370 | md:p=0.336,r=0.115,f1=0.172 | pd:p=0.145,r=0.244,f1=0.182
+Epoch 042 val low_recall_warning | osmf=0.256 / wd=0.331 / md=0.115 / pd=0.244
+Epoch 042 | train_loss=1.4883 val_acc=0.2910 val_macro_f1=0.2833 val_weighted_f1=0.2766
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 043 batch 1/317 loss=1.5824
+Epoch 043 batch 25/317 loss=1.5327
+Epoch 043 batch 50/317 loss=1.5949
+Epoch 043 batch 75/317 loss=1.4637
+Epoch 043 batch 100/317 loss=1.4436
+Epoch 043 batch 125/317 loss=1.4827
+Epoch 043 batch 150/317 loss=1.3966
+Epoch 043 batch 175/317 loss=1.4684
+Epoch 043 batch 200/317 loss=1.3719
+Epoch 043 batch 225/317 loss=1.6018
+Epoch 043 batch 250/317 loss=1.6030
+Epoch 043 batch 275/317 loss=1.5547
+Epoch 043 batch 300/317 loss=1.4470
+Epoch 043 val per_class | normal:p=0.311,r=0.645,f1=0.420 | osmf:p=0.317,r=0.415,f1=0.359 | wd:p=0.433,r=0.310,f1=0.361 | md:p=0.351,r=0.130,f1=0.190 | pd:p=0.146,r=0.218,f1=0.175
+Epoch 043 val low_recall_warning | osmf=0.415 / wd=0.310 / md=0.130 / pd=0.218
+Epoch 043 | train_loss=1.4846 val_acc=0.3049 val_macro_f1=0.3010 val_weighted_f1=0.2921
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 044 batch 1/317 loss=1.4234
+Epoch 044 batch 25/317 loss=1.5367
+Epoch 044 batch 50/317 loss=1.4562
+Epoch 044 batch 75/317 loss=1.4527
+Epoch 044 batch 100/317 loss=1.4643
+Epoch 044 batch 125/317 loss=1.4961
+Epoch 044 batch 150/317 loss=1.5314
+Epoch 044 batch 175/317 loss=1.4521
+Epoch 044 batch 200/317 loss=1.5292
+Epoch 044 batch 225/317 loss=1.4792
+Epoch 044 batch 250/317 loss=1.4646
+Epoch 044 batch 275/317 loss=1.5046
+Epoch 044 batch 300/317 loss=1.4822
+Epoch 044 val per_class | normal:p=0.311,r=0.674,f1=0.425 | osmf:p=0.329,r=0.403,f1=0.362 | wd:p=0.431,r=0.300,f1=0.354 | md:p=0.329,r=0.119,f1=0.174 | pd:p=0.146,r=0.228,f1=0.178
+Epoch 044 val low_recall_warning | osmf=0.403 / wd=0.300 / md=0.119 / pd=0.228
+Epoch 044 | train_loss=1.4835 val_acc=0.3021 val_macro_f1=0.2987 val_weighted_f1=0.2873
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Epoch 045 batch 1/317 loss=1.5598
+Epoch 045 batch 25/317 loss=1.4623
+Epoch 045 batch 50/317 loss=1.4463
+Epoch 045 batch 75/317 loss=1.4190
+Epoch 045 batch 100/317 loss=1.4081
+Epoch 045 batch 125/317 loss=1.4798
+Epoch 045 batch 150/317 loss=1.5136
+Epoch 045 batch 175/317 loss=1.5194
+Epoch 045 batch 200/317 loss=1.4196
+Epoch 045 batch 225/317 loss=1.4738
+Epoch 045 batch 250/317 loss=1.4289
+Epoch 045 batch 275/317 loss=1.5090
+Epoch 045 batch 300/317 loss=1.5001
+Epoch 045 val per_class | normal:p=0.310,r=0.685,f1=0.427 | osmf:p=0.318,r=0.394,f1=0.352 | wd:p=0.437,r=0.305,f1=0.359 | md:p=0.342,r=0.130,f1=0.188 | pd:p=0.145,r=0.212,f1=0.172
+Epoch 045 val low_recall_warning | osmf=0.394 / wd=0.305 / md=0.130 / pd=0.212
+Epoch 045 | train_loss=1.4865 val_acc=0.3044 val_macro_f1=0.2996 val_weighted_f1=0.2904
+[STATE] Saved resumable state: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_last.pt
+Early stopping after 45 epochs.
+[TEST] Reloading best checkpoint from epoch 35: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_best.pt
+Test per_class | normal:p=0.291,r=0.507,f1=0.370 | osmf:p=0.509,r=0.588,f1=0.546 | wd:p=0.223,r=0.200,f1=0.211 | md:p=0.346,r=0.243,f1=0.285 | pd:p=0.210,r=0.202,f1=0.206
+Test low_recall_warning | wd=0.200 / md=0.243 / pd=0.202
+
+Training complete.
+Best checkpoint: /home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/stage2_best.pt
+Report: /home/zeus/oralpath_runs/stage2_case_disjoint/logs/stage2_report.json
+{
+  "test": {
+    "patch": {
+      "loss": 1.5513502839785904,
+      "accuracy": 0.33553563001415765,
+      "weighted_f1": 0.3264831068419863,
+      "macro_f1": 0.3235649562397896,
+      "confusion_matrix": [
+        [
+          108,
+          38,
+          38,
+          13,
+          16
+        ],
+        [
+          51,
+          296,
+          48,
+          54,
+          54
+        ],
+        [
+          64,
+          151,
+          88,
+          63,
+          74
+        ],
+        [
+          110,
+          78,
+          130,
+          145,
+          134
+        ],
+        [
+          38,
+          19,
+          91,
+          144,
+          74
+        ]
+      ],
+      "classification_report": {
+        "normal": {
+          "precision": 0.29110512129380056,
+          "recall": 0.5070422535211268,
+          "f1-score": 0.3698630136986301,
+          "support": 213.0
+        },
+        "osmf": {
+          "precision": 0.5085910652920962,
+          "recall": 0.588469184890656,
+          "f1-score": 0.5456221198156682,
+          "support": 503.0
+        },
+        "wd": {
+          "precision": 0.22278481012658227,
+          "recall": 0.2,
+          "f1-score": 0.21077844311377245,
+          "support": 440.0
+        },
+        "md": {
+          "precision": 0.3460620525059666,
+          "recall": 0.24288107202680068,
+          "f1-score": 0.2854330708661417,
+          "support": 597.0
+        },
+        "pd": {
+          "precision": 0.21022727272727273,
+          "recall": 0.20218579234972678,
+          "f1-score": 0.20612813370473537,
+          "support": 366.0
+        },
+        "accuracy": 0.33553563001415765,
+        "macro avg": {
+          "precision": 0.31575406438914366,
+          "recall": 0.348115660557662,
+          "f1-score": 0.3235649562397896,
+          "support": 2119.0
+        },
+        "weighted avg": {
+          "precision": 0.3300586315702898,
+          "recall": 0.33553563001415765,
+          "f1-score": 0.3264831068419863,
+          "support": 2119.0
+        }
+      }
+    },
+    "case": {
+      "case_count": 22,
+      "accuracy": 0.36363636363636365,
+      "macro_f1": 0.34337662337662334,
+      "weighted_f1": 0.33707201889020066,
+      "per_class": {
+        "normal": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1": 0.5714285714285714,
+          "support": 2
+        },
+        "osmf": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1": 0.6,
+          "support": 5
+        },
+        "wd": {
+          "precision": 0.2,
+          "recall": 0.16666666666666666,
+          "f1": 0.18181818181818182,
+          "support": 6
+        },
+        "md": {
+          "precision": 0.4,
+          "recall": 0.3333333333333333,
+          "f1": 0.36363636363636365,
+          "support": 6
+        },
+        "pd": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        }
+      },
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0
+        ]
+      ],
+      "case_rows": [
+        {
+          "case_id": "o-0-00-07",
+          "true_label": 0,
+          "pred_label": 0,
+          "patch_count": 83,
+          "patch_predictions": [
+            2,
+            0,
+            0,
+            2,
+            2,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0,
+            4,
+            4,
+            1,
+            1,
+            0,
+            2,
+            2,
+            2,
+            1,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            4,
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            2,
+            1,
+            4,
+            2,
+            0,
+            2,
+            0,
+            0,
+            2,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            3,
+            1,
+            2,
+            4,
+            0,
+            4,
+            0,
+            0,
+            4,
+            1,
+            1,
+            0,
+            1,
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "case_id": "o-0-00-09",
+          "true_label": 0,
+          "pred_label": 0,
+          "patch_count": 130,
+          "patch_predictions": [
+            2,
+            2,
+            3,
+            2,
+            1,
+            0,
+            0,
+            4,
+            1,
+            0,
+            2,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            3,
+            2,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            4,
+            0,
+            2,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            2,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            2,
+            1,
+            0,
+            2,
+            3,
+            0,
+            0,
+            0,
+            4,
+            2,
+            2,
+            3,
+            2,
+            2,
+            0,
+            0,
+            3,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            4,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            3,
+            2,
+            0,
+            4,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            2,
+            2,
+            2,
+            3,
+            1,
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "case_id": "o-1-00-07",
+          "true_label": 1,
+          "pred_label": 3,
+          "patch_count": 91,
+          "patch_predictions": [
+            1,
+            1,
+            1,
+            1,
+            4,
+            4,
+            3,
+            4,
+            4,
+            1,
+            2,
+            1,
+            4,
+            3,
+            1,
+            1,
+            3,
+            1,
+            1,
+            4,
+            4,
+            1,
+            1,
+            1,
+            1,
+            2,
+            3,
+            3,
+            4,
+            4,
+            3,
+            4,
+            3,
+            2,
+            3,
+            4,
+            2,
+            3,
+            3,
+            4,
+            2,
+            3,
+            1,
+            1,
+            1,
+            4,
+            1,
+            3,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            3,
+            3,
+            4,
+            4,
+            1,
+            2,
+            0,
+            0,
+            4,
+            2,
+            2,
+            4,
+            2,
+            0,
+            1,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4,
+            1,
+            2,
+            0,
+            2,
+            3,
+            1,
+            3
+          ]
+        },
+        {
+          "case_id": "o-1-00-08",
+          "true_label": 1,
+          "pred_label": 3,
+          "patch_count": 81,
+          "patch_predictions": [
+            1,
+            1,
+            4,
+            2,
+            1,
+            4,
+            1,
+            1,
+            1,
+            4,
+            1,
+            1,
+            4,
+            1,
+            1,
+            1,
+            4,
+            4,
+            4,
+            1,
+            4,
+            1,
+            1,
+            1,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            2,
+            2,
+            2,
+            1,
+            3,
+            1,
+            4,
+            4,
+            4,
+            3,
+            1,
+            4,
+            4,
+            1,
+            1,
+            1,
+            4,
+            3,
+            2,
+            3,
+            1,
+            4,
+            1,
+            1,
+            4,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            4,
+            1,
+            1,
+            4,
+            1,
+            2,
+            1,
+            4,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "case_id": "o-1-00-12",
+          "true_label": 1,
+          "pred_label": 1,
+          "patch_count": 98,
+          "patch_predictions": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            2,
+            1,
+            1,
+            0,
+            3,
+            2,
+            1,
+            0,
+            2,
+            2,
+            3,
+            1,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            3,
+            1,
+            1,
+            1,
+            0,
+            3,
+            0,
+            0,
+            1,
+            2,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            1,
+            1,
+            4,
+            3,
+            4,
+            3,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            2,
+            3,
+            2,
+            0,
+            1,
+            3,
+            4,
+            3,
+            3,
+            2,
+            3,
+            3,
+            4,
+            3,
+            1,
+            4,
+            0,
+            1,
+            3,
+            0,
+            3,
+            1,
+            1,
+            4,
+            4,
+            1,
+            1,
+            1,
+            2,
+            0,
+            2,
+            0,
+            2,
+            3,
+            2,
+            0,
+            1,
+            0,
+            2,
+            2,
+            1,
+            1,
+            0,
+            3,
+            1,
+            3
+          ]
+        },
+        {
+          "case_id": "o-1-00-15",
+          "true_label": 1,
+          "pred_label": 1,
+          "patch_count": 97,
+          "patch_predictions": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            4,
+            1,
+            2,
+            2,
+            4,
+            3,
+            1,
+            3,
+            3,
+            1,
+            0,
+            1,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            1,
+            3,
+            1,
+            1,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            1,
+            3,
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "case_id": "o-1-00-29",
+          "true_label": 1,
+          "pred_label": 1,
+          "patch_count": 136,
+          "patch_predictions": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            2,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            3,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            2,
+            1,
+            2,
+            2,
+            1,
+            0,
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "case_id": "o-2-00-05",
+          "true_label": 2,
+          "pred_label": 1,
+          "patch_count": 72,
+          "patch_predictions": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "case_id": "o-2-00-08",
+          "true_label": 2,
+          "pred_label": 2,
+          "patch_count": 74,
+          "patch_predictions": [
+            1,
+            3,
+            3,
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4,
+            0,
+            1,
+            2,
+            4,
+            0,
+            2,
+            1,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            3,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            2,
+            0,
+            2,
+            3,
+            3,
+            2,
+            0,
+            1,
+            1,
+            1,
+            1,
+            4,
+            0,
+            3,
+            1,
+            1,
+            1,
+            2,
+            1,
+            2,
+            2,
+            2,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "case_id": "o-2-00-19",
+          "true_label": 2,
+          "pred_label": 4,
+          "patch_count": 112,
+          "patch_predictions": [
+            3,
+            2,
+            4,
+            0,
+            3,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            2,
+            4,
+            3,
+            4,
+            3,
+            4,
+            4,
+            3,
+            4,
+            2,
+            2,
+            3,
+            4,
+            2,
+            4,
+            3,
+            3,
+            0,
+            4,
+            4,
+            2,
+            3,
+            2,
+            2,
+            4,
+            3,
+            2,
+            2,
+            4,
+            0,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            3,
+            2,
+            4,
+            3,
+            4,
+            4,
+            4,
+            4,
+            2,
+            4,
+            2,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            2,
+            0,
+            2,
+            4,
+            2,
+            2,
+            4,
+            3,
+            4,
+            2,
+            4,
+            4,
+            4,
+            2,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "case_id": "o-2-00-35",
+          "true_label": 2,
+          "pred_label": 0,
+          "patch_count": 28,
+          "patch_predictions": [
+            0,
+            0,
+            3,
+            0,
+            0,
+            2,
+            4,
+            3,
+            0,
+            3,
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "case_id": "o-2-00-37",
+          "true_label": 2,
+          "pred_label": 0,
+          "patch_count": 58,
+          "patch_predictions": [
+            1,
+            0,
+            2,
+            0,
+            1,
+            2,
+            0,
+            2,
+            2,
+            0,
+            2,
+            2,
+            0,
+            2,
+            0,
+            2,
+            0,
+            0,
+            2,
+            0,
+            2,
+            1,
+            2,
+            3,
+            2,
+            0,
+            2,
+            0,
+            2,
+            2,
+            2,
+            2,
+            0,
+            1,
+            1,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            1,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0,
+            3,
+            0,
+            2,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "case_id": "o-2-00-42",
+          "true_label": 2,
+          "pred_label": 1,
+          "patch_count": 96,
+          "patch_predictions": [
+            1,
+            1,
+            4,
+            2,
+            0,
+            2,
+            4,
+            0,
+            2,
+            4,
+            2,
+            3,
+            3,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            1,
+            3,
+            1,
+            1,
+            1,
+            1,
+            3,
+            3,
+            4,
+            1,
+            1,
+            2,
+            1,
+            1,
+            2,
+            4,
+            0,
+            2,
+            3,
+            3,
+            4,
+            3,
+            3,
+            2,
+            0,
+            2,
+            3,
+            2,
+            4,
+            0,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4,
+            1,
+            4,
+            0,
+            4,
+            2,
+            3,
+            3,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            3,
+            1,
+            0,
+            1,
+            0,
+            2,
+            0,
+            2,
+            2,
+            1,
+            3,
+            3,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "case_id": "o-3-00-10",
+          "true_label": 3,
+          "pred_label": 2,
+          "patch_count": 113,
+          "patch_predictions": [
+            2,
+            2,
+            1,
+            4,
+            2,
+            2,
+            2,
+            4,
+            3,
+            0,
+            1,
+            3,
+            4,
+            1,
+            0,
+            1,
+            3,
+            1,
+            4,
+            0,
+            2,
+            1,
+            0,
+            2,
+            3,
+            4,
+            3,
+            2,
+            2,
+            1,
+            2,
+            2,
+            2,
+            3,
+            1,
+            2,
+            2,
+            0,
+            2,
+            2,
+            2,
+            2,
+            3,
+            0,
+            2,
+            2,
+            3,
+            1,
+            3,
+            2,
+            4,
+            0,
+            2,
+            0,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            2,
+            4,
+            2,
+            1,
+            3,
+            1,
+            1,
+            1,
+            2,
+            2,
+            0,
+            1,
+            1,
+            3,
+            1,
+            1,
+            1,
+            1,
+            2,
+            1,
+            2,
+            2,
+            4,
+            1,
+            3,
+            0,
+            1,
+            2,
+            4,
+            3,
+            2,
+            2,
+            0,
+            1,
+            3,
+            0,
+            1,
+            2,
+            2,
+            0,
+            1,
+            4,
+            1,
+            2,
+            2,
+            2,
+            4,
+            1,
+            0,
+            0,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "case_id": "o-3-00-17",
+          "true_label": 3,
+          "pred_label": 3,
+          "patch_count": 181,
+          "patch_predictions": [
+            3,
+            2,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            4,
+            3,
+            2,
+            3,
+            3,
+            2,
+            3,
+            3,
+            4,
+            3,
+            3,
+            4,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            1,
+            3,
+            3,
+            2,
+            0,
+            2,
+            0,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            0,
+            3,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3,
+            4,
+            3,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            2,
+            0,
+            2,
+            3,
+            2,
+            2,
+            2,
+            4,
+            4,
+            3,
+            3,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            4,
+            3,
+            2,
+            4,
+            3,
+            3,
+            2,
+            2,
+            3,
+            4,
+            3,
+            3,
+            4,
+            2,
+            0,
+            2,
+            3,
+            2,
+            2,
+            3,
+            3,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            0,
+            4,
+            3,
+            4,
+            2,
+            3,
+            3,
+            4,
+            4,
+            3,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            3,
+            3,
+            3,
+            4,
+            3,
+            3,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            2,
+            4,
+            3,
+            3,
+            3,
+            3,
+            4,
+            2,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "case_id": "o-3-00-21",
+          "true_label": 3,
+          "pred_label": 4,
+          "patch_count": 102,
+          "patch_predictions": [
+            4,
+            2,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            2,
+            0,
+            3,
+            4,
+            0,
+            0,
+            4,
+            0,
+            4,
+            0,
+            4,
+            0,
+            0,
+            4,
+            0,
+            0,
+            3,
+            3,
+            3,
+            0,
+            3,
+            3,
+            4,
+            0,
+            0,
+            0,
+            4,
+            3,
+            0,
+            2,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            2,
+            4,
+            4,
+            0,
+            4,
+            0,
+            0,
+            4,
+            4,
+            2,
+            4,
+            4,
+            4,
+            3,
+            2,
+            3,
+            3,
+            4,
+            2,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            0,
+            4,
+            4,
+            2,
+            0,
+            4,
+            3,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            2,
+            0,
+            0,
+            3,
+            0,
+            2,
+            0,
+            3,
+            0,
+            2,
+            4,
+            3,
+            3,
+            2
+          ]
+        },
+        {
+          "case_id": "o-3-00-23",
+          "true_label": 3,
+          "pred_label": 3,
+          "patch_count": 1,
+          "patch_predictions": [
+            3
+          ]
+        },
+        {
+          "case_id": "o-3-00-31",
+          "true_label": 3,
+          "pred_label": 0,
+          "patch_count": 102,
+          "patch_predictions": [
+            0,
+            1,
+            2,
+            1,
+            3,
+            2,
+            4,
+            4,
+            4,
+            4,
+            4,
+            1,
+            4,
+            4,
+            0,
+            3,
+            0,
+            0,
+            0,
+            1,
+            4,
+            4,
+            1,
+            0,
+            1,
+            3,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            4,
+            3,
+            0,
+            1,
+            1,
+            0,
+            4,
+            1,
+            2,
+            0,
+            0,
+            0,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            2,
+            4,
+            4,
+            4,
+            4,
+            0,
+            0,
+            4,
+            4,
+            0,
+            4,
+            0,
+            4,
+            4,
+            3,
+            4,
+            4,
+            0,
+            4,
+            4,
+            0,
+            1,
+            3,
+            1,
+            1,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0,
+            1,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "case_id": "o-3-00-41",
+          "true_label": 3,
+          "pred_label": 2,
+          "patch_count": 98,
+          "patch_predictions": [
+            1,
+            0,
+            4,
+            1,
+            2,
+            2,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            1,
+            3,
+            4,
+            1,
+            1,
+            2,
+            1,
+            0,
+            1,
+            2,
+            3,
+            2,
+            0,
+            1,
+            1,
+            2,
+            4,
+            0,
+            1,
+            1,
+            3,
+            2,
+            2,
+            2,
+            1,
+            2,
+            4,
+            0,
+            2,
+            1,
+            3,
+            4,
+            3,
+            0,
+            4,
+            2,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            2,
+            2,
+            1,
+            1,
+            0,
+            4,
+            2,
+            2,
+            1,
+            3,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            1,
+            2,
+            2,
+            0,
+            1,
+            2,
+            1,
+            2,
+            2,
+            0,
+            2,
+            1,
+            1,
+            2,
+            2,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "case_id": "o-4-00-13",
+          "true_label": 4,
+          "pred_label": 3,
+          "patch_count": 149,
+          "patch_predictions": [
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            3,
+            4,
+            3,
+            3,
+            3,
+            3,
+            4,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            3,
+            4,
+            3,
+            3,
+            3,
+            4,
+            4,
+            3,
+            4,
+            4,
+            3,
+            4,
+            3,
+            4,
+            4,
+            4,
+            3,
+            4,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            0,
+            3,
+            3,
+            4,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            3,
+            4,
+            3,
+            3,
+            4,
+            3,
+            3,
+            3,
+            3,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            3,
+            4,
+            4,
+            3,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            4,
+            3,
+            4,
+            3,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            3,
+            3,
+            4,
+            3
+          ]
+        },
+        {
+          "case_id": "o-4-00-15",
+          "true_label": 4,
+          "pred_label": 2,
+          "patch_count": 101,
+          "patch_predictions": [
+            2,
+            2,
+            3,
+            2,
+            1,
+            0,
+            3,
+            2,
+            4,
+            3,
+            2,
+            2,
+            0,
+            3,
+            2,
+            2,
+            2,
+            0,
+            2,
+            2,
+            0,
+            3,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0,
+            0,
+            3,
+            0,
+            2,
+            1,
+            2,
+            1,
+            2,
+            2,
+            2,
+            0,
+            2,
+            3,
+            0,
+            1,
+            2,
+            2,
+            2,
+            0,
+            0,
+            2,
+            0,
+            2,
+            3,
+            2,
+            0,
+            0,
+            3,
+            3,
+            1,
+            3,
+            2,
+            2,
+            2,
+            2,
+            0,
+            2,
+            3,
+            2,
+            2,
+            2,
+            0,
+            0,
+            2,
+            2,
+            2,
+            3,
+            2,
+            2,
+            2,
+            1,
+            3,
+            3,
+            0,
+            3,
+            2,
+            2,
+            3,
+            1,
+            0,
+            3,
+            2,
+            4,
+            0,
+            2,
+            2,
+            2,
+            3,
+            0,
+            2,
+            2,
+            0,
+            3
+          ]
+        },
+        {
+          "case_id": "o-4-00-16",
+          "true_label": 4,
+          "pred_label": 2,
+          "patch_count": 116,
+          "patch_predictions": [
+            2,
+            3,
+            3,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            2,
+            3,
+            4,
+            3,
+            2,
+            3,
+            3,
+            3,
+            2,
+            2,
+            4,
+            4,
+            0,
+            3,
+            3,
+            2,
+            3,
+            0,
+            3,
+            2,
+            2,
+            2,
+            1,
+            0,
+            3,
+            2,
+            2,
+            3,
+            0,
+            1,
+            4,
+            2,
+            0,
+            1,
+            3,
+            2,
+            0,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            3,
+            2,
+            1,
+            3,
+            4,
+            2,
+            2,
+            3,
+            0,
+            2,
+            3,
+            2,
+            2,
+            3,
+            2,
+            2,
+            0,
+            0,
+            3,
+            2,
+            2,
+            2,
+            3,
+            1,
+            3,
+            1,
+            1,
+            1,
+            1,
+            3,
+            4,
+            4,
+            2,
+            4,
+            3,
+            3,
+            4,
+            2,
+            2,
+            3,
+            2,
+            2,
+            3,
+            0,
+            0,
+            2,
+            2,
+            2,
+            3,
+            2,
+            2,
+            0,
+            3,
+            3,
+            4,
+            3,
+            3,
+            0,
+            3,
+            3,
+            3,
+            3,
+            0,
+            2
+          ]
+        }
+      ],
+      "macro_f1_ci_95": {
+        "lower": 0.14203748006379585,
+        "upper": 0.4891542346542346,
+        "mean": 0.3199116265433913
+      }
+    }
+  }
+}

@@ -1,0 +1,867 @@
+[2026-07-02T05:37:52Z supervisor] supervisor start (state: download=todo, 
+[2026-07-02T05:37:52Z supervisor]   manifest=todo, 
+[2026-07-02T05:37:52Z supervisor]   split=todo, 
+[2026-07-02T05:37:52Z supervisor]   embeddings=todo, 
+[2026-07-02T05:37:52Z supervisor]   training=todo)
+[2026-07-02T05:37:52Z supervisor] Phase 1: download datasets
+
+[ORCHESTRATOR] === Ensuring source: orchid ===
+[ORCHID] Tree already present at /home/zeus/oralpath_data/orchid
+[ORCHID] cases.csv written: 105 cases at /home/zeus/oralpath_data/orchid/cases.csv
+
+[ORCHESTRATOR] === Ensuring source: tcga_oscc ===
+[tcga_oscc] Querying GDC for project=TCGA-HNSC
+[tcga_oscc] GDC returned 385 case hits.
+[tcga_oscc] cases.csv written: 504 cases at /home/zeus/oralpath_data/tcga_oscc/cases.csv
+[tcga_oscc] Downloading 504 missing slides
+[tcga_oscc] Progress: 10/504 slides
+[tcga_oscc] Progress: 20/504 slides
+[tcga_oscc] Progress: 30/504 slides
+[tcga_oscc] Progress: 40/504 slides
+[tcga_oscc] Progress: 50/504 slides
+[tcga_oscc] Progress: 60/504 slides
+[tcga_oscc] Progress: 70/504 slides
+[tcga_oscc] Progress: 80/504 slides
+[tcga_oscc] Progress: 90/504 slides
+[tcga_oscc] Progress: 100/504 slides
+[tcga_oscc] Progress: 110/504 slides
+[tcga_oscc] Progress: 120/504 slides
+[tcga_oscc] Progress: 130/504 slides
+[tcga_oscc] Progress: 140/504 slides
+[tcga_oscc] Progress: 150/504 slides
+[tcga_oscc] Progress: 160/504 slides
+[tcga_oscc] Progress: 170/504 slides
+[tcga_oscc] Progress: 180/504 slides
+[tcga_oscc] Progress: 190/504 slides
+[tcga_oscc] Progress: 200/504 slides
+[tcga_oscc] Progress: 210/504 slides
+[tcga_oscc] Progress: 220/504 slides
+[tcga_oscc] Progress: 230/504 slides
+[tcga_oscc] Progress: 240/504 slides
+[tcga_oscc] Progress: 250/504 slides
+[tcga_oscc] Progress: 260/504 slides
+[tcga_oscc] Progress: 270/504 slides
+[tcga_oscc] Progress: 280/504 slides
+[tcga_oscc] Progress: 290/504 slides
+[tcga_oscc] Progress: 300/504 slides
+[tcga_oscc] Progress: 310/504 slides
+[tcga_oscc] Progress: 320/504 slides
+[tcga_oscc] Progress: 330/504 slides
+[tcga_oscc] Progress: 340/504 slides
+[tcga_oscc] Progress: 350/504 slides
+[tcga_oscc] Progress: 360/504 slides
+[tcga_oscc] Progress: 370/504 slides
+[tcga_oscc] Progress: 380/504 slides
+[tcga_oscc] Progress: 390/504 slides
+[tcga_oscc] Progress: 400/504 slides
+[tcga_oscc] Progress: 410/504 slides
+[tcga_oscc] Progress: 420/504 slides
+[tcga_oscc] Progress: 430/504 slides
+[tcga_oscc] Progress: 440/504 slides
+[tcga_oscc] Progress: 450/504 slides
+[tcga_oscc] Progress: 460/504 slides
+[tcga_oscc] Progress: 470/504 slides
+[tcga_oscc] Progress: 480/504 slides
+[tcga_oscc] Progress: 490/504 slides
+[tcga_oscc] Progress: 500/504 slides
+[tcga_oscc] Download round complete.
+[tcga_oscc] Done. 504 cases catalogued.
+
+[ORCHESTRATOR] === Ensuring source: cptac_oscc ===
+[cptac_oscc] Querying GDC for project=CPTAC-3
+[cptac_oscc] GDC returned 0 case hits.
+[cptac_oscc] cases.csv written: 0 cases at /home/zeus/oralpath_data/cptac_oscc/cases.csv
+[cptac_oscc] All slides already on disk.
+[cptac_oscc] Done. 0 cases catalogued.
+
+[ORCHESTRATOR] === Ensuring source: multi_oscc ===
+[multi_oscc] Downloading all_metadata.json from GitHub
+[multi_oscc] all_metadata.json saved -> /home/zeus/oralpath_data/multi_oscc/Data/all_metadata.json
+[multi_oscc] Downloading Multi-OSCCPI-Dataset.zip (34.6 GB)
+[multi_oscc] Extracting patient .npy files from Multi-OSCCPI-Dataset.zip
+[multi_oscc] Extraction complete
+[multi_oscc] cases.csv written: 0 cases (1325 skipped) at /home/zeus/oralpath_data/multi_oscc/cases.csv
+
+[ORCHESTRATOR] === Ensuring source: ndb_ufes ===
+[ndb_ufes] Attempting Mendeley download: https://data.mendeley.com/datasets/bbmmm4wgr8/zip
+[ndb_ufes] resume retry 1: HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.
+The last 30x error message was:
+Moved Permanently; offset=0
+[ndb_ufes] resume retry 2: HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.
+The last 30x error message was:
+Moved Permanently; offset=0
+[ndb_ufes] resume retry 3: HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.
+The last 30x error message was:
+Moved Permanently; offset=0
+[ndb_ufes] resume retry 4: HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.
+The last 30x error message was:
+Moved Permanently; offset=0
+[ndb_ufes] resume retry 5: HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.
+The last 30x error message was:
+Moved Permanently; offset=0
+[ndb_ufes] https://data.mendeley.com/datasets/bbmmm4wgr8/zip failed: Failed to download https://data.mendeley.com/datasets/bbmmm4wgr8/zip
+[ndb_ufes] Attempting Mendeley download: https://data.mendeley.com/datasets/bbmmm4wgr8/4/zip
+[ndb_ufes] Got 0.1 MB
+[ndb_ufes] Unpacking ndb_ufes_mendeley.zip
+[ORCHESTRATOR] FAILED on ndb_ufes: File is not a zip file
+[2026-07-02T10:15:28Z supervisor] Phase 1 complete
+[2026-07-02T10:15:29Z supervisor] Phase 2: write cases_manifest.json
+[ORCHESTRATOR] orchid: 105 cases discovered
+[ORCHESTRATOR] tcga_oscc: 504 cases discovered
+[ORCHESTRATOR] cptac_oscc: 0 cases discovered
+[ORCHESTRATOR] multi_oscc: 0 cases discovered
+[ORCHESTRATOR] ndb_ufes: 0 cases discovered
+{
+  "out_path": "/home/zeus/oralpath_runs/mil_prod/cases_manifest.json",
+  "total_cases": 609,
+  "label_counts": {
+    "wd": 99,
+    "md": 357,
+    "pd": 153
+  },
+  "source_counts": {
+    "orchid": 105,
+    "tcga_oscc": 504
+  },
+  "source_label_counts": {
+    "orchid": {
+      "wd": 44,
+      "md": 42,
+      "pd": 19
+    },
+    "tcga_oscc": {
+      "wd": 55,
+      "md": 315,
+      "pd": 134
+    }
+  }
+}
+[2026-07-02T10:15:29Z supervisor] Phase 2 complete
+[2026-07-02T10:15:29Z supervisor] Phase 3: build multi-source split CSV
+{
+  "per_source_label_counts": {
+    "orchid": {
+      "md": {
+        "train": 28,
+        "val": 7,
+        "test": 7
+      },
+      "pd": {
+        "train": 13,
+        "val": 3,
+        "test": 3
+      },
+      "wd": {
+        "train": 30,
+        "val": 7,
+        "test": 7
+      }
+    },
+    "tcga_oscc": {
+      "md": {
+        "train": 219,
+        "val": 48,
+        "test": 48
+      },
+      "pd": {
+        "train": 93,
+        "val": 20,
+        "test": 21
+      },
+      "wd": {
+        "train": 37,
+        "val": 9,
+        "test": 9
+      }
+    }
+  },
+  "splits_per_source": {
+    "orchid": {
+      "train": 71,
+      "val": 17,
+      "test": 17
+    },
+    "tcga_oscc": {
+      "train": 349,
+      "val": 77,
+      "test": 78
+    }
+  },
+  "splits_per_label": {
+    "md": {
+      "train": 247,
+      "val": 55,
+      "test": 55
+    },
+    "pd": {
+      "train": 106,
+      "val": 23,
+      "test": 24
+    },
+    "wd": {
+      "train": 67,
+      "val": 16,
+      "test": 16
+    }
+  },
+  "test_seed": 42,
+  "ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "cases_total": 609,
+  "out_path": "/home/zeus/oralpath/model/data/qa/artifacts/multi_source_case_disjoint_split.csv"
+}
+[2026-07-02T10:15:32Z supervisor] Phase 3 complete
+[2026-07-02T10:15:32Z supervisor] Phase 4: extract per-case UNI embeddings (CPU, --resume)
+[transformers] Requested torchvision backend is not available. Falling back to pil backend.
+[EXTRACT] Using device: cpu
+[EXTRACT] Reinhard normalization enabled (OralPatho TCGA reference).
+[EXTRACT] Manifest has 609 cases across sources: ['orchid', 'tcga_oscc']
+Loading weights:   0%|          | 0/294 [00:00<?, ?it/s]Loading weights: 100%|██████████| 294/294 [00:00<00:00, 33527.06it/s]
+[transformers] [1mTimmWrapperModel LOAD REPORT[0m from: mahmoodlab/UNI
+Key                                  | Status     |  | 
+-------------------------------------+------------+--+-
+timm_model.blocks.{0...23}.ls1.gamma | UNEXPECTED |  | 
+timm_model.blocks.{0...23}.ls2.gamma | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[EXTRACT] Backbone=uni feature_dim=1024
+cases:   0%|          | 0/609 [00:00<?, ?it/s]cases:   0%|          | 1/609 [02:26<24:47:02, 146.75s/it]cases:   0%|          | 2/609 [03:25<16:03:11, 95.21s/it] cases:   0%|          | 3/609 [04:24<13:11:56, 78.41s/it]cases:   1%|          | 4/609 [05:19<11:37:21, 69.16s/it]cases:   1%|          | 5/609 [06:13<10:40:41, 63.64s/it]cases:   1%|          | 6/609 [06:44<8:50:44, 52.81s/it] cases:   1%|          | 7/609 [07:18<7:45:51, 46.43s/it]cases:   1%|▏         | 8/609 [08:23<8:44:17, 52.34s/it]cases:   1%|▏         | 9/609 [10:00<11:02:57, 66.30s/it]cases:   2%|▏         | 10/609 [10:59<10:41:13, 64.23s/it]cases:   2%|▏         | 11/609 [11:21<8:31:43, 51.34s/it] cases:   2%|▏         | 12/609 [12:27<9:14:06, 55.69s/it]cases:   2%|▏         | 13/609 [13:26<9:24:22, 56.82s/it]cases:   2%|▏         | 14/609 [14:20<9:14:29, 55.91s/it]cases:   2%|▏         | 15/609 [15:28<9:50:00, 59.60s/it]cases:   3%|▎         | 16/609 [16:04<8:36:27, 52.26s/it]cases:   3%|▎         | 17/609 [17:35<10:32:13, 64.08s/it]cases:   3%|▎         | 18/609 [18:51<11:06:12, 67.63s/it]cases:   3%|▎         | 19/609 [19:27<9:32:13, 58.19s/it] cases:   3%|▎         | 20/609 [21:12<11:48:54, 72.21s/it]cases:   3%|▎         | 21/609 [22:09<11:02:18, 67.58s/it]cases:   4%|▎         | 22/609 [23:05<10:26:33, 64.04s/it]cases:   4%|▍         | 23/609 [23:46<9:17:49, 57.12s/it] cases:   4%|▍         | 24/609 [24:30<8:37:58, 53.13s/it]cases:   4%|▍         | 25/609 [25:28<8:51:57, 54.65s/it]cases:   4%|▍         | 26/609 [27:11<11:13:02, 69.27s/it]cases:   4%|▍         | 27/609 [28:53<12:47:30, 79.12s/it]cases:   5%|▍         | 28/609 [29:55<11:55:43, 73.91s/it]cases:   5%|▍         | 29/609 [30:22<9:37:39, 59.76s/it] cases:   5%|▍         | 30/609 [31:47<10:50:48, 67.44s/it]cases:   5%|▌         | 31/609 [33:11<11:38:26, 72.50s/it]cases:   5%|▌         | 32/609 [33:49<9:56:43, 62.05s/it] cases:   5%|▌         | 33/609 [34:36<9:12:23, 57.54s/it]cases:   6%|▌         | 34/609 [35:30<9:00:22, 56.39s/it]cases:   6%|▌         | 35/609 [36:22<8:48:39, 55.26s/it]cases:   6%|▌         | 36/609 [36:51<7:31:52, 47.32s/it]cases:   6%|▌         | 37/609 [37:00<5:39:36, 35.62s/it]cases:   6%|▌         | 38/609 [38:32<8:21:00, 52.64s/it]cases:   6%|▋         | 39/609 [40:03<10:08:48, 64.09s/it]cases:   7%|▋         | 40/609 [41:24<10:57:43, 69.36s/it]cases:   7%|▋         | 41/609 [42:15<10:02:47, 63.68s/it]cases:   7%|▋         | 42/609 [43:11<9:41:10, 61.50s/it] cases:   7%|▋         | 43/609 [44:06<9:20:59, 59.47s/it]cases:   7%|▋         | 44/609 [45:05<9:17:55, 59.25s/it]cases:   7%|▋         | 45/609 [46:27<10:22:55, 66.27s/it]cases:   8%|▊         | 46/609 [47:55<11:21:15, 72.60s/it]cases:   8%|▊         | 47/609 [50:56<16:25:46, 105.24s/it]cases:   8%|▊         | 48/609 [52:29<15:48:51, 101.48s/it]cases:   8%|▊         | 49/609 [54:17<16:04:37, 103.35s/it]cases:   8%|▊         | 50/609 [55:17<14:01:53, 90.36s/it] cases:   8%|▊         | 51/609 [56:31<13:15:14, 85.51s/it]cases:   9%|▊         | 52/609 [57:30<12:01:52, 77.76s/it]cases:   9%|▊         | 53/609 [58:50<12:04:30, 78.18s/it]cases:   9%|▉         | 54/609 [1:00:10<12:08:13, 78.73s/it]cases:   9%|▉         | 55/609 [1:01:54<13:17:49, 86.41s/it]cases:   9%|▉         | 56/609 [1:02:47<11:44:44, 76.46s/it]cases:   9%|▉         | 57/609 [1:04:23<12:37:53, 82.38s/it]cases:  10%|▉         | 58/609 [1:05:50<12:48:59, 83.74s/it]cases:  10%|▉         | 59/609 [1:06:51<11:45:15, 76.94s/it]cases:  10%|▉         | 60/609 [1:07:44<10:35:58, 69.51s/it]cases:  10%|█         | 61/609 [1:08:38<9:52:47, 64.90s/it] cases:  10%|█         | 62/609 [1:09:37<9:36:02, 63.19s/it]cases:  10%|█         | 63/609 [1:10:57<10:21:45, 68.33s/it]cases:  11%|█         | 64/609 [1:11:31<8:46:06, 57.92s/it] cases:  11%|█         | 65/609 [1:12:37<9:08:18, 60.48s/it]cases:  11%|█         | 66/609 [1:13:05<7:37:21, 50.54s/it]cases:  11%|█         | 67/609 [1:13:17<5:53:17, 39.11s/it]cases:  11%|█         | 68/609 [1:14:04<6:13:55, 41.47s/it]cases:  11%|█▏        | 69/609 [1:14:45<6:10:32, 41.17s/it]cases:  11%|█▏        | 70/609 [1:15:26<6:11:05, 41.31s/it]cases:  12%|█▏        | 71/609 [1:16:39<7:36:13, 50.88s/it]cases:  12%|█▏        | 72/609 [1:17:37<7:53:45, 52.93s/it]cases:  12%|█▏        | 73/609 [1:18:06<6:48:05, 45.68s/it]cases:  12%|█▏        | 74/609 [1:18:28<5:44:18, 38.61s/it]cases:  12%|█▏        | 75/609 [1:19:42<7:18:41, 49.29s/it]cases:  12%|█▏        | 76/609 [1:20:52<8:12:34, 55.45s/it]cases:  13%|█▎        | 77/609 [1:22:16<9:27:09, 63.96s/it]cases:  13%|█▎        | 78/609 [1:23:10<9:01:17, 61.16s/it]cases:  13%|█▎        | 79/609 [1:24:13<9:03:46, 61.56s/it]cases:  13%|█▎        | 80/609 [1:26:59<13:38:26, 92.83s/it]cases:  13%|█▎        | 81/609 [1:27:51<11:50:40, 80.76s/it]cases:  13%|█▎        | 82/609 [1:28:31<10:00:33, 68.38s/it]cases:  14%|█▎        | 83/609 [1:29:26<9:24:03, 64.34s/it] cases:  14%|█▍        | 84/609 [1:30:22<9:00:41, 61.79s/it]cases:  14%|█▍        | 85/609 [1:32:04<10:47:10, 74.10s/it]cases:  14%|█▍        | 86/609 [1:34:14<13:09:51, 90.61s/it]cases:  14%|█▍        | 87/609 [1:35:13<11:48:07, 81.39s/it]cases:  14%|█▍        | 88/609 [1:36:07<10:33:04, 72.91s/it]cases:  15%|█▍        | 89/609 [1:36:59<9:38:29, 66.75s/it] cases:  15%|█▍        | 90/609 [1:37:51<9:00:17, 62.46s/it]cases:  15%|█▍        | 91/609 [1:38:08<7:01:47, 48.86s/it]cases:  15%|█▌        | 92/609 [1:39:08<7:29:08, 52.12s/it]cases:  15%|█▌        | 93/609 [1:40:16<8:07:29, 56.69s/it]cases:  15%|█▌        | 94/609 [1:41:13<8:08:16, 56.89s/it]cases:  16%|█▌        | 95/609 [1:41:29<6:22:55, 44.70s/it]cases:  16%|█▌        | 96/609 [1:42:27<6:55:42, 48.62s/it]cases:  16%|█▌        | 97/609 [1:43:00<6:15:12, 43.97s/it]cases:  16%|█▌        | 98/609 [1:43:56<6:45:54, 47.66s/it]cases:  16%|█▋        | 99/609 [1:44:49<6:57:37, 49.13s/it]cases:  16%|█▋        | 100/609 [1:45:45<7:15:11, 51.30s/it]cases:  17%|█▋        | 101/609 [1:46:45<7:35:28, 53.80s/it]cases:  17%|█▋        | 102/609 [1:47:39<7:36:19, 54.00s/it]cases:  17%|█▋        | 103/609 [1:48:31<7:29:55, 53.35s/it]cases:  17%|█▋        | 104/609 [1:48:33<5:19:50, 38.00s/it]cases:  17%|█▋        | 105/609 [1:48:34<3:45:43, 26.87s/it]cases:  17%|█▋        | 106/609 [1:49:11<4:09:56, 29.81s/it]cases:  18%|█▊        | 107/609 [1:52:24<10:59:57, 78.88s/it]cases:  18%|█▊        | 108/609 [1:52:33<8:01:45, 57.70s/it] cases:  18%|█▊        | 109/609 [2:06:48<41:15:26, 297.05s/it]cases:  18%|█▊        | 110/609 [2:07:09<29:41:25, 214.20s/it]cases:  18%|█▊        | 111/609 [2:07:28<21:31:27, 155.60s/it]cases:  18%|█▊        | 112/609 [2:07:43<15:38:42, 113.33s/it]cases:  19%|█▊        | 113/609 [2:08:20<12:27:32, 90.43s/it] cases:  19%|█▊        | 114/609 [2:08:31<9:09:21, 66.59s/it] cases:  19%|█▉        | 115/609 [2:09:25<8:38:47, 63.01s/it]cases:  19%|█▉        | 116/609 [2:09:57<7:21:40, 53.75s/it]cases:  19%|█▉        | 117/609 [2:16:20<20:48:47, 152.29s/it]cases:  19%|█▉        | 118/609 [2:33:35<56:54:52, 417.30s/it]cases:  20%|█▉        | 119/609 [2:34:28<41:55:30, 308.02s/it]cases:  20%|█▉        | 120/609 [2:40:06<43:03:32, 317.00s/it]cases:  20%|█▉        | 121/609 [2:44:51<41:40:09, 307.40s/it]cases:  20%|██        | 122/609 [2:46:59<34:18:22, 253.60s/it]cases:  20%|██        | 123/609 [2:47:38<25:32:47, 189.23s/it]cases:  20%|██        | 124/609 [2:48:17<19:25:37, 144.20s/it]cases:  21%|██        | 125/609 [2:54:25<28:23:36, 211.19s/it]cases:  21%|██        | 126/609 [2:55:08<21:34:03, 160.75s/it]cases:  21%|██        | 127/609 [2:55:08<15:04:40, 112.62s/it]cases:  21%|██        | 128/609 [2:55:41<11:49:41, 88.53s/it] cases:  21%|██        | 129/609 [2:56:14<9:35:40, 71.96s/it] cases:  21%|██▏       | 130/609 [3:01:31<19:20:33, 145.37s/it]cases:  22%|██▏       | 131/609 [3:02:02<14:46:49, 111.32s/it]cases:  22%|██▏       | 132/609 [3:02:31<11:27:19, 86.46s/it] cases:  22%|██▏       | 133/609 [3:03:03<9:15:43, 70.05s/it] cases:  22%|██▏       | 134/609 [3:03:39<7:55:13, 60.03s/it]cases:  22%|██▏       | 135/609 [3:04:27<7:25:46, 56.43s/it]cases:  22%|██▏       | 136/609 [3:05:05<6:39:33, 50.68s/it]cases:  22%|██▏       | 137/609 [3:06:43<8:32:00, 65.09s/it][EXTRACT] orchid__o-3-00-01: 77 patches, L=1024, 146.7s
+[EXTRACT] orchid__o-3-00-02: 71 patches, L=1024, 59.1s
+[EXTRACT] orchid__o-3-00-03: 73 patches, L=1024, 58.4s
+[EXTRACT] orchid__o-3-00-04: 71 patches, L=1024, 55.0s
+[EXTRACT] orchid__o-3-00-05: 72 patches, L=1024, 53.9s
+[EXTRACT] orchid__o-3-00-06: 35 patches, L=1024, 31.8s
+[EXTRACT] orchid__o-3-00-07: 42 patches, L=1024, 33.3s
+[EXTRACT] orchid__o-3-00-08: 76 patches, L=1024, 65.0s
+[EXTRACT] orchid__o-3-00-09: 78 patches, L=1024, 97.0s
+[EXTRACT] orchid__o-3-00-10: 79 patches, L=1024, 59.6s
+[EXTRACT] orchid__o-3-00-11: 27 patches, L=1024, 22.1s
+[EXTRACT] orchid__o-3-00-12: 79 patches, L=1024, 65.6s
+[EXTRACT] orchid__o-3-00-13: 77 patches, L=1024, 59.4s
+[EXTRACT] orchid__o-3-00-14: 72 patches, L=1024, 53.8s
+[EXTRACT] orchid__o-3-00-15: 87 patches, L=1024, 68.1s
+[EXTRACT] orchid__o-3-00-16: 42 patches, L=1024, 35.2s
+[EXTRACT] orchid__o-3-00-17: 126 patches, L=1024, 91.6s
+[EXTRACT] orchid__o-3-00-18: 102 patches, L=1024, 75.9s
+[EXTRACT] orchid__o-3-00-19: 47 patches, L=1024, 36.2s
+[EXTRACT] orchid__o-3-00-20: 86 patches, L=1024, 104.9s
+[EXTRACT] orchid__o-3-00-21: 71 patches, L=1024, 56.8s
+[EXTRACT] orchid__o-3-00-22: 71 patches, L=1024, 55.8s
+[EXTRACT] orchid__o-3-00-24: 50 patches, L=1024, 41.0s
+[EXTRACT] orchid__o-3-00-25: 47 patches, L=1024, 43.8s
+[EXTRACT] orchid__o-3-00-26: 72 patches, L=1024, 58.2s
+[EXTRACT] orchid__o-3-00-27: 84 patches, L=1024, 103.4s
+[EXTRACT] orchid__o-3-00-28: 80 patches, L=1024, 102.1s
+[EXTRACT] orchid__o-3-00-29: 79 patches, L=1024, 61.8s
+[EXTRACT] orchid__o-3-00-30: 32 patches, L=1024, 26.7s
+[EXTRACT] orchid__o-3-00-31: 71 patches, L=1024, 85.4s
+[EXTRACT] orchid__o-3-00-32: 67 patches, L=1024, 84.3s
+[EXTRACT] orchid__o-3-00-33: 44 patches, L=1024, 37.7s
+[EXTRACT] orchid__o-3-00-34: 60 patches, L=1024, 47.0s
+[EXTRACT] orchid__o-3-00-35: 72 patches, L=1024, 53.7s
+[EXTRACT] orchid__o-3-00-36: 65 patches, L=1024, 52.6s
+[EXTRACT] orchid__o-3-00-37: 29 patches, L=1024, 28.8s
+[EXTRACT] orchid__o-3-00-38: 11 patches, L=1024, 8.3s
+[EXTRACT] orchid__o-3-00-39: 70 patches, L=1024, 92.4s
+[EXTRACT] orchid__o-3-00-40: 70 patches, L=1024, 90.8s
+[EXTRACT] orchid__o-3-00-41: 68 patches, L=1024, 81.7s
+[EXTRACT] orchid__o-3-00-42: 67 patches, L=1024, 50.4s
+[EXTRACT] orchid__o-4-00-01: 73 patches, L=1024, 56.4s
+[EXTRACT] orchid__o-4-00-02: 72 patches, L=1024, 54.7s
+[EXTRACT] orchid__o-4-00-03: 77 patches, L=1024, 58.7s
+[EXTRACT] orchid__o-4-00-04: 113 patches, L=1024, 82.6s
+[EXTRACT] orchid__o-4-00-05: 71 patches, L=1024, 87.4s
+[EXTRACT] orchid__o-4-00-06: 145 patches, L=1024, 181.4s
+[EXTRACT] orchid__o-4-00-07: 77 patches, L=1024, 92.7s
+[EXTRACT] orchid__o-4-00-08: 88 patches, L=1024, 107.7s
+[EXTRACT] orchid__o-4-00-09: 79 patches, L=1024, 60.1s
+[EXTRACT] orchid__o-4-00-10: 99 patches, L=1024, 74.2s
+[EXTRACT] orchid__o-4-00-11: 80 patches, L=1024, 59.7s
+[EXTRACT] orchid__o-4-00-12: 65 patches, L=1024, 79.2s
+[EXTRACT] orchid__o-4-00-13: 104 patches, L=1024, 80.0s
+[EXTRACT] orchid__o-4-00-14: 86 patches, L=1024, 104.3s
+[EXTRACT] orchid__o-4-00-15: 70 patches, L=1024, 53.3s
+[EXTRACT] orchid__o-4-00-16: 81 patches, L=1024, 96.2s
+[EXTRACT] orchid__o-4-00-17: 69 patches, L=1024, 86.9s
+[EXTRACT] orchid__o-4-00-18: 82 patches, L=1024, 61.1s
+[EXTRACT] orchid__o-4-00-19: 68 patches, L=1024, 52.2s
+[EXTRACT] orchid__o-2-00-01: 65 patches, L=1024, 54.2s
+[EXTRACT] orchid__o-2-00-02: 44 patches, L=1024, 59.2s
+[EXTRACT] orchid__o-2-00-03: 59 patches, L=1024, 80.3s
+[EXTRACT] orchid__o-2-00-04: 40 patches, L=1024, 33.6s
+[EXTRACT] orchid__o-2-00-05: 50 patches, L=1024, 66.4s
+[EXTRACT] orchid__o-2-00-06: 29 patches, L=1024, 27.3s
+[EXTRACT] orchid__o-2-00-07: 16 patches, L=1024, 12.4s
+[EXTRACT] orchid__o-2-00-08: 51 patches, L=1024, 47.0s
+[EXTRACT] orchid__o-2-00-09: 52 patches, L=1024, 40.5s
+[EXTRACT] orchid__o-2-00-10: 52 patches, L=1024, 41.6s
+[EXTRACT] orchid__o-2-00-11: 98 patches, L=1024, 73.2s
+[EXTRACT] orchid__o-2-00-12: 72 patches, L=1024, 57.7s
+[EXTRACT] orchid__o-2-00-13: 35 patches, L=1024, 28.8s
+[EXTRACT] orchid__o-2-00-14: 28 patches, L=1024, 22.1s
+[EXTRACT] orchid__o-2-00-15: 54 patches, L=1024, 74.2s
+[EXTRACT] orchid__o-2-00-16: 49 patches, L=1024, 69.8s
+[EXTRACT] orchid__o-2-00-17: 70 patches, L=1024, 83.8s
+[EXTRACT] orchid__o-2-00-18: 70 patches, L=1024, 54.6s
+[EXTRACT] orchid__o-2-00-19: 78 patches, L=1024, 62.5s
+[EXTRACT] orchid__o-2-00-20: 233 patches, L=1024, 165.8s
+[EXTRACT] orchid__o-2-00-21: 69 patches, L=1024, 52.6s
+[EXTRACT] orchid__o-2-00-22: 49 patches, L=1024, 39.5s
+[EXTRACT] orchid__o-2-00-23: 70 patches, L=1024, 54.9s
+[EXTRACT] orchid__o-2-00-24: 72 patches, L=1024, 55.8s
+[EXTRACT] orchid__o-2-00-25: 84 patches, L=1024, 102.8s
+[EXTRACT] orchid__o-2-00-26: 102 patches, L=1024, 129.1s
+[EXTRACT] orchid__o-2-00-27: 81 patches, L=1024, 59.9s
+[EXTRACT] orchid__o-2-00-28: 69 patches, L=1024, 53.1s
+[EXTRACT] orchid__o-2-00-29: 68 patches, L=1024, 52.4s
+[EXTRACT] orchid__o-2-00-30: 70 patches, L=1024, 52.5s
+[EXTRACT] orchid__o-2-00-31: 22 patches, L=1024, 17.1s
+[EXTRACT] orchid__o-2-00-32: 71 patches, L=1024, 59.8s
+[EXTRACT] orchid__o-2-00-33: 84 patches, L=1024, 67.3s
+[EXTRACT] orchid__o-2-00-34: 74 patches, L=1024, 57.4s
+[EXTRACT] orchid__o-2-00-35: 19 patches, L=1024, 16.3s
+[EXTRACT] orchid__o-2-00-36: 71 patches, L=1024, 57.8s
+[EXTRACT] orchid__o-2-00-37: 40 patches, L=1024, 33.1s
+[EXTRACT] orchid__o-2-00-38: 74 patches, L=1024, 56.3s
+[EXTRACT] orchid__o-2-00-39: 70 patches, L=1024, 52.6s
+[EXTRACT] orchid__o-2-00-40: 73 patches, L=1024, 56.4s
+[EXTRACT] orchid__o-2-00-41: 77 patches, L=1024, 59.6s
+[EXTRACT] orchid__o-2-00-42: 67 patches, L=1024, 54.5s
+[EXTRACT] orchid__o-2-00-43: 66 patches, L=1024, 51.8s
+[EXTRACT] orchid__o-2-00-44: 3 patches, L=1024, 2.2s
+[EXTRACT] orchid__o-3-00-23: 1 patches, L=1024, 0.9s
+[EXTRACT][WARN] tcga_oscc__TCGA-BB-4228__6c6be158: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-BB-4228__613635e1: 303 patches, L=1024, 193.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-BB-4228__8ee949f2: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-BA-4075__265bf542: 1420 patches, L=1024, 855.6s
+[EXTRACT] tcga_oscc__TCGA-BA-4075__0224a7f2: 7 patches, L=1024, 20.9s
+[EXTRACT] tcga_oscc__TCGA-BA-4075__aab0b1fe: 14 patches, L=1024, 18.9s
+[EXTRACT][WARN] tcga_oscc__TCGA-BB-4224__c92950a8: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-BB-4224__b55024f3: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-BB-4224__022c6882: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CQ-A4C7__6d75efcb: 38 patches, L=1024, 54.7s
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-A4C7__cc828532: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-BA-4077__d86872dd: 642 patches, L=1024, 382.2s
+[EXTRACT] tcga_oscc__TCGA-BA-4077__71ed1855: 1715 patches, L=1024, 1035.6s
+[EXTRACT] tcga_oscc__TCGA-BA-4077__70e1ba24: 60 patches, L=1024, 53.0s
+[EXTRACT] tcga_oscc__TCGA-BA-6871__0e32ed3c: 499 patches, L=1024, 337.9s
+[EXTRACT] tcga_oscc__TCGA-BA-6871__019cdc0c: 363 patches, L=1024, 285.0s
+[EXTRACT] tcga_oscc__TCGA-BA-6871__487e3f43: 75 patches, L=1024, 128.1s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-6024__5d6cd4b6: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-6024__f0f4fa42: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-6024__15466f3b: 563 patches, L=1024, 367.5s
+[EXTRACT] tcga_oscc__TCGA-CV-7406__d7fc5fc0: 4 patches, L=1024, 43.1s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7406__388da34b: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7406__87bc5bed: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7406__edbefd9e: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-DQ-7588__74e8eb69: 489 patches, L=1024, 316.7s
+[EXTRACT][WARN] tcga_oscc__TCGA-DQ-7588__aae6d941: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-7067__1af86ae8: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-7067__cb5ae67f: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-6225__a419b503: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CQ-6225__a4faff26: 22 patches, L=1024, 48.0s
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-6225__9808af38: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CX-7219__f6a6e975: 51 patches, L=1024, 98.7s
+[EXTRACT] tcga_oscc__TCGA-CX-7219__11d47cd4: 575 patches, L=1024, 376.0scases:  23%|██▎       | 138/609 [3:12:59<20:43:08, 158.36s/it]cases:  23%|██▎       | 139/609 [3:14:46<18:38:01, 142.73s/it]cases:  23%|██▎       | 140/609 [3:14:57<13:28:11, 103.39s/it]cases:  23%|██▎       | 141/609 [3:16:08<12:11:08, 93.74s/it] cases:  23%|██▎       | 142/609 [3:16:20<8:57:25, 69.05s/it] cases:  23%|██▎       | 143/609 [3:16:25<6:27:40, 49.91s/it]cases:  24%|██▎       | 144/609 [3:22:01<17:32:30, 135.81s/it]cases:  24%|██▍       | 145/609 [3:25:07<19:26:57, 150.90s/it]cases:  24%|██▍       | 146/609 [3:25:46<15:04:42, 117.24s/it]cases:  24%|██▍       | 147/609 [3:27:15<13:57:38, 108.78s/it]cases:  24%|██▍       | 148/609 [3:27:45<10:52:57, 84.98s/it] cases:  24%|██▍       | 149/609 [3:28:24<9:06:14, 71.25s/it] cases:  25%|██▍       | 150/609 [3:43:07<40:08:31, 314.84s/it]cases:  25%|██▍       | 151/609 [3:43:28<28:49:21, 226.55s/it]cases:  25%|██▍       | 152/609 [3:44:05<21:32:33, 169.70s/it]cases:  25%|██▌       | 153/609 [3:44:15<15:26:43, 121.94s/it]cases:  25%|██▌       | 154/609 [3:44:29<11:18:39, 89.49s/it] cases:  25%|██▌       | 155/609 [3:44:36<8:10:05, 64.77s/it] cases:  26%|██▌       | 156/609 [3:48:00<13:24:56, 106.62s/it]cases:  26%|██▌       | 157/609 [3:48:45<11:02:47, 87.98s/it] cases:  26%|██▌       | 158/609 [3:49:17<8:55:40, 71.27s/it] cases:  26%|██▌       | 159/609 [3:49:55<7:39:54, 61.32s/it]cases:  26%|██▋       | 160/609 [3:50:32<6:44:42, 54.08s/it]cases:  26%|██▋       | 161/609 [3:51:32<6:56:50, 55.83s/it]cases:  27%|██▋       | 162/609 [3:52:06<6:05:32, 49.07s/it]cases:  27%|██▋       | 163/609 [3:52:36<5:24:20, 43.63s/it]cases:  27%|██▋       | 164/609 [3:53:05<4:50:26, 39.16s/it]cases:  27%|██▋       | 165/609 [3:53:36<4:31:55, 36.75s/it]cases:  27%|██▋       | 166/609 [3:54:12<4:29:02, 36.44s/it]cases:  27%|██▋       | 167/609 [3:55:17<5:31:05, 44.94s/it]cases:  28%|██▊       | 168/609 [3:57:10<8:00:17, 65.35s/it]cases:  28%|██▊       | 169/609 [3:57:40<6:41:46, 54.79s/it]cases:  28%|██▊       | 170/609 [4:13:45<39:59:48, 327.99s/it]cases:  28%|██▊       | 171/609 [4:14:25<29:23:23, 241.56s/it]cases:  28%|██▊       | 172/609 [4:15:06<22:00:54, 181.36s/it]cases:  28%|██▊       | 173/609 [4:15:37<16:29:23, 136.15s/it]cases:  29%|██▊       | 174/609 [4:20:51<22:54:10, 189.54s/it]cases:  29%|██▊       | 175/609 [4:20:59<16:16:24, 134.99s/it]cases:  29%|██▉       | 176/609 [4:21:13<11:53:34, 98.88s/it] cases:  29%|██▉       | 177/609 [4:31:54<31:22:45, 261.49s/it]cases:  29%|██▉       | 178/609 [4:35:54<30:30:46, 254.87s/it]cases:  29%|██▉       | 179/609 [4:36:23<22:21:43, 187.22s/it]cases:  30%|██▉       | 180/609 [4:37:43<18:29:22, 155.16s/it]cases:  30%|██▉       | 181/609 [4:38:15<14:02:45, 118.14s/it]cases:  30%|██▉       | 182/609 [4:41:46<17:17:51, 145.84s/it]cases:  30%|███       | 183/609 [4:42:10<12:57:19, 109.48s/it]cases:  30%|███       | 184/609 [4:42:24<9:32:08, 80.77s/it]  cases:  30%|███       | 185/609 [4:42:57<7:50:08, 66.53s/it]cases:  31%|███       | 186/609 [4:43:28<6:33:47, 55.86s/it]cases:  31%|███       | 187/609 [4:50:10<18:42:14, 159.56s/it]cases:  31%|███       | 188/609 [4:50:58<14:46:00, 126.27s/it]cases:  31%|███       | 189/609 [4:51:57<12:22:08, 106.02s/it]cases:  31%|███       | 190/609 [4:52:36<9:59:33, 85.85s/it]  cases:  31%|███▏      | 191/609 [4:53:14<8:18:20, 71.53s/it]cases:  32%|███▏      | 192/609 [4:53:24<6:09:34, 53.18s/it]cases:  32%|███▏      | 193/609 [4:53:40<4:49:51, 41.81s/it]cases:  32%|███▏      | 194/609 [4:54:45<5:38:41, 48.97s/it]cases:  32%|███▏      | 195/609 [4:55:17<5:02:38, 43.86s/it]cases:  32%|███▏      | 196/609 [5:22:45<60:13:10, 524.92s/it]cases:  32%|███▏      | 197/609 [5:23:15<43:05:56, 376.59s/it]cases:  33%|███▎      | 198/609 [5:24:00<31:36:55, 276.92s/it]cases:  33%|███▎      | 199/609 [5:24:41<23:30:15, 206.38s/it]cases:  33%|███▎      | 200/609 [5:25:47<18:39:40, 164.26s/it]cases:  33%|███▎      | 201/609 [5:26:21<14:11:16, 125.19s/it]cases:  33%|███▎      | 202/609 [5:27:53<13:00:38, 115.08s/it]cases:  33%|███▎      | 203/609 [5:28:32<10:25:11, 92.39s/it] cases:  33%|███▎      | 204/609 [5:55:07<61:06:41, 543.21s/it]cases:  34%|███▎      | 205/609 [5:55:20<43:05:58, 384.06s/it]cases:  34%|███▍      | 206/609 [6:25:19<90:30:45, 808.55s/it]cases:  34%|███▍      | 207/609 [6:25:41<63:56:00, 572.54s/it]cases:  34%|███▍      | 208/609 [6:26:15<45:46:38, 410.97s/it]cases:  34%|███▍      | 209/609 [6:26:58<33:24:20, 300.65s/it]cases:  34%|███▍      | 210/609 [6:28:16<25:54:20, 233.73s/it]cases:  35%|███▍      | 211/609 [6:46:57<55:17:19, 500.10s/it]cases:  35%|███▍      | 212/609 [6:47:30<39:41:25, 359.91s/it]cases:  35%|███▍      | 213/609 [6:50:05<32:49:01, 298.34s/it]cases:  35%|███▌      | 214/609 [6:50:36<23:56:53, 218.26s/it]cases:  35%|███▌      | 215/609 [6:51:06<17:41:48, 161.70s/it]cases:  35%|███▌      | 216/609 [6:56:19<22:37:03, 207.19s/it]cases:  36%|███▌      | 217/609 [6:56:49<16:44:44, 153.79s/it]cases:  36%|███▌      | 218/609 [6:57:10<12:23:38, 114.11s/it]cases:  36%|███▌      | 219/609 [6:58:09<10:33:53, 97.52s/it] cases:  36%|███▌      | 220/609 [6:58:45<8:32:31, 79.05s/it] cases:  36%|███▋      | 221/609 [6:59:25<7:15:26, 67.34s/it]cases:  36%|███▋      | 222/609 [7:00:38<7:25:33, 69.08s/it]cases:  37%|███▋      | 223/609 [7:01:11<6:14:01, 58.14s/it]cases:  37%|███▋      | 224/609 [7:01:50<5:36:43, 52.48s/it]cases:  37%|███▋      | 225/609 [7:03:01<6:11:44, 58.09s/it]cases:  37%|███▋      | 226/609 [7:03:33<5:21:15, 50.33s/it]cases:  37%|███▋      | 227/609 [7:04:36<5:44:33, 54.12s/it]cases:  37%|███▋      | 228/609 [7:05:09<5:02:05, 47.57s/it]cases:  38%|███▊      | 229/609 [7:05:46<4:41:40, 44.48s/it]cases:  38%|███▊      | 230/609 [7:06:25<4:30:20, 42.80s/it]cases:  38%|███▊      | 231/609 [7:07:12<4:38:38, 44.23s/it]cases:  38%|███▊      | 232/609 [7:08:22<5:25:46, 51.85s/it]cases:  38%|███▊      | 233/609 [7:09:36<6:07:41, 58.67s/it]cases:  38%|███▊      | 234/609 [7:10:35<6:06:39, 58.67s/it]cases:  39%|███▊      | 235/609 [7:11:33<6:03:35, 58.33s/it]cases:  39%|███▉      | 236/609 [7:13:03<7:01:31, 67.81s/it]cases:  39%|███▉      | 237/609 [7:13:41<6:04:56, 58.86s/it]cases:  39%|███▉      | 238/609 [7:14:34<5:53:19, 57.14s/it]cases:  39%|███▉      | 239/609 [7:21:10<16:19:15, 158.80s/it]cases:  39%|███▉      | 240/609 [7:21:41<12:22:12, 120.68s/it]cases:  40%|███▉      | 241/609 [7:22:42<10:29:21, 102.61s/it]cases:  40%|███▉      | 242/609 [7:23:49<9:22:07, 91.90s/it]  cases:  40%|███▉      | 243/609 [7:24:49<8:21:56, 82.29s/it]cases:  40%|████      | 244/609 [7:25:28<7:01:22, 69.27s/it]cases:  40%|████      | 245/609 [7:30:17<13:41:54, 135.48s/it]cases:  40%|████      | 246/609 [7:30:55<10:41:52, 106.10s/it]cases:  41%|████      | 247/609 [7:31:32<8:35:47, 85.49s/it]  cases:  41%|████      | 248/609 [7:32:14<7:15:00, 72.30s/it]cases:  41%|████      | 249/609 [7:32:56<6:18:50, 63.14s/it]cases:  41%|████      | 250/609 [7:39:13<15:41:07, 157.29s/it]
+[EXTRACT] tcga_oscc__TCGA-CX-7219__a7cae8ea: 34 patches, L=1024, 106.2s
+[EXTRACT] tcga_oscc__TCGA-BA-5557__faa4c23b: 7 patches, L=1024, 11.6s
+[EXTRACT][WARN] tcga_oscc__TCGA-BA-5557__09c95484: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-BA-5557__3f4e817a: 8 patches, L=1024, 11.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-HD-8635__270e2628: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-HD-8635__c2dc6c3a: 497 patches, L=1024, 336.2s
+[EXTRACT] tcga_oscc__TCGA-CQ-7068__bf76dcd1: 260 patches, L=1024, 186.1s
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-7068__ba18fe2f: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-HD-8634__040cca69: 63 patches, L=1024, 89.1s
+[EXTRACT][WARN] tcga_oscc__TCGA-HD-8634__ac0259ef: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-DQ-7593__500e9ae9: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-DQ-7593__cb53aab3: 1460 patches, L=1024, 883.2s
+[EXTRACT] tcga_oscc__TCGA-BB-4225__e3ba88ae: 1 patches, L=1024, 20.6s
+[EXTRACT][WARN] tcga_oscc__TCGA-BB-4225__5103e013: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-BB-4225__655403b0: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-4741__622d0780: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-4741__528f9694: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-4741__1a6ffdf0: 278 patches, L=1024, 204.3s
+[EXTRACT] tcga_oscc__TCGA-CV-7255__21a3043c: 4 patches, L=1024, 44.5s
+[EXTRACT] tcga_oscc__TCGA-CV-7255__c729c577: 2 patches, L=1024, 32.3s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7255__771b50b5: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7255__2861971f: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-QK-AA3K__972afeec: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-QK-AA3K__8bc90e0d: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-QK-A64Z__e9adba4b: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-QK-A64Z__c6ee90fc: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-QK-A64Z__a062c15c: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-QK-A64Z__bd1b3047: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-QK-A64Z__6cef4a90: 51 patches, L=1024, 64.8s
+[EXTRACT] tcga_oscc__TCGA-CV-A45X__932d884b: 125 patches, L=1024, 112.9s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-A45X__5c993aad: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-6011__99cc4545: 1559 patches, L=1024, 965.5s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-6011__6300f446: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-6011__2c1dbc4a: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-T2-A6WZ__2c94d6b7: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-T2-A6WZ__807d2b2c: 436 patches, L=1024, 314.1s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-4737__cd1dd46e: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-4737__5478e54e: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-4737__a9b6e00f: 1038 patches, L=1024, 640.9s
+[EXTRACT] tcga_oscc__TCGA-BA-A6D8__84dd3bb7: 338 patches, L=1024, 239.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-BA-A6D8__56e3bcaa: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-A45O__60766735: 44 patches, L=1024, 80.3s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-A45O__cf4de41e: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CQ-A4CH__0e1dbc0f: 311 patches, L=1024, 210.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-A4CH__2840fedd: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-7063__a0eff325: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CQ-7063__b65f7ac1: 9 patches, L=1024, 33.3s
+[EXTRACT][WARN] tcga_oscc__TCGA-BB-7871__343cfd8d: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-BB-7871__8b8bf12b: 613 patches, L=1024, 401.5s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6936__a9542612: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-6936__8b29b689: 16 patches, L=1024, 58.8s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6936__56cf4c3a: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6936__63f2f5fb: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-4733__2973760b: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-4733__70798b2a: 2 patches, L=1024, 15.3s
+[EXTRACT] tcga_oscc__TCGA-CN-4733__66a2d1a8: 33 patches, L=1024, 65.7s
+[EXTRACT][WARN] tcga_oscc__TCGA-UF-A71B__477d825e: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-UF-A71B__e12312c1: 2705 patches, L=1024, 1647.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-A45U__d629d123: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-A45U__ff8cc037: 1 patches, L=1024, 44.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-6229__6aa0956d: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CQ-6229__0d3ec8d4: 46 patches, L=1024, 66.0s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-A45Q__338d3b5a: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-A45Q__e35c9ec7: 75 patches, L=1024, 91.5s
+[EXTRACT][WARN] tcga_oscc__TCGA-BA-7269__00b2dd2a: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-BA-7269__d3ef3a84: 2611 patches, L=1024, 1595.1s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-5367__1c8cbb1e: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-5367__eeff891f: 2913 patches, L=1024, 1799.0s
+[EXTRACT] tcga_oscc__TCGA-CN-5367__58cfa64b: 1 patches, L=1024, 21.8s
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-6218__fabd8e8b: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CQ-6218__dd00af7f: 5 patches, L=1024, 43.2s
+[EXTRACT] tcga_oscc__TCGA-CQ-6218__9d84c27e: 54 patches, L=1024, 77.6s
+[EXTRACT] tcga_oscc__TCGA-MT-A51W__0d713975: 1848 patches, L=1024, 1121.6s
+[EXTRACT][WARN] tcga_oscc__TCGA-MT-A51W__b69f5b96: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-A465__0c039442: 174 patches, L=1024, 154.7s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-A465__14b3affa: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-BB-7872__359cfb79: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-BB-7872__e6bffa9a: 444 patches, L=1024, 313.3s
+[EXTRACT][WARN] tcga_oscc__TCGA-BB-7872__102572c8: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-DQ-5631__85e9831b: 4 patches, L=1024, 21.5s
+[EXTRACT][WARN] tcga_oscc__TCGA-DQ-5631__92b0de39: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6436__150df9ee: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6436__420039b6: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-6436__a5a302c2: 41 patches, L=1024, 73.1s
+[EXTRACT][WARN] tcga_oscc__TCGA-F7-A50G__2e79f8ad: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-F7-A50G__51dd889c: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-A6JO__7c903a4b: 31 patches, L=1024, 71.2s
+[EXTRACT] tcga_oscc__TCGA-CV-A6JO__e49c7024: 1 patches, L=1024, 32.2s
+[EXTRACT][WARN] tcga_oscc__TCGA-QK-A8Z9__8443648b: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-QK-A8Z9__65cbfa05: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6943__3b2d9817: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-6943__6920ef14: 1 patches, L=1024, 38.9s
+[EXTRACT] tcga_oscc__TCGA-CV-6943__378977be: 8 patches, L=1024, 47.6s
+[EXTRACT] tcga_oscc__TCGA-CV-6943__cc57b344: 7 patches, L=1024, 69.6s
+[EXTRACT] tcga_oscc__TCGA-CV-7103__952a4297: 34 patches, L=1024, 74.6s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7103__16dab1f0: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7103__a72639ca: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-6956__ea3edfad: 60 patches, L=1024, 89.9s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6956__de95a3c6: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6956__b30e59e9: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-UF-A719__7dbda82e: 596 patches, L=1024, 396.0s
+[EXTRACT][WARN] tcga_oscc__TCGA-UF-A719__ad97a29f: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5973__2fb8b8ba: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5973__27b714f7: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-5973__130c35e5: 5 patches, L=1024, 59.9s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7238__be5e9339: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-7238__713e81e2: 389 patches, L=1024, 290.0s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7238__d6a027ee: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7238__5138657a: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-6020__9264614a: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-6020__26333e58: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-6020__210516e1: 565 patches, L=1024, 377.0s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-A45V__d3ecf02c: no patches; reasons=[]cases:  41%|████      | 251/609 [7:39:47<11:59:09, 120.53s/it]cases:  41%|████▏     | 252/609 [7:40:45<10:04:05, 101.53s/it]cases:  42%|████▏     | 253/609 [7:41:06<7:39:49, 77.50s/it]  cases:  42%|████▏     | 254/609 [7:56:24<32:30:45, 329.71s/it]cases:  42%|████▏     | 255/609 [7:56:41<23:10:59, 235.76s/it]cases:  42%|████▏     | 256/609 [7:58:41<19:42:34, 201.00s/it]cases:  42%|████▏     | 257/609 [7:59:19<14:53:04, 152.23s/it]cases:  42%|████▏     | 258/609 [7:59:59<11:33:49, 118.60s/it]cases:  43%|████▎     | 259/609 [8:04:54<16:40:51, 171.58s/it]cases:  43%|████▎     | 260/609 [8:05:03<11:53:29, 122.66s/it]cases:  43%|████▎     | 261/609 [8:05:33<9:11:06, 95.02s/it]  cases:  43%|████▎     | 262/609 [8:11:47<17:13:00, 178.62s/it]cases:  43%|████▎     | 263/609 [8:12:17<12:52:22, 133.94s/it]cases:  43%|████▎     | 264/609 [8:13:04<10:20:07, 107.85s/it]cases:  44%|████▎     | 265/609 [8:13:37<8:09:57, 85.46s/it]  cases:  44%|████▎     | 266/609 [8:14:44<7:36:16, 79.81s/it]cases:  44%|████▍     | 267/609 [8:15:46<7:04:57, 74.55s/it]cases:  44%|████▍     | 268/609 [8:16:44<6:35:47, 69.64s/it]cases:  44%|████▍     | 269/609 [8:19:18<8:58:12, 94.98s/it]cases:  44%|████▍     | 270/609 [8:22:46<12:07:37, 128.78s/it]cases:  44%|████▍     | 271/609 [8:25:02<12:18:18, 131.06s/it]cases:  45%|████▍     | 272/609 [8:25:35<9:30:41, 101.61s/it] cases:  45%|████▍     | 273/609 [8:29:48<13:42:40, 146.91s/it]cases:  45%|████▍     | 274/609 [8:30:57<11:29:49, 123.55s/it]cases:  45%|████▌     | 275/609 [8:31:31<8:58:56, 96.82s/it]  cases:  45%|████▌     | 276/609 [8:35:58<13:40:32, 147.84s/it]cases:  45%|████▌     | 277/609 [8:36:54<11:05:34, 120.28s/it]cases:  46%|████▌     | 278/609 [8:37:34<8:50:22, 96.14s/it]  cases:  46%|████▌     | 279/609 [8:38:47<8:11:03, 89.28s/it]cases:  46%|████▌     | 280/609 [8:40:00<7:41:55, 84.24s/it]cases:  46%|████▌     | 281/609 [8:42:35<9:37:07, 105.57s/it]cases:  46%|████▋     | 282/609 [8:42:43<6:55:54, 76.31s/it] cases:  46%|████▋     | 283/609 [8:42:50<5:02:00, 55.58s/it]cases:  47%|████▋     | 284/609 [8:42:51<3:31:12, 38.99s/it]cases:  47%|████▋     | 285/609 [8:43:23<3:19:49, 37.01s/it]cases:  47%|████▋     | 286/609 [8:44:40<4:24:23, 49.11s/it]cases:  47%|████▋     | 287/609 [8:45:03<3:40:18, 41.05s/it]cases:  47%|████▋     | 288/609 [8:45:23<3:07:18, 35.01s/it]cases:  47%|████▋     | 289/609 [8:46:06<3:18:29, 37.22s/it]cases:  48%|████▊     | 290/609 [8:46:35<3:04:41, 34.74s/it]cases:  48%|████▊     | 291/609 [8:50:32<8:25:14, 95.33s/it]cases:  48%|████▊     | 292/609 [8:53:58<11:20:21, 128.77s/it]cases:  48%|████▊     | 293/609 [8:54:41<9:01:56, 102.90s/it] cases:  48%|████▊     | 294/609 [9:06:47<25:22:15, 289.96s/it]cases:  48%|████▊     | 295/609 [9:07:19<18:31:29, 212.39s/it]cases:  49%|████▊     | 296/609 [9:07:51<13:46:15, 158.39s/it]cases:  49%|████▉     | 297/609 [9:08:32<10:40:45, 123.22s/it]cases:  49%|████▉     | 298/609 [9:09:39<9:11:27, 106.39s/it] cases:  49%|████▉     | 299/609 [9:10:42<8:02:22, 93.36s/it] cases:  49%|████▉     | 300/609 [9:12:20<8:07:16, 94.62s/it]cases:  49%|████▉     | 301/609 [9:12:36<6:04:35, 71.02s/it]cases:  50%|████▉     | 302/609 [9:13:06<5:00:58, 58.82s/it]cases:  50%|████▉     | 303/609 [9:15:32<7:13:37, 85.03s/it]cases:  50%|████▉     | 304/609 [9:16:05<5:52:55, 69.43s/it]cases:  50%|█████     | 305/609 [9:23:01<14:37:42, 173.23s/it]cases:  50%|█████     | 306/609 [9:25:54<14:34:19, 173.13s/it]cases:  50%|█████     | 307/609 [9:26:01<10:20:48, 123.34s/it]cases:  51%|█████     | 308/609 [9:26:06<7:20:07, 87.73s/it]  cases:  51%|█████     | 309/609 [9:27:03<6:33:35, 78.72s/it]cases:  51%|█████     | 310/609 [9:27:40<5:29:05, 66.04s/it]cases:  51%|█████     | 311/609 [9:28:37<5:14:32, 63.33s/it]cases:  51%|█████     | 312/609 [9:29:33<5:03:11, 61.25s/it]cases:  51%|█████▏    | 313/609 [9:30:25<4:48:14, 58.43s/it]cases:  52%|█████▏    | 314/609 [9:30:54<4:04:23, 49.71s/it]cases:  52%|█████▏    | 315/609 [9:32:59<5:53:33, 72.15s/it]cases:  52%|█████▏    | 316/609 [9:35:48<8:13:47, 101.12s/it]cases:  52%|█████▏    | 317/609 [9:36:20<6:31:45, 80.50s/it] cases:  52%|█████▏    | 318/609 [9:36:56<5:26:24, 67.30s/it]cases:  52%|█████▏    | 319/609 [9:37:28<4:33:25, 56.57s/it]cases:  53%|█████▎    | 320/609 [9:45:42<15:04:58, 187.89s/it]cases:  53%|█████▎    | 321/609 [9:46:18<11:23:19, 142.36s/it]cases:  53%|█████▎    | 322/609 [9:49:13<12:06:53, 151.96s/it]cases:  53%|█████▎    | 323/609 [10:09:35<37:35:22, 473.15s/it]cases:  53%|█████▎    | 324/609 [10:10:16<27:10:34, 343.28s/it]cases:  53%|█████▎    | 325/609 [10:10:57<19:55:50, 252.64s/it]cases:  54%|█████▎    | 326/609 [10:11:34<14:46:12, 187.89s/it]cases:  54%|█████▎    | 327/609 [10:12:12<11:12:50, 143.16s/it]cases:  54%|█████▍    | 328/609 [10:12:47<8:38:24, 110.69s/it] cases:  54%|█████▍    | 329/609 [10:15:27<9:45:12, 125.40s/it]cases:  54%|█████▍    | 330/609 [10:16:11<7:50:02, 101.09s/it]cases:  54%|█████▍    | 331/609 [10:16:47<6:16:49, 81.33s/it] cases:  55%|█████▍    | 332/609 [10:17:18<5:05:46, 66.23s/it]cases:  55%|█████▍    | 333/609 [10:19:37<6:45:10, 88.08s/it]cases:  55%|█████▍    | 334/609 [10:23:11<9:37:30, 126.00s/it]cases:  55%|█████▌    | 335/609 [10:23:23<6:58:47, 91.70s/it] cases:  55%|█████▌    | 336/609 [10:23:44<5:20:43, 70.49s/it]cases:  55%|█████▌    | 337/609 [10:24:15<4:26:45, 58.84s/it]cases:  56%|█████▌    | 338/609 [10:25:23<4:37:43, 61.49s/it]cases:  56%|█████▌    | 339/609 [10:35:16<16:34:35, 221.02s/it]cases:  56%|█████▌    | 340/609 [10:45:11<24:53:48, 333.19s/it]cases:  56%|█████▌    | 341/609 [10:45:50<18:13:18, 244.77s/it]cases:  56%|█████▌    | 342/609 [10:46:56<14:10:31, 191.13s/it]cases:  56%|█████▋    | 343/609 [10:47:34<10:44:30, 145.38s/it]cases:  56%|█████▋    | 344/609 [10:48:10<8:16:33, 112.43s/it] cases:  57%|█████▋    | 345/609 [10:49:15<7:12:32, 98.31s/it] cases:  57%|█████▋    | 346/609 [10:49:58<5:58:04, 81.69s/it]cases:  57%|█████▋    | 347/609 [10:50:45<5:11:31, 71.34s/it]cases:  57%|█████▋    | 348/609 [10:51:23<4:25:54, 61.13s/it]cases:  57%|█████▋    | 349/609 [10:51:33<3:18:58, 45.92s/it]cases:  57%|█████▋    | 350/609 [11:01:00<14:33:29, 202.35s/it]cases:  58%|█████▊    | 351/609 [11:01:39<10:58:36, 153.16s/it]cases:  58%|█████▊    | 352/609 [11:02:07<8:15:26, 115.67s/it] cases:  58%|█████▊    | 353/609 [11:05:24<9:57:16, 139.99s/it]cases:  58%|█████▊    | 354/609 [11:06:01<7:44:00, 109.18s/it]cases:  58%|█████▊    | 355/609 [11:06:34<6:04:51, 86.19s/it] cases:  58%|█████▊    | 356/609 [11:11:37<10:38:28, 151.42s/it]cases:  59%|█████▊    | 357/609 [11:18:49<16:29:13, 235.53s/it]cases:  59%|█████▉    | 358/609 [11:19:41<12:34:29, 180.36s/it]cases:  59%|█████▉    | 359/609 [11:26:43<17:33:46, 252.91s/it]cases:  59%|█████▉    | 360/609 [11:26:56<12:31:33, 181.10s/it]cases:  59%|█████▉    | 361/609 [11:27:05<8:54:15, 129.26s/it] cases:  59%|█████▉    | 362/609 [11:28:28<7:55:34, 115.53s/it]cases:  60%|█████▉    | 363/609 [11:30:09<7:35:15, 111.04s/it]
+[EXTRACT] tcga_oscc__TCGA-CV-A45V__8cddfa0a: 7 patches, L=1024, 57.2s
+[EXTRACT][WARN] tcga_oscc__TCGA-BB-7863__1c5b1715: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-BB-7863__7cc354af: 1509 patches, L=1024, 918.2s
+[EXTRACT][WARN] tcga_oscc__TCGA-BB-7863__3fc0ff9b: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-7243__52e4875e: 116 patches, L=1024, 119.9s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7243__f3c6428c: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7243__a31dbcbb: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CQ-5330__0ef3d408: 454 patches, L=1024, 295.2s
+[EXTRACT] tcga_oscc__TCGA-CQ-5330__12ef03b2: 1 patches, L=1024, 8.5s
+[EXTRACT] tcga_oscc__TCGA-CQ-5330__54f992dd: 22 patches, L=1024, 30.5s
+[EXTRACT] tcga_oscc__TCGA-CV-A6K2__163ffd8a: 535 patches, L=1024, 373.7s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-A6K2__2f86866c: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-C9-A47Z__6d35592f: 2 patches, L=1024, 47.0s
+[EXTRACT][WARN] tcga_oscc__TCGA-C9-A47Z__78544e6f: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-5977__ca7639c2: 26 patches, L=1024, 66.6s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5977__7465feed: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5977__9462c67c: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CQ-5329__54336324: 205 patches, L=1024, 154.1s
+[EXTRACT] tcga_oscc__TCGA-CQ-5329__c86f04d9: 323 patches, L=1024, 207.7s
+[EXTRACT] tcga_oscc__TCGA-CQ-5329__548235c2: 205 patches, L=1024, 136.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-A6JU__5a328639: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-A6JU__33d8a49c: 348 patches, L=1024, 252.6s
+[EXTRACT] tcga_oscc__TCGA-BA-A6DF__52b17274: 53 patches, L=1024, 69.1s
+[EXTRACT][WARN] tcga_oscc__TCGA-BA-A6DF__ef2fdb80: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CQ-7069__8a9da524: 409 patches, L=1024, 266.9s
+[EXTRACT] tcga_oscc__TCGA-CQ-7069__a04b424f: 19 patches, L=1024, 56.0s
+[EXTRACT][WARN] tcga_oscc__TCGA-DQ-5624__6a0fb0c5: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-DQ-5624__cc08e23a: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-DQ-5624__02e4c7a3: 1 patches, L=1024, 72.5s
+[EXTRACT] tcga_oscc__TCGA-CQ-5333__355f2286: 210 patches, L=1024, 155.3s
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-5333__c44a25f5: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-5333__eff02e6f: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7438__cd66996f: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7438__368404a2: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-7438__b101d391: 38 patches, L=1024, 77.4s
+[EXTRACT] tcga_oscc__TCGA-CN-4736__68871462: 1 patches, L=1024, 22.2s
+[EXTRACT] tcga_oscc__TCGA-CN-4736__9979d3a3: 1 patches, L=1024, 20.9s
+[EXTRACT] tcga_oscc__TCGA-CN-4736__ed294afc: 7 patches, L=1024, 42.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-UF-A71E__0021ba1a: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-UF-A71E__fd77f716: 318 patches, L=1024, 236.7s
+[EXTRACT] tcga_oscc__TCGA-BA-6873__51078465: 245 patches, L=1024, 206.8s
+[EXTRACT] tcga_oscc__TCGA-BA-6873__cea684e2: 1 patches, L=1024, 42.5s
+[EXTRACT] tcga_oscc__TCGA-MT-A7BN__9f2aa1f7: 1247 patches, L=1024, 726.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-MT-A7BN__e16c3cb4: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-QK-A6IH__b349aa11: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-QK-A6IH__720e1c1c: 9 patches, L=1024, 41.2s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5971__94d74462: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5971__0bf85b71: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-5971__3f31b7ec: 81 patches, L=1024, 97.5s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7446__4e34739c: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7446__6d963c9e: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-7446__85a1ae89: 141 patches, L=1024, 146.2s
+[EXTRACT][WARN] tcga_oscc__TCGA-CX-A4AQ__fb9596ea: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CX-A4AQ__50713fc2: 623 patches, L=1024, 415.4s
+[EXTRACT] tcga_oscc__TCGA-CQ-5334__dfb95a75: 244 patches, L=1024, 172.9s
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-5334__95ed44cf: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-5334__a53edadf: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-A45P__fa899cc4: 11 patches, L=1024, 57.7s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-A45P__6ae22ca8: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-5970__8d9788b6: 2 patches, L=1024, 57.0s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5970__558b4ead: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5970__3ed9b591: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-IQ-A61E__505b0a12: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-IQ-A61E__1ac28fef: 148 patches, L=1024, 124.5s
+[EXTRACT] tcga_oscc__TCGA-CV-A6K0__e31a6bc5: 184 patches, L=1024, 168.7s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-A6K0__40b789c1: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-7065__70b6457a: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-7065__d4b031b7: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CQ-7065__021307ef: 786 patches, L=1024, 494.3s
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-7072__121f73fc: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CQ-7072__ad205df2: 238 patches, L=1024, 174.4s
+[EXTRACT] tcga_oscc__TCGA-CN-6017__aec73031: 2015 patches, L=1024, 1222.6s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-6017__612a9a47: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-6017__6a55f76f: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-6224__0f26d183: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-6224__fc390e41: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CQ-6224__1bc8af23: 1 patches, L=1024, 34.9s
+[EXTRACT] tcga_oscc__TCGA-CX-7085__1d996fb2: 177 patches, L=1024, 159.7s
+[EXTRACT] tcga_oscc__TCGA-CX-7085__b2a4f655: 2 patches, L=1024, 44.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-UF-A71A__9b8036cf: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-UF-A71A__5f2bfbd4: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-UF-A71A__b93e8c0f: 149 patches, L=1024, 139.1s
+[EXTRACT] tcga_oscc__TCGA-CN-4740__7909d1a8: 283 patches, L=1024, 214.5s
+[EXTRACT] tcga_oscc__TCGA-CN-4740__37024f59: 4 patches, L=1024, 11.7s
+[EXTRACT] tcga_oscc__TCGA-CN-4740__b08d17c4: 3 patches, L=1024, 21.0s
+[EXTRACT][WARN] tcga_oscc__TCGA-D6-6516__b6100c5a: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-D6-6516__8989ce3d: 1 patches, L=1024, 67.7s
+[EXTRACT] tcga_oscc__TCGA-D6-6516__4b348fbb: 955 patches, L=1024, 593.3s
+[EXTRACT] tcga_oscc__TCGA-D6-6516__32a3ff5b: 964 patches, L=1024, 594.9s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7235__29b9f870: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-7235__24eacba2: 32 patches, L=1024, 66.0s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7235__feb1efd4: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7235__9c15cafc: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-6939__3846cc4e: 1 patches, L=1024, 65.4s
+[EXTRACT] tcga_oscc__TCGA-CV-6939__3d6486c3: 5 patches, L=1024, 42.9s
+[EXTRACT] tcga_oscc__TCGA-CV-6939__3f1e3de2: 8 patches, L=1024, 47.2s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6939__b1254a14: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-HD-7832__06d82962: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-HD-7832__26170842: 915 patches, L=1024, 567.4s
+[EXTRACT] tcga_oscc__TCGA-CN-A640__96aa819d: 1 patches, L=1024, 38.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-A640__6dfed700: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-7236__d99cad58: 242 patches, L=1024, 196.7s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7236__eb513525: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7236__41a7740e: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-D6-6827__9e7d018b: 425 patches, L=1024, 303.6s
+[EXTRACT] tcga_oscc__TCGA-D6-6827__ddabc5f6: 666 patches, L=1024, 431.8s
+[EXTRACT] tcga_oscc__TCGA-D6-6827__18d66920: 19 patches, L=1024, 51.6s
+[EXTRACT] tcga_oscc__TCGA-D6-6827__64365506: 658 patches, L=1024, 422.2s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5442__c8ee7ac7: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5442__485a2f95: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-5442__a4925d17: 62 patches, L=1024, 83.5s
+[EXTRACT] tcga_oscc__TCGA-BA-6872__9d8eaad9: 38 patches, L=1024, 100.6s
+[EXTRACT] tcga_oscc__TCGA-BA-6872__9a8b3fbf: 858 patches, L=1024, 540.2scases:  60%|█████▉    | 364/609 [11:39:09<16:19:10, 239.80s/it]cases:  60%|█████▉    | 365/609 [11:39:57<12:21:38, 182.37s/it]cases:  60%|██████    | 366/609 [11:40:10<8:52:06, 131.39s/it] cases:  60%|██████    | 367/609 [11:44:21<11:15:04, 167.37s/it]cases:  60%|██████    | 368/609 [11:46:07<9:57:47, 148.83s/it] cases:  61%|██████    | 369/609 [11:46:43<7:40:18, 115.08s/it]cases:  61%|██████    | 370/609 [11:49:13<8:19:55, 125.50s/it]cases:  61%|██████    | 371/609 [11:53:55<11:24:04, 172.46s/it]cases:  61%|██████    | 372/609 [11:54:32<8:40:32, 131.78s/it] cases:  61%|██████    | 373/609 [11:55:39<7:22:41, 112.55s/it]cases:  61%|██████▏   | 374/609 [11:56:04<5:37:16, 86.11s/it] cases:  62%|██████▏   | 375/609 [11:56:52<4:51:50, 74.83s/it]cases:  62%|██████▏   | 376/609 [11:57:27<4:03:36, 62.73s/it]cases:  62%|██████▏   | 377/609 [11:57:57<3:24:57, 53.01s/it]cases:  62%|██████▏   | 378/609 [11:59:38<4:19:26, 67.39s/it]cases:  62%|██████▏   | 379/609 [12:08:08<12:47:09, 200.13s/it]cases:  62%|██████▏   | 380/609 [12:11:23<12:37:52, 198.57s/it]cases:  63%|██████▎   | 381/609 [12:12:01<9:31:16, 150.34s/it] cases:  63%|██████▎   | 382/609 [12:12:54<7:39:14, 121.39s/it]cases:  63%|██████▎   | 383/609 [12:13:33<6:04:03, 96.65s/it] cases:  63%|██████▎   | 384/609 [12:14:11<4:56:03, 78.95s/it]cases:  63%|██████▎   | 385/609 [12:15:50<5:17:14, 84.97s/it]cases:  63%|██████▎   | 386/609 [12:16:20<4:14:43, 68.54s/it]cases:  64%|██████▎   | 387/609 [12:17:05<3:47:14, 61.42s/it]cases:  64%|██████▎   | 388/609 [12:17:49<3:26:46, 56.14s/it]cases:  64%|██████▍   | 389/609 [12:18:33<3:12:11, 52.42s/it]cases:  64%|██████▍   | 390/609 [12:19:08<2:52:34, 47.28s/it]cases:  64%|██████▍   | 391/609 [12:20:05<3:02:26, 50.21s/it]cases:  64%|██████▍   | 392/609 [12:21:42<3:52:19, 64.24s/it]cases:  65%|██████▍   | 393/609 [12:22:16<3:18:41, 55.19s/it]cases:  65%|██████▍   | 394/609 [12:22:49<2:54:19, 48.65s/it]cases:  65%|██████▍   | 395/609 [12:23:19<2:33:21, 43.00s/it]cases:  65%|██████▌   | 396/609 [12:25:29<4:04:42, 68.93s/it]cases:  65%|██████▌   | 397/609 [12:32:13<9:59:35, 169.70s/it]cases:  65%|██████▌   | 398/609 [12:32:57<7:43:48, 131.89s/it]cases:  66%|██████▌   | 399/609 [12:33:39<6:07:19, 104.95s/it]cases:  66%|██████▌   | 400/609 [12:34:35<5:14:26, 90.27s/it] cases:  66%|██████▌   | 401/609 [12:35:16<4:21:31, 75.44s/it]cases:  66%|██████▌   | 402/609 [12:35:55<3:42:53, 64.61s/it]cases:  66%|██████▌   | 403/609 [12:36:58<3:39:44, 64.00s/it]cases:  66%|██████▋   | 404/609 [12:38:01<3:37:42, 63.72s/it]cases:  67%|██████▋   | 405/609 [12:38:40<3:11:30, 56.33s/it]cases:  67%|██████▋   | 406/609 [12:41:13<4:48:12, 85.18s/it]cases:  67%|██████▋   | 407/609 [12:41:46<3:54:02, 69.52s/it]cases:  67%|██████▋   | 408/609 [12:54:46<15:47:37, 282.87s/it]cases:  67%|██████▋   | 409/609 [12:55:13<11:26:34, 205.97s/it]cases:  67%|██████▋   | 410/609 [12:55:30<8:15:32, 149.41s/it] cases:  67%|██████▋   | 411/609 [12:58:23<8:36:36, 156.55s/it]cases:  68%|██████▊   | 412/609 [12:59:03<6:38:53, 121.49s/it]cases:  68%|██████▊   | 413/609 [13:00:12<5:45:35, 105.79s/it]cases:  68%|██████▊   | 414/609 [13:00:54<4:41:34, 86.64s/it] cases:  68%|██████▊   | 415/609 [13:05:58<8:10:21, 151.66s/it]cases:  68%|██████▊   | 416/609 [13:06:22<6:05:21, 113.58s/it]cases:  68%|██████▊   | 417/609 [13:06:55<4:45:55, 89.35s/it] cases:  69%|██████▊   | 418/609 [13:07:31<3:52:54, 73.17s/it]cases:  69%|██████▉   | 419/609 [13:08:15<3:24:48, 64.68s/it]cases:  69%|██████▉   | 420/609 [13:08:47<2:52:27, 54.75s/it]cases:  69%|██████▉   | 421/609 [13:09:44<2:53:34, 55.40s/it]cases:  69%|██████▉   | 422/609 [13:10:51<3:03:59, 59.04s/it]cases:  69%|██████▉   | 423/609 [13:11:23<2:37:01, 50.65s/it]cases:  70%|██████▉   | 424/609 [13:20:46<10:30:48, 204.59s/it]cases:  70%|██████▉   | 425/609 [13:37:58<23:08:07, 452.65s/it]cases:  70%|██████▉   | 426/609 [13:39:07<17:09:36, 337.58s/it]cases:  70%|███████   | 427/609 [13:39:39<12:25:47, 245.87s/it]cases:  70%|███████   | 428/609 [13:40:16<9:12:49, 183.26s/it] cases:  70%|███████   | 429/609 [13:40:49<6:54:25, 138.14s/it]cases:  71%|███████   | 430/609 [13:44:10<7:48:10, 156.93s/it]cases:  71%|███████   | 431/609 [13:45:25<6:32:53, 132.44s/it]cases:  71%|███████   | 432/609 [13:45:57<5:02:19, 102.48s/it]cases:  71%|███████   | 433/609 [13:46:31<4:00:08, 81.87s/it] cases:  71%|███████▏  | 434/609 [13:48:16<4:19:10, 88.86s/it]cases:  71%|███████▏  | 435/609 [13:48:47<3:27:09, 71.43s/it]cases:  72%|███████▏  | 436/609 [13:49:29<3:00:45, 62.69s/it]cases:  72%|███████▏  | 437/609 [13:50:46<3:11:25, 66.78s/it]cases:  72%|███████▏  | 438/609 [13:51:56<3:12:52, 67.68s/it]cases:  72%|███████▏  | 439/609 [14:04:56<13:17:38, 281.52s/it]cases:  72%|███████▏  | 440/609 [14:05:28<9:42:25, 206.78s/it] cases:  72%|███████▏  | 441/609 [14:05:52<7:05:14, 151.87s/it]cases:  73%|███████▎  | 442/609 [14:05:59<5:01:51, 108.45s/it]cases:  73%|███████▎  | 443/609 [14:07:33<4:47:33, 103.94s/it]cases:  73%|███████▎  | 444/609 [14:07:40<3:26:23, 75.05s/it] cases:  73%|███████▎  | 445/609 [14:08:07<2:45:39, 60.60s/it]cases:  73%|███████▎  | 446/609 [14:10:51<4:08:33, 91.50s/it]cases:  73%|███████▎  | 447/609 [14:12:04<3:52:24, 86.08s/it]cases:  74%|███████▎  | 448/609 [14:12:37<3:07:41, 69.95s/it]cases:  74%|███████▎  | 449/609 [14:14:39<3:48:35, 85.72s/it]cases:  74%|███████▍  | 450/609 [14:15:12<3:05:12, 69.89s/it]cases:  74%|███████▍  | 451/609 [14:18:29<4:44:06, 107.89s/it]cases:  74%|███████▍  | 452/609 [14:25:48<9:02:37, 207.37s/it]cases:  74%|███████▍  | 453/609 [14:28:44<8:34:53, 198.04s/it]cases:  75%|███████▍  | 454/609 [14:29:21<6:26:42, 149.69s/it]cases:  75%|███████▍  | 455/609 [14:29:53<4:53:04, 114.18s/it]cases:  75%|███████▍  | 456/609 [14:42:46<13:15:08, 311.82s/it]cases:  75%|███████▌  | 457/609 [14:43:19<9:38:23, 228.31s/it] cases:  75%|███████▌  | 458/609 [14:44:09<7:19:48, 174.76s/it]cases:  75%|███████▌  | 459/609 [14:44:48<5:35:28, 134.19s/it]cases:  76%|███████▌  | 460/609 [14:45:26<4:21:24, 105.27s/it]cases:  76%|███████▌  | 461/609 [14:45:35<3:08:07, 76.26s/it] cases:  76%|███████▌  | 462/609 [14:45:44<2:17:30, 56.13s/it]cases:  76%|███████▌  | 463/609 [14:46:47<2:21:57, 58.34s/it]cases:  76%|███████▌  | 464/609 [14:47:19<2:01:56, 50.46s/it]cases:  76%|███████▋  | 465/609 [14:49:59<3:19:49, 83.26s/it]cases:  77%|███████▋  | 466/609 [14:51:26<3:20:37, 84.17s/it]cases:  77%|███████▋  | 467/609 [14:51:57<2:41:28, 68.23s/it]cases:  77%|███████▋  | 468/609 [14:59:50<7:26:10, 189.86s/it]cases:  77%|███████▋  | 469/609 [15:00:27<5:35:55, 143.97s/it]cases:  77%|███████▋  | 470/609 [15:07:29<8:46:58, 227.47s/it]cases:  77%|███████▋  | 471/609 [15:08:01<6:28:03, 168.72s/it]cases:  78%|███████▊  | 472/609 [15:13:09<8:00:19, 210.36s/it]cases:  78%|███████▊  | 473/609 [15:15:19<7:02:24, 186.35s/it]cases:  78%|███████▊  | 474/609 [15:16:15<5:31:18, 147.25s/it]cases:  78%|███████▊  | 475/609 [15:17:01<4:20:58, 116.85s/it]cases:  78%|███████▊  | 476/609 [15:17:20<3:14:00, 87.53s/it] 
+[EXTRACT] tcga_oscc__TCGA-BA-6872__264c38bf: 28 patches, L=1024, 48.4s
+[EXTRACT] tcga_oscc__TCGA-CQ-5325__c1b0e58e: 10 patches, L=1024, 12.4s
+[EXTRACT] tcga_oscc__TCGA-CQ-5325__f516ded4: 366 patches, L=1024, 251.3s
+[EXTRACT] tcga_oscc__TCGA-CQ-5325__10954138: 142 patches, L=1024, 105.6s
+[EXTRACT] tcga_oscc__TCGA-CV-A463__b00633ea: 1 patches, L=1024, 36.3s
+[EXTRACT] tcga_oscc__TCGA-CV-A463__756333ac: 163 patches, L=1024, 149.8s
+[EXTRACT] tcga_oscc__TCGA-D6-6823__b568a0ce: 403 patches, L=1024, 282.0s
+[EXTRACT][WARN] tcga_oscc__TCGA-D6-6823__4713b2b5: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-D6-6823__03ae0590: 2 patches, L=1024, 67.7s
+[EXTRACT][WARN] tcga_oscc__TCGA-D6-6823__d1563f9d: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-A6JD__99b1c55f: 11 patches, L=1024, 48.5s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-A6JD__98203fba: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-BB-A5HZ__700e6930: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-BB-A5HZ__88a9dcb4: 87 patches, L=1024, 100.9s
+[EXTRACT] tcga_oscc__TCGA-DQ-7594__a7163fb3: 823 patches, L=1024, 509.9s
+[EXTRACT] tcga_oscc__TCGA-DQ-7594__3fff4324: 244 patches, L=1024, 194.9s
+[EXTRACT][WARN] tcga_oscc__TCGA-DQ-7594__8f9e28f1: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6951__78752dcb: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6951__d4f4bc13: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6951__0a015c3e: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-6951__51949412: 93 patches, L=1024, 99.0s
+[EXTRACT][WARN] tcga_oscc__TCGA-T3-A92N__90513fb5: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-T3-A92N__aef0b9ee: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-T3-A92N__98332ead: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-T3-A92N__aa715d45: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-QK-A6VB__9bfdc2e9: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-QK-A6VB__6b9dfe2c: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CQ-A4C9__1a52bd4e: 108 patches, L=1024, 97.0s
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-A4C9__16912728: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6948__33b1956c: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6948__8c4414b9: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-6948__c1aad364: 140 patches, L=1024, 129.5s
+[EXTRACT] tcga_oscc__TCGA-CN-6013__9f205a3d: 622 patches, L=1024, 404.8s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-6013__0365cbcd: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-6013__06b03049: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-6950__aed923bc: 22 patches, L=1024, 56.0s
+[EXTRACT] tcga_oscc__TCGA-CV-6950__02c7f3aa: 1 patches, L=1024, 40.8s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6950__a0aff051: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7180__8698aea1: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7180__7c22670d: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7180__5d972c91: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-P3-A6T7__d2d16fc3: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-P3-A6T7__789b17e8: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-5373__4e0bdc9e: 1289 patches, L=1024, 780.7s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-5373__2d380a49: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-5373__9794decd: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-6952__c49de9f5: 199 patches, L=1024, 173.2s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6952__9db3da1a: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-6952__60949963: 5 patches, L=1024, 69.2s
+[EXTRACT] tcga_oscc__TCGA-CV-6952__120996ed: 1 patches, L=1024, 41.9s
+[EXTRACT] tcga_oscc__TCGA-P3-A5QA__38fbd9f0: 474 patches, L=1024, 303.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-P3-A5QA__8cf8fc8a: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-6219__337c3d72: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CQ-6219__eef5c543: 2 patches, L=1024, 35.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-6219__4c7bac7c: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-A45T__2f03d452: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-A45T__0d4e0815: 15 patches, L=1024, 56.9s
+[EXTRACT] tcga_oscc__TCGA-BA-A6DG__b144bd67: 49 patches, L=1024, 67.5s
+[EXTRACT][WARN] tcga_oscc__TCGA-BA-A6DG__a418981b: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-D6-6515__a2ef8746: 916 patches, L=1024, 563.8s
+[EXTRACT] tcga_oscc__TCGA-D6-6515__83978ed8: 1726 patches, L=1024, 1031.5s
+[EXTRACT][WARN] tcga_oscc__TCGA-D6-6515__7f106343: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-F7-A61V__8804efda: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-F7-A61V__97be427e: 1 patches, L=1024, 37.2s
+[EXTRACT][WARN] tcga_oscc__TCGA-P3-A6T8__8e9fb2e6: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-P3-A6T8__1c4e7643: 36 patches, L=1024, 200.8s
+[EXTRACT] tcga_oscc__TCGA-CV-7407__33d18d2e: 51 patches, L=1024, 75.3s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7407__85a83dd6: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7407__8338de5f: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-A6JT__2c64fc8a: 85 patches, L=1024, 105.2s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-A6JT__0d6fe576: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-DQ-5630__4ae10d07: 59 patches, L=1024, 42.3s
+[EXTRACT][WARN] tcga_oscc__TCGA-DQ-5630__c3e4cee9: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-DQ-5630__70f32bdd: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-HD-A6HZ__15d60bed: 1291 patches, L=1024, 780.5s
+[EXTRACT][WARN] tcga_oscc__TCGA-HD-A6HZ__c54f6bf5: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-HD-A6HZ__3d6f1f8a: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5436__db7008dc: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-5436__383736c9: 70 patches, L=1024, 93.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5436__54202485: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-UF-A7JO__cf532b36: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-UF-A7JO__5e849ca8: 203 patches, L=1024, 163.6s
+[EXTRACT] tcga_oscc__TCGA-KU-A6H8__ccfef570: 44 patches, L=1024, 73.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-KU-A6H8__6cac2cab: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-A642__5fd62037: 119 patches, L=1024, 122.5s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-A642__797cb9ec: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-D6-6825__2754be20: 202 patches, L=1024, 196.6s
+[EXTRACT] tcga_oscc__TCGA-D6-6825__da122018: 687 patches, L=1024, 439.5s
+[EXTRACT] tcga_oscc__TCGA-D6-6825__9a86fd2b: 241 patches, L=1024, 176.3s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-6016__3746d4dc: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-6016__348d0e07: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-6016__29a3c818: 1273 patches, L=1024, 773.0s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6953__0cd098a7: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6953__9c6d2568: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6953__b6f1baad: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6953__4f7a054b: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-BA-5556__5e688cf3: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-BA-5556__3a74e7ed: 1 patches, L=1024, 9.1s
+[EXTRACT][WARN] tcga_oscc__TCGA-BA-5556__9a5ef753: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-P3-A6T6__f53b7fcd: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-P3-A6T6__0cddd561: 1 patches, L=1024, 159.8s
+[EXTRACT] tcga_oscc__TCGA-BA-4074__3b0b910d: 103 patches, L=1024, 86.3s
+[EXTRACT] tcga_oscc__TCGA-BA-4074__41eec96c: 28 patches, L=1024, 31.0s
+[EXTRACT] tcga_oscc__TCGA-BA-4074__2b468722: 736 patches, L=1024, 473.7s
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-7071__1e445feb: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CQ-7071__2cf2dcfa: 693 patches, L=1024, 422.3s
+[EXTRACT][WARN] tcga_oscc__TCGA-IQ-A6SH__62d3e315: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-IQ-A6SH__4adaa9a7: 441 patches, L=1024, 307.5s
+[EXTRACT] tcga_oscc__TCGA-CX-7086__4c3235c6: 128 patches, L=1024, 130.3s
+[EXTRACT] tcga_oscc__TCGA-CX-7086__4959ad7f: 33 patches, L=1024, 56.0s
+[EXTRACT] tcga_oscc__TCGA-CN-6998__6802e315: 2 patches, L=1024, 45.9s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-6998__a6ce23f0: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-6998__a088bb7b: 1787 patches, L=1024, 1077.4scases:  78%|███████▊  | 477/609 [15:35:17<14:05:54, 384.50s/it]cases:  78%|███████▊  | 478/609 [15:35:48<10:07:32, 278.26s/it]cases:  79%|███████▊  | 479/609 [15:36:54<7:44:47, 214.52s/it] cases:  79%|███████▉  | 480/609 [15:37:03<5:29:09, 153.10s/it]cases:  79%|███████▉  | 481/609 [15:37:22<4:00:46, 112.86s/it]cases:  79%|███████▉  | 482/609 [15:47:08<8:59:21, 254.82s/it]cases:  79%|███████▉  | 483/609 [15:59:37<14:05:56, 402.83s/it]cases:  79%|███████▉  | 484/609 [16:00:47<10:31:31, 303.13s/it]cases:  80%|███████▉  | 485/609 [16:01:10<7:32:31, 218.96s/it] cases:  80%|███████▉  | 486/609 [16:02:01<5:45:41, 168.63s/it]cases:  80%|███████▉  | 487/609 [16:02:27<4:16:16, 126.04s/it]cases:  80%|████████  | 488/609 [16:04:30<4:11:46, 124.85s/it]cases:  80%|████████  | 489/609 [16:05:00<3:12:54, 96.46s/it] cases:  80%|████████  | 490/609 [16:05:31<2:32:46, 77.03s/it]cases:  81%|████████  | 491/609 [16:06:05<2:06:03, 64.10s/it]cases:  81%|████████  | 492/609 [16:14:38<6:27:16, 198.60s/it]cases:  81%|████████  | 493/609 [16:14:42<4:31:15, 140.30s/it]cases:  81%|████████  | 494/609 [16:15:06<3:21:51, 105.32s/it]cases:  81%|████████▏ | 495/609 [16:24:19<7:35:31, 239.75s/it]cases:  81%|████████▏ | 496/609 [16:24:45<5:30:26, 175.46s/it]cases:  82%|████████▏ | 497/609 [16:51:21<18:43:22, 601.81s/it]cases:  82%|████████▏ | 498/609 [16:51:34<13:06:13, 424.99s/it]cases:  82%|████████▏ | 499/609 [16:51:45<9:11:37, 300.89s/it] cases:  82%|████████▏ | 500/609 [16:52:22<6:42:49, 221.74s/it]cases:  82%|████████▏ | 501/609 [16:52:59<4:59:10, 166.21s/it]cases:  82%|████████▏ | 502/609 [16:53:29<3:43:55, 125.57s/it]cases:  83%|████████▎ | 503/609 [16:53:55<2:48:40, 95.47s/it] cases:  83%|████████▎ | 504/609 [17:05:43<8:09:02, 279.46s/it]cases:  83%|████████▎ | 505/609 [17:06:05<5:50:22, 202.14s/it]cases:  83%|████████▎ | 506/609 [17:06:25<4:13:09, 147.48s/it]cases:  83%|████████▎ | 507/609 [17:07:42<3:34:37, 126.25s/it]cases:  83%|████████▎ | 508/609 [17:08:58<3:07:03, 111.12s/it]cases:  84%|████████▎ | 509/609 [17:09:32<2:26:51, 88.12s/it] cases:  84%|████████▎ | 510/609 [17:10:38<2:14:13, 81.35s/it]cases:  84%|████████▍ | 511/609 [17:11:20<1:53:32, 69.52s/it]cases:  84%|████████▍ | 512/609 [17:12:34<1:54:43, 70.97s/it]cases:  84%|████████▍ | 513/609 [17:13:16<1:39:33, 62.23s/it]cases:  84%|████████▍ | 514/609 [17:14:50<1:53:32, 71.71s/it]cases:  85%|████████▍ | 515/609 [17:15:30<1:37:38, 62.32s/it]cases:  85%|████████▍ | 516/609 [17:16:36<1:38:05, 63.29s/it]cases:  85%|████████▍ | 517/609 [17:17:39<1:37:10, 63.38s/it]cases:  85%|████████▌ | 518/609 [17:18:44<1:37:01, 63.98s/it]cases:  85%|████████▌ | 519/609 [17:19:20<1:23:04, 55.38s/it]cases:  85%|████████▌ | 520/609 [17:20:10<1:19:50, 53.83s/it]cases:  86%|████████▌ | 521/609 [17:20:58<1:16:10, 51.94s/it]cases:  86%|████████▌ | 522/609 [17:22:01<1:20:19, 55.39s/it]cases:  86%|████████▌ | 523/609 [17:22:37<1:11:07, 49.62s/it]cases:  86%|████████▌ | 524/609 [17:23:13<1:04:26, 45.49s/it]cases:  86%|████████▌ | 525/609 [17:23:53<1:01:32, 43.95s/it]cases:  86%|████████▋ | 526/609 [17:24:23<54:39, 39.52s/it]  cases:  87%|████████▋ | 527/609 [17:25:02<53:49, 39.38s/it]cases:  87%|████████▋ | 528/609 [17:27:33<1:38:35, 73.03s/it]cases:  87%|████████▋ | 529/609 [17:28:05<1:21:03, 60.79s/it]cases:  87%|████████▋ | 530/609 [17:30:50<2:00:52, 91.80s/it]cases:  87%|████████▋ | 531/609 [17:31:24<1:36:57, 74.58s/it]cases:  87%|████████▋ | 532/609 [17:31:56<1:19:10, 61.69s/it]cases:  88%|████████▊ | 533/609 [17:34:11<1:46:04, 83.75s/it]cases:  88%|████████▊ | 534/609 [17:35:12<1:36:19, 77.07s/it]cases:  88%|████████▊ | 535/609 [17:35:51<1:20:55, 65.61s/it]cases:  88%|████████▊ | 536/609 [17:36:26<1:08:45, 56.51s/it]cases:  88%|████████▊ | 537/609 [17:37:38<1:13:14, 61.03s/it]cases:  88%|████████▊ | 538/609 [17:38:11<1:02:20, 52.68s/it]cases:  89%|████████▊ | 539/609 [17:58:49<7:56:19, 408.27s/it]cases:  89%|████████▊ | 540/609 [17:59:18<5:38:30, 294.36s/it]cases:  89%|████████▉ | 541/609 [17:59:59<4:07:37, 218.50s/it]cases:  89%|████████▉ | 542/609 [18:00:42<3:05:10, 165.83s/it]cases:  89%|████████▉ | 543/609 [18:15:50<7:07:26, 388.58s/it]cases:  89%|████████▉ | 544/609 [18:16:21<5:04:38, 281.21s/it]cases:  89%|████████▉ | 545/609 [18:16:55<3:40:56, 207.14s/it]cases:  90%|████████▉ | 546/609 [18:20:40<3:42:57, 212.34s/it]cases:  90%|████████▉ | 547/609 [18:21:19<2:45:38, 160.29s/it]cases:  90%|████████▉ | 548/609 [18:22:20<2:12:43, 130.55s/it]cases:  90%|█████████ | 549/609 [18:22:57<1:42:25, 102.43s/it]cases:  90%|█████████ | 550/609 [18:23:09<1:14:06, 75.37s/it] cases:  90%|█████████ | 551/609 [18:28:57<2:32:01, 157.27s/it]cases:  91%|█████████ | 552/609 [18:29:07<1:47:14, 112.88s/it]cases:  91%|█████████ | 553/609 [18:29:38<1:22:32, 88.43s/it] cases:  91%|█████████ | 554/609 [18:32:23<1:42:14, 111.53s/it]cases:  91%|█████████ | 555/609 [18:38:54<2:55:44, 195.28s/it]cases:  91%|█████████▏| 556/609 [18:39:23<2:08:25, 145.38s/it]cases:  91%|█████████▏| 557/609 [18:40:04<1:38:42, 113.90s/it]cases:  92%|█████████▏| 558/609 [18:40:55<1:20:47, 95.05s/it] cases:  92%|█████████▏| 559/609 [18:41:34<1:05:15, 78.31s/it]cases:  92%|█████████▏| 560/609 [18:42:24<56:57, 69.75s/it]  cases:  92%|█████████▏| 561/609 [18:42:35<41:48, 52.27s/it]cases:  92%|█████████▏| 562/609 [18:42:42<30:16, 38.64s/it]cases:  92%|█████████▏| 563/609 [18:47:21<1:25:00, 110.88s/it]cases:  93%|█████████▎| 564/609 [18:48:00<1:06:48, 89.07s/it] cases:  93%|█████████▎| 565/609 [18:48:35<53:36, 73.10s/it]  cases:  93%|█████████▎| 566/609 [18:49:13<44:44, 62.44s/it]cases:  93%|█████████▎| 567/609 [18:50:12<43:02, 61.50s/it]cases:  93%|█████████▎| 568/609 [18:54:59<1:28:07, 128.96s/it]cases:  93%|█████████▎| 569/609 [18:55:23<1:05:07, 97.70s/it] cases:  94%|█████████▎| 570/609 [18:55:52<50:01, 76.96s/it]  cases:  94%|█████████▍| 571/609 [18:56:40<43:12, 68.23s/it]cases:  94%|█████████▍| 572/609 [18:57:20<36:51, 59.76s/it]cases:  94%|█████████▍| 573/609 [18:57:59<32:11, 53.65s/it]cases:  94%|█████████▍| 574/609 [18:58:42<29:18, 50.25s/it]cases:  94%|█████████▍| 575/609 [18:59:43<30:23, 53.65s/it]cases:  95%|█████████▍| 576/609 [19:12:04<2:22:54, 259.84s/it]cases:  95%|█████████▍| 577/609 [19:13:24<1:49:46, 205.84s/it]cases:  95%|█████████▍| 578/609 [19:25:57<3:11:09, 370.00s/it]cases:  95%|█████████▌| 579/609 [19:28:27<2:31:56, 303.88s/it]cases:  95%|█████████▌| 580/609 [19:28:48<1:45:54, 219.11s/it]cases:  95%|█████████▌| 581/609 [19:41:49<3:00:58, 387.80s/it]cases:  96%|█████████▌| 582/609 [19:42:20<2:06:21, 280.80s/it]cases:  96%|█████████▌| 583/609 [19:45:13<1:47:38, 248.41s/it]cases:  96%|█████████▌| 584/609 [19:45:44<1:16:14, 182.98s/it]cases:  96%|█████████▌| 585/609 [19:52:31<1:40:09, 250.38s/it]cases:  96%|█████████▌| 586/609 [19:53:11<1:11:43, 187.10s/it]cases:  96%|█████████▋| 587/609 [19:53:38<50:59, 139.06s/it]  cases:  97%|█████████▋| 588/609 [19:54:16<38:07, 108.94s/it]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-A6JY__8006c708: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-A6JY__ddc47afd: 27 patches, L=1024, 65.8s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-5358__4df3ee10: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-5358__575c472a: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-5358__d014eb5d: 931 patches, L=1024, 586.0s
+[EXTRACT] tcga_oscc__TCGA-HD-7831__1afbca33: 1205 patches, L=1024, 748.2s
+[EXTRACT] tcga_oscc__TCGA-HD-7831__b3a86704: 86 patches, L=1024, 70.5s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-5369__a4344a7a: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-5369__bcb6c066: 11 patches, L=1024, 51.2s
+[EXTRACT] tcga_oscc__TCGA-CN-5369__1852a8c6: 1 patches, L=1024, 26.6s
+[EXTRACT] tcga_oscc__TCGA-CV-A6JN__0e8aa9cd: 115 patches, L=1024, 122.1s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-A6JN__cf7e52d6: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-QK-A6IJ__0d3bafa2: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-QK-A6IJ__6a6a7d2f: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-5359__166c36d4: 814 patches, L=1024, 512.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-5359__14024771: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-5359__3eb1a3d5: 19 patches, L=1024, 23.7s
+[EXTRACT] tcga_oscc__TCGA-UF-A7JT__d596532e: 871 patches, L=1024, 553.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-UF-A7JT__6789c5f3: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-5364__0515127a: 2643 patches, L=1024, 1596.6s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-5364__04e78901: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-5364__8239e69f: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6945__e0e9f73c: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6945__cd7b7a11: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6945__182e85c9: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-UF-A7JS__3e7d9bd4: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-UF-A7JS__4c10d792: 1155 patches, L=1024, 708.7s
+[EXTRACT][WARN] tcga_oscc__TCGA-BA-5149__c3652251: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-BA-5149__04370cc1: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-BA-5149__bec942c3: 3 patches, L=1024, 76.7s
+[EXTRACT] tcga_oscc__TCGA-BB-A6UO__5184a969: 53 patches, L=1024, 75.8s
+[EXTRACT][WARN] tcga_oscc__TCGA-BB-A6UO__909b99a6: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5979__89f15dd7: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5979__9c02c4c0: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-5979__d2ab451b: 39 patches, L=1024, 74.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6433__8940c7ec: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-6433__8637c8c2: 57 patches, L=1024, 93.8s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6433__d2455ac2: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5976__8661f15e: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5976__a2655c63: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-5976__dc0c6aff: 22 patches, L=1024, 65.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-DQ-7592__855ba6f8: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-DQ-7592__774b978a: 29 patches, L=1024, 50.2s
+[EXTRACT] tcga_oscc__TCGA-CV-6933__93ae02df: 3 patches, L=1024, 47.5s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6933__a3312371: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6933__faf068cc: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6933__18191f2f: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-6222__a6a7fb28: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-6222__f0b27889: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-6222__9ffc74fd: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-P3-A6T0__fd328b5a: 7 patches, L=1024, 151.5s
+[EXTRACT][WARN] tcga_oscc__TCGA-P3-A6T0__e1d7d204: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-A6JE__ad1bd4cf: 184 patches, L=1024, 164.1s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-A6JE__e8ec678b: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-C9-A480__4e4b53ac: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-C9-A480__100a765e: 152 patches, L=1024, 135.2s
+[EXTRACT] tcga_oscc__TCGA-CV-6941__3d93117c: 29 patches, L=1024, 61.5s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6941__291f4967: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6941__12fb3d5b: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-BB-8601__c14455e9: 39 patches, L=1024, 71.6s
+[EXTRACT][WARN] tcga_oscc__TCGA-BB-8601__d3b28d77: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-MT-A67A__7ba11673: 2071 patches, L=1024, 1238.0s
+[EXTRACT][WARN] tcga_oscc__TCGA-MT-A67A__4b0bed3a: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-6019__04b128c4: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-6019__bf5addd0: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-6019__9ef0e8b2: 1514 patches, L=1024, 908.3s
+[EXTRACT][WARN] tcga_oscc__TCGA-QK-A6II__365edc0c: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-QK-A6II__e2950c65: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-6959__575011dc: 303 patches, L=1024, 224.5s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6959__52004383: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6959__d34bb405: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6959__8f2a71a0: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-4725__07af77d3: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-4725__6cbf2302: 530 patches, L=1024, 348.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-4725__fc3ba79d: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-D6-A6EM__01008e9a: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-D6-A6EM__34764358: 207 patches, L=1024, 165.4s
+[EXTRACT] tcga_oscc__TCGA-BB-A5HU__ce2efec9: 569 patches, L=1024, 390.7s
+[EXTRACT][WARN] tcga_oscc__TCGA-BB-A5HU__f82aa712: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-7064__5b29c009: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CQ-7064__ba4c32b9: 35 patches, L=1024, 51.1s
+[EXTRACT][WARN] tcga_oscc__TCGA-CQ-7064__982db150: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-5439__c6d88478: 1 patches, L=1024, 49.8s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5439__49248476: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-5439__fc752a5c: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-DQ-7591__20b2ce9e: 410 patches, L=1024, 279.4s
+[EXTRACT] tcga_oscc__TCGA-DQ-7591__46a32f8e: 3 patches, L=1024, 38.2s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6954__57c68f2e: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6954__4b1cb1d1: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-6954__485c0785: 3 patches, L=1024, 59.3s
+[EXTRACT] tcga_oscc__TCGA-CV-6954__48c8ef82: 404 patches, L=1024, 286.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6961__9843e34c: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6961__7df59bd4: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-6961__5db966e7: 2 patches, L=1024, 47.9s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6003__d4e9c74b: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6003__902e97df: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6003__2c480d2c: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-HD-8224__028a1e2f: 62 patches, L=1024, 61.6s
+[EXTRACT] tcga_oscc__TCGA-HD-8224__d81cde28: 1181 patches, L=1024, 741.0s
+[EXTRACT] tcga_oscc__TCGA-CN-4742__111e33bc: 86 patches, L=1024, 79.9s
+[EXTRACT] tcga_oscc__TCGA-CN-4742__7f301ec5: 1232 patches, L=1024, 753.0s
+[EXTRACT] tcga_oscc__TCGA-CN-4742__3ef4314d: 193 patches, L=1024, 149.6s
+[EXTRACT][WARN] tcga_oscc__TCGA-P3-A5QF__35b931e4: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-P3-A5QF__37e01f2a: 1273 patches, L=1024, 781.4s
+[EXTRACT][WARN] tcga_oscc__TCGA-P3-A6T5__e5b13c0a: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-P3-A6T5__6a1dc0c1: 7 patches, L=1024, 172.8s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-6996__e4222d1e: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-6996__60490ff3: 614 patches, L=1024, 407.7s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-6996__5db73680: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-QK-A652__fec53faa: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-QK-A652__b0b0f7fc: 8 patches, L=1024, 38.6s
+[EXTRACT] tcga_oscc__TCGA-CV-A6JZ__c70f94e5: 120 patches, L=1024, 136.8scases:  97%|█████████▋| 589/609 [19:56:33<39:05, 117.30s/it]cases:  97%|█████████▋| 590/609 [19:57:04<28:54, 91.30s/it] cases:  97%|█████████▋| 591/609 [19:58:23<26:20, 87.83s/it]cases:  97%|█████████▋| 592/609 [19:59:25<22:39, 79.95s/it]cases:  97%|█████████▋| 593/609 [20:00:02<17:51, 66.97s/it]cases:  98%|█████████▊| 594/609 [20:00:38<14:25, 57.69s/it]cases:  98%|█████████▊| 595/609 [20:00:49<10:13, 43.81s/it]cases:  98%|█████████▊| 596/609 [20:05:36<25:17, 116.76s/it]cases:  98%|█████████▊| 597/609 [20:05:47<16:59, 84.98s/it] cases:  98%|█████████▊| 598/609 [20:06:35<13:32, 73.84s/it]cases:  98%|█████████▊| 599/609 [20:07:37<11:43, 70.38s/it]cases:  99%|█████████▊| 600/609 [20:08:47<10:31, 70.16s/it]cases:  99%|█████████▊| 601/609 [20:09:50<09:04, 68.02s/it]cases:  99%|█████████▉| 602/609 [20:10:20<06:37, 56.76s/it]cases:  99%|█████████▉| 603/609 [20:14:51<12:05, 120.95s/it]cases:  99%|█████████▉| 604/609 [20:16:07<08:58, 107.60s/it]cases:  99%|█████████▉| 605/609 [20:16:48<05:49, 87.48s/it] cases: 100%|█████████▉| 606/609 [20:17:21<03:33, 71.15s/it]cases: 100%|█████████▉| 607/609 [20:19:05<02:41, 81.00s/it]cases: 100%|█████████▉| 608/609 [20:20:08<01:15, 75.51s/it]cases: 100%|██████████| 609/609 [20:21:12<00:00, 72.26s/it]cases: 100%|██████████| 609/609 [20:21:12<00:00, 120.32s/it]
+
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-A6JZ__95c35fd3: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-6934__bd217d5f: 52 patches, L=1024, 79.7s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6934__d73d5062: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6934__a3b3f9aa: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6934__6da12468: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-4731__fe354f00: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CN-4731__93aac741: 409 patches, L=1024, 287.0s
+[EXTRACT][WARN] tcga_oscc__TCGA-CN-4731__edf9aee1: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-F7-8489__0761bbec: 2 patches, L=1024, 47.9s
+[EXTRACT] tcga_oscc__TCGA-DQ-5625__d3d84f96: 45 patches, L=1024, 62.3s
+[EXTRACT][WARN] tcga_oscc__TCGA-DQ-5625__09eb8250: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-DQ-5625__b1b5bf28: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-UF-A7JC__791cb34f: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-UF-A7JC__ed352a69: 376 patches, L=1024, 270.7s
+[EXTRACT] tcga_oscc__TCGA-CV-6441__fed1875c: 42 patches, L=1024, 76.5s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6441__19b3e187: no patches; reasons=[]
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-6441__375fc463: no patches; reasons=[]
+[EXTRACT] tcga_oscc__TCGA-CV-7102__f8b4a699: 90 patches, L=1024, 104.0s
+[EXTRACT] tcga_oscc__TCGA-CV-7102__ad458ce7: 2 patches, L=1024, 62.7s
+[EXTRACT][WARN] tcga_oscc__TCGA-CV-7102__cc4bc003: no patches; reasons=[]
+[EXTRACT] Failed cases: 268
+[EXTRACT] Done. Output: /home/zeus/oralpath_runs/mil_prod/embs
+[2026-07-03T06:37:09Z supervisor] Phase 4 complete
+[2026-07-03T06:37:09Z supervisor] Phase 5: MIL v2 production training (5-fold CV, CPU)
+[MAIN] experiment=mil_v2_production_multi_source
+[MAIN] config_hash=8fc6a35a78f72eccc063507626d91b8f5fac38ea9bdffd546f1bb4a2f825f6a4
+[MAIN] device=cpu
+Traceback (most recent call last):
+  File "/home/zeus/oralpath/model/training/mil/train_mil_v2.py", line 673, in <module>
+    main()
+  File "/home/zeus/oralpath/model/training/mil/train_mil_v2.py", line 597, in main
+    folds = build_cv_split_maps(split_rows, embedding_dir, label_map, n_folds, seed=int(config.get("seed", 42)))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zeus/oralpath/model/training/mil/train_mil_v2.py", line 167, in build_cv_split_maps
+    for fold_idx, (train_idx, test_idx) in enumerate(
+  File "/home/zeus/oralpath/.venv/lib/python3.12/site-packages/sklearn/model_selection/_split.py", line 411, in split
+    for train, test in super().split(X, y, groups):
+  File "/home/zeus/oralpath/.venv/lib/python3.12/site-packages/sklearn/model_selection/_split.py", line 142, in split
+    for test_index in self._iter_test_masks(X, y, groups):
+  File "/home/zeus/oralpath/.venv/lib/python3.12/site-packages/sklearn/model_selection/_split.py", line 154, in _iter_test_masks
+    for test_index in self._iter_test_indices(X, y, groups):
+  File "/home/zeus/oralpath/.venv/lib/python3.12/site-packages/sklearn/model_selection/_split.py", line 1050, in _iter_test_indices
+    raise ValueError(
+ValueError: Cannot have number of splits n_splits=5 greater than the number of groups: 2.
+[2026-07-03T06:37:17Z supervisor] Phase 5 FAILED — per-fold state at /home/zeus/oralpath_runs/mil_prod/folds/fold_*_last.pt supports resume
+[2026-07-03T06:49:13Z on_stop] studio going to sleep — supervisor will be killed; sentinels preserved for resume
