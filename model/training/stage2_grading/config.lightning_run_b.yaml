@@ -1,0 +1,64 @@
+# OralPath -- Stage 2 Grading Run B for Lightning AI
+# Goal: recover WD/MD/PD grading performance after Run A class collapse.
+
+experiment_name: "stage2_grading_v1_lightning_run_b"
+seed: 42
+
+dataset:
+  manifest: "model/data/manifests/orchid_kaggle.json"
+  target_size: [224, 224]
+  batch_size: 16
+  num_workers: 2
+  stain_norm: "macenko"
+
+model:
+  backbone: "uni"
+  freeze_backbone: true
+  trainable_last_blocks: 2
+  head_hidden_dim: 1024
+  dropout: 0.35
+  num_classes: 5
+  allow_backbone_fallback: false
+
+training:
+  epochs: 35
+  optimizer: "adamw"
+  lr: 3.0e-4
+  backbone_lr: 1.0e-5
+  weight_decay: 5.0e-5
+  scheduler: "cosine"
+  warmup_epochs: 3
+  label_smoothing: 0.05
+  early_stopping_patience: 8
+
+imbalance:
+  mode: "weighted_sampler"
+  auto_enable_threshold: 2.0
+  weight_method: "inverse_frequency"
+
+augmentation:
+  horizontal_flip: true
+  vertical_flip: true
+  rotation_degrees: 20
+  color_jitter:
+    brightness: 0.15
+    contrast: 0.15
+    saturation: 0.08
+    hue: 0.03
+  elastic_distortion: false
+
+evaluation:
+  metrics: ["accuracy", "weighted_f1", "macro_f1", "per_class_f1", "confusion_matrix"]
+  target_accuracy: 0.85
+  min_class_recall_warn: 0.20
+  class_names: ["normal", "osmf", "wd", "md", "pd"]
+
+export:
+  onnx: true
+  tflite: false
+  output_dir: "/home/zeus/oralpath_runs/stage2_run_b/export/"
+
+logging:
+  log_dir: "/home/zeus/oralpath_runs/stage2_run_b/logs/"
+  checkpoint_dir: "/home/zeus/oralpath_runs/stage2_run_b/checkpoints/"
+  save_best_only: true

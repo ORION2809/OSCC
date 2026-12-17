@@ -1,0 +1,63 @@
+# OralPath -- Stage 2 Grading Training Config
+# Case-disjoint rebuild for Lightning AI.
+# The manifest is generated on the remote by scripts/build_lightning_case_disjoint_split.py.
+
+experiment_name: "stage2_grading_case_disjoint_lightning_v1"
+seed: 42
+
+dataset:
+  manifest: "model/data/manifests/orchid_case_disjoint_lightning.json"
+  target_size: [224, 224]
+  batch_size: 32
+  num_workers: 4
+  stain_norm: null  # enable only after fitting Macenko reference and matching Android preprocessing
+
+model:
+  backbone: "uni"
+  freeze_backbone: true
+  head_hidden_dim: 512
+  dropout: 0.3
+  num_classes: 5
+  allow_backbone_fallback: false
+
+training:
+  epochs: 50
+  optimizer: "adamw"
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  scheduler: "cosine"
+  warmup_epochs: 5
+  label_smoothing: 0.1
+  early_stopping_patience: 10
+
+imbalance:
+  mode: "weighted_loss"
+  auto_enable_threshold: 2.0
+  weight_method: "inverse_frequency"
+
+augmentation:
+  horizontal_flip: true
+  vertical_flip: false
+  rotation_degrees: 15
+  color_jitter:
+    brightness: 0.2
+    contrast: 0.2
+    saturation: 0.1
+    hue: 0.05
+  elastic_distortion: false
+
+evaluation:
+  metrics: ["accuracy", "weighted_f1", "macro_f1", "per_class_f1", "confusion_matrix"]
+  target_accuracy: 0.85
+  min_class_recall_warn: 0.50
+  class_names: ["normal", "osmf", "wd", "md", "pd"]
+
+export:
+  onnx: true
+  tflite: false
+  output_dir: "/home/zeus/oralpath_runs/stage2_case_disjoint/export/"
+
+logging:
+  log_dir: "/home/zeus/oralpath_runs/stage2_case_disjoint/logs/"
+  checkpoint_dir: "/home/zeus/oralpath_runs/stage2_case_disjoint/checkpoints/"
+  save_best_only: true

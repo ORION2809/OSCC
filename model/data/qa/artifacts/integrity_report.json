@@ -1,0 +1,4139 @@
+{
+  "sample_count": 14705,
+  "checks": {
+    "conflicting_label_duplicates": {
+      "count": 153,
+      "files_affected": 306,
+      "details": [
+        {
+          "sha256": "736494f9fec04149e05fa6a6097022fd7e71e688d2faa01af6fe414d9ca46ba0",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-015.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-015.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "91abbe920720c14465a97f34775a05bf9343d916e6fb01b092652ca752002d5b",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-018.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-018.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "1200cad0feae0879862682f570be159d7af3e418769fb1fe195d57bb76d20181",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-020.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-020.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test"
+          ]
+        },
+        {
+          "sha256": "723326de906700963d96c942275ff1d7e3fbd514f9e5492af6a700c387f2aabf",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-023.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-023.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "val"
+          ]
+        },
+        {
+          "sha256": "ae7258f03c1418f3a876b75f123f670a97285be6fadd82d43e1ca1f8432eabcf",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-025.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-025.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "4171df766c5ac415a447dc23119ba958571e849a14c9d6810f8f4d99adabd3b6",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-030.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-030.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test"
+          ]
+        },
+        {
+          "sha256": "9bc0087065f60f557fb6d1481c712829a2cc0ddf74cbb2904f0c9735cca32478",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-032.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-032.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "7341e19474880ab9e746b80b3d1ea7de1f81d2512fdf46477a1b4c96408af44b",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-074.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-074.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "0dbe605c99c967e98f12f954aab078ac40d0ff667eef45d5231ab210916efe5b",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-091.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-091.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "c799fb89b77c9ad2c74a7d2c0f465a2c6095be26833f5220cd9d7f82cde46be3",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-100.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-100.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "2706dc387ee6399b5fb4181fea1874327b779ee955b34fe5583aa388463ae129",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-102.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-102.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "2430aec38d978c3513bf7ea845210704fcdb3535acd1da033bec717dce49db67",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-06/o-3-00-06-009.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-017.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "7f951029aa3c07a7dd8aca39d084c5e4794f8da70ec35466e96953bdb831a9ed",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-06/o-3-00-06-020.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-027.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "b9eb23c0d30859e683be25c3ceab7ebbc3d9701486509ea65115ef92429bc726",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-06/o-3-00-06-026.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-13/o-2-00-13-032.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "test"
+          ]
+        },
+        {
+          "sha256": "be3d74d754cdb4433d4f6ce4acb144f7f21fcc844f255838be1f592be873ccd3",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-06/o-3-00-06-032.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-038.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "04c90cd97c08ff51d573c1515f31cb38e14c072c52f06a1377208c595a3c49f5",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-06/o-3-00-06-044.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-049.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "27b003ee30a0218d746c4656e0c6cfd00ea25be932c33daf02952e6cdef37e65",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-024.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-024.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "val"
+          ]
+        },
+        {
+          "sha256": "3cc486d2be88cbf24836d14a26111ed31cb9548f47da78f44c2ba5b797b9a9c1",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-028.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-028.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "72be7b0fd89ed7a0244f062b9b88e5255cc6a408e6bdac4b62968c88b19632eb",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-035.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-035.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "a03ad63cde4325c1d8c08657a821a922ba3d38cf0464c4a88c71a869fd3046b6",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-046.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-046.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "13c8b697809705d05b9b5ba682445d7e84ed376c3808ec84d183bb76fd3809fd",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-049.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-049.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "253d2e5dd5baea5c1be92b04dcd704afe0198f5911c8527894f278f0938f0e59",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-062.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-062.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "e126ce4d36a49412a9087eaf57dcf209a963605711667779a367e74f1c20503e",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-065.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-065.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "b80b2970020a10b87763dba7bd66350fe246ce89ee259bef2b1b8f0956b015c8",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-067.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-067.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "4912ad8d1debeee9f6f13f1a9ff5690ffb2e045cdce98055a2eb24261b402b3e",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-089.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-089.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "0bdd53939478fd9d624f3c0022c372c19f4fd1ffaa9d6cacaa9bb60fccc1cc6c",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-13/o-2-00-13-002.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-002.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "a5fc7c6f922d1597997b28d840bd57a7c5064598ced3eab17524848c41d4b673",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-13/o-2-00-13-019.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-011.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "07095b78a0af7ec6fb224ee1a6fd98415c9d75f7f34e3976452c90669af60dcd",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-13/o-2-00-13-025.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-06/o-3-00-06-001.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "test",
+            "val"
+          ]
+        },
+        {
+          "sha256": "22b0b7370067382364c3dff9689f4b393620e286428fcb94c51fa5cf82e9ba78",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-13/o-2-00-13-043.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-038.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "test",
+            "train"
+          ]
+        },
+        {
+          "sha256": "6e66b199dfd1aff666c55650ad7474120ed3b8d1c04a9bd52d24c8d9961c828e",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-001.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-001.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "5dce784eee89bcb6b9101dc508004918ed8ffdddca7363b21bf099ff1f2318aa",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-004.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-004.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "7c47f0953183175a7fdefd43e50e57fda0b4fa0a2f61e16b16f999318036a91b",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-005.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-005.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "6042d4cbd4874efe3bf2921009b79f0d6bbf805b6703789dca2987400bd6a542",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-006.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-006.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "b8a5529d4282ae5986cb47352f6dd4452772c0230b996f9e2229b916c807a067",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-007.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-007.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "10d5165604002770702e8a8568b0c84f3b52701cd027c7e79f282d96885bbc9c",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-009.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-009.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "02889a339a4a949c38f76dc6d6bab935fadcff69a53bb23bfd876609b3bcbbd8",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-012.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-012.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "3c1f00434a25d66094ec92cd2b20e82e07fc27a770ec93cb621439c432a787b8",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-013.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-013.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "7fa5365412543e8000f523ea43c181c3420156ce2f234008630b8f866d4656b4",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-016.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-016.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "436278c8bd75f8093caa82d1c3de6ef2e5c5c09be6a21bb2dfe8e1e079f8e224",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-019.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-019.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "f358b99915ca023e1b7558d7d6016b7776f4bda688e110e4b2249e10e99937e7",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-021.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-021.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "86040fd8e82af5d2128ddcd21f7c3cf797bb954c7d792ff15771e1e8df439a2f",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-022.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-022.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "1d7e17622f4e8efafeb0bed646a76d5c9b9dadfa31f28ab3b66fc1af0db56b46",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-027.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-027.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "bb385b4dd923a2bea4ca08b34b9ad1c94814033996f34851030f7e4c7c6ce30a",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-029.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-029.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "a3f259a86227ed7ddd627afac85c1b593f1b2d1178966b93ae0788fa536edd99",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-031.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-031.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "51fe72706d1f0ac05e00423ee959ce0df507ec0b6dc789f1d291bd40a1e43f0b",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-033.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-033.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "afe7bb23d2fc9f926b1a892217a73f49427d3e3193465fb5e10eac28eb54668f",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-034.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-034.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "15b6ad3a9c2ea6b00e46fc17e70445527ef2f96959b94a72d5b38ee7010b2be0",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-036.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-036.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "b1970a33543ed3280b5f8548df50182ee1aa939e397cdfd3445c212eaab1b1cc",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-037.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-037.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "bf5e6c186d10e5c3d8e3c712456456bcf07ed905832892ee7bd5f58efa846c78",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-038.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-038.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "657126c860bb9a45413d01f9d0a7861ef451cdfde21351b073068a1eadd701b4",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-039.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-039.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "b077fc230b0e20927eda94f1119ddfbb29e2e2865ca29b74fe6b73079b59724e",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-040.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-040.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "7864337cdd685aca96fb3fd8c8b8325e98c28bfe5906b44f5e2cf5c71e8f10af",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-041.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-041.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "fcfc52bf59b4db974e22ac549812a7a40fcefc5869cc2d9cd91cc3ef3dafdceb",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-042.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-042.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "20f4b9b17ee53908bd1cac3089bceb9a596dae73dab2632f2f0aeadda72ba8fe",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-044.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-044.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "f6b06d8a248d46fd220cce3ffc576d2e7b454aedac21d434577b1ef69845cc64",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-045.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-045.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "f55637f84741cb168524a275c4cdfff6d0d93acebd5b0722f98833652aad5d81",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-047.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-047.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "682a73570f6d846f7d13f13385aecb9ea7079c545f0720fb3c4dba3a4743060f",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-050.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-050.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "cc49856a182cd7c90bf7a7113f76fd2f22ac5fc4abbba891f248b32e742e01a0",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-051.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-051.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "1403501855a58cbd0a447cd88bd526eefa808f0ac0733bee52c5745b67812a2d",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-053.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-053.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "0534268091662eecc6242fd7d11fa8f27bafa9da3200e57e3edd06e3788fd061",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-054.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-054.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "d695a18cd5a5c9d2aa5403c55cb731945d1ba40622915aba1820755771c58284",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-055.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-055.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "7081c7be80c192749f63aed7ef02aa8908c7da7b999303dce7b4ded38faa717a",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-056.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-056.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "b7d60cd244854ee5830ddfefa7ca8979998d569c5ff932ba82c31617aef244ac",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-057.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-057.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "c89b0677bec3d199371be2c3b657dfcfca23f0140bb4e85b57f006dec6765d5d",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-058.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-058.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "f46908d46640f01f5bcdbb3c005094bfdd508fc42b6cb0b4de3f7164f13b4b58",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-061.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-061.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "bc0eba017b98a31d516fbd241859a90edfb4d8a6e3251bcd8f9618e5cca62f4b",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-063.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-063.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "504a80fb32ae451e074e645033480e694e7bfe1a54e65b08b03a8c1a116b5cfe",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-064.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-064.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "80ac97a48cdb0bdae58a2d9f32fdcc34ee540cda7bf0de8cc3513b64af3b3cea",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-066.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-066.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "65079e6f6189e6bfcc11d0cf106a583f3ac79a6d94d81f5b8a0533422ca6b892",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-068.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-068.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "acaa367f343d57d63a173b09e94494d562255474fd2a9eed8d2b5b4af1a5cd1c",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-069.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-069.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "f642306798782ed5ca6961af9c3a092a9f6ac9c89c1977dda6b8bab2e22d6ffa",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-070.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-070.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "8e7b4cd9a55a00876c723656702a0d06a9f3d5a02a9fb2a9ade3a76903d5a600",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-071.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-071.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "a4fde1fe760125e703b7f22e5ca90add8fb915146150aad7636beddab8f4709d",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-073.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-073.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "3d26d6e00ba700d5ea5fb370b715278ed38b05b9fe41e18f19d46cb2de3ff699",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-076.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-076.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "37e12dc1078334f377ee48611071493304f64f2056da013aa19cca96cfb6c624",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-077.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-077.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "11ae42085b81881093c55143b025a3bc9268ac46a3f9fa564257ee6c36ba8772",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-078.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-078.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "18353a73f96499c80dfb27f740c117417eb76feb8425e116fd89f8b8922ae8a4",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-079.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-079.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "c02b6f5ea882ffd347e37bf9cca4791430310b50342a6f06a60e1d595b3e58f5",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-080.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-080.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "a084a67711ebdd9f4e7ad21d2064b5741312f6ff16decdca8a3137e490e3fe12",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-081.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-081.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "acc1ebd1f8490e61c37bc20a20ab68e9cbe53defdb664cd7ee74e86838767511",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-082.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-082.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "0830da82a35501d6d145bd559f8d45931d13dd8028cdfe509da0d90ccabc9e6a",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-083.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-083.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "1680f78e3a27343582dd4eedd15c38d067df96438f6c3e59794606267a629ed1",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-086.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-086.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "4e18c85b0d216da1393b96633e5d6a2b0d7396eb73cf49e4d27761b24847c2d7",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-087.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-087.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "ba5b9da2352d74b743e25f992e435d1d8b017f17d1eb75ecd9190c7e02d39032",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-088.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-088.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "6dd139eafce22b33c9b63d42ae3ee23a9731a81e08c79de5e7f5a2fcac41f20d",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-090.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-090.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "bb14b06426df7b53e65e460bd5256447d4a4622a3595b4f8217f17d83a309834",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-092.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-092.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "0527b403efab27d49f5d3d356aedf15273480aa12b9ee1c176b82b8e8ecdc19d",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-093.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-093.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "cdb8f160d382bcb452f2136694cf8d1a5c03c2f1097544ee9a2b813c431fb17c",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-094.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-094.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "40616827cf4e00aa25deb01e38a7cb27aed2b3e9b1b88be8e17c1a0538fbd558",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-095.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-095.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "4ed0f86b014d3b5d4eb1a0a2e1e7f0838d6c78e5fe538a6f69904352f0ac3b5d",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-097.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-097.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "3f317055ab3efd09e798049274d5f4c4d7a6baba11bac14956e70bf54387dcc7",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-099.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-099.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "0ac9d1792acf5a44f0fea368dce102e5694ad8c661e85426a0f07b32d0b16003",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-101.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-101.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "33a6e224c02d002ac38d82f1964a731a03a123af8aacb1c629066929ec529a38",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-103.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-103.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "2dcbdf9d9bce6b46b55efc3464ddf0fd96cc9f8bd1c7e87e2ff436371529fc09",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-003.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-011.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "abfa2125ed748d409ebb1abe2edb026764c62fae005a0194f8222326fc56283f",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-004.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-012.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "478e859f2e4e9650bfff7f445023d10edec11c69b5d3acbe18ccb26b572f9326",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-005.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-013.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "bcce414c98975cc76c3dbe3f0beac529bc0e7dfcc9ed0e1a366201c1d64adba4",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-008.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-016.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "8ab2a27227ffc327ab3ecee23ac87250bae9b835012913cd7a0648b9d8b455e1",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-010.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-018.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "22b4cf87689e0e5a521bf239f998f345223dc137e902a89b8b8c8b83280947ea",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-012.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-020.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "465f1acbf34135168b171596ea593ac4b100d4649b4939e884b9c303a8a3edc3",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-015.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-021.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "f97fabbc62370d30da81c119fb5d02e761a1b344b180059cc2de3ab013a1d205",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-016.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-022.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "c915f48141fffd9235401412340c70c2c0657943f1d14843b6b78912b4ee5ac7",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-019.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-026.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "561c05d1c32795072aa068f212c510f6ea441ecb5ef7e8066f5f0d165fab9671",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-021.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-028.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "f8dacd7b69d92177b8d75c2ef66f7ed4602c01a8ece5ed82848fea338761b671",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-022.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-13/o-2-00-13-029.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "f12df7340efebd4aea18a537e06eca1c607da9a2584b51cc1371f7705bc8f3eb",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-023.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-004.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "40f60c1821a9ba2d7a1a7f20ec30d79bde0ad34dadf451157b1eded6121ff62e",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-024.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-030.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "95d8afd195c07feb868972b548e673a7d8caf371e450943696077a409a6564fc",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-025.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-031.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "0ab8aa5daa8a1cbba35d6dce4b518c34041a5f408be1ec792bde9a5ef48a46cc",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-027.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-033.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "6df1c0893903b83c267d2a80f51f075fc1cb2eb35459773c03fb83b75595028e",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-028.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-13/o-2-00-13-034.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "1df1ceaebe130eafb88f783efa064ed9b7296b558708cdeb620267b5d1a9edcf",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-029.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-035.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "4be05780f1e8cb0c2868018b10c7cdfc23a240fc6be25a9a833e0c7338b50193",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-030.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-036.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "21559e7a4db8e4a5cc4a5f177f88729f43fbfed688d73cb339a9babb759765fd",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-031.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-13/o-2-00-13-037.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "8839caf7be2b2b899057fb7758054d34d6e8d445119c659f73c3943d9c1d54e7",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-033.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-039.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "92c2876e9225d75daebfa80a828c835b78eb628f8726f7cccef7aa2ed92196d7",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-035.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-040.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "e01ff4f2e411689d578858cc81b9b5f84ccefd8ccbc634c71b0abecedb6bc6e9",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-037.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-042.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "68963ab9645cf834ee2f356aefaaaaccc212f37f12b937dd75f3e6dadc1dde5e",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-039.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-044.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "289efbd0b3a19187a42d3606b017fb156ed9deadb2dbe4e3cafd8da71fb2e740",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-040.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-045.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "f1aaa336b1554b76dd6a7d5e0cb966d700cc1f1b787e4aad3c40c0934dbaf5fa",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-041.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-046.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "2378b7c4d0b93a325bdd4cdefa4bd9049508c58e58339ff5802686803cf9a02b",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-043.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-13/o-2-00-13-048.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "ad67687e478ba5790449a283ba371966d692af874cd5c348e38faeab2e87b8d0",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-045.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-006.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "551f8f9581ad6e9401a07832fd74b9ce7c4eea5a09d46042ef5cc50ce4608360",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-046.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-050.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "4189ecee01878d9a43919326bc2a4aab0b75f8d7ec00afc57de73aae156b5cf9",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-047.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-13/o-2-00-13-051.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "ed2efbbfe974187a083c1287a5b7e3790ccd6e67e100c79702c88f7a9f3b7fd1",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-049.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-008.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "190a47e6ad2033fc48c951578cf2e460b9f50973e0c0cc379ce382e4557f27e2",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-050.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-009.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train"
+          ]
+        },
+        {
+          "sha256": "6f7892497cf64421a6b0457e00bc75402f32c80898fb9ed10465007c3078cbcc",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-051.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-13/o-2-00-13-010.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "4db0737c921960bd120a94ec38e800d52fe7569374d6f58910a33059a52020f7",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-002.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-002.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "b27c76322b5da7f8604d6848ea944c1605299188c6b06ba29208a1d5eccfe6bf",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-008.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-008.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "1f98f4d0a8c8b2def7dbe0635f256fddf5ba8ee22713d829688c2cb7b463841a",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-010.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-010.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "162580e7734835635e81521630b77a215125c68cd1a46f8ac50b311c33334147",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-011.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-011.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "8b0187ed7722cc1b9ee3fd57a2243700ed557653000265a1c1bb909019b195f0",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-014.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-014.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "1802d6531066c70c10ce22e7a8b9a88c43c3f489cb0c426baf0f5621cb7e7ae3",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-017.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-017.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "36e751b34c17f4867c460c306b07dd04f873bee31cb55b85470926d68b4f85c9",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-059.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-059.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "5b3b231a87718471257769db9297fca6016662b06aeea69048dbff761ae04e63",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-060.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-060.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "56d8712433fa1dd4ef9b7649f9ffad58fe6c8e448e8b1099b319b7ad42b2ff0d",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-072.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-072.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "86d93946d72351cb10730f4f401978e8e0ab095c24c3e4ce19696a216034ec97",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-075.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-075.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "5e2f8c497d2a7bddd64cbc3c1643a43949868ea5d3b2b1724c8adc2209dbb55d",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-096.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-096.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "27cc3e4fa782bf978afbd7782d9850734b037f5cf84712f0595fbaf675f12a3b",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-098.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-098.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "7581a27a7ee940f80fbf512124c8fe806a3540004bb9245e4bbd482a580de701",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-001.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-06/o-3-00-06-014.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "999a0d60716fbbcbdc7b80b3037efafa63aa2d802849130afd2815e8f7abe234",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-005.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-06/o-3-00-06-034.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "00057ae38c0bcae21340de9998b222e68329ef36d7c2901b9afd822a7876fd08",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-023.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-06/o-3-00-06-017.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "423436983bb0e8a669cf37858e4bf6abb35dd5f783ee7b52de39f7211bc1b8a6",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-041.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-06/o-3-00-06-036.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "7e39cf84bfbca0b1332807f504e9dfd1f1a1641b8f2786f0dc48b80fd0696968",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-047.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-06/o-3-00-06-042.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "train",
+            "val"
+          ]
+        },
+        {
+          "sha256": "f0074d723328b0384989782b59af00b4087180187bfc0ed9f3a15c848a4adb22",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-003.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-003.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "val"
+          ]
+        },
+        {
+          "sha256": "8e0c48e64d9908608aba060e57642d4a5e7d2233ec7a011a1b8c032c2811fef1",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-026.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-026.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "val"
+          ]
+        },
+        {
+          "sha256": "163c5eeef3bc903cc925eea9935b9508b300e8f9986d40715f7e7d1b602c788f",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-043.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-043.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "val"
+          ]
+        },
+        {
+          "sha256": "b24c2dd7d07c08c9f20a787085cf463a7e54d3ba23f6fabea22617dfb2ad0d18",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-048.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-048.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "val"
+          ]
+        },
+        {
+          "sha256": "fcec980128f38754ff10243ddceae3c00b30c39b61b1712bd413aa2e26b934c5",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-052.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-052.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "val"
+          ]
+        },
+        {
+          "sha256": "0f3c8a4e834fa63ece49a175f9b94a3e5a055dd3db8c43c3f1b1a8ce7de79263",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-084.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-084.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "val"
+          ]
+        },
+        {
+          "sha256": "84b3b20f1c76cca19f710a58902f3650aba056bc9f83f4e7c03a6eb4987fff3d",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-085.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-085.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-12",
+            "o-3-00-05"
+          ],
+          "original_splits": [
+            "val"
+          ]
+        },
+        {
+          "sha256": "def7e0d3ee7b37dbfe35be490d166f1440c2e0bc73ac42c3fa652bebd6c70603",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-06/o-3-00-06-006.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-13/o-2-00-13-014.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "val"
+          ]
+        },
+        {
+          "sha256": "bab8f2595b8af393c1f8f6fc6eed02cbb25ac1b02b408739f634f3d1931a5683",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-06/o-3-00-06-007.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-13/o-2-00-13-015.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "val"
+          ]
+        },
+        {
+          "sha256": "703ef02e20bb8bd70726b5612a67984f9ad6653cd7eb47d05efd7db97da1781f",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-06/o-3-00-06-018.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-13/o-2-00-13-024.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "val"
+          ]
+        },
+        {
+          "sha256": "777a23a5fa047df9a660d086a614f87708057a7514a7c5709cdefcd6bea93069",
+          "count": 2,
+          "labels": [
+            "md",
+            "wd"
+          ],
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-06/o-3-00-06-048.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-13/o-2-00-13-007.png"
+          ],
+          "candidate_case_ids": [
+            "o-2-00-13",
+            "o-3-00-06"
+          ],
+          "original_splits": [
+            "val"
+          ]
+        }
+      ]
+    },
+    "hash_overlaps_across_splits": {
+      "count": 61,
+      "files_affected": 122,
+      "details": [
+        {
+          "sha256": "736494f9fec04149e05fa6a6097022fd7e71e688d2faa01af6fe414d9ca46ba0",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-015.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-015.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "91abbe920720c14465a97f34775a05bf9343d916e6fb01b092652ca752002d5b",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-018.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-018.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "723326de906700963d96c942275ff1d7e3fbd514f9e5492af6a700c387f2aabf",
+          "splits": [
+            "test",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-023.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-023.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "ae7258f03c1418f3a876b75f123f670a97285be6fadd82d43e1ca1f8432eabcf",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-025.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-025.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "9bc0087065f60f557fb6d1481c712829a2cc0ddf74cbb2904f0c9735cca32478",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-032.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-032.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "7341e19474880ab9e746b80b3d1ea7de1f81d2512fdf46477a1b4c96408af44b",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-074.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-074.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "0dbe605c99c967e98f12f954aab078ac40d0ff667eef45d5231ab210916efe5b",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-091.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-091.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "c799fb89b77c9ad2c74a7d2c0f465a2c6095be26833f5220cd9d7f82cde46be3",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-100.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-100.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "2706dc387ee6399b5fb4181fea1874327b779ee955b34fe5583aa388463ae129",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-102.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-102.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "2430aec38d978c3513bf7ea845210704fcdb3535acd1da033bec717dce49db67",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-06/o-3-00-06-009.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-017.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "7f951029aa3c07a7dd8aca39d084c5e4794f8da70ec35466e96953bdb831a9ed",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-06/o-3-00-06-020.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-027.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "be3d74d754cdb4433d4f6ce4acb144f7f21fcc844f255838be1f592be873ccd3",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-06/o-3-00-06-032.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-038.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "04c90cd97c08ff51d573c1515f31cb38e14c072c52f06a1377208c595a3c49f5",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/mdoscc/o-3-00-06/o-3-00-06-044.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-049.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "27b003ee30a0218d746c4656e0c6cfd00ea25be932c33daf02952e6cdef37e65",
+          "splits": [
+            "test",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-024.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-024.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "3cc486d2be88cbf24836d14a26111ed31cb9548f47da78f44c2ba5b797b9a9c1",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-028.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-028.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "72be7b0fd89ed7a0244f062b9b88e5255cc6a408e6bdac4b62968c88b19632eb",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-035.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-035.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "a03ad63cde4325c1d8c08657a821a922ba3d38cf0464c4a88c71a869fd3046b6",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-046.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-046.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "13c8b697809705d05b9b5ba682445d7e84ed376c3808ec84d183bb76fd3809fd",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-049.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-049.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "253d2e5dd5baea5c1be92b04dcd704afe0198f5911c8527894f278f0938f0e59",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-062.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-062.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "e126ce4d36a49412a9087eaf57dcf209a963605711667779a367e74f1c20503e",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-065.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-065.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "b80b2970020a10b87763dba7bd66350fe246ce89ee259bef2b1b8f0956b015c8",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-067.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-067.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "4912ad8d1debeee9f6f13f1a9ff5690ffb2e045cdce98055a2eb24261b402b3e",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-089.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-089.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "0bdd53939478fd9d624f3c0022c372c19f4fd1ffaa9d6cacaa9bb60fccc1cc6c",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-13/o-2-00-13-002.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-002.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "a5fc7c6f922d1597997b28d840bd57a7c5064598ced3eab17524848c41d4b673",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-13/o-2-00-13-019.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-011.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "07095b78a0af7ec6fb224ee1a6fd98415c9d75f7f34e3976452c90669af60dcd",
+          "splits": [
+            "test",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-13/o-2-00-13-025.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-06/o-3-00-06-001.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "22b0b7370067382364c3dff9689f4b393620e286428fcb94c51fa5cf82e9ba78",
+          "splits": [
+            "test",
+            "train"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_test/test/wdoscc/o-2-00-13/o-2-00-13-043.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-038.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "f358b99915ca023e1b7558d7d6016b7776f4bda688e110e4b2249e10e99937e7",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-021.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-021.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "1d7e17622f4e8efafeb0bed646a76d5c9b9dadfa31f28ab3b66fc1af0db56b46",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-027.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-027.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "bb385b4dd923a2bea4ca08b34b9ad1c94814033996f34851030f7e4c7c6ce30a",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-029.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-029.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "f55637f84741cb168524a275c4cdfff6d0d93acebd5b0722f98833652aad5d81",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-047.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-047.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "682a73570f6d846f7d13f13385aecb9ea7079c545f0720fb3c4dba3a4743060f",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-050.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-050.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "1403501855a58cbd0a447cd88bd526eefa808f0ac0733bee52c5745b67812a2d",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-053.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-053.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "7081c7be80c192749f63aed7ef02aa8908c7da7b999303dce7b4ded38faa717a",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-056.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-056.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "b7d60cd244854ee5830ddfefa7ca8979998d569c5ff932ba82c31617aef244ac",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-057.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-057.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "37e12dc1078334f377ee48611071493304f64f2056da013aa19cca96cfb6c624",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-077.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-077.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "c02b6f5ea882ffd347e37bf9cca4791430310b50342a6f06a60e1d595b3e58f5",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-080.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-080.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "4e18c85b0d216da1393b96633e5d6a2b0d7396eb73cf49e4d27761b24847c2d7",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-087.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-087.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "40616827cf4e00aa25deb01e38a7cb27aed2b3e9b1b88be8e17c1a0538fbd558",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-05/o-3-00-05-095.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-12/o-2-00-12-095.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "f8dacd7b69d92177b8d75c2ef66f7ed4602c01a8ece5ed82848fea338761b671",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-022.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-13/o-2-00-13-029.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "6df1c0893903b83c267d2a80f51f075fc1cb2eb35459773c03fb83b75595028e",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-028.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-13/o-2-00-13-034.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "21559e7a4db8e4a5cc4a5f177f88729f43fbfed688d73cb339a9babb759765fd",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-031.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-13/o-2-00-13-037.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "2378b7c4d0b93a325bdd4cdefa4bd9049508c58e58339ff5802686803cf9a02b",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-043.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-13/o-2-00-13-048.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "4189ecee01878d9a43919326bc2a4aab0b75f8d7ec00afc57de73aae156b5cf9",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-047.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-13/o-2-00-13-051.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "6f7892497cf64421a6b0457e00bc75402f32c80898fb9ed10465007c3078cbcc",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/mdoscc/o-3-00-06/o-3-00-06-051.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/wdoscc/o-2-00-13/o-2-00-13-010.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "4db0737c921960bd120a94ec38e800d52fe7569374d6f58910a33059a52020f7",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-002.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-002.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "b27c76322b5da7f8604d6848ea944c1605299188c6b06ba29208a1d5eccfe6bf",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-008.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-008.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "1f98f4d0a8c8b2def7dbe0635f256fddf5ba8ee22713d829688c2cb7b463841a",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-010.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-010.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "162580e7734835635e81521630b77a215125c68cd1a46f8ac50b311c33334147",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-011.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-011.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "8b0187ed7722cc1b9ee3fd57a2243700ed557653000265a1c1bb909019b195f0",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-014.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-014.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "1802d6531066c70c10ce22e7a8b9a88c43c3f489cb0c426baf0f5621cb7e7ae3",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-017.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-017.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "36e751b34c17f4867c460c306b07dd04f873bee31cb55b85470926d68b4f85c9",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-059.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-059.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "5b3b231a87718471257769db9297fca6016662b06aeea69048dbff761ae04e63",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-060.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-060.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "56d8712433fa1dd4ef9b7649f9ffad58fe6c8e448e8b1099b319b7ad42b2ff0d",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-072.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-072.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "86d93946d72351cb10730f4f401978e8e0ab095c24c3e4ce19696a216034ec97",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-075.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-075.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "5e2f8c497d2a7bddd64cbc3c1643a43949868ea5d3b2b1724c8adc2209dbb55d",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-096.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-096.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "27cc3e4fa782bf978afbd7782d9850734b037f5cf84712f0595fbaf675f12a3b",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-12/o-2-00-12-098.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-05/o-3-00-05-098.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "7581a27a7ee940f80fbf512124c8fe806a3540004bb9245e4bbd482a580de701",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-001.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-06/o-3-00-06-014.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "999a0d60716fbbcbdc7b80b3037efafa63aa2d802849130afd2815e8f7abe234",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-005.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-06/o-3-00-06-034.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "00057ae38c0bcae21340de9998b222e68329ef36d7c2901b9afd822a7876fd08",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-023.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-06/o-3-00-06-017.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "423436983bb0e8a669cf37858e4bf6abb35dd5f783ee7b52de39f7211bc1b8a6",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-041.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-06/o-3-00-06-036.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        },
+        {
+          "sha256": "7e39cf84bfbca0b1332807f504e9dfd1f1a1641b8f2786f0dc48b80fd0696968",
+          "splits": [
+            "train",
+            "val"
+          ],
+          "count": 2,
+          "paths": [
+            "/home/zeus/oralpath_data/orchid/ORCHID_train/train/wdoscc/o-2-00-13/o-2-00-13-047.png",
+            "/home/zeus/oralpath_data/orchid/ORCHID_val/val/mdoscc/o-3-00-06/o-3-00-06-042.png"
+          ],
+          "labels": [
+            "md",
+            "wd"
+          ]
+        }
+      ]
+    },
+    "case_overlaps_across_splits": {
+      "count": 149,
+      "cases": [
+        "o-0-00-01",
+        "o-0-00-02",
+        "o-0-00-03",
+        "o-0-00-04",
+        "o-0-00-05",
+        "o-0-00-06",
+        "o-0-00-07",
+        "o-0-00-08",
+        "o-0-00-09",
+        "o-0-00-10",
+        "o-0-00-11",
+        "o-0-00-12",
+        "o-0-00-13",
+        "o-0-00-14",
+        "o-1-00-01",
+        "o-1-00-02",
+        "o-1-00-03",
+        "o-1-00-04",
+        "o-1-00-05",
+        "o-1-00-06",
+        "o-1-00-07",
+        "o-1-00-08",
+        "o-1-00-09",
+        "o-1-00-10",
+        "o-1-00-11",
+        "o-1-00-12",
+        "o-1-00-13",
+        "o-1-00-14",
+        "o-1-00-15",
+        "o-1-00-16",
+        "o-1-00-17",
+        "o-1-00-18",
+        "o-1-00-19",
+        "o-1-00-20",
+        "o-1-00-21",
+        "o-1-00-22",
+        "o-1-00-23",
+        "o-1-00-24",
+        "o-1-00-25",
+        "o-1-00-26",
+        "o-1-00-27",
+        "o-1-00-28",
+        "o-1-00-29",
+        "o-1-00-30",
+        "o-1-00-31",
+        "o-2-00-01",
+        "o-2-00-02",
+        "o-2-00-03",
+        "o-2-00-04",
+        "o-2-00-05",
+        "o-2-00-06",
+        "o-2-00-07",
+        "o-2-00-08",
+        "o-2-00-09",
+        "o-2-00-10",
+        "o-2-00-11",
+        "o-2-00-12",
+        "o-2-00-13",
+        "o-2-00-14",
+        "o-2-00-15",
+        "o-2-00-16",
+        "o-2-00-17",
+        "o-2-00-18",
+        "o-2-00-19",
+        "o-2-00-20",
+        "o-2-00-21",
+        "o-2-00-22",
+        "o-2-00-23",
+        "o-2-00-24",
+        "o-2-00-25",
+        "o-2-00-26",
+        "o-2-00-27",
+        "o-2-00-28",
+        "o-2-00-29",
+        "o-2-00-30",
+        "o-2-00-31",
+        "o-2-00-32",
+        "o-2-00-33",
+        "o-2-00-34",
+        "o-2-00-35",
+        "o-2-00-36",
+        "o-2-00-37",
+        "o-2-00-38",
+        "o-2-00-39",
+        "o-2-00-40",
+        "o-2-00-41",
+        "o-2-00-42",
+        "o-2-00-43",
+        "o-2-00-44",
+        "o-3-00-01",
+        "o-3-00-02",
+        "o-3-00-03",
+        "o-3-00-04",
+        "o-3-00-05",
+        "o-3-00-06",
+        "o-3-00-07",
+        "o-3-00-08",
+        "o-3-00-09",
+        "o-3-00-10",
+        "o-3-00-11",
+        "o-3-00-12",
+        "o-3-00-13",
+        "o-3-00-14",
+        "o-3-00-15",
+        "o-3-00-16",
+        "o-3-00-17",
+        "o-3-00-18",
+        "o-3-00-19",
+        "o-3-00-20",
+        "o-3-00-21",
+        "o-3-00-22",
+        "o-3-00-24",
+        "o-3-00-25",
+        "o-3-00-26",
+        "o-3-00-27",
+        "o-3-00-28",
+        "o-3-00-29",
+        "o-3-00-30",
+        "o-3-00-31",
+        "o-3-00-32",
+        "o-3-00-33",
+        "o-3-00-34",
+        "o-3-00-35",
+        "o-3-00-36",
+        "o-3-00-37",
+        "o-3-00-38",
+        "o-3-00-39",
+        "o-3-00-40",
+        "o-3-00-41",
+        "o-3-00-42",
+        "o-4-00-01",
+        "o-4-00-02",
+        "o-4-00-03",
+        "o-4-00-04",
+        "o-4-00-05",
+        "o-4-00-06",
+        "o-4-00-07",
+        "o-4-00-08",
+        "o-4-00-09",
+        "o-4-00-10",
+        "o-4-00-11",
+        "o-4-00-12",
+        "o-4-00-13",
+        "o-4-00-14",
+        "o-4-00-15",
+        "o-4-00-16",
+        "o-4-00-17",
+        "o-4-00-18",
+        "o-4-00-19"
+      ]
+    }
+  },
+  "original_split_distribution": {
+    "test": {
+      "md": 421,
+      "normal": 163,
+      "osmf": 328,
+      "pd": 247,
+      "wd": 433
+    },
+    "train": {
+      "md": 2699,
+      "normal": 1045,
+      "osmf": 2095,
+      "pd": 1599,
+      "wd": 2790
+    },
+    "val": {
+      "md": 760,
+      "normal": 294,
+      "osmf": 592,
+      "pd": 451,
+      "wd": 788
+    }
+  },
+  "passes": false
+}

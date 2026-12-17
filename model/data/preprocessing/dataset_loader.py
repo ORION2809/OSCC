@@ -7,6 +7,7 @@ manifests, sample paths are encoded as ``zip://path/to.zip!entry/name.png`` and
 training code uses :func:`open_image_from_zip_path` to read them.
 """
 
+import csv
 import io
 import json
 import os
@@ -60,9 +61,10 @@ class DatasetManifest:
         self.classes = self.config["classes"]
         self.class_aliases = self.config.get("class_aliases", {})
         self.explicit_split_dirs = self.config.get("explicit_split_dirs", {})
-        self.split_ratio = self.config["split"]
-        self.seed = self.config["seed"]
+        self.split_ratio = self.config.get("split")
+        self.seed = self.config.get("seed")
         self.zip_splits = self.config.get("zip_splits")
+        self.csv_split = self.config.get("csv_split")
 
     def _resolve_class_dir(self, base_dir: Path, cls_name: str) -> Path | None:
         """Resolve class folders case-insensitively.
@@ -122,6 +124,8 @@ class DatasetManifest:
 
     def has_explicit_splits(self) -> bool:
         """Return true when dataset is already organized as train/val/test."""
+        if self.csv_split:
+            return Path(self.csv_split).exists()
         if self.zip_splits:
             return all(
                 (self.local_path / self.zip_splits.get(split)).exists()
@@ -204,12 +208,34 @@ class DatasetManifest:
                     print(f"[WARNING] No files in class directory: {cls_dir}")
         return valid
 
+    def _load_samples_from_csv(self, csv_path: Path) -> Dict[str, List[Tuple[str, int]]]:
+        """Load a pre-computed case-disjoint split from CSV."""
+        splits: Dict[str, List[Tuple[str, int]]] = {"train": [], "val": [], "test": []}
+        label_to_idx = {name: idx for name, idx in self.classes.items()}
+        with csv_path.open("r", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                split = row.get("assigned_split") or row.get("original_split")
+                label = row["label"]
+                if split not in splits or label not in label_to_idx:
+                    continue
+                splits[split].append((row["image_path"], label_to_idx[label]))
+        if not any(splits.values()):
+            raise ValueError(f"No samples loaded from CSV split: {csv_path}")
+        return splits
+
     def load_split(self) -> Dict[str, List[Tuple[str, int]]]:
         """
         Load file paths and labels, then split into train/val/test.
         Returns a dict with keys 'train', 'val', 'test'.
         Each value is a list of (filepath, label_index) tuples.
         """
+        if self.csv_split:
+            csv_path = Path(self.csv_split)
+            if not csv_path.exists():
+                raise ValueError(f"CSV split file not found: {csv_path}")
+            return self._load_samples_from_csv(csv_path)
+
         if self.zip_splits:
             splits = {}
             for split in ("train", "val", "test"):
@@ -234,6 +260,9 @@ class DatasetManifest:
 
         if not all_samples:
             raise ValueError(f"No samples found in {self.local_path}")
+
+        if self.split_ratio is None or self.seed is None:
+            raise ValueError("Manifest must specify 'split' and 'seed' when no explicit/zip/csv split is provided.")
 
         paths = [s[0] for s in all_samples]
         labels = [s[1] for s in all_samples]

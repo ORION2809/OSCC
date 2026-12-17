@@ -1,0 +1,62 @@
+# OralPath — Stage 2 Production MIL config (multi-source).
+# This is the next run. Train on Lightning using:
+#
+#   python model/training/mil/train_mil_v2.py \
+#       --config model/training/mil/config.lightning_mil_production.yaml
+#
+# Input expectations:
+#   embeddings: /home/zeus/oralpath_runs/mil_prod/embs/<source>__<case_id>.pt
+#   split CSV : model/data/qa/artifacts/multi_source_case_disjoint_split.csv
+#
+# Run via the launcher: scripts/run_lightning_mil_production.ps1
+
+experiment_name: "mil_v2_production_multi_source"
+seed: 42
+
+data:
+  embedding_dir: "/home/zeus/oralpath_runs/mil_prod/embs"
+  split_csv: "model/data/qa/artifacts/multi_source_case_disjoint_split.csv"
+  # Pre-computed manifest checkpoint written before the split builder runs.
+  cases_manifest: "/home/zeus/oralpath_runs/mil_prod/cases_manifest.json"
+
+head:
+  # UNI backbone => L=1024 embedding. ResNet50 => L=2048. The trainer auto-detects
+  # from the .pt file's feature_dim field at load, so leaving 1024 is just a
+  # default for the AttentionTopK constructor only.
+  L: 1024
+  D: 128
+  K: 1
+  top_k: 70
+  dropout: 0.3
+
+loss:
+  loss: "focal"
+  focal_gamma: 2.5            # OralPatho paper recipe; tuned for PD.
+  class_weight_method: "paper" # [1.0, 1.0, 5.0] per OralPatho.
+  lr: 5.0e-5
+  weight_decay: 1.0e-4
+  eta_min: 1.0e-6
+  warmup_epochs: 3
+  epochs: 60
+  early_stopping_patience: 10
+  min_recall_floor: 0.50      # Production gate: only accept epochs with min recall >= 0.50.
+
+cross_validation:
+  # Set n_folds=1 to use the assigned_split column from the split CSV directly.
+  # Set >= 2 to use StratifiedGroupKFold over source groups.
+  n_folds: 5
+
+output_dir: "/home/zeus/oralpath_runs/mil_prod/run"
+
+# Evaluation probe thresholds; surfaced in report.json.
+evaluation:
+  class_names: ["wd", "md", "pd"]
+  target_macro_f1: 0.70
+  target_min_class_recall: 0.50
+
+# Provenance markers (filled at runtime by train_mil_v2)
+provenance:
+  backbone: "uni"
+  stain_norm: "reinhard"
+  sources: ["orchid", "tcga_oscc", "cptac_oscc", "multi_oscc", "ndb_ufes"]
+  paper_reference: "OralPatho medRxiv 2025.06.05.25329090"
