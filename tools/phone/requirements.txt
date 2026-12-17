@@ -1,0 +1,17 @@
+# Python 3.12. Versions that produced the version 1.0 phone model are pinned where they matter:
+# the model only rebuilds identically with the same UNI loading path in transformers and timm.
+torch==2.15.0
+torchvision==0.29.2
+transformers==5.12.1
+timm==1.0.27
+onnx==1.23.2
+onnxscript
+onnxruntime==1.32.0
+huggingface_hub
+pillow
+numpy
+pyyaml
+scikit-learn
+# only for build_user_guide.py
+reportlab
+pypdf
