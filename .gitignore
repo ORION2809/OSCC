@@ -88,3 +88,5 @@ model/kaggle/*/bundle/
 
 # Trained model files kept in git on purpose (small; see trained_models/README.md)
 !trained_models/**
+# ...but never Python caches
+trained_models/**/__pycache__/

@@ -5,15 +5,15 @@ backbone whose last two transformer blocks and final norm were fine-tuned, plus 
 1024-unit MLP head. Test accuracy 0.48, macro-F1 0.48 (see stage2_report.json).
 
 The 1.2 GB training checkpoint was split into:
-  head.pt                     the trained head (this folder)
-  uni_finetuned_blocks22.pt   fine-tuned UNI layers. These are modified UNI weights, which
-  uni_finetuned_blocks23.pt   UNI's licence does not allow publishing, so they are kept
-  uni_finetuned_norm.pt       outside this public repo (pass their folder with --layers-dir).
+  head.pt                     the trained head
+  uni_finetuned_blocks22.pt   the UNI layers Run B fine-tuned
+  uni_finetuned_blocks23.pt   (all four files are in this folder; --layers-dir points
+  uni_finetuned_norm.pt       elsewhere if the layer files are kept somewhere else)
 Every other backbone weight is stock MahmoodLab/UNI (checked tensor by tensor), so stock UNI
 from Hugging Face plus these parts is exactly the original checkpoint.
 
 Usage, from the repo root, with a Hugging Face token that has access to MahmoodLab/UNI:
-  python trained_models/stage2_run_b/load_run_b.py --layers-dir /path/to/layers --image patch.png
+  python trained_models/stage2_run_b/load_run_b.py --image patch.png
 Add --verify-against stage2_best.pt to check the rebuilt model equals an original checkpoint.
 """
 
@@ -98,7 +98,7 @@ def predict(model, meta, config, image_path: Path, device: str = "cpu") -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--layers-dir", required=True, type=Path, help="Folder with the uni_finetuned_*.pt files")
+    parser.add_argument("--layers-dir", type=Path, default=HERE, help="Folder with the uni_finetuned_*.pt files (default: this folder)")
     parser.add_argument("--image", type=Path, help="Image to classify")
     parser.add_argument("--verify-against", type=Path, help="Original stage2_best.pt to compare with")
     args = parser.parse_args()

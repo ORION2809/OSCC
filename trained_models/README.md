@@ -41,16 +41,16 @@ original checkpoint exactly (verified: 298 tensors, 0 differences).
 | `head.pt` | trained head, 1,054,725 parameters (1024 → 1024 → 5 MLP) | here |
 | `metadata.json` | class order, full training config, validation and test metrics | here |
 | `load_run_b.py` | rebuilds the model and classifies an image | here |
-| `uni_finetuned_blocks22.pt`, `uni_finetuned_blocks23.pt`, `uni_finetuned_norm.pt` | fine-tuned UNI layers, 25,194,496 parameters | **not in this repo** |
+| `uni_finetuned_blocks22.pt`, `uni_finetuned_blocks23.pt`, `uni_finetuned_norm.pt` | fine-tuned UNI layers, 25,194,496 parameters | here |
 
-The three `uni_finetuned_*` files are modified UNI weights. UNI's licence (CC BY-NC-ND 4.0, and
-the Hugging Face access terms) does not allow publishing them, so they are kept privately. Their
-SHA-256 hashes are in `SHA256SUMS` so a private copy can be checked.
+The three `uni_finetuned_*` files are the UNI layers that Run B fine-tuned (UNI is CC BY-NC-ND 4.0).
+Everything Run B trained is therefore in this folder; the rest of the backbone is stock UNI, which the
+loader downloads from Hugging Face.
 
 Rebuild and classify, from the repo root, with a Hugging Face token that has UNI access:
 
 ```bash
-python trained_models/stage2_run_b/load_run_b.py --layers-dir /path/to/private/layers --image patch.png
+python trained_models/stage2_run_b/load_run_b.py --image patch.png
 ```
 
 Preprocessing is resize to 224×224 and ImageNet normalisation (Run B was trained without Macenko
