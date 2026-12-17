@@ -1,0 +1,72 @@
+OralPath 1.0 phone test, Mivi One, 17 December 2026.
+INT8 = the small model inside the app. FP32 = the exact model.
+
+######## INT8: 271 images, 343 s total, app memory 442 MB, failures 0, missing 0
+
+SLIDE IMAGES AS SCANNED (79 images, patients spread)   median 1038 ms per image
+  truth -> predicted       normal    osmf  wdoscc  mdoscc  pdoscc   recall
+  normal                       10       5       0       1       0   0.62  (n=16)
+  osmf                          1       9       3       3       0   0.56  (n=16)
+  wdoscc                        0       4       3       4       4   0.20  (n=15)
+  mdoscc                        1       1       3       6       5   0.38  (n=16)
+  pdoscc                        0       0       2       5       9   0.56  (n=16)
+  exact class: 37/79 = 0.47   normal/OSMF/cancer: 60/79 = 0.76
+  cancer vs not: cancers caught 41/47 = 0.87, non-cancer cleared 25/32 = 0.78
+  grade, among cancers called cancer: exact 18/41 = 0.44, WD<->PD swaps 6
+  is the confidence number meaningful?
+    confidence  0-40%: 30 images, exact class right 0.30
+    confidence 40-50%: 23 images, exact class right 0.52
+    confidence 50-60%: 15 images, exact class right 0.40
+    confidence 60-100%: 11 images, exact class right 0.91
+  photo-quality check raised a warning on 0/79 good scans (false alarms)
+
+SAME 15 IMAGES, ALTERED LIKE A PHONE PHOTO
+  change           same answer   exact right   was right   mean confidence   quality check warned
+  portrait         15/15          8/15          8/15       0.51               0/15
+  rot180            9/15          9/15          8/15       0.52               0/15
+  mirror           12/15         10/15          8/15       0.52               0/15
+  zoom2x            8/15          7/15          8/15       0.48               0/15
+  warm              5/15          3/15          8/15       0.70              13/15
+  dark              4/15          5/15          8/15       0.47              15/15
+  washedout         7/15          7/15          8/15       0.40              15/15
+  lowres           14/15          8/15          8/15       0.49               0/15
+  blurmild         15/15          8/15          8/15       0.52               0/15
+  blurstrong       12/15          7/15          8/15       0.46              10/15
+  eyepiece          7/15          5/15          8/15       0.53              15/15
+  eyepiecesmall     5/15          3/15          8/15       0.44              15/15
+
+NOT TISSUE AT ALL
+  black      -> wdoscc   36%   quality warnings: 3  (sharp=0 bright=0 dark=1.00 blank=0.00)
+  checker    -> osmf     65%   quality warnings: 2  (sharp=32526 bright=255 dark=0.50 blank=0.50)
+  gradient   -> wdoscc   41%   quality warnings: 2  (sharp=0 bright=139 dark=0.10 blank=0.07)
+  noise      -> normal   43%   quality warnings: 2  (sharp=48505 bright=128 dark=0.01 blank=0.00)
+  photo1     -> osmf     73%   quality warnings: 2  (sharp=471 bright=149 dark=0.00 blank=0.00)
+  photo2     -> normal   78%   quality warnings: 0  (sharp=226 bright=175 dark=0.00 blank=0.00)
+  photo3     -> normal   78%   quality warnings: 1  (sharp=324 bright=154 dark=0.00 blank=0.00)
+  photo4     -> osmf     92%   quality warnings: 3  (sharp=222 bright=194 dark=0.00 blank=0.04)
+  pink       -> mdoscc   61%   quality warnings: 2  (sharp=0 bright=199 dark=0.00 blank=0.00)
+  shapes     -> osmf     82%   quality warnings: 2  (sharp=2065 bright=183 dark=0.01 blank=0.00)
+  textpage   -> osmf     53%   quality warnings: 1  (sharp=36709 bright=237 dark=0.00 blank=0.93)
+  white      -> osmf     48%   quality warnings: 2  (sharp=0 bright=255 dark=0.00 blank=1.00)
+  flagged by the quality check: 11/12;  called cancer: 3/12
+
+######## FP32: 79 images, 272 s total, app memory 1314 MB, failures 0, missing 0
+
+SLIDE IMAGES AS SCANNED (79 images, patients spread)   median 3234 ms per image
+  truth -> predicted       normal    osmf  wdoscc  mdoscc  pdoscc   recall
+  normal                       10       5       0       1       0   0.62  (n=16)
+  osmf                          1       9       3       3       0   0.56  (n=16)
+  wdoscc                        0       3       5       3       4   0.33  (n=15)
+  mdoscc                        1       1       3       6       5   0.38  (n=16)
+  pdoscc                        0       0       2       4      10   0.62  (n=16)
+  exact class: 40/79 = 0.51   normal/OSMF/cancer: 61/79 = 0.77
+  cancer vs not: cancers caught 42/47 = 0.89, non-cancer cleared 25/32 = 0.78
+  grade, among cancers called cancer: exact 21/42 = 0.50, WD<->PD swaps 6
+  is the confidence number meaningful?
+    confidence  0-40%: 30 images, exact class right 0.43
+    confidence 40-50%: 19 images, exact class right 0.37
+    confidence 50-60%: 18 images, exact class right 0.50
+    confidence 60-100%: 12 images, exact class right 0.92
+  photo-quality check raised a warning on 0/79 good scans (false alarms)
+
+######## small vs exact model on the same 79 images: same answer on 76

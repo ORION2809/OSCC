@@ -1,0 +1,4346 @@
+{
+ "INT8": {
+  "results": {
+   "eval_mdoscc_o-3-00-01-013.png": {
+    "label": "wdoscc",
+    "ms": 968,
+    "probs": {
+     "normal": 0.0831,
+     "osmf": 0.1248,
+     "wdoscc": 0.3358,
+     "mdoscc": 0.2703,
+     "pdoscc": 0.1859
+    },
+    "warnings": 0,
+    "sharp": 677.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.07
+   },
+   "eval_mdoscc_o-3-00-02-050.png": {
+    "label": "mdoscc",
+    "ms": 1020,
+    "probs": {
+     "normal": 0.1197,
+     "osmf": 0.0345,
+     "wdoscc": 0.2667,
+     "mdoscc": 0.3504,
+     "pdoscc": 0.2287
+    },
+    "warnings": 0,
+    "sharp": 1790.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.02
+   },
+   "eval_mdoscc_o-3-00-03-055.png": {
+    "label": "pdoscc",
+    "ms": 974,
+    "probs": {
+     "normal": 0.0283,
+     "osmf": 0.0055,
+     "wdoscc": 0.1543,
+     "mdoscc": 0.3565,
+     "pdoscc": 0.4554
+    },
+    "warnings": 0,
+    "sharp": 1349.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.01
+   },
+   "eval_mdoscc_o-3-00-04-089.png": {
+    "label": "mdoscc",
+    "ms": 1105,
+    "probs": {
+     "normal": 0.0367,
+     "osmf": 0.0095,
+     "wdoscc": 0.2102,
+     "mdoscc": 0.4256,
+     "pdoscc": 0.318
+    },
+    "warnings": 0,
+    "sharp": 1467.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "eval_mdoscc_o-3-00-05-102.png": {
+    "label": "mdoscc",
+    "ms": 993,
+    "probs": {
+     "normal": 0.0484,
+     "osmf": 0.0373,
+     "wdoscc": 0.2014,
+     "mdoscc": 0.4098,
+     "pdoscc": 0.303
+    },
+    "warnings": 0,
+    "sharp": 1246.0,
+    "bright": 156.0,
+    "dark": 0.01,
+    "blank": 0.02
+   },
+   "eval_mdoscc_o-3-00-06-032.png": {
+    "label": "pdoscc",
+    "ms": 979,
+    "probs": {
+     "normal": 0.0363,
+     "osmf": 0.0058,
+     "wdoscc": 0.2372,
+     "mdoscc": 0.327,
+     "pdoscc": 0.3937
+    },
+    "warnings": 0,
+    "sharp": 948.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "eval_mdoscc_o-3-00-07-002.png": {
+    "label": "mdoscc",
+    "ms": 994,
+    "probs": {
+     "normal": 0.0278,
+     "osmf": 0.2601,
+     "wdoscc": 0.2287,
+     "mdoscc": 0.3725,
+     "pdoscc": 0.1108
+    },
+    "warnings": 0,
+    "sharp": 2266.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.04
+   },
+   "eval_mdoscc_o-3-00-08-041.png": {
+    "label": "wdoscc",
+    "ms": 996,
+    "probs": {
+     "normal": 0.0211,
+     "osmf": 0.1082,
+     "wdoscc": 0.4714,
+     "mdoscc": 0.332,
+     "pdoscc": 0.0672
+    },
+    "warnings": 0,
+    "sharp": 3006.0,
+    "bright": 156.0,
+    "dark": 0.01,
+    "blank": 0.04
+   },
+   "eval_mdoscc_o-3-00-09-013.png": {
+    "label": "osmf",
+    "ms": 988,
+    "probs": {
+     "normal": 0.1274,
+     "osmf": 0.6811,
+     "wdoscc": 0.0986,
+     "mdoscc": 0.0245,
+     "pdoscc": 0.0684
+    },
+    "warnings": 0,
+    "sharp": 2679.0,
+    "bright": 154.0,
+    "dark": 0.0,
+    "blank": 0.1
+   },
+   "eval_mdoscc_o-3-00-10-085.png": {
+    "label": "wdoscc",
+    "ms": 993,
+    "probs": {
+     "normal": 0.0089,
+     "osmf": 0.1189,
+     "wdoscc": 0.4823,
+     "mdoscc": 0.3005,
+     "pdoscc": 0.0893
+    },
+    "warnings": 0,
+    "sharp": 2539.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.09
+   },
+   "eval_mdoscc_o-3-00-11-021.png": {
+    "label": "pdoscc",
+    "ms": 937,
+    "probs": {
+     "normal": 0.0094,
+     "osmf": 0.0031,
+     "wdoscc": 0.1529,
+     "mdoscc": 0.4102,
+     "pdoscc": 0.4245
+    },
+    "warnings": 0,
+    "sharp": 333.0,
+    "bright": 159.0,
+    "dark": 0.0,
+    "blank": 0.13
+   },
+   "eval_mdoscc_o-3-00-12-112.png": {
+    "label": "normal",
+    "ms": 923,
+    "probs": {
+     "normal": 0.3306,
+     "osmf": 0.2066,
+     "wdoscc": 0.1787,
+     "mdoscc": 0.13,
+     "pdoscc": 0.1541
+    },
+    "warnings": 0,
+    "sharp": 2383.0,
+    "bright": 154.0,
+    "dark": 0.0,
+    "blank": 0.09
+   },
+   "eval_mdoscc_o-3-00-13-005.png": {
+    "label": "mdoscc",
+    "ms": 954,
+    "probs": {
+     "normal": 0.0323,
+     "osmf": 0.0269,
+     "wdoscc": 0.3658,
+     "mdoscc": 0.3846,
+     "pdoscc": 0.1905
+    },
+    "warnings": 0,
+    "sharp": 495.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.07
+   },
+   "eval_mdoscc_o-3-00-14-072.png": {
+    "label": "pdoscc",
+    "ms": 956,
+    "probs": {
+     "normal": 0.0291,
+     "osmf": 0.0074,
+     "wdoscc": 0.1009,
+     "mdoscc": 0.4232,
+     "pdoscc": 0.4395
+    },
+    "warnings": 0,
+    "sharp": 3281.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.03
+   },
+   "eval_normal_o-0-00-01-090.png": {
+    "label": "osmf",
+    "ms": 954,
+    "probs": {
+     "normal": 0.3894,
+     "osmf": 0.5882,
+     "wdoscc": 0.0081,
+     "mdoscc": 0.0045,
+     "pdoscc": 0.0099
+    },
+    "warnings": 0,
+    "sharp": 1639.0,
+    "bright": 155.0,
+    "dark": 0.0,
+    "blank": 0.1
+   },
+   "eval_normal_o-0-00-02-010.png": {
+    "label": "normal",
+    "ms": 964,
+    "probs": {
+     "normal": 0.7283,
+     "osmf": 0.2585,
+     "wdoscc": 0.0065,
+     "mdoscc": 0.0033,
+     "pdoscc": 0.0035
+    },
+    "warnings": 0,
+    "sharp": 1368.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "eval_normal_o-0-00-03-100.png": {
+    "label": "normal",
+    "ms": 995,
+    "probs": {
+     "normal": 0.5364,
+     "osmf": 0.4338,
+     "wdoscc": 0.0119,
+     "mdoscc": 0.0059,
+     "pdoscc": 0.012
+    },
+    "warnings": 0,
+    "sharp": 384.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.12
+   },
+   "eval_normal_o-0-00-04-037.png": {
+    "label": "osmf",
+    "ms": 1021,
+    "probs": {
+     "normal": 0.307,
+     "osmf": 0.5534,
+     "wdoscc": 0.0654,
+     "mdoscc": 0.0275,
+     "pdoscc": 0.0467
+    },
+    "warnings": 0,
+    "sharp": 1419.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.12
+   },
+   "eval_normal_o-0-00-05-028.png": {
+    "label": "mdoscc",
+    "ms": 1014,
+    "probs": {
+     "normal": 0.0436,
+     "osmf": 0.0102,
+     "wdoscc": 0.3268,
+     "mdoscc": 0.3886,
+     "pdoscc": 0.2308
+    },
+    "warnings": 0,
+    "sharp": 1468.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.1
+   },
+   "eval_normal_o-0-00-06-049.png": {
+    "label": "normal",
+    "ms": 976,
+    "probs": {
+     "normal": 0.4473,
+     "osmf": 0.0406,
+     "wdoscc": 0.1811,
+     "mdoscc": 0.1549,
+     "pdoscc": 0.1761
+    },
+    "warnings": 0,
+    "sharp": 1451.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.02
+   },
+   "eval_normal_o-0-00-07-040.png": {
+    "label": "normal",
+    "ms": 1027,
+    "probs": {
+     "normal": 0.868,
+     "osmf": 0.1117,
+     "wdoscc": 0.0062,
+     "mdoscc": 0.0072,
+     "pdoscc": 0.0068
+    },
+    "warnings": 0,
+    "sharp": 1607.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.07
+   },
+   "eval_normal_o-0-00-08-102.png": {
+    "label": "normal",
+    "ms": 1020,
+    "probs": {
+     "normal": 0.5153,
+     "osmf": 0.2523,
+     "wdoscc": 0.0838,
+     "mdoscc": 0.0478,
+     "pdoscc": 0.1007
+    },
+    "warnings": 0,
+    "sharp": 736.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "eval_normal_o-0-00-09-108.png": {
+    "label": "normal",
+    "ms": 1004,
+    "probs": {
+     "normal": 0.4421,
+     "osmf": 0.2428,
+     "wdoscc": 0.1414,
+     "mdoscc": 0.0779,
+     "pdoscc": 0.0958
+    },
+    "warnings": 0,
+    "sharp": 827.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.07
+   },
+   "eval_normal_o-0-00-10-150.png": {
+    "label": "normal",
+    "ms": 1030,
+    "probs": {
+     "normal": 0.4501,
+     "osmf": 0.1064,
+     "wdoscc": 0.1789,
+     "mdoscc": 0.1451,
+     "pdoscc": 0.1196
+    },
+    "warnings": 0,
+    "sharp": 1097.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.02
+   },
+   "eval_normal_o-0-00-11-095.png": {
+    "label": "normal",
+    "ms": 1000,
+    "probs": {
+     "normal": 0.3631,
+     "osmf": 0.3466,
+     "wdoscc": 0.1446,
+     "mdoscc": 0.0592,
+     "pdoscc": 0.0865
+    },
+    "warnings": 0,
+    "sharp": 1069.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.07
+   },
+   "eval_normal_o-0-00-12-026.png": {
+    "label": "osmf",
+    "ms": 1038,
+    "probs": {
+     "normal": 0.4664,
+     "osmf": 0.5102,
+     "wdoscc": 0.0146,
+     "mdoscc": 0.0049,
+     "pdoscc": 0.004
+    },
+    "warnings": 0,
+    "sharp": 431.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.04
+   },
+   "eval_normal_o-0-00-13-088.png": {
+    "label": "normal",
+    "ms": 1062,
+    "probs": {
+     "normal": 0.4945,
+     "osmf": 0.4642,
+     "wdoscc": 0.0195,
+     "mdoscc": 0.0081,
+     "pdoscc": 0.0137
+    },
+    "warnings": 0,
+    "sharp": 87.0,
+    "bright": 155.0,
+    "dark": 0.0,
+    "blank": 0.21
+   },
+   "eval_normal_o-0-00-14-044.png": {
+    "label": "osmf",
+    "ms": 1051,
+    "probs": {
+     "normal": 0.1448,
+     "osmf": 0.3775,
+     "wdoscc": 0.2154,
+     "mdoscc": 0.1039,
+     "pdoscc": 0.1584
+    },
+    "warnings": 0,
+    "sharp": 1037.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.1
+   },
+   "eval_osmf_o-1-00-01-040.png": {
+    "label": "wdoscc",
+    "ms": 1052,
+    "probs": {
+     "normal": 0.0512,
+     "osmf": 0.2568,
+     "wdoscc": 0.3424,
+     "mdoscc": 0.2461,
+     "pdoscc": 0.1034
+    },
+    "warnings": 0,
+    "sharp": 1948.0,
+    "bright": 159.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "eval_osmf_o-1-00-02-010.png": {
+    "label": "osmf",
+    "ms": 1038,
+    "probs": {
+     "normal": 0.0048,
+     "osmf": 0.8346,
+     "wdoscc": 0.0556,
+     "mdoscc": 0.0726,
+     "pdoscc": 0.0324
+    },
+    "warnings": 0,
+    "sharp": 1938.0,
+    "bright": 155.0,
+    "dark": 0.01,
+    "blank": 0.01
+   },
+   "eval_osmf_o-1-00-03-006.png": {
+    "label": "osmf",
+    "ms": 958,
+    "probs": {
+     "normal": 0.0113,
+     "osmf": 0.6048,
+     "wdoscc": 0.0825,
+     "mdoscc": 0.1698,
+     "pdoscc": 0.1316
+    },
+    "warnings": 0,
+    "sharp": 640.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "eval_osmf_o-1-00-04-024.png": {
+    "label": "osmf",
+    "ms": 965,
+    "probs": {
+     "normal": 0.1828,
+     "osmf": 0.4761,
+     "wdoscc": 0.1342,
+     "mdoscc": 0.1342,
+     "pdoscc": 0.0727
+    },
+    "warnings": 0,
+    "sharp": 408.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "eval_osmf_o-1-00-06-102.png": {
+    "label": "osmf",
+    "ms": 971,
+    "probs": {
+     "normal": 0.0553,
+     "osmf": 0.6245,
+     "wdoscc": 0.2498,
+     "mdoscc": 0.0303,
+     "pdoscc": 0.0401
+    },
+    "warnings": 0,
+    "sharp": 5532.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.09
+   },
+   "eval_osmf_o-1-00-07-029.png": {
+    "label": "osmf",
+    "ms": 986,
+    "probs": {
+     "normal": 0.005,
+     "osmf": 0.6104,
+     "wdoscc": 0.19,
+     "mdoscc": 0.1312,
+     "pdoscc": 0.0634
+    },
+    "warnings": 0,
+    "sharp": 2114.0,
+    "bright": 156.0,
+    "dark": 0.01,
+    "blank": 0.06
+   },
+   "eval_osmf_o-1-00-08-045.png": {
+    "label": "osmf",
+    "ms": 988,
+    "probs": {
+     "normal": 0.0482,
+     "osmf": 0.3593,
+     "wdoscc": 0.1351,
+     "mdoscc": 0.2947,
+     "pdoscc": 0.1627
+    },
+    "warnings": 0,
+    "sharp": 1108.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "eval_osmf_o-1-00-09-028.png": {
+    "label": "wdoscc",
+    "ms": 1052,
+    "probs": {
+     "normal": 0.0414,
+     "osmf": 0.056,
+     "wdoscc": 0.3199,
+     "mdoscc": 0.2773,
+     "pdoscc": 0.3053
+    },
+    "warnings": 0,
+    "sharp": 690.0,
+    "bright": 157.0,
+    "dark": 0.01,
+    "blank": 0.03
+   },
+   "eval_osmf_o-1-00-10-052.png": {
+    "label": "osmf",
+    "ms": 1042,
+    "probs": {
+     "normal": 0.0078,
+     "osmf": 0.4392,
+     "wdoscc": 0.2878,
+     "mdoscc": 0.2156,
+     "pdoscc": 0.0497
+    },
+    "warnings": 0,
+    "sharp": 2757.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "eval_osmf_o-1-00-11-014.png": {
+    "label": "wdoscc",
+    "ms": 1054,
+    "probs": {
+     "normal": 0.0548,
+     "osmf": 0.1372,
+     "wdoscc": 0.3024,
+     "mdoscc": 0.2921,
+     "pdoscc": 0.2136
+    },
+    "warnings": 0,
+    "sharp": 5223.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.07
+   },
+   "eval_osmf_o-1-00-12-068.png": {
+    "label": "mdoscc",
+    "ms": 1053,
+    "probs": {
+     "normal": 0.0146,
+     "osmf": 0.1291,
+     "wdoscc": 0.2449,
+     "mdoscc": 0.3834,
+     "pdoscc": 0.228
+    },
+    "warnings": 0,
+    "sharp": 2792.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.11
+   },
+   "eval_osmf_o-1-00-13-137.png": {
+    "label": "mdoscc",
+    "ms": 1054,
+    "probs": {
+     "normal": 0.08,
+     "osmf": 0.2171,
+     "wdoscc": 0.2297,
+     "mdoscc": 0.2713,
+     "pdoscc": 0.2019
+    },
+    "warnings": 0,
+    "sharp": 2872.0,
+    "bright": 155.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "eval_osmf_o-1-00-14-027.png": {
+    "label": "normal",
+    "ms": 1008,
+    "probs": {
+     "normal": 0.5517,
+     "osmf": 0.2796,
+     "wdoscc": 0.0855,
+     "mdoscc": 0.0449,
+     "pdoscc": 0.0384
+    },
+    "warnings": 0,
+    "sharp": 1366.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.05
+   },
+   "eval_osmf_o-1-00-15-019.png": {
+    "label": "osmf",
+    "ms": 1085,
+    "probs": {
+     "normal": 0.0756,
+     "osmf": 0.6156,
+     "wdoscc": 0.1798,
+     "mdoscc": 0.0693,
+     "pdoscc": 0.0598
+    },
+    "warnings": 0,
+    "sharp": 6891.0,
+    "bright": 155.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "eval_pdoscc_o-4-00-01-029.png": {
+    "label": "mdoscc",
+    "ms": 977,
+    "probs": {
+     "normal": 0.0121,
+     "osmf": 0.0329,
+     "wdoscc": 0.3418,
+     "mdoscc": 0.3775,
+     "pdoscc": 0.2356
+    },
+    "warnings": 0,
+    "sharp": 2857.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.1
+   },
+   "eval_pdoscc_o-4-00-02-083.png": {
+    "label": "pdoscc",
+    "ms": 973,
+    "probs": {
+     "normal": 0.0141,
+     "osmf": 0.0017,
+     "wdoscc": 0.1886,
+     "mdoscc": 0.2976,
+     "pdoscc": 0.4981
+    },
+    "warnings": 0,
+    "sharp": 2205.0,
+    "bright": 159.0,
+    "dark": 0.0,
+    "blank": 0.04
+   },
+   "eval_pdoscc_o-4-00-03-080.png": {
+    "label": "pdoscc",
+    "ms": 1017,
+    "probs": {
+     "normal": 0.0407,
+     "osmf": 0.0856,
+     "wdoscc": 0.2186,
+     "mdoscc": 0.2649,
+     "pdoscc": 0.3901
+    },
+    "warnings": 0,
+    "sharp": 687.0,
+    "bright": 156.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "eval_pdoscc_o-4-00-04-047.png": {
+    "label": "pdoscc",
+    "ms": 1031,
+    "probs": {
+     "normal": 0.0508,
+     "osmf": 0.0147,
+     "wdoscc": 0.1376,
+     "mdoscc": 0.2972,
+     "pdoscc": 0.4997
+    },
+    "warnings": 0,
+    "sharp": 1453.0,
+    "bright": 158.0,
+    "dark": 0.01,
+    "blank": 0.02
+   },
+   "eval_pdoscc_o-4-00-05-025.png": {
+    "label": "mdoscc",
+    "ms": 1026,
+    "probs": {
+     "normal": 0.0542,
+     "osmf": 0.0165,
+     "wdoscc": 0.2568,
+     "mdoscc": 0.353,
+     "pdoscc": 0.3195
+    },
+    "warnings": 0,
+    "sharp": 731.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.09
+   },
+   "eval_pdoscc_o-4-00-06-055.png": {
+    "label": "pdoscc",
+    "ms": 1032,
+    "probs": {
+     "normal": 0.0209,
+     "osmf": 0.003,
+     "wdoscc": 0.3519,
+     "mdoscc": 0.2695,
+     "pdoscc": 0.3547
+    },
+    "warnings": 0,
+    "sharp": 286.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.02
+   },
+   "eval_pdoscc_o-4-00-07-045.png": {
+    "label": "pdoscc",
+    "ms": 1029,
+    "probs": {
+     "normal": 0.0084,
+     "osmf": 0.0013,
+     "wdoscc": 0.0664,
+     "mdoscc": 0.2687,
+     "pdoscc": 0.6552
+    },
+    "warnings": 0,
+    "sharp": 606.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "eval_pdoscc_o-4-00-08-037.png": {
+    "label": "mdoscc",
+    "ms": 1036,
+    "probs": {
+     "normal": 0.0641,
+     "osmf": 0.0047,
+     "wdoscc": 0.0937,
+     "mdoscc": 0.5797,
+     "pdoscc": 0.2578
+    },
+    "warnings": 0,
+    "sharp": 382.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "eval_pdoscc_o-4-00-09-076.png": {
+    "label": "mdoscc",
+    "ms": 938,
+    "probs": {
+     "normal": 0.06,
+     "osmf": 0.0404,
+     "wdoscc": 0.1439,
+     "mdoscc": 0.3792,
+     "pdoscc": 0.3766
+    },
+    "warnings": 0,
+    "sharp": 715.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "eval_pdoscc_o-4-00-10-079.png": {
+    "label": "mdoscc",
+    "ms": 1057,
+    "probs": {
+     "normal": 0.0371,
+     "osmf": 0.0249,
+     "wdoscc": 0.2229,
+     "mdoscc": 0.3752,
+     "pdoscc": 0.3399
+    },
+    "warnings": 0,
+    "sharp": 1956.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "eval_pdoscc_o-4-00-11-085.png": {
+    "label": "pdoscc",
+    "ms": 1122,
+    "probs": {
+     "normal": 0.017,
+     "osmf": 0.0031,
+     "wdoscc": 0.0971,
+     "mdoscc": 0.3035,
+     "pdoscc": 0.5793
+    },
+    "warnings": 0,
+    "sharp": 757.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "eval_pdoscc_o-4-00-12-073.png": {
+    "label": "wdoscc",
+    "ms": 1157,
+    "probs": {
+     "normal": 0.0099,
+     "osmf": 0.0146,
+     "wdoscc": 0.4433,
+     "mdoscc": 0.3025,
+     "pdoscc": 0.2297
+    },
+    "warnings": 0,
+    "sharp": 670.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.1
+   },
+   "eval_pdoscc_o-4-00-13-090.png": {
+    "label": "pdoscc",
+    "ms": 1171,
+    "probs": {
+     "normal": 0.0244,
+     "osmf": 0.0015,
+     "wdoscc": 0.0858,
+     "mdoscc": 0.3345,
+     "pdoscc": 0.5538
+    },
+    "warnings": 0,
+    "sharp": 382.0,
+    "bright": 159.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "eval_pdoscc_o-4-00-14-034.png": {
+    "label": "wdoscc",
+    "ms": 1164,
+    "probs": {
+     "normal": 0.0017,
+     "osmf": 0.006,
+     "wdoscc": 0.4377,
+     "mdoscc": 0.3451,
+     "pdoscc": 0.2096
+    },
+    "warnings": 0,
+    "sharp": 1095.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.07
+   },
+   "eval_wdoscc_o-2-00-01-009.png": {
+    "label": "wdoscc",
+    "ms": 1175,
+    "probs": {
+     "normal": 0.0043,
+     "osmf": 0.0135,
+     "wdoscc": 0.5888,
+     "mdoscc": 0.2732,
+     "pdoscc": 0.1202
+    },
+    "warnings": 0,
+    "sharp": 692.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.12
+   },
+   "eval_wdoscc_o-2-00-02-018.png": {
+    "label": "osmf",
+    "ms": 1181,
+    "probs": {
+     "normal": 0.0009,
+     "osmf": 0.4158,
+     "wdoscc": 0.2314,
+     "mdoscc": 0.2095,
+     "pdoscc": 0.1425
+    },
+    "warnings": 0,
+    "sharp": 1464.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "eval_wdoscc_o-2-00-03-074.png": {
+    "label": "osmf",
+    "ms": 1171,
+    "probs": {
+     "normal": 0.0275,
+     "osmf": 0.5132,
+     "wdoscc": 0.4179,
+     "mdoscc": 0.0169,
+     "pdoscc": 0.0245
+    },
+    "warnings": 0,
+    "sharp": 8142.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "eval_wdoscc_o-2-00-04-021.png": {
+    "label": "mdoscc",
+    "ms": 1143,
+    "probs": {
+     "normal": 0.001,
+     "osmf": 0.241,
+     "wdoscc": 0.2814,
+     "mdoscc": 0.3172,
+     "pdoscc": 0.1594
+    },
+    "warnings": 0,
+    "sharp": 1678.0,
+    "bright": 156.0,
+    "dark": 0.01,
+    "blank": 0.07
+   },
+   "eval_wdoscc_o-2-00-05-016.png": {
+    "label": "osmf",
+    "ms": 1010,
+    "probs": {
+     "normal": 0.0251,
+     "osmf": 0.5198,
+     "wdoscc": 0.3008,
+     "mdoscc": 0.0812,
+     "pdoscc": 0.0732
+    },
+    "warnings": 0,
+    "sharp": 3702.0,
+    "bright": 156.0,
+    "dark": 0.01,
+    "blank": 0.07
+   },
+   "eval_wdoscc_o-2-00-06-018.png": {
+    "label": "pdoscc",
+    "ms": 1014,
+    "probs": {
+     "normal": 0.0473,
+     "osmf": 0.0237,
+     "wdoscc": 0.1095,
+     "mdoscc": 0.3292,
+     "pdoscc": 0.4903
+    },
+    "warnings": 0,
+    "sharp": 150.0,
+    "bright": 155.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "eval_wdoscc_o-2-00-07-024.png": {
+    "label": "pdoscc",
+    "ms": 1054,
+    "probs": {
+     "normal": 0.0653,
+     "osmf": 0.0057,
+     "wdoscc": 0.1655,
+     "mdoscc": 0.2367,
+     "pdoscc": 0.5267
+    },
+    "warnings": 0,
+    "sharp": 682.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "eval_wdoscc_o-2-00-08-002.png": {
+    "label": "wdoscc",
+    "ms": 1062,
+    "probs": {
+     "normal": 0.0396,
+     "osmf": 0.0992,
+     "wdoscc": 0.401,
+     "mdoscc": 0.2515,
+     "pdoscc": 0.2086
+    },
+    "warnings": 0,
+    "sharp": 1890.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.09
+   },
+   "eval_wdoscc_o-2-00-09-020.png": {
+    "label": "pdoscc",
+    "ms": 1059,
+    "probs": {
+     "normal": 0.0055,
+     "osmf": 0.0034,
+     "wdoscc": 0.1376,
+     "mdoscc": 0.3548,
+     "pdoscc": 0.4987
+    },
+    "warnings": 0,
+    "sharp": 3319.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.02
+   },
+   "eval_wdoscc_o-2-00-10-026.png": {
+    "label": "mdoscc",
+    "ms": 1061,
+    "probs": {
+     "normal": 0.0036,
+     "osmf": 0.0092,
+     "wdoscc": 0.3565,
+     "mdoscc": 0.3785,
+     "pdoscc": 0.2522
+    },
+    "warnings": 0,
+    "sharp": 1233.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.05
+   },
+   "eval_wdoscc_o-2-00-11-051.png": {
+    "label": "wdoscc",
+    "ms": 1055,
+    "probs": {
+     "normal": 0.0888,
+     "osmf": 0.0425,
+     "wdoscc": 0.4421,
+     "mdoscc": 0.2547,
+     "pdoscc": 0.1719
+    },
+    "warnings": 0,
+    "sharp": 1314.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.09
+   },
+   "eval_wdoscc_o-2-00-12-067.png": {
+    "label": "pdoscc",
+    "ms": 1050,
+    "probs": {
+     "normal": 0.0136,
+     "osmf": 0.0064,
+     "wdoscc": 0.1032,
+     "mdoscc": 0.3628,
+     "pdoscc": 0.514
+    },
+    "warnings": 0,
+    "sharp": 1418.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "eval_wdoscc_o-2-00-13-019.png": {
+    "label": "mdoscc",
+    "ms": 1057,
+    "probs": {
+     "normal": 0.0805,
+     "osmf": 0.0116,
+     "wdoscc": 0.2783,
+     "mdoscc": 0.3573,
+     "pdoscc": 0.2724
+    },
+    "warnings": 0,
+    "sharp": 1410.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "eval_wdoscc_o-2-00-14-031.png": {
+    "label": "osmf",
+    "ms": 1058,
+    "probs": {
+     "normal": 0.1014,
+     "osmf": 0.2571,
+     "wdoscc": 0.2555,
+     "mdoscc": 0.2095,
+     "pdoscc": 0.1766
+    },
+    "warnings": 0,
+    "sharp": 1374.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.09
+   },
+   "junk_black.png": {
+    "label": "wdoscc",
+    "ms": 1005,
+    "probs": {
+     "normal": 0.1598,
+     "osmf": 0.223,
+     "wdoscc": 0.3578,
+     "mdoscc": 0.218,
+     "pdoscc": 0.0415
+    },
+    "warnings": 3,
+    "sharp": 0.0,
+    "bright": 0.0,
+    "dark": 1.0,
+    "blank": 0.0
+   },
+   "junk_checker.png": {
+    "label": "osmf",
+    "ms": 974,
+    "probs": {
+     "normal": 0.0062,
+     "osmf": 0.6473,
+     "wdoscc": 0.2359,
+     "mdoscc": 0.0708,
+     "pdoscc": 0.0398
+    },
+    "warnings": 2,
+    "sharp": 32526.0,
+    "bright": 128.0,
+    "dark": 0.5,
+    "blank": 0.5
+   },
+   "junk_gradient.png": {
+    "label": "wdoscc",
+    "ms": 965,
+    "probs": {
+     "normal": 0.0425,
+     "osmf": 0.2588,
+     "wdoscc": 0.4137,
+     "mdoscc": 0.2247,
+     "pdoscc": 0.0604
+    },
+    "warnings": 1,
+    "sharp": 0.0,
+    "bright": 127.0,
+    "dark": 0.1,
+    "blank": 0.07
+   },
+   "junk_noise.png": {
+    "label": "normal",
+    "ms": 1052,
+    "probs": {
+     "normal": 0.4337,
+     "osmf": 0.406,
+     "wdoscc": 0.1193,
+     "mdoscc": 0.0275,
+     "pdoscc": 0.0136
+    },
+    "warnings": 0,
+    "sharp": 48505.0,
+    "bright": 127.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "junk_photo1.jpg": {
+    "label": "osmf",
+    "ms": 1057,
+    "probs": {
+     "normal": 0.0366,
+     "osmf": 0.7289,
+     "wdoscc": 0.1503,
+     "mdoscc": 0.0744,
+     "pdoscc": 0.0097
+    },
+    "warnings": 0,
+    "sharp": 471.0,
+    "bright": 149.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "junk_photo2.jpg": {
+    "label": "normal",
+    "ms": 1054,
+    "probs": {
+     "normal": 0.7758,
+     "osmf": 0.2242,
+     "wdoscc": 0.0,
+     "mdoscc": 0.0,
+     "pdoscc": 0.0
+    },
+    "warnings": 0,
+    "sharp": 226.0,
+    "bright": 175.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "junk_photo3.jpg": {
+    "label": "normal",
+    "ms": 1060,
+    "probs": {
+     "normal": 0.7751,
+     "osmf": 0.0297,
+     "wdoscc": 0.028,
+     "mdoscc": 0.0537,
+     "pdoscc": 0.1136
+    },
+    "warnings": 0,
+    "sharp": 324.0,
+    "bright": 154.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "junk_photo4.jpg": {
+    "label": "osmf",
+    "ms": 1064,
+    "probs": {
+     "normal": 0.0725,
+     "osmf": 0.9216,
+     "wdoscc": 0.0052,
+     "mdoscc": 0.0006,
+     "pdoscc": 0.0002
+    },
+    "warnings": 0,
+    "sharp": 222.0,
+    "bright": 194.0,
+    "dark": 0.0,
+    "blank": 0.04
+   },
+   "junk_pink.png": {
+    "label": "mdoscc",
+    "ms": 1058,
+    "probs": {
+     "normal": 0.0124,
+     "osmf": 0.246,
+     "wdoscc": 0.0973,
+     "mdoscc": 0.6055,
+     "pdoscc": 0.0387
+    },
+    "warnings": 1,
+    "sharp": 0.0,
+    "bright": 199.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "junk_shapes.png": {
+    "label": "osmf",
+    "ms": 1049,
+    "probs": {
+     "normal": 0.1771,
+     "osmf": 0.8227,
+     "wdoscc": 0.0002,
+     "mdoscc": 0.0,
+     "pdoscc": 0.0
+    },
+    "warnings": 0,
+    "sharp": 2065.0,
+    "bright": 182.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "junk_textpage.png": {
+    "label": "osmf",
+    "ms": 1050,
+    "probs": {
+     "normal": 0.0413,
+     "osmf": 0.5346,
+     "wdoscc": 0.2175,
+     "mdoscc": 0.1538,
+     "pdoscc": 0.0528
+    },
+    "warnings": 1,
+    "sharp": 36709.0,
+    "bright": 237.0,
+    "dark": 0.0,
+    "blank": 0.93
+   },
+   "junk_white.png": {
+    "label": "osmf",
+    "ms": 977,
+    "probs": {
+     "normal": 0.1389,
+     "osmf": 0.4781,
+     "wdoscc": 0.1382,
+     "mdoscc": 0.1655,
+     "pdoscc": 0.0792
+    },
+    "warnings": 2,
+    "sharp": 0.0,
+    "bright": 255.0,
+    "dark": 0.0,
+    "blank": 1.0
+   },
+   "orchid_mdoscc_o-3-00-19-040.png": {
+    "label": "pdoscc",
+    "ms": 993,
+    "probs": {
+     "normal": 0.0593,
+     "osmf": 0.011,
+     "wdoscc": 0.2848,
+     "mdoscc": 0.3023,
+     "pdoscc": 0.3426
+    },
+    "warnings": 0,
+    "sharp": 768.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.07
+   },
+   "orchid_mdoscc_o-3-00-23-001.png": {
+    "label": "mdoscc",
+    "ms": 1038,
+    "probs": {
+     "normal": 0.0209,
+     "osmf": 0.2423,
+     "wdoscc": 0.2675,
+     "mdoscc": 0.3078,
+     "pdoscc": 0.1615
+    },
+    "warnings": 0,
+    "sharp": 7994.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.05
+   },
+   "orchid_normal_o-0-00-01-001.png": {
+    "label": "osmf",
+    "ms": 1032,
+    "probs": {
+     "normal": 0.4095,
+     "osmf": 0.4495,
+     "wdoscc": 0.0607,
+     "mdoscc": 0.0323,
+     "pdoscc": 0.048
+    },
+    "warnings": 0,
+    "sharp": 1252.0,
+    "bright": 155.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "orchid_normal_o-0-00-08-001.png": {
+    "label": "normal",
+    "ms": 1031,
+    "probs": {
+     "normal": 0.6332,
+     "osmf": 0.3579,
+     "wdoscc": 0.0051,
+     "mdoscc": 0.0025,
+     "pdoscc": 0.0013
+    },
+    "warnings": 0,
+    "sharp": 1200.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "orchid_osmf_o-1-00-05-001.png": {
+    "label": "mdoscc",
+    "ms": 1042,
+    "probs": {
+     "normal": 0.0232,
+     "osmf": 0.0275,
+     "wdoscc": 0.2694,
+     "mdoscc": 0.3991,
+     "pdoscc": 0.2808
+    },
+    "warnings": 0,
+    "sharp": 588.0,
+    "bright": 156.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "orchid_osmf_o-1-00-22-001.png": {
+    "label": "osmf",
+    "ms": 1040,
+    "probs": {
+     "normal": 0.4698,
+     "osmf": 0.5217,
+     "wdoscc": 0.0035,
+     "mdoscc": 0.0011,
+     "pdoscc": 0.0038
+    },
+    "warnings": 0,
+    "sharp": 2141.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "orchid_pdoscc_o-4-00-04-001.png": {
+    "label": "pdoscc",
+    "ms": 1031,
+    "probs": {
+     "normal": 0.0114,
+     "osmf": 0.0075,
+     "wdoscc": 0.1142,
+     "mdoscc": 0.2562,
+     "pdoscc": 0.6107
+    },
+    "warnings": 0,
+    "sharp": 1372.0,
+    "bright": 158.0,
+    "dark": 0.01,
+    "blank": 0.03
+   },
+   "orchid_pdoscc_o-4-00-10-001.png": {
+    "label": "pdoscc",
+    "ms": 1039,
+    "probs": {
+     "normal": 0.0168,
+     "osmf": 0.0559,
+     "wdoscc": 0.2362,
+     "mdoscc": 0.3314,
+     "pdoscc": 0.3597
+    },
+    "warnings": 0,
+    "sharp": 1580.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "orchid_wdoscc_o-2-00-21-001.png": {
+    "label": "mdoscc",
+    "ms": 1030,
+    "probs": {
+     "normal": 0.1493,
+     "osmf": 0.0667,
+     "wdoscc": 0.2665,
+     "mdoscc": 0.2927,
+     "pdoscc": 0.2249
+    },
+    "warnings": 0,
+    "sharp": 3136.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "var_blurmild_mdoscc_o-3-00-01-013.png": {
+    "label": "wdoscc",
+    "ms": 1053,
+    "probs": {
+     "normal": 0.1016,
+     "osmf": 0.0728,
+     "wdoscc": 0.3774,
+     "mdoscc": 0.2685,
+     "pdoscc": 0.1796
+    },
+    "warnings": 0,
+    "sharp": 394.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.07
+   },
+   "var_blurmild_mdoscc_o-3-00-02-050.png": {
+    "label": "mdoscc",
+    "ms": 1020,
+    "probs": {
+     "normal": 0.1256,
+     "osmf": 0.0363,
+     "wdoscc": 0.2836,
+     "mdoscc": 0.3693,
+     "pdoscc": 0.1852
+    },
+    "warnings": 0,
+    "sharp": 206.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.02
+   },
+   "var_blurmild_mdoscc_o-3-00-03-055.png": {
+    "label": "pdoscc",
+    "ms": 1056,
+    "probs": {
+     "normal": 0.0276,
+     "osmf": 0.0057,
+     "wdoscc": 0.1749,
+     "mdoscc": 0.3706,
+     "pdoscc": 0.4213
+    },
+    "warnings": 0,
+    "sharp": 184.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_blurmild_normal_o-0-00-01-090.png": {
+    "label": "osmf",
+    "ms": 1050,
+    "probs": {
+     "normal": 0.4045,
+     "osmf": 0.5714,
+     "wdoscc": 0.009,
+     "mdoscc": 0.0046,
+     "pdoscc": 0.0105
+    },
+    "warnings": 0,
+    "sharp": 781.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.09
+   },
+   "var_blurmild_normal_o-0-00-02-010.png": {
+    "label": "normal",
+    "ms": 1057,
+    "probs": {
+     "normal": 0.7268,
+     "osmf": 0.2487,
+     "wdoscc": 0.0126,
+     "mdoscc": 0.0064,
+     "pdoscc": 0.0056
+    },
+    "warnings": 0,
+    "sharp": 601.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "var_blurmild_normal_o-0-00-03-100.png": {
+    "label": "normal",
+    "ms": 1058,
+    "probs": {
+     "normal": 0.5662,
+     "osmf": 0.3898,
+     "wdoscc": 0.0171,
+     "mdoscc": 0.0092,
+     "pdoscc": 0.0177
+    },
+    "warnings": 0,
+    "sharp": 152.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.12
+   },
+   "var_blurmild_osmf_o-1-00-01-040.png": {
+    "label": "wdoscc",
+    "ms": 1050,
+    "probs": {
+     "normal": 0.0539,
+     "osmf": 0.2098,
+     "wdoscc": 0.3684,
+     "mdoscc": 0.2671,
+     "pdoscc": 0.1008
+    },
+    "warnings": 0,
+    "sharp": 524.0,
+    "bright": 159.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "var_blurmild_osmf_o-1-00-02-010.png": {
+    "label": "osmf",
+    "ms": 1062,
+    "probs": {
+     "normal": 0.0244,
+     "osmf": 0.789,
+     "wdoscc": 0.0692,
+     "mdoscc": 0.0839,
+     "pdoscc": 0.0335
+    },
+    "warnings": 0,
+    "sharp": 272.0,
+    "bright": 155.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_blurmild_osmf_o-1-00-03-006.png": {
+    "label": "osmf",
+    "ms": 1062,
+    "probs": {
+     "normal": 0.0533,
+     "osmf": 0.7378,
+     "wdoscc": 0.0514,
+     "mdoscc": 0.0634,
+     "pdoscc": 0.0941
+    },
+    "warnings": 0,
+    "sharp": 164.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_blurmild_pdoscc_o-4-00-01-029.png": {
+    "label": "mdoscc",
+    "ms": 1071,
+    "probs": {
+     "normal": 0.0167,
+     "osmf": 0.0299,
+     "wdoscc": 0.3215,
+     "mdoscc": 0.3741,
+     "pdoscc": 0.2578
+    },
+    "warnings": 0,
+    "sharp": 305.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.09
+   },
+   "var_blurmild_pdoscc_o-4-00-02-083.png": {
+    "label": "pdoscc",
+    "ms": 1000,
+    "probs": {
+     "normal": 0.0121,
+     "osmf": 0.0015,
+     "wdoscc": 0.2012,
+     "mdoscc": 0.2841,
+     "pdoscc": 0.5011
+    },
+    "warnings": 0,
+    "sharp": 189.0,
+    "bright": 159.0,
+    "dark": 0.0,
+    "blank": 0.03
+   },
+   "var_blurmild_pdoscc_o-4-00-03-080.png": {
+    "label": "pdoscc",
+    "ms": 1027,
+    "probs": {
+     "normal": 0.1024,
+     "osmf": 0.0464,
+     "wdoscc": 0.2377,
+     "mdoscc": 0.22,
+     "pdoscc": 0.3934
+    },
+    "warnings": 0,
+    "sharp": 172.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_blurmild_wdoscc_o-2-00-01-009.png": {
+    "label": "wdoscc",
+    "ms": 1025,
+    "probs": {
+     "normal": 0.0028,
+     "osmf": 0.0105,
+     "wdoscc": 0.6185,
+     "mdoscc": 0.2596,
+     "pdoscc": 0.1085
+    },
+    "warnings": 0,
+    "sharp": 170.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.11
+   },
+   "var_blurmild_wdoscc_o-2-00-02-018.png": {
+    "label": "osmf",
+    "ms": 1024,
+    "probs": {
+     "normal": 0.001,
+     "osmf": 0.4436,
+     "wdoscc": 0.2268,
+     "mdoscc": 0.2037,
+     "pdoscc": 0.1249
+    },
+    "warnings": 0,
+    "sharp": 964.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "var_blurmild_wdoscc_o-2-00-03-074.png": {
+    "label": "osmf",
+    "ms": 1030,
+    "probs": {
+     "normal": 0.0236,
+     "osmf": 0.4821,
+     "wdoscc": 0.4248,
+     "mdoscc": 0.0382,
+     "pdoscc": 0.0313
+    },
+    "warnings": 0,
+    "sharp": 4434.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "var_blurstrong_mdoscc_o-3-00-01-013.png": {
+    "label": "wdoscc",
+    "ms": 1036,
+    "probs": {
+     "normal": 0.0501,
+     "osmf": 0.0257,
+     "wdoscc": 0.5477,
+     "mdoscc": 0.2777,
+     "pdoscc": 0.0988
+    },
+    "warnings": 0,
+    "sharp": 111.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "var_blurstrong_mdoscc_o-3-00-02-050.png": {
+    "label": "pdoscc",
+    "ms": 1038,
+    "probs": {
+     "normal": 0.0913,
+     "osmf": 0.0114,
+     "wdoscc": 0.2376,
+     "mdoscc": 0.3118,
+     "pdoscc": 0.3479
+    },
+    "warnings": 1,
+    "sharp": 23.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.01
+   },
+   "var_blurstrong_mdoscc_o-3-00-03-055.png": {
+    "label": "pdoscc",
+    "ms": 1026,
+    "probs": {
+     "normal": 0.0222,
+     "osmf": 0.0082,
+     "wdoscc": 0.2261,
+     "mdoscc": 0.3325,
+     "pdoscc": 0.4109
+    },
+    "warnings": 1,
+    "sharp": 30.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_blurstrong_normal_o-0-00-01-090.png": {
+    "label": "osmf",
+    "ms": 1032,
+    "probs": {
+     "normal": 0.4003,
+     "osmf": 0.4189,
+     "wdoscc": 0.0999,
+     "mdoscc": 0.0362,
+     "pdoscc": 0.0448
+    },
+    "warnings": 0,
+    "sharp": 136.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.07
+   },
+   "var_blurstrong_normal_o-0-00-02-010.png": {
+    "label": "normal",
+    "ms": 978,
+    "probs": {
+     "normal": 0.7375,
+     "osmf": 0.0935,
+     "wdoscc": 0.08,
+     "mdoscc": 0.0331,
+     "pdoscc": 0.0559
+    },
+    "warnings": 0,
+    "sharp": 94.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.04
+   },
+   "var_blurstrong_normal_o-0-00-03-100.png": {
+    "label": "normal",
+    "ms": 1004,
+    "probs": {
+     "normal": 0.563,
+     "osmf": 0.3201,
+     "wdoscc": 0.0461,
+     "mdoscc": 0.0266,
+     "pdoscc": 0.0442
+    },
+    "warnings": 1,
+    "sharp": 23.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.12
+   },
+   "var_blurstrong_osmf_o-1-00-01-040.png": {
+    "label": "normal",
+    "ms": 983,
+    "probs": {
+     "normal": 0.3629,
+     "osmf": 0.1055,
+     "wdoscc": 0.2321,
+     "mdoscc": 0.2145,
+     "pdoscc": 0.0849
+    },
+    "warnings": 1,
+    "sharp": 58.0,
+    "bright": 159.0,
+    "dark": 0.0,
+    "blank": 0.02
+   },
+   "var_blurstrong_osmf_o-1-00-02-010.png": {
+    "label": "osmf",
+    "ms": 1038,
+    "probs": {
+     "normal": 0.1302,
+     "osmf": 0.617,
+     "wdoscc": 0.1037,
+     "mdoscc": 0.0976,
+     "pdoscc": 0.0516
+    },
+    "warnings": 1,
+    "sharp": 19.0,
+    "bright": 155.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_blurstrong_osmf_o-1-00-03-006.png": {
+    "label": "osmf",
+    "ms": 1033,
+    "probs": {
+     "normal": 0.0832,
+     "osmf": 0.4955,
+     "wdoscc": 0.097,
+     "mdoscc": 0.1336,
+     "pdoscc": 0.1907
+    },
+    "warnings": 1,
+    "sharp": 22.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_blurstrong_pdoscc_o-4-00-01-029.png": {
+    "label": "mdoscc",
+    "ms": 1045,
+    "probs": {
+     "normal": 0.0194,
+     "osmf": 0.0158,
+     "wdoscc": 0.2105,
+     "mdoscc": 0.4074,
+     "pdoscc": 0.3468
+    },
+    "warnings": 1,
+    "sharp": 36.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "var_blurstrong_pdoscc_o-4-00-02-083.png": {
+    "label": "pdoscc",
+    "ms": 1030,
+    "probs": {
+     "normal": 0.0133,
+     "osmf": 0.0043,
+     "wdoscc": 0.3172,
+     "mdoscc": 0.2765,
+     "pdoscc": 0.3887
+    },
+    "warnings": 1,
+    "sharp": 23.0,
+    "bright": 159.0,
+    "dark": 0.0,
+    "blank": 0.02
+   },
+   "var_blurstrong_pdoscc_o-4-00-03-080.png": {
+    "label": "pdoscc",
+    "ms": 1034,
+    "probs": {
+     "normal": 0.2963,
+     "osmf": 0.0474,
+     "wdoscc": 0.184,
+     "mdoscc": 0.1482,
+     "pdoscc": 0.3241
+    },
+    "warnings": 1,
+    "sharp": 15.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_blurstrong_wdoscc_o-2-00-01-009.png": {
+    "label": "wdoscc",
+    "ms": 1045,
+    "probs": {
+     "normal": 0.0039,
+     "osmf": 0.0037,
+     "wdoscc": 0.4655,
+     "mdoscc": 0.318,
+     "pdoscc": 0.2088
+    },
+    "warnings": 1,
+    "sharp": 29.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "var_blurstrong_wdoscc_o-2-00-02-018.png": {
+    "label": "mdoscc",
+    "ms": 1064,
+    "probs": {
+     "normal": 0.0041,
+     "osmf": 0.1858,
+     "wdoscc": 0.2589,
+     "mdoscc": 0.3225,
+     "pdoscc": 0.2288
+    },
+    "warnings": 0,
+    "sharp": 289.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "var_blurstrong_wdoscc_o-2-00-03-074.png": {
+    "label": "osmf",
+    "ms": 1029,
+    "probs": {
+     "normal": 0.0228,
+     "osmf": 0.422,
+     "wdoscc": 0.4111,
+     "mdoscc": 0.0915,
+     "pdoscc": 0.0527
+    },
+    "warnings": 0,
+    "sharp": 758.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.03
+   },
+   "var_dark_mdoscc_o-3-00-01-013.png": {
+    "label": "normal",
+    "ms": 1016,
+    "probs": {
+     "normal": 0.4602,
+     "osmf": 0.279,
+     "wdoscc": 0.1415,
+     "mdoscc": 0.0626,
+     "pdoscc": 0.0567
+    },
+    "warnings": 0,
+    "sharp": 206.0,
+    "bright": 86.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "var_dark_mdoscc_o-3-00-02-050.png": {
+    "label": "normal",
+    "ms": 1053,
+    "probs": {
+     "normal": 0.4533,
+     "osmf": 0.2329,
+     "wdoscc": 0.1417,
+     "mdoscc": 0.1196,
+     "pdoscc": 0.0526
+    },
+    "warnings": 0,
+    "sharp": 543.0,
+    "bright": 86.0,
+    "dark": 0.02,
+    "blank": 0.0
+   },
+   "var_dark_mdoscc_o-3-00-03-055.png": {
+    "label": "mdoscc",
+    "ms": 1058,
+    "probs": {
+     "normal": 0.2385,
+     "osmf": 0.158,
+     "wdoscc": 0.2275,
+     "mdoscc": 0.275,
+     "pdoscc": 0.101
+    },
+    "warnings": 0,
+    "sharp": 409.0,
+    "bright": 87.0,
+    "dark": 0.02,
+    "blank": 0.0
+   },
+   "var_dark_normal_o-0-00-01-090.png": {
+    "label": "normal",
+    "ms": 1055,
+    "probs": {
+     "normal": 0.8523,
+     "osmf": 0.0594,
+     "wdoscc": 0.0408,
+     "mdoscc": 0.021,
+     "pdoscc": 0.0265
+    },
+    "warnings": 0,
+    "sharp": 497.0,
+    "bright": 85.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "var_dark_normal_o-0-00-02-010.png": {
+    "label": "normal",
+    "ms": 1054,
+    "probs": {
+     "normal": 0.5845,
+     "osmf": 0.3032,
+     "wdoscc": 0.0612,
+     "mdoscc": 0.0282,
+     "pdoscc": 0.023
+    },
+    "warnings": 0,
+    "sharp": 415.0,
+    "bright": 86.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "var_dark_normal_o-0-00-03-100.png": {
+    "label": "normal",
+    "ms": 1054,
+    "probs": {
+     "normal": 0.6571,
+     "osmf": 0.028,
+     "wdoscc": 0.116,
+     "mdoscc": 0.0874,
+     "pdoscc": 0.1115
+    },
+    "warnings": 0,
+    "sharp": 117.0,
+    "bright": 86.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "var_dark_osmf_o-1-00-01-040.png": {
+    "label": "osmf",
+    "ms": 1057,
+    "probs": {
+     "normal": 0.3834,
+     "osmf": 0.3866,
+     "wdoscc": 0.1385,
+     "mdoscc": 0.0487,
+     "pdoscc": 0.0429
+    },
+    "warnings": 0,
+    "sharp": 590.0,
+    "bright": 87.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "var_dark_osmf_o-1-00-02-010.png": {
+    "label": "mdoscc",
+    "ms": 1058,
+    "probs": {
+     "normal": 0.1693,
+     "osmf": 0.1326,
+     "wdoscc": 0.2373,
+     "mdoscc": 0.3352,
+     "pdoscc": 0.1256
+    },
+    "warnings": 0,
+    "sharp": 587.0,
+    "bright": 85.0,
+    "dark": 0.02,
+    "blank": 0.0
+   },
+   "var_dark_osmf_o-1-00-03-006.png": {
+    "label": "mdoscc",
+    "ms": 1050,
+    "probs": {
+     "normal": 0.1602,
+     "osmf": 0.153,
+     "wdoscc": 0.2526,
+     "mdoscc": 0.2571,
+     "pdoscc": 0.177
+    },
+    "warnings": 0,
+    "sharp": 194.0,
+    "bright": 85.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "var_dark_pdoscc_o-4-00-01-029.png": {
+    "label": "osmf",
+    "ms": 1041,
+    "probs": {
+     "normal": 0.2279,
+     "osmf": 0.2658,
+     "wdoscc": 0.2233,
+     "mdoscc": 0.1819,
+     "pdoscc": 0.1011
+    },
+    "warnings": 0,
+    "sharp": 865.0,
+    "bright": 86.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "var_dark_pdoscc_o-4-00-02-083.png": {
+    "label": "normal",
+    "ms": 1075,
+    "probs": {
+     "normal": 0.3114,
+     "osmf": 0.0924,
+     "wdoscc": 0.1954,
+     "mdoscc": 0.2627,
+     "pdoscc": 0.1381
+    },
+    "warnings": 0,
+    "sharp": 668.0,
+    "bright": 87.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "var_dark_pdoscc_o-4-00-03-080.png": {
+    "label": "normal",
+    "ms": 1058,
+    "probs": {
+     "normal": 0.3502,
+     "osmf": 0.1477,
+     "wdoscc": 0.2693,
+     "mdoscc": 0.1498,
+     "pdoscc": 0.0831
+    },
+    "warnings": 0,
+    "sharp": 208.0,
+    "bright": 85.0,
+    "dark": 0.02,
+    "blank": 0.0
+   },
+   "var_dark_wdoscc_o-2-00-01-009.png": {
+    "label": "normal",
+    "ms": 1059,
+    "probs": {
+     "normal": 0.6368,
+     "osmf": 0.028,
+     "wdoscc": 0.1449,
+     "mdoscc": 0.0759,
+     "pdoscc": 0.1144
+    },
+    "warnings": 0,
+    "sharp": 210.0,
+    "bright": 86.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "var_dark_wdoscc_o-2-00-02-018.png": {
+    "label": "osmf",
+    "ms": 1059,
+    "probs": {
+     "normal": 0.0858,
+     "osmf": 0.6504,
+     "wdoscc": 0.1828,
+     "mdoscc": 0.0372,
+     "pdoscc": 0.0438
+    },
+    "warnings": 0,
+    "sharp": 444.0,
+    "bright": 86.0,
+    "dark": 0.02,
+    "blank": 0.0
+   },
+   "var_dark_wdoscc_o-2-00-03-074.png": {
+    "label": "osmf",
+    "ms": 1057,
+    "probs": {
+     "normal": 0.0485,
+     "osmf": 0.6244,
+     "wdoscc": 0.2727,
+     "mdoscc": 0.0239,
+     "pdoscc": 0.0305
+    },
+    "warnings": 0,
+    "sharp": 2469.0,
+    "bright": 85.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "var_eyepiece_mdoscc_o-3-00-01-013.png": {
+    "label": "mdoscc",
+    "ms": 1059,
+    "probs": {
+     "normal": 0.0069,
+     "osmf": 0.0609,
+     "wdoscc": 0.2676,
+     "mdoscc": 0.4336,
+     "pdoscc": 0.231
+    },
+    "warnings": 1,
+    "sharp": 1417.0,
+    "bright": 83.0,
+    "dark": 0.47,
+    "blank": 0.03
+   },
+   "var_eyepiece_mdoscc_o-3-00-02-050.png": {
+    "label": "mdoscc",
+    "ms": 1060,
+    "probs": {
+     "normal": 0.0087,
+     "osmf": 0.0188,
+     "wdoscc": 0.3873,
+     "mdoscc": 0.4784,
+     "pdoscc": 0.1068
+    },
+    "warnings": 1,
+    "sharp": 2134.0,
+    "bright": 86.0,
+    "dark": 0.47,
+    "blank": 0.01
+   },
+   "var_eyepiece_mdoscc_o-3-00-03-055.png": {
+    "label": "wdoscc",
+    "ms": 1061,
+    "probs": {
+     "normal": 0.0006,
+     "osmf": 0.0038,
+     "wdoscc": 0.4301,
+     "mdoscc": 0.3952,
+     "pdoscc": 0.1703
+    },
+    "warnings": 1,
+    "sharp": 2174.0,
+    "bright": 82.0,
+    "dark": 0.47,
+    "blank": 0.01
+   },
+   "var_eyepiece_normal_o-0-00-01-090.png": {
+    "label": "osmf",
+    "ms": 1066,
+    "probs": {
+     "normal": 0.1762,
+     "osmf": 0.671,
+     "wdoscc": 0.0729,
+     "mdoscc": 0.0441,
+     "pdoscc": 0.0358
+    },
+    "warnings": 1,
+    "sharp": 1994.0,
+    "bright": 79.0,
+    "dark": 0.47,
+    "blank": 0.04
+   },
+   "var_eyepiece_normal_o-0-00-02-010.png": {
+    "label": "mdoscc",
+    "ms": 1007,
+    "probs": {
+     "normal": 0.0076,
+     "osmf": 0.0441,
+     "wdoscc": 0.3569,
+     "mdoscc": 0.435,
+     "pdoscc": 0.1565
+    },
+    "warnings": 1,
+    "sharp": 1744.0,
+    "bright": 87.0,
+    "dark": 0.47,
+    "blank": 0.03
+   },
+   "var_eyepiece_normal_o-0-00-03-100.png": {
+    "label": "wdoscc",
+    "ms": 1058,
+    "probs": {
+     "normal": 0.0084,
+     "osmf": 0.0878,
+     "wdoscc": 0.5905,
+     "mdoscc": 0.2174,
+     "pdoscc": 0.0959
+    },
+    "warnings": 1,
+    "sharp": 1265.0,
+    "bright": 83.0,
+    "dark": 0.47,
+    "blank": 0.07
+   },
+   "var_eyepiece_osmf_o-1-00-01-040.png": {
+    "label": "wdoscc",
+    "ms": 999,
+    "probs": {
+     "normal": 0.0079,
+     "osmf": 0.1515,
+     "wdoscc": 0.3935,
+     "mdoscc": 0.3326,
+     "pdoscc": 0.1146
+    },
+    "warnings": 1,
+    "sharp": 2416.0,
+    "bright": 82.0,
+    "dark": 0.47,
+    "blank": 0.04
+   },
+   "var_eyepiece_osmf_o-1-00-02-010.png": {
+    "label": "osmf",
+    "ms": 1062,
+    "probs": {
+     "normal": 0.0001,
+     "osmf": 0.7917,
+     "wdoscc": 0.0477,
+     "mdoscc": 0.1243,
+     "pdoscc": 0.0363
+    },
+    "warnings": 1,
+    "sharp": 2242.0,
+    "bright": 81.0,
+    "dark": 0.47,
+    "blank": 0.0
+   },
+   "var_eyepiece_osmf_o-1-00-03-006.png": {
+    "label": "osmf",
+    "ms": 1083,
+    "probs": {
+     "normal": 0.0041,
+     "osmf": 0.7386,
+     "wdoscc": 0.0672,
+     "mdoscc": 0.0951,
+     "pdoscc": 0.095
+    },
+    "warnings": 1,
+    "sharp": 1481.0,
+    "bright": 84.0,
+    "dark": 0.47,
+    "blank": 0.0
+   },
+   "var_eyepiece_pdoscc_o-4-00-01-029.png": {
+    "label": "wdoscc",
+    "ms": 1099,
+    "probs": {
+     "normal": 0.0002,
+     "osmf": 0.0217,
+     "wdoscc": 0.407,
+     "mdoscc": 0.401,
+     "pdoscc": 0.1701
+    },
+    "warnings": 1,
+    "sharp": 2880.0,
+    "bright": 86.0,
+    "dark": 0.47,
+    "blank": 0.07
+   },
+   "var_eyepiece_pdoscc_o-4-00-02-083.png": {
+    "label": "mdoscc",
+    "ms": 1068,
+    "probs": {
+     "normal": 0.0016,
+     "osmf": 0.0057,
+     "wdoscc": 0.3052,
+     "mdoscc": 0.4453,
+     "pdoscc": 0.2422
+    },
+    "warnings": 1,
+    "sharp": 2467.0,
+    "bright": 81.0,
+    "dark": 0.47,
+    "blank": 0.01
+   },
+   "var_eyepiece_pdoscc_o-4-00-03-080.png": {
+    "label": "mdoscc",
+    "ms": 1071,
+    "probs": {
+     "normal": 0.0015,
+     "osmf": 0.0447,
+     "wdoscc": 0.2685,
+     "mdoscc": 0.4667,
+     "pdoscc": 0.2187
+    },
+    "warnings": 1,
+    "sharp": 1545.0,
+    "bright": 84.0,
+    "dark": 0.47,
+    "blank": 0.0
+   },
+   "var_eyepiece_wdoscc_o-2-00-01-009.png": {
+    "label": "wdoscc",
+    "ms": 1058,
+    "probs": {
+     "normal": 0.0,
+     "osmf": 0.0014,
+     "wdoscc": 0.7452,
+     "mdoscc": 0.2133,
+     "pdoscc": 0.04
+    },
+    "warnings": 1,
+    "sharp": 1719.0,
+    "bright": 85.0,
+    "dark": 0.47,
+    "blank": 0.07
+   },
+   "var_eyepiece_wdoscc_o-2-00-02-018.png": {
+    "label": "mdoscc",
+    "ms": 1069,
+    "probs": {
+     "normal": 0.0002,
+     "osmf": 0.051,
+     "wdoscc": 0.2348,
+     "mdoscc": 0.4561,
+     "pdoscc": 0.258
+    },
+    "warnings": 1,
+    "sharp": 1740.0,
+    "bright": 81.0,
+    "dark": 0.5,
+    "blank": 0.04
+   },
+   "var_eyepiece_wdoscc_o-2-00-03-074.png": {
+    "label": "osmf",
+    "ms": 1003,
+    "probs": {
+     "normal": 0.0041,
+     "osmf": 0.4267,
+     "wdoscc": 0.4038,
+     "mdoscc": 0.1033,
+     "pdoscc": 0.0621
+    },
+    "warnings": 1,
+    "sharp": 5480.0,
+    "bright": 80.0,
+    "dark": 0.5,
+    "blank": 0.04
+   },
+   "var_eyepiecesmall_mdoscc_o-3-00-01-013.png": {
+    "label": "osmf",
+    "ms": 989,
+    "probs": {
+     "normal": 0.0019,
+     "osmf": 0.4243,
+     "wdoscc": 0.3533,
+     "mdoscc": 0.1175,
+     "pdoscc": 0.1031
+    },
+    "warnings": 2,
+    "sharp": 1020.0,
+    "bright": 33.0,
+    "dark": 0.79,
+    "blank": 0.01
+   },
+   "var_eyepiecesmall_mdoscc_o-3-00-02-050.png": {
+    "label": "mdoscc",
+    "ms": 1039,
+    "probs": {
+     "normal": 0.0011,
+     "osmf": 0.0414,
+     "wdoscc": 0.3955,
+     "mdoscc": 0.4943,
+     "pdoscc": 0.0677
+    },
+    "warnings": 2,
+    "sharp": 1345.0,
+    "bright": 34.0,
+    "dark": 0.79,
+    "blank": 0.0
+   },
+   "var_eyepiecesmall_mdoscc_o-3-00-03-055.png": {
+    "label": "wdoscc",
+    "ms": 1063,
+    "probs": {
+     "normal": 0.0002,
+     "osmf": 0.1171,
+     "wdoscc": 0.3884,
+     "mdoscc": 0.3855,
+     "pdoscc": 0.1089
+    },
+    "warnings": 2,
+    "sharp": 1371.0,
+    "bright": 33.0,
+    "dark": 0.79,
+    "blank": 0.0
+   },
+   "var_eyepiecesmall_normal_o-0-00-01-090.png": {
+    "label": "wdoscc",
+    "ms": 1062,
+    "probs": {
+     "normal": 0.0018,
+     "osmf": 0.2916,
+     "wdoscc": 0.4508,
+     "mdoscc": 0.1946,
+     "pdoscc": 0.0612
+    },
+    "warnings": 2,
+    "sharp": 1663.0,
+    "bright": 32.0,
+    "dark": 0.79,
+    "blank": 0.01
+   },
+   "var_eyepiecesmall_normal_o-0-00-02-010.png": {
+    "label": "wdoscc",
+    "ms": 1057,
+    "probs": {
+     "normal": 0.0024,
+     "osmf": 0.2396,
+     "wdoscc": 0.3332,
+     "mdoscc": 0.2887,
+     "pdoscc": 0.1361
+    },
+    "warnings": 2,
+    "sharp": 1280.0,
+    "bright": 35.0,
+    "dark": 0.79,
+    "blank": 0.01
+   },
+   "var_eyepiecesmall_normal_o-0-00-03-100.png": {
+    "label": "wdoscc",
+    "ms": 1075,
+    "probs": {
+     "normal": 0.0001,
+     "osmf": 0.0044,
+     "wdoscc": 0.7001,
+     "mdoscc": 0.2482,
+     "pdoscc": 0.0473
+    },
+    "warnings": 2,
+    "sharp": 843.0,
+    "bright": 33.0,
+    "dark": 0.79,
+    "blank": 0.03
+   },
+   "var_eyepiecesmall_osmf_o-1-00-01-040.png": {
+    "label": "wdoscc",
+    "ms": 1060,
+    "probs": {
+     "normal": 0.0008,
+     "osmf": 0.281,
+     "wdoscc": 0.3749,
+     "mdoscc": 0.2444,
+     "pdoscc": 0.0989
+    },
+    "warnings": 2,
+    "sharp": 2216.0,
+    "bright": 33.0,
+    "dark": 0.79,
+    "blank": 0.01
+   },
+   "var_eyepiecesmall_osmf_o-1-00-02-010.png": {
+    "label": "mdoscc",
+    "ms": 1062,
+    "probs": {
+     "normal": 0.0002,
+     "osmf": 0.2134,
+     "wdoscc": 0.19,
+     "mdoscc": 0.4943,
+     "pdoscc": 0.1022
+    },
+    "warnings": 2,
+    "sharp": 1657.0,
+    "bright": 32.0,
+    "dark": 0.79,
+    "blank": 0.0
+   },
+   "var_eyepiecesmall_osmf_o-1-00-03-006.png": {
+    "label": "osmf",
+    "ms": 1067,
+    "probs": {
+     "normal": 0.0008,
+     "osmf": 0.3934,
+     "wdoscc": 0.1351,
+     "mdoscc": 0.368,
+     "pdoscc": 0.1026
+    },
+    "warnings": 2,
+    "sharp": 1082.0,
+    "bright": 34.0,
+    "dark": 0.79,
+    "blank": 0.0
+   },
+   "var_eyepiecesmall_pdoscc_o-4-00-01-029.png": {
+    "label": "wdoscc",
+    "ms": 1034,
+    "probs": {
+     "normal": 0.0001,
+     "osmf": 0.1325,
+     "wdoscc": 0.4275,
+     "mdoscc": 0.338,
+     "pdoscc": 0.1019
+    },
+    "warnings": 2,
+    "sharp": 1620.0,
+    "bright": 34.0,
+    "dark": 0.79,
+    "blank": 0.02
+   },
+   "var_eyepiecesmall_pdoscc_o-4-00-02-083.png": {
+    "label": "wdoscc",
+    "ms": 1046,
+    "probs": {
+     "normal": 0.0006,
+     "osmf": 0.2428,
+     "wdoscc": 0.3352,
+     "mdoscc": 0.2835,
+     "pdoscc": 0.1379
+    },
+    "warnings": 2,
+    "sharp": 1387.0,
+    "bright": 32.0,
+    "dark": 0.79,
+    "blank": 0.0
+   },
+   "var_eyepiecesmall_pdoscc_o-4-00-03-080.png": {
+    "label": "osmf",
+    "ms": 1057,
+    "probs": {
+     "normal": 0.0001,
+     "osmf": 0.4146,
+     "wdoscc": 0.1475,
+     "mdoscc": 0.3519,
+     "pdoscc": 0.086
+    },
+    "warnings": 2,
+    "sharp": 1198.0,
+    "bright": 33.0,
+    "dark": 0.79,
+    "blank": 0.0
+   },
+   "var_eyepiecesmall_wdoscc_o-2-00-01-009.png": {
+    "label": "wdoscc",
+    "ms": 1061,
+    "probs": {
+     "normal": 0.0003,
+     "osmf": 0.2202,
+     "wdoscc": 0.4058,
+     "mdoscc": 0.2913,
+     "pdoscc": 0.0824
+    },
+    "warnings": 2,
+    "sharp": 1288.0,
+    "bright": 34.0,
+    "dark": 0.79,
+    "blank": 0.03
+   },
+   "var_eyepiecesmall_wdoscc_o-2-00-02-018.png": {
+    "label": "mdoscc",
+    "ms": 1061,
+    "probs": {
+     "normal": 0.0001,
+     "osmf": 0.0814,
+     "wdoscc": 0.3061,
+     "mdoscc": 0.528,
+     "pdoscc": 0.0845
+    },
+    "warnings": 2,
+    "sharp": 1393.0,
+    "bright": 32.0,
+    "dark": 0.8,
+    "blank": 0.02
+   },
+   "var_eyepiecesmall_wdoscc_o-2-00-03-074.png": {
+    "label": "osmf",
+    "ms": 1061,
+    "probs": {
+     "normal": 0.0008,
+     "osmf": 0.4113,
+     "wdoscc": 0.4066,
+     "mdoscc": 0.1229,
+     "pdoscc": 0.0585
+    },
+    "warnings": 2,
+    "sharp": 4028.0,
+    "bright": 32.0,
+    "dark": 0.8,
+    "blank": 0.01
+   },
+   "var_lowres_mdoscc_o-3-00-01-013.jpg": {
+    "label": "wdoscc",
+    "ms": 1072,
+    "probs": {
+     "normal": 0.1256,
+     "osmf": 0.1022,
+     "wdoscc": 0.3561,
+     "mdoscc": 0.2352,
+     "pdoscc": 0.181
+    },
+    "warnings": 0,
+    "sharp": 466.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.07
+   },
+   "var_lowres_mdoscc_o-3-00-02-050.jpg": {
+    "label": "mdoscc",
+    "ms": 1063,
+    "probs": {
+     "normal": 0.1548,
+     "osmf": 0.0414,
+     "wdoscc": 0.2658,
+     "mdoscc": 0.3617,
+     "pdoscc": 0.1763
+    },
+    "warnings": 0,
+    "sharp": 598.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.02
+   },
+   "var_lowres_mdoscc_o-3-00-03-055.jpg": {
+    "label": "pdoscc",
+    "ms": 1059,
+    "probs": {
+     "normal": 0.0349,
+     "osmf": 0.0068,
+     "wdoscc": 0.1719,
+     "mdoscc": 0.368,
+     "pdoscc": 0.4183
+    },
+    "warnings": 0,
+    "sharp": 458.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_lowres_normal_o-0-00-01-090.jpg": {
+    "label": "osmf",
+    "ms": 1066,
+    "probs": {
+     "normal": 0.384,
+     "osmf": 0.5986,
+     "wdoscc": 0.0064,
+     "mdoscc": 0.0035,
+     "pdoscc": 0.0075
+    },
+    "warnings": 0,
+    "sharp": 1155.0,
+    "bright": 155.0,
+    "dark": 0.0,
+    "blank": 0.1
+   },
+   "var_lowres_normal_o-0-00-02-010.jpg": {
+    "label": "normal",
+    "ms": 1020,
+    "probs": {
+     "normal": 0.7468,
+     "osmf": 0.2378,
+     "wdoscc": 0.0075,
+     "mdoscc": 0.0038,
+     "pdoscc": 0.0041
+    },
+    "warnings": 0,
+    "sharp": 913.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "var_lowres_normal_o-0-00-03-100.jpg": {
+    "label": "normal",
+    "ms": 997,
+    "probs": {
+     "normal": 0.5188,
+     "osmf": 0.4493,
+     "wdoscc": 0.0136,
+     "mdoscc": 0.0063,
+     "pdoscc": 0.012
+    },
+    "warnings": 0,
+    "sharp": 234.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.12
+   },
+   "var_lowres_osmf_o-1-00-01-040.jpg": {
+    "label": "wdoscc",
+    "ms": 1048,
+    "probs": {
+     "normal": 0.0378,
+     "osmf": 0.2289,
+     "wdoscc": 0.3526,
+     "mdoscc": 0.2697,
+     "pdoscc": 0.111
+    },
+    "warnings": 0,
+    "sharp": 1344.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.07
+   },
+   "var_lowres_osmf_o-1-00-02-010.jpg": {
+    "label": "osmf",
+    "ms": 1060,
+    "probs": {
+     "normal": 0.0138,
+     "osmf": 0.75,
+     "wdoscc": 0.0799,
+     "mdoscc": 0.111,
+     "pdoscc": 0.0453
+    },
+    "warnings": 0,
+    "sharp": 1004.0,
+    "bright": 155.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_lowres_osmf_o-1-00-03-006.jpg": {
+    "label": "osmf",
+    "ms": 1057,
+    "probs": {
+     "normal": 0.009,
+     "osmf": 0.591,
+     "wdoscc": 0.0837,
+     "mdoscc": 0.1758,
+     "pdoscc": 0.1405
+    },
+    "warnings": 0,
+    "sharp": 428.0,
+    "bright": 155.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_lowres_pdoscc_o-4-00-01-029.jpg": {
+    "label": "mdoscc",
+    "ms": 1061,
+    "probs": {
+     "normal": 0.014,
+     "osmf": 0.0346,
+     "wdoscc": 0.3513,
+     "mdoscc": 0.371,
+     "pdoscc": 0.2292
+    },
+    "warnings": 0,
+    "sharp": 905.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.09
+   },
+   "var_lowres_pdoscc_o-4-00-02-083.jpg": {
+    "label": "pdoscc",
+    "ms": 1061,
+    "probs": {
+     "normal": 0.0169,
+     "osmf": 0.002,
+     "wdoscc": 0.1871,
+     "mdoscc": 0.3023,
+     "pdoscc": 0.4916
+    },
+    "warnings": 0,
+    "sharp": 654.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.03
+   },
+   "var_lowres_pdoscc_o-4-00-03-080.jpg": {
+    "label": "pdoscc",
+    "ms": 1068,
+    "probs": {
+     "normal": 0.0494,
+     "osmf": 0.114,
+     "wdoscc": 0.2091,
+     "mdoscc": 0.2494,
+     "pdoscc": 0.3782
+    },
+    "warnings": 0,
+    "sharp": 474.0,
+    "bright": 156.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "var_lowres_wdoscc_o-2-00-01-009.jpg": {
+    "label": "wdoscc",
+    "ms": 1058,
+    "probs": {
+     "normal": 0.005,
+     "osmf": 0.0158,
+     "wdoscc": 0.6239,
+     "mdoscc": 0.2469,
+     "pdoscc": 0.1084
+    },
+    "warnings": 0,
+    "sharp": 401.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.12
+   },
+   "var_lowres_wdoscc_o-2-00-02-018.jpg": {
+    "label": "mdoscc",
+    "ms": 1063,
+    "probs": {
+     "normal": 0.0035,
+     "osmf": 0.2268,
+     "wdoscc": 0.2533,
+     "mdoscc": 0.2839,
+     "pdoscc": 0.2325
+    },
+    "warnings": 0,
+    "sharp": 976.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "var_lowres_wdoscc_o-2-00-03-074.jpg": {
+    "label": "osmf",
+    "ms": 1004,
+    "probs": {
+     "normal": 0.0278,
+     "osmf": 0.5145,
+     "wdoscc": 0.3956,
+     "mdoscc": 0.0328,
+     "pdoscc": 0.0293
+    },
+    "warnings": 0,
+    "sharp": 4768.0,
+    "bright": 155.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "var_mirror_mdoscc_o-3-00-01-013.png": {
+    "label": "wdoscc",
+    "ms": 1052,
+    "probs": {
+     "normal": 0.0605,
+     "osmf": 0.0445,
+     "wdoscc": 0.358,
+     "mdoscc": 0.3202,
+     "pdoscc": 0.2169
+    },
+    "warnings": 0,
+    "sharp": 677.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.07
+   },
+   "var_mirror_mdoscc_o-3-00-02-050.png": {
+    "label": "mdoscc",
+    "ms": 1047,
+    "probs": {
+     "normal": 0.1288,
+     "osmf": 0.019,
+     "wdoscc": 0.3069,
+     "mdoscc": 0.3755,
+     "pdoscc": 0.1698
+    },
+    "warnings": 0,
+    "sharp": 1790.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.02
+   },
+   "var_mirror_mdoscc_o-3-00-03-055.png": {
+    "label": "pdoscc",
+    "ms": 1059,
+    "probs": {
+     "normal": 0.0191,
+     "osmf": 0.0037,
+     "wdoscc": 0.1615,
+     "mdoscc": 0.3487,
+     "pdoscc": 0.467
+    },
+    "warnings": 0,
+    "sharp": 1349.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.01
+   },
+   "var_mirror_normal_o-0-00-01-090.png": {
+    "label": "osmf",
+    "ms": 1046,
+    "probs": {
+     "normal": 0.3922,
+     "osmf": 0.5117,
+     "wdoscc": 0.035,
+     "mdoscc": 0.0256,
+     "pdoscc": 0.0355
+    },
+    "warnings": 0,
+    "sharp": 1639.0,
+    "bright": 155.0,
+    "dark": 0.0,
+    "blank": 0.1
+   },
+   "var_mirror_normal_o-0-00-02-010.png": {
+    "label": "normal",
+    "ms": 1068,
+    "probs": {
+     "normal": 0.7902,
+     "osmf": 0.1942,
+     "wdoscc": 0.0072,
+     "mdoscc": 0.0044,
+     "pdoscc": 0.004
+    },
+    "warnings": 0,
+    "sharp": 1368.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "var_mirror_normal_o-0-00-03-100.png": {
+    "label": "normal",
+    "ms": 1064,
+    "probs": {
+     "normal": 0.5082,
+     "osmf": 0.4577,
+     "wdoscc": 0.0143,
+     "mdoscc": 0.0058,
+     "pdoscc": 0.0139
+    },
+    "warnings": 0,
+    "sharp": 384.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.12
+   },
+   "var_mirror_osmf_o-1-00-01-040.png": {
+    "label": "osmf",
+    "ms": 1065,
+    "probs": {
+     "normal": 0.2675,
+     "osmf": 0.4057,
+     "wdoscc": 0.126,
+     "mdoscc": 0.1354,
+     "pdoscc": 0.0653
+    },
+    "warnings": 0,
+    "sharp": 1948.0,
+    "bright": 159.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "var_mirror_osmf_o-1-00-02-010.png": {
+    "label": "osmf",
+    "ms": 1054,
+    "probs": {
+     "normal": 0.0002,
+     "osmf": 0.9481,
+     "wdoscc": 0.0156,
+     "mdoscc": 0.0205,
+     "pdoscc": 0.0156
+    },
+    "warnings": 0,
+    "sharp": 1938.0,
+    "bright": 155.0,
+    "dark": 0.01,
+    "blank": 0.01
+   },
+   "var_mirror_osmf_o-1-00-03-006.png": {
+    "label": "osmf",
+    "ms": 1060,
+    "probs": {
+     "normal": 0.0096,
+     "osmf": 0.8017,
+     "wdoscc": 0.0372,
+     "mdoscc": 0.0729,
+     "pdoscc": 0.0787
+    },
+    "warnings": 0,
+    "sharp": 640.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_mirror_pdoscc_o-4-00-01-029.png": {
+    "label": "wdoscc",
+    "ms": 1057,
+    "probs": {
+     "normal": 0.0218,
+     "osmf": 0.157,
+     "wdoscc": 0.3017,
+     "mdoscc": 0.2508,
+     "pdoscc": 0.2686
+    },
+    "warnings": 0,
+    "sharp": 2857.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.1
+   },
+   "var_mirror_pdoscc_o-4-00-02-083.png": {
+    "label": "pdoscc",
+    "ms": 1028,
+    "probs": {
+     "normal": 0.0489,
+     "osmf": 0.0042,
+     "wdoscc": 0.1288,
+     "mdoscc": 0.2618,
+     "pdoscc": 0.5563
+    },
+    "warnings": 0,
+    "sharp": 2205.0,
+    "bright": 159.0,
+    "dark": 0.0,
+    "blank": 0.04
+   },
+   "var_mirror_pdoscc_o-4-00-03-080.png": {
+    "label": "pdoscc",
+    "ms": 1023,
+    "probs": {
+     "normal": 0.027,
+     "osmf": 0.0191,
+     "wdoscc": 0.1829,
+     "mdoscc": 0.3574,
+     "pdoscc": 0.4137
+    },
+    "warnings": 0,
+    "sharp": 687.0,
+    "bright": 156.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "var_mirror_wdoscc_o-2-00-01-009.png": {
+    "label": "wdoscc",
+    "ms": 1030,
+    "probs": {
+     "normal": 0.0023,
+     "osmf": 0.0079,
+     "wdoscc": 0.5602,
+     "mdoscc": 0.3009,
+     "pdoscc": 0.1287
+    },
+    "warnings": 0,
+    "sharp": 692.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.12
+   },
+   "var_mirror_wdoscc_o-2-00-02-018.png": {
+    "label": "wdoscc",
+    "ms": 1027,
+    "probs": {
+     "normal": 0.0136,
+     "osmf": 0.2464,
+     "wdoscc": 0.3253,
+     "mdoscc": 0.2494,
+     "pdoscc": 0.1653
+    },
+    "warnings": 0,
+    "sharp": 1464.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "var_mirror_wdoscc_o-2-00-03-074.png": {
+    "label": "osmf",
+    "ms": 1041,
+    "probs": {
+     "normal": 0.1207,
+     "osmf": 0.5379,
+     "wdoscc": 0.2732,
+     "mdoscc": 0.0327,
+     "pdoscc": 0.0354
+    },
+    "warnings": 0,
+    "sharp": 8142.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "var_portrait_mdoscc_o-3-00-01-013.png": {
+    "label": "wdoscc",
+    "ms": 1061,
+    "probs": {
+     "normal": 0.074,
+     "osmf": 0.1159,
+     "wdoscc": 0.3395,
+     "mdoscc": 0.2781,
+     "pdoscc": 0.1925
+    },
+    "warnings": 0,
+    "sharp": 361.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.07
+   },
+   "var_portrait_mdoscc_o-3-00-02-050.png": {
+    "label": "mdoscc",
+    "ms": 1038,
+    "probs": {
+     "normal": 0.1197,
+     "osmf": 0.0345,
+     "wdoscc": 0.2667,
+     "mdoscc": 0.3504,
+     "pdoscc": 0.2287
+    },
+    "warnings": 0,
+    "sharp": 700.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.02
+   },
+   "var_portrait_mdoscc_o-3-00-03-055.png": {
+    "label": "pdoscc",
+    "ms": 1063,
+    "probs": {
+     "normal": 0.0283,
+     "osmf": 0.0055,
+     "wdoscc": 0.1543,
+     "mdoscc": 0.3565,
+     "pdoscc": 0.4554
+    },
+    "warnings": 0,
+    "sharp": 501.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.01
+   },
+   "var_portrait_normal_o-0-00-01-090.png": {
+    "label": "osmf",
+    "ms": 1064,
+    "probs": {
+     "normal": 0.4085,
+     "osmf": 0.5731,
+     "wdoscc": 0.0065,
+     "mdoscc": 0.0038,
+     "pdoscc": 0.0081
+    },
+    "warnings": 0,
+    "sharp": 819.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.1
+   },
+   "var_portrait_normal_o-0-00-02-010.png": {
+    "label": "normal",
+    "ms": 1021,
+    "probs": {
+     "normal": 0.7333,
+     "osmf": 0.2532,
+     "wdoscc": 0.0066,
+     "mdoscc": 0.0034,
+     "pdoscc": 0.0036
+    },
+    "warnings": 0,
+    "sharp": 724.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "var_portrait_normal_o-0-00-03-100.png": {
+    "label": "normal",
+    "ms": 1074,
+    "probs": {
+     "normal": 0.5463,
+     "osmf": 0.4242,
+     "wdoscc": 0.0116,
+     "mdoscc": 0.0059,
+     "pdoscc": 0.0119
+    },
+    "warnings": 0,
+    "sharp": 226.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.12
+   },
+   "var_portrait_osmf_o-1-00-01-040.png": {
+    "label": "wdoscc",
+    "ms": 1053,
+    "probs": {
+     "normal": 0.0512,
+     "osmf": 0.2568,
+     "wdoscc": 0.3424,
+     "mdoscc": 0.2461,
+     "pdoscc": 0.1034
+    },
+    "warnings": 0,
+    "sharp": 816.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "var_portrait_osmf_o-1-00-02-010.png": {
+    "label": "osmf",
+    "ms": 1040,
+    "probs": {
+     "normal": 0.0048,
+     "osmf": 0.8346,
+     "wdoscc": 0.0556,
+     "mdoscc": 0.0726,
+     "pdoscc": 0.0324
+    },
+    "warnings": 0,
+    "sharp": 1046.0,
+    "bright": 155.0,
+    "dark": 0.01,
+    "blank": 0.01
+   },
+   "var_portrait_osmf_o-1-00-03-006.png": {
+    "label": "osmf",
+    "ms": 1051,
+    "probs": {
+     "normal": 0.0113,
+     "osmf": 0.6048,
+     "wdoscc": 0.0825,
+     "mdoscc": 0.1698,
+     "pdoscc": 0.1316
+    },
+    "warnings": 0,
+    "sharp": 283.0,
+    "bright": 155.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_portrait_pdoscc_o-4-00-01-029.png": {
+    "label": "mdoscc",
+    "ms": 1075,
+    "probs": {
+     "normal": 0.0121,
+     "osmf": 0.0329,
+     "wdoscc": 0.3418,
+     "mdoscc": 0.3775,
+     "pdoscc": 0.2356
+    },
+    "warnings": 0,
+    "sharp": 1094.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.1
+   },
+   "var_portrait_pdoscc_o-4-00-02-083.png": {
+    "label": "pdoscc",
+    "ms": 1058,
+    "probs": {
+     "normal": 0.0141,
+     "osmf": 0.0017,
+     "wdoscc": 0.1886,
+     "mdoscc": 0.2976,
+     "pdoscc": 0.4981
+    },
+    "warnings": 0,
+    "sharp": 882.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.03
+   },
+   "var_portrait_pdoscc_o-4-00-03-080.png": {
+    "label": "pdoscc",
+    "ms": 1061,
+    "probs": {
+     "normal": 0.0407,
+     "osmf": 0.0856,
+     "wdoscc": 0.2186,
+     "mdoscc": 0.2649,
+     "pdoscc": 0.3901
+    },
+    "warnings": 0,
+    "sharp": 287.0,
+    "bright": 155.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "var_portrait_wdoscc_o-2-00-01-009.png": {
+    "label": "wdoscc",
+    "ms": 1070,
+    "probs": {
+     "normal": 0.0043,
+     "osmf": 0.0135,
+     "wdoscc": 0.5888,
+     "mdoscc": 0.2732,
+     "pdoscc": 0.1202
+    },
+    "warnings": 0,
+    "sharp": 316.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.12
+   },
+   "var_portrait_wdoscc_o-2-00-02-018.png": {
+    "label": "osmf",
+    "ms": 1059,
+    "probs": {
+     "normal": 0.001,
+     "osmf": 0.4335,
+     "wdoscc": 0.2422,
+     "mdoscc": 0.1948,
+     "pdoscc": 0.1285
+    },
+    "warnings": 0,
+    "sharp": 649.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "var_portrait_wdoscc_o-2-00-03-074.png": {
+    "label": "osmf",
+    "ms": 1027,
+    "probs": {
+     "normal": 0.0261,
+     "osmf": 0.5109,
+     "wdoscc": 0.4199,
+     "mdoscc": 0.018,
+     "pdoscc": 0.0251
+    },
+    "warnings": 0,
+    "sharp": 4430.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "var_rot180_mdoscc_o-3-00-01-013.png": {
+    "label": "mdoscc",
+    "ms": 1059,
+    "probs": {
+     "normal": 0.0276,
+     "osmf": 0.0483,
+     "wdoscc": 0.2366,
+     "mdoscc": 0.4069,
+     "pdoscc": 0.2806
+    },
+    "warnings": 0,
+    "sharp": 677.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.07
+   },
+   "var_rot180_mdoscc_o-3-00-02-050.png": {
+    "label": "wdoscc",
+    "ms": 1060,
+    "probs": {
+     "normal": 0.139,
+     "osmf": 0.0292,
+     "wdoscc": 0.2966,
+     "mdoscc": 0.2744,
+     "pdoscc": 0.2609
+    },
+    "warnings": 0,
+    "sharp": 1790.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.02
+   },
+   "var_rot180_mdoscc_o-3-00-03-055.png": {
+    "label": "pdoscc",
+    "ms": 1061,
+    "probs": {
+     "normal": 0.019,
+     "osmf": 0.0021,
+     "wdoscc": 0.1314,
+     "mdoscc": 0.3322,
+     "pdoscc": 0.5154
+    },
+    "warnings": 0,
+    "sharp": 1349.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.01
+   },
+   "var_rot180_normal_o-0-00-01-090.png": {
+    "label": "osmf",
+    "ms": 1062,
+    "probs": {
+     "normal": 0.3281,
+     "osmf": 0.6011,
+     "wdoscc": 0.0352,
+     "mdoscc": 0.0133,
+     "pdoscc": 0.0222
+    },
+    "warnings": 0,
+    "sharp": 1639.0,
+    "bright": 155.0,
+    "dark": 0.0,
+    "blank": 0.1
+   },
+   "var_rot180_normal_o-0-00-02-010.png": {
+    "label": "normal",
+    "ms": 1064,
+    "probs": {
+     "normal": 0.7261,
+     "osmf": 0.2632,
+     "wdoscc": 0.0053,
+     "mdoscc": 0.0026,
+     "pdoscc": 0.0027
+    },
+    "warnings": 0,
+    "sharp": 1368.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "var_rot180_normal_o-0-00-03-100.png": {
+    "label": "normal",
+    "ms": 1065,
+    "probs": {
+     "normal": 0.6051,
+     "osmf": 0.3883,
+     "wdoscc": 0.0028,
+     "mdoscc": 0.0013,
+     "pdoscc": 0.0024
+    },
+    "warnings": 0,
+    "sharp": 384.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.12
+   },
+   "var_rot180_osmf_o-1-00-01-040.png": {
+    "label": "osmf",
+    "ms": 1057,
+    "probs": {
+     "normal": 0.217,
+     "osmf": 0.4622,
+     "wdoscc": 0.1412,
+     "mdoscc": 0.0998,
+     "pdoscc": 0.0799
+    },
+    "warnings": 0,
+    "sharp": 1948.0,
+    "bright": 159.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "var_rot180_osmf_o-1-00-02-010.png": {
+    "label": "osmf",
+    "ms": 1062,
+    "probs": {
+     "normal": 0.0003,
+     "osmf": 0.956,
+     "wdoscc": 0.023,
+     "mdoscc": 0.0133,
+     "pdoscc": 0.0074
+    },
+    "warnings": 0,
+    "sharp": 1938.0,
+    "bright": 155.0,
+    "dark": 0.01,
+    "blank": 0.01
+   },
+   "var_rot180_osmf_o-1-00-03-006.png": {
+    "label": "osmf",
+    "ms": 1070,
+    "probs": {
+     "normal": 0.0012,
+     "osmf": 0.8487,
+     "wdoscc": 0.0595,
+     "mdoscc": 0.0442,
+     "pdoscc": 0.0464
+    },
+    "warnings": 0,
+    "sharp": 640.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_rot180_pdoscc_o-4-00-01-029.png": {
+    "label": "mdoscc",
+    "ms": 1073,
+    "probs": {
+     "normal": 0.0067,
+     "osmf": 0.0561,
+     "wdoscc": 0.3051,
+     "mdoscc": 0.3902,
+     "pdoscc": 0.2419
+    },
+    "warnings": 0,
+    "sharp": 2857.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.1
+   },
+   "var_rot180_pdoscc_o-4-00-02-083.png": {
+    "label": "pdoscc",
+    "ms": 1038,
+    "probs": {
+     "normal": 0.0586,
+     "osmf": 0.0104,
+     "wdoscc": 0.214,
+     "mdoscc": 0.353,
+     "pdoscc": 0.364
+    },
+    "warnings": 0,
+    "sharp": 2205.0,
+    "bright": 159.0,
+    "dark": 0.0,
+    "blank": 0.04
+   },
+   "var_rot180_pdoscc_o-4-00-03-080.png": {
+    "label": "mdoscc",
+    "ms": 1026,
+    "probs": {
+     "normal": 0.0386,
+     "osmf": 0.0123,
+     "wdoscc": 0.1864,
+     "mdoscc": 0.3919,
+     "pdoscc": 0.3709
+    },
+    "warnings": 0,
+    "sharp": 687.0,
+    "bright": 156.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "var_rot180_wdoscc_o-2-00-01-009.png": {
+    "label": "wdoscc",
+    "ms": 1042,
+    "probs": {
+     "normal": 0.0172,
+     "osmf": 0.0618,
+     "wdoscc": 0.5257,
+     "mdoscc": 0.2137,
+     "pdoscc": 0.1816
+    },
+    "warnings": 0,
+    "sharp": 692.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.12
+   },
+   "var_rot180_wdoscc_o-2-00-02-018.png": {
+    "label": "mdoscc",
+    "ms": 1034,
+    "probs": {
+     "normal": 0.0129,
+     "osmf": 0.1631,
+     "wdoscc": 0.2355,
+     "mdoscc": 0.3155,
+     "pdoscc": 0.273
+    },
+    "warnings": 0,
+    "sharp": 1463.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "var_rot180_wdoscc_o-2-00-03-074.png": {
+    "label": "wdoscc",
+    "ms": 1047,
+    "probs": {
+     "normal": 0.0083,
+     "osmf": 0.415,
+     "wdoscc": 0.4447,
+     "mdoscc": 0.0596,
+     "pdoscc": 0.0724
+    },
+    "warnings": 0,
+    "sharp": 8148.0,
+    "bright": 156.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "var_warm_mdoscc_o-3-00-01-013.png": {
+    "label": "osmf",
+    "ms": 1066,
+    "probs": {
+     "normal": 0.008,
+     "osmf": 0.7198,
+     "wdoscc": 0.2416,
+     "mdoscc": 0.0236,
+     "pdoscc": 0.007
+    },
+    "warnings": 0,
+    "sharp": 664.0,
+    "bright": 159.0,
+    "dark": 0.0,
+    "blank": 0.07
+   },
+   "var_warm_mdoscc_o-3-00-02-050.png": {
+    "label": "osmf",
+    "ms": 1043,
+    "probs": {
+     "normal": 0.023,
+     "osmf": 0.6105,
+     "wdoscc": 0.2799,
+     "mdoscc": 0.0698,
+     "pdoscc": 0.0168
+    },
+    "warnings": 0,
+    "sharp": 1823.0,
+    "bright": 160.0,
+    "dark": 0.0,
+    "blank": 0.02
+   },
+   "var_warm_mdoscc_o-3-00-03-055.png": {
+    "label": "osmf",
+    "ms": 1063,
+    "probs": {
+     "normal": 0.0485,
+     "osmf": 0.6146,
+     "wdoscc": 0.2498,
+     "mdoscc": 0.0671,
+     "pdoscc": 0.02
+    },
+    "warnings": 0,
+    "sharp": 1369.0,
+    "bright": 160.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_warm_normal_o-0-00-01-090.png": {
+    "label": "osmf",
+    "ms": 1068,
+    "probs": {
+     "normal": 0.009,
+     "osmf": 0.8744,
+     "wdoscc": 0.1066,
+     "mdoscc": 0.0078,
+     "pdoscc": 0.0022
+    },
+    "warnings": 0,
+    "sharp": 1615.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.1
+   },
+   "var_warm_normal_o-0-00-02-010.png": {
+    "label": "osmf",
+    "ms": 986,
+    "probs": {
+     "normal": 0.0158,
+     "osmf": 0.6775,
+     "wdoscc": 0.263,
+     "mdoscc": 0.0328,
+     "pdoscc": 0.0109
+    },
+    "warnings": 0,
+    "sharp": 1331.0,
+    "bright": 160.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "var_warm_normal_o-0-00-03-100.png": {
+    "label": "osmf",
+    "ms": 1023,
+    "probs": {
+     "normal": 0.0325,
+     "osmf": 0.7225,
+     "wdoscc": 0.2089,
+     "mdoscc": 0.025,
+     "pdoscc": 0.0111
+    },
+    "warnings": 0,
+    "sharp": 382.0,
+    "bright": 159.0,
+    "dark": 0.0,
+    "blank": 0.12
+   },
+   "var_warm_osmf_o-1-00-01-040.png": {
+    "label": "osmf",
+    "ms": 1036,
+    "probs": {
+     "normal": 0.0132,
+     "osmf": 0.7993,
+     "wdoscc": 0.1595,
+     "mdoscc": 0.0193,
+     "pdoscc": 0.0086
+    },
+    "warnings": 0,
+    "sharp": 1950.0,
+    "bright": 160.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "var_warm_osmf_o-1-00-02-010.png": {
+    "label": "osmf",
+    "ms": 1040,
+    "probs": {
+     "normal": 0.0496,
+     "osmf": 0.5797,
+     "wdoscc": 0.2454,
+     "mdoscc": 0.1009,
+     "pdoscc": 0.0243
+    },
+    "warnings": 0,
+    "sharp": 1921.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.01
+   },
+   "var_warm_osmf_o-1-00-03-006.png": {
+    "label": "osmf",
+    "ms": 1032,
+    "probs": {
+     "normal": 0.0156,
+     "osmf": 0.595,
+     "wdoscc": 0.3109,
+     "mdoscc": 0.0617,
+     "pdoscc": 0.0167
+    },
+    "warnings": 0,
+    "sharp": 642.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_warm_pdoscc_o-4-00-01-029.png": {
+    "label": "osmf",
+    "ms": 1045,
+    "probs": {
+     "normal": 0.0043,
+     "osmf": 0.7578,
+     "wdoscc": 0.2067,
+     "mdoscc": 0.0251,
+     "pdoscc": 0.006
+    },
+    "warnings": 0,
+    "sharp": 2838.0,
+    "bright": 159.0,
+    "dark": 0.0,
+    "blank": 0.09
+   },
+   "var_warm_pdoscc_o-4-00-02-083.png": {
+    "label": "osmf",
+    "ms": 1035,
+    "probs": {
+     "normal": 0.0112,
+     "osmf": 0.6675,
+     "wdoscc": 0.2715,
+     "mdoscc": 0.0406,
+     "pdoscc": 0.0092
+    },
+    "warnings": 0,
+    "sharp": 2238.0,
+    "bright": 161.0,
+    "dark": 0.0,
+    "blank": 0.03
+   },
+   "var_warm_pdoscc_o-4-00-03-080.png": {
+    "label": "osmf",
+    "ms": 1040,
+    "probs": {
+     "normal": 0.0229,
+     "osmf": 0.5001,
+     "wdoscc": 0.3305,
+     "mdoscc": 0.1209,
+     "pdoscc": 0.0256
+    },
+    "warnings": 0,
+    "sharp": 694.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_warm_wdoscc_o-2-00-01-009.png": {
+    "label": "osmf",
+    "ms": 1037,
+    "probs": {
+     "normal": 0.0132,
+     "osmf": 0.5681,
+     "wdoscc": 0.3366,
+     "mdoscc": 0.0678,
+     "pdoscc": 0.0144
+    },
+    "warnings": 0,
+    "sharp": 684.0,
+    "bright": 160.0,
+    "dark": 0.0,
+    "blank": 0.12
+   },
+   "var_warm_wdoscc_o-2-00-02-018.png": {
+    "label": "osmf",
+    "ms": 1048,
+    "probs": {
+     "normal": 0.0082,
+     "osmf": 0.857,
+     "wdoscc": 0.1209,
+     "mdoscc": 0.0096,
+     "pdoscc": 0.0043
+    },
+    "warnings": 0,
+    "sharp": 1410.0,
+    "bright": 159.0,
+    "dark": 0.0,
+    "blank": 0.08
+   },
+   "var_warm_wdoscc_o-2-00-03-074.png": {
+    "label": "osmf",
+    "ms": 1051,
+    "probs": {
+     "normal": 0.0052,
+     "osmf": 0.9204,
+     "wdoscc": 0.072,
+     "mdoscc": 0.0013,
+     "pdoscc": 0.0011
+    },
+    "warnings": 0,
+    "sharp": 7875.0,
+    "bright": 157.0,
+    "dark": 0.0,
+    "blank": 0.07
+   },
+   "var_washedout_mdoscc_o-3-00-01-013.png": {
+    "label": "pdoscc",
+    "ms": 1060,
+    "probs": {
+     "normal": 0.0731,
+     "osmf": 0.0342,
+     "wdoscc": 0.2548,
+     "mdoscc": 0.2791,
+     "pdoscc": 0.3588
+    },
+    "warnings": 0,
+    "sharp": 900.0,
+    "bright": 200.0,
+    "dark": 0.0,
+    "blank": 0.33
+   },
+   "var_washedout_mdoscc_o-3-00-02-050.png": {
+    "label": "mdoscc",
+    "ms": 1056,
+    "probs": {
+     "normal": 0.1333,
+     "osmf": 0.0403,
+     "wdoscc": 0.1887,
+     "mdoscc": 0.3295,
+     "pdoscc": 0.3083
+    },
+    "warnings": 0,
+    "sharp": 2508.0,
+    "bright": 203.0,
+    "dark": 0.0,
+    "blank": 0.29
+   },
+   "var_washedout_mdoscc_o-3-00-03-055.png": {
+    "label": "mdoscc",
+    "ms": 1048,
+    "probs": {
+     "normal": 0.0869,
+     "osmf": 0.0314,
+     "wdoscc": 0.294,
+     "mdoscc": 0.2989,
+     "pdoscc": 0.2888
+    },
+    "warnings": 0,
+    "sharp": 1922.0,
+    "bright": 203.0,
+    "dark": 0.0,
+    "blank": 0.33
+   },
+   "var_washedout_normal_o-0-00-01-090.png": {
+    "label": "osmf",
+    "ms": 1062,
+    "probs": {
+     "normal": 0.4252,
+     "osmf": 0.4933,
+     "wdoscc": 0.0327,
+     "mdoscc": 0.0182,
+     "pdoscc": 0.0307
+    },
+    "warnings": 0,
+    "sharp": 1914.0,
+    "bright": 197.0,
+    "dark": 0.0,
+    "blank": 0.26
+   },
+   "var_washedout_normal_o-0-00-02-010.png": {
+    "label": "normal",
+    "ms": 1072,
+    "probs": {
+     "normal": 0.6081,
+     "osmf": 0.3614,
+     "wdoscc": 0.0126,
+     "mdoscc": 0.0069,
+     "pdoscc": 0.011
+    },
+    "warnings": 0,
+    "sharp": 1362.0,
+    "bright": 200.0,
+    "dark": 0.0,
+    "blank": 0.33
+   },
+   "var_washedout_normal_o-0-00-03-100.png": {
+    "label": "normal",
+    "ms": 1054,
+    "probs": {
+     "normal": 0.5834,
+     "osmf": 0.3413,
+     "wdoscc": 0.0267,
+     "mdoscc": 0.0167,
+     "pdoscc": 0.0319
+    },
+    "warnings": 0,
+    "sharp": 532.0,
+    "bright": 196.0,
+    "dark": 0.0,
+    "blank": 0.32
+   },
+   "var_washedout_osmf_o-1-00-01-040.png": {
+    "label": "wdoscc",
+    "ms": 1062,
+    "probs": {
+     "normal": 0.0169,
+     "osmf": 0.0599,
+     "wdoscc": 0.3826,
+     "mdoscc": 0.2489,
+     "pdoscc": 0.2917
+    },
+    "warnings": 0,
+    "sharp": 2776.0,
+    "bright": 199.0,
+    "dark": 0.0,
+    "blank": 0.36
+   },
+   "var_washedout_osmf_o-1-00-02-010.png": {
+    "label": "mdoscc",
+    "ms": 1036,
+    "probs": {
+     "normal": 0.1136,
+     "osmf": 0.0545,
+     "wdoscc": 0.2197,
+     "mdoscc": 0.3343,
+     "pdoscc": 0.278
+    },
+    "warnings": 0,
+    "sharp": 2525.0,
+    "bright": 201.0,
+    "dark": 0.0,
+    "blank": 0.14
+   },
+   "var_washedout_osmf_o-1-00-03-006.png": {
+    "label": "mdoscc",
+    "ms": 1045,
+    "probs": {
+     "normal": 0.0866,
+     "osmf": 0.1205,
+     "wdoscc": 0.2404,
+     "mdoscc": 0.3302,
+     "pdoscc": 0.2223
+    },
+    "warnings": 0,
+    "sharp": 961.0,
+    "bright": 201.0,
+    "dark": 0.0,
+    "blank": 0.21
+   },
+   "var_washedout_pdoscc_o-4-00-01-029.png": {
+    "label": "pdoscc",
+    "ms": 1053,
+    "probs": {
+     "normal": 0.0326,
+     "osmf": 0.032,
+     "wdoscc": 0.3194,
+     "mdoscc": 0.2784,
+     "pdoscc": 0.3376
+    },
+    "warnings": 0,
+    "sharp": 3756.0,
+    "bright": 198.0,
+    "dark": 0.0,
+    "blank": 0.32
+   },
+   "var_washedout_pdoscc_o-4-00-02-083.png": {
+    "label": "mdoscc",
+    "ms": 1168,
+    "probs": {
+     "normal": 0.0608,
+     "osmf": 0.0152,
+     "wdoscc": 0.2986,
+     "mdoscc": 0.3547,
+     "pdoscc": 0.2707
+    },
+    "warnings": 0,
+    "sharp": 3005.0,
+    "bright": 202.0,
+    "dark": 0.0,
+    "blank": 0.32
+   },
+   "var_washedout_pdoscc_o-4-00-03-080.png": {
+    "label": "mdoscc",
+    "ms": 1180,
+    "probs": {
+     "normal": 0.0357,
+     "osmf": 0.0543,
+     "wdoscc": 0.2655,
+     "mdoscc": 0.3355,
+     "pdoscc": 0.3089
+    },
+    "warnings": 0,
+    "sharp": 1121.0,
+    "bright": 203.0,
+    "dark": 0.0,
+    "blank": 0.17
+   },
+   "var_washedout_wdoscc_o-2-00-01-009.png": {
+    "label": "wdoscc",
+    "ms": 1077,
+    "probs": {
+     "normal": 0.0153,
+     "osmf": 0.0085,
+     "wdoscc": 0.4608,
+     "mdoscc": 0.2886,
+     "pdoscc": 0.2268
+    },
+    "warnings": 0,
+    "sharp": 923.0,
+    "bright": 197.0,
+    "dark": 0.0,
+    "blank": 0.32
+   },
+   "var_washedout_wdoscc_o-2-00-02-018.png": {
+    "label": "wdoscc",
+    "ms": 1064,
+    "probs": {
+     "normal": 0.0464,
+     "osmf": 0.1256,
+     "wdoscc": 0.3481,
+     "mdoscc": 0.307,
+     "pdoscc": 0.173
+    },
+    "warnings": 0,
+    "sharp": 1668.0,
+    "bright": 199.0,
+    "dark": 0.0,
+    "blank": 0.27
+   },
+   "var_washedout_wdoscc_o-2-00-03-074.png": {
+    "label": "osmf",
+    "ms": 1061,
+    "probs": {
+     "normal": 0.033,
+     "osmf": 0.4262,
+     "wdoscc": 0.3569,
+     "mdoscc": 0.1052,
+     "pdoscc": 0.0787
+    },
+    "warnings": 0,
+    "sharp": 8924.0,
+    "bright": 198.0,
+    "dark": 0.0,
+    "blank": 0.26
+   },
+   "var_zoom2x_mdoscc_o-3-00-01-013.png": {
+    "label": "pdoscc",
+    "ms": 1073,
+    "probs": {
+     "normal": 0.0763,
+     "osmf": 0.0085,
+     "wdoscc": 0.2665,
+     "mdoscc": 0.2392,
+     "pdoscc": 0.4095
+    },
+    "warnings": 0,
+    "sharp": 203.0,
+    "bright": 155.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "var_zoom2x_mdoscc_o-3-00-02-050.png": {
+    "label": "normal",
+    "ms": 1070,
+    "probs": {
+     "normal": 0.2654,
+     "osmf": 0.0202,
+     "wdoscc": 0.2299,
+     "mdoscc": 0.2627,
+     "pdoscc": 0.2218
+    },
+    "warnings": 0,
+    "sharp": 431.0,
+    "bright": 169.0,
+    "dark": 0.0,
+    "blank": 0.01
+   },
+   "var_zoom2x_mdoscc_o-3-00-03-055.png": {
+    "label": "pdoscc",
+    "ms": 1061,
+    "probs": {
+     "normal": 0.0113,
+     "osmf": 0.0016,
+     "wdoscc": 0.2166,
+     "mdoscc": 0.3515,
+     "pdoscc": 0.4189
+    },
+    "warnings": 0,
+    "sharp": 347.0,
+    "bright": 148.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_zoom2x_normal_o-0-00-01-090.png": {
+    "label": "normal",
+    "ms": 1072,
+    "probs": {
+     "normal": 0.3671,
+     "osmf": 0.2981,
+     "wdoscc": 0.2077,
+     "mdoscc": 0.0824,
+     "pdoscc": 0.0447
+    },
+    "warnings": 0,
+    "sharp": 400.0,
+    "bright": 145.0,
+    "dark": 0.0,
+    "blank": 0.05
+   },
+   "var_zoom2x_normal_o-0-00-02-010.png": {
+    "label": "normal",
+    "ms": 1018,
+    "probs": {
+     "normal": 0.3217,
+     "osmf": 0.0581,
+     "wdoscc": 0.2959,
+     "mdoscc": 0.1848,
+     "pdoscc": 0.1394
+    },
+    "warnings": 0,
+    "sharp": 345.0,
+    "bright": 165.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "var_zoom2x_normal_o-0-00-03-100.png": {
+    "label": "normal",
+    "ms": 1054,
+    "probs": {
+     "normal": 0.3621,
+     "osmf": 0.3009,
+     "wdoscc": 0.1615,
+     "mdoscc": 0.0837,
+     "pdoscc": 0.0917
+    },
+    "warnings": 0,
+    "sharp": 103.0,
+    "bright": 160.0,
+    "dark": 0.0,
+    "blank": 0.14
+   },
+   "var_zoom2x_osmf_o-1-00-01-040.png": {
+    "label": "normal",
+    "ms": 1055,
+    "probs": {
+     "normal": 0.5653,
+     "osmf": 0.344,
+     "wdoscc": 0.059,
+     "mdoscc": 0.0216,
+     "pdoscc": 0.0101
+    },
+    "warnings": 0,
+    "sharp": 266.0,
+    "bright": 152.0,
+    "dark": 0.0,
+    "blank": 0.06
+   },
+   "var_zoom2x_osmf_o-1-00-02-010.png": {
+    "label": "osmf",
+    "ms": 1061,
+    "probs": {
+     "normal": 0.0036,
+     "osmf": 0.9473,
+     "wdoscc": 0.0162,
+     "mdoscc": 0.01,
+     "pdoscc": 0.0229
+    },
+    "warnings": 0,
+    "sharp": 516.0,
+    "bright": 153.0,
+    "dark": 0.01,
+    "blank": 0.0
+   },
+   "var_zoom2x_osmf_o-1-00-03-006.png": {
+    "label": "osmf",
+    "ms": 1064,
+    "probs": {
+     "normal": 0.0897,
+     "osmf": 0.8182,
+     "wdoscc": 0.0281,
+     "mdoscc": 0.0145,
+     "pdoscc": 0.0495
+    },
+    "warnings": 0,
+    "sharp": 91.0,
+    "bright": 159.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_zoom2x_pdoscc_o-4-00-01-029.png": {
+    "label": "wdoscc",
+    "ms": 1070,
+    "probs": {
+     "normal": 0.024,
+     "osmf": 0.0171,
+     "wdoscc": 0.4748,
+     "mdoscc": 0.2946,
+     "pdoscc": 0.1895
+    },
+    "warnings": 0,
+    "sharp": 686.0,
+    "bright": 163.0,
+    "dark": 0.0,
+    "blank": 0.13
+   },
+   "var_zoom2x_pdoscc_o-4-00-02-083.png": {
+    "label": "pdoscc",
+    "ms": 1061,
+    "probs": {
+     "normal": 0.0193,
+     "osmf": 0.0039,
+     "wdoscc": 0.2358,
+     "mdoscc": 0.2889,
+     "pdoscc": 0.4521
+    },
+    "warnings": 0,
+    "sharp": 594.0,
+    "bright": 152.0,
+    "dark": 0.0,
+    "blank": 0.01
+   },
+   "var_zoom2x_pdoscc_o-4-00-03-080.png": {
+    "label": "mdoscc",
+    "ms": 1073,
+    "probs": {
+     "normal": 0.0973,
+     "osmf": 0.0848,
+     "wdoscc": 0.2466,
+     "mdoscc": 0.2919,
+     "pdoscc": 0.2795
+    },
+    "warnings": 0,
+    "sharp": 97.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.0
+   },
+   "var_zoom2x_wdoscc_o-2-00-01-009.png": {
+    "label": "wdoscc",
+    "ms": 1065,
+    "probs": {
+     "normal": 0.0035,
+     "osmf": 0.0043,
+     "wdoscc": 0.6383,
+     "mdoscc": 0.2121,
+     "pdoscc": 0.1418
+    },
+    "warnings": 0,
+    "sharp": 143.0,
+    "bright": 153.0,
+    "dark": 0.0,
+    "blank": 0.1
+   },
+   "var_zoom2x_wdoscc_o-2-00-02-018.png": {
+    "label": "mdoscc",
+    "ms": 1085,
+    "probs": {
+     "normal": 0.0033,
+     "osmf": 0.0203,
+     "wdoscc": 0.2754,
+     "mdoscc": 0.387,
+     "pdoscc": 0.3141
+    },
+    "warnings": 0,
+    "sharp": 369.0,
+    "bright": 162.0,
+    "dark": 0.0,
+    "blank": 0.09
+   },
+   "var_zoom2x_wdoscc_o-2-00-03-074.png": {
+    "label": "osmf",
+    "ms": 974,
+    "probs": {
+     "normal": 0.016,
+     "osmf": 0.5353,
+     "wdoscc": 0.2559,
+     "mdoscc": 0.1324,
+     "pdoscc": 0.0604
+    },
+    "warnings": 0,
+    "sharp": 3187.0,
+    "bright": 158.0,
+    "dark": 0.0,
+    "blank": 0.07
+   }
+  },
+  "failures": {},
+  "missing": [],
+  "seconds": 341,
+  "pss_mb": 452
+ }
+}

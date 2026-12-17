@@ -1,0 +1,172 @@
+{
+  "export": "dynamo",
+  "fp32_mb": 1220,
+  "int8_mb": 309,
+  "mac_vs_lightning_max_diff": 7.152557373046875e-07,
+  "agree_fp32_vs_pytorch": 0.8888888888888888,
+  "agree_int8_vs_pytorch": 0.7777777777777778,
+  "rows": [
+    {
+      "image": "o-3-00-19-040.png",
+      "true": "mdoscc",
+      "pytorch": "pdoscc",
+      "onnx_fp32_app_preproc": "pdoscc",
+      "onnx_int8_app_preproc": "pdoscc",
+      "max_diff_fp32_vs_pytorch": 0.0009336471557617188,
+      "max_diff_int8_vs_pytorch": 0.012095391750335693,
+      "int8_probs": {
+        "normal": 0.0557,
+        "osmf": 0.0127,
+        "wdoscc": 0.2915,
+        "mdoscc": 0.3072,
+        "pdoscc": 0.3329
+      },
+      "mac_ms_fp32": 349,
+      "mac_ms_int8": 172
+    },
+    {
+      "image": "o-3-00-23-001.png",
+      "true": "mdoscc",
+      "pytorch": "mdoscc",
+      "onnx_fp32_app_preproc": "mdoscc",
+      "onnx_int8_app_preproc": "mdoscc",
+      "max_diff_fp32_vs_pytorch": 0.0074231624603271484,
+      "max_diff_int8_vs_pytorch": 0.008483707904815674,
+      "int8_probs": {
+        "normal": 0.0383,
+        "osmf": 0.1704,
+        "wdoscc": 0.2827,
+        "mdoscc": 0.3558,
+        "pdoscc": 0.1528
+      },
+      "mac_ms_fp32": 374,
+      "mac_ms_int8": 174
+    },
+    {
+      "image": "o-0-00-01-001.png",
+      "true": "normal",
+      "pytorch": "normal",
+      "onnx_fp32_app_preproc": "osmf",
+      "onnx_int8_app_preproc": "osmf",
+      "max_diff_fp32_vs_pytorch": 0.02296692132949829,
+      "max_diff_int8_vs_pytorch": 0.05193164944648743,
+      "int8_probs": {
+        "normal": 0.4071,
+        "osmf": 0.4443,
+        "wdoscc": 0.0625,
+        "mdoscc": 0.0345,
+        "pdoscc": 0.0516
+      },
+      "mac_ms_fp32": 186,
+      "mac_ms_int8": 105
+    },
+    {
+      "image": "o-0-00-08-001.png",
+      "true": "normal",
+      "pytorch": "normal",
+      "onnx_fp32_app_preproc": "normal",
+      "onnx_int8_app_preproc": "normal",
+      "max_diff_fp32_vs_pytorch": 0.05700215697288513,
+      "max_diff_int8_vs_pytorch": 0.05518344044685364,
+      "int8_probs": {
+        "normal": 0.6585,
+        "osmf": 0.3336,
+        "wdoscc": 0.0044,
+        "mdoscc": 0.0023,
+        "pdoscc": 0.0012
+      },
+      "mac_ms_fp32": 161,
+      "mac_ms_int8": 119
+    },
+    {
+      "image": "o-1-00-05-001.png",
+      "true": "osmf",
+      "pytorch": "mdoscc",
+      "onnx_fp32_app_preproc": "mdoscc",
+      "onnx_int8_app_preproc": "mdoscc",
+      "max_diff_fp32_vs_pytorch": 0.023997336626052856,
+      "max_diff_int8_vs_pytorch": 0.008057013154029846,
+      "int8_probs": {
+        "normal": 0.014,
+        "osmf": 0.0233,
+        "wdoscc": 0.2108,
+        "mdoscc": 0.447,
+        "pdoscc": 0.3048
+      },
+      "mac_ms_fp32": 167,
+      "mac_ms_int8": 102
+    },
+    {
+      "image": "o-1-00-22-001.png",
+      "true": "osmf",
+      "pytorch": "osmf",
+      "onnx_fp32_app_preproc": "osmf",
+      "onnx_int8_app_preproc": "normal",
+      "max_diff_fp32_vs_pytorch": 0.004597783088684082,
+      "max_diff_int8_vs_pytorch": 0.017434030771255493,
+      "int8_probs": {
+        "normal": 0.4892,
+        "osmf": 0.4835,
+        "wdoscc": 0.0099,
+        "mdoscc": 0.0046,
+        "pdoscc": 0.0128
+      },
+      "mac_ms_fp32": 178,
+      "mac_ms_int8": 123
+    },
+    {
+      "image": "o-4-00-04-001.png",
+      "true": "pdoscc",
+      "pytorch": "pdoscc",
+      "onnx_fp32_app_preproc": "pdoscc",
+      "onnx_int8_app_preproc": "pdoscc",
+      "max_diff_fp32_vs_pytorch": 0.02347397804260254,
+      "max_diff_int8_vs_pytorch": 0.019377291202545166,
+      "int8_probs": {
+        "normal": 0.0134,
+        "osmf": 0.0089,
+        "wdoscc": 0.1142,
+        "mdoscc": 0.2616,
+        "pdoscc": 0.6018
+      },
+      "mac_ms_fp32": 194,
+      "mac_ms_int8": 122
+    },
+    {
+      "image": "o-4-00-10-001.png",
+      "true": "pdoscc",
+      "pytorch": "pdoscc",
+      "onnx_fp32_app_preproc": "pdoscc",
+      "onnx_int8_app_preproc": "pdoscc",
+      "max_diff_fp32_vs_pytorch": 0.011962711811065674,
+      "max_diff_int8_vs_pytorch": 0.014180213212966919,
+      "int8_probs": {
+        "normal": 0.019,
+        "osmf": 0.0496,
+        "wdoscc": 0.2264,
+        "mdoscc": 0.3407,
+        "pdoscc": 0.3643
+      },
+      "mac_ms_fp32": 227,
+      "mac_ms_int8": 118
+    },
+    {
+      "image": "o-2-00-21-001.png",
+      "true": "wdoscc",
+      "pytorch": "mdoscc",
+      "onnx_fp32_app_preproc": "mdoscc",
+      "onnx_int8_app_preproc": "mdoscc",
+      "max_diff_fp32_vs_pytorch": 0.003858134150505066,
+      "max_diff_int8_vs_pytorch": 0.039331093430519104,
+      "int8_probs": {
+        "normal": 0.1345,
+        "osmf": 0.0522,
+        "wdoscc": 0.293,
+        "mdoscc": 0.3237,
+        "pdoscc": 0.1967
+      },
+      "mac_ms_fp32": 212,
+      "mac_ms_int8": 141
+    }
+  ]
+}

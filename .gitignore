@@ -90,3 +90,8 @@ model/kaggle/*/bundle/
 !trained_models/**
 # ...but never Python caches
 trained_models/**/__pycache__/
+
+# Version releases are kept whole: pictures, PDFs, and the APK through Git LFS
+!releases/**
+releases/**/__pycache__/
+.DS_Store
