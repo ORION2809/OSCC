@@ -51,7 +51,7 @@ The test split holds 150 patients: 14 normal, 31 OSMF, 44 WD, 42 MD, 19 PD.
 Three properties of this data shaped the results:
 
 1. **The split shares patients.** Our integrity check (`model/data/qa/artifacts/integrity_report.json`
-   on the `trained-models` branch) found 149 patients on both sides of the split and 61 images that
+   in the repository) found 149 patients on both sides of the split and 61 images that
    are byte-for-byte identical across it. Scores on this split are optimistic.
 2. **Brightness is nearly constant.** The images we measured have mean brightness 154 to 160 out of
    255. The model never saw lighting vary.
@@ -122,11 +122,15 @@ Where things are:
 
 | What | Where |
 |---|---|
-| Head, metadata, loader, all run reports and logs | GitHub `ORION2809/OSCC`, branch `trained-models`, folder `trained_models/` |
-| Training code that had only been on Lightning | Same branch |
-| Fine-tuned UNI layers | Same branch, `trained_models/stage2_run_b/` |
-| Android app source | Same branch, folder `android/` |
-| This folder, with the APK | Same branch, `releases/v1.0/` (the APK is stored with Git LFS) |
+| Head, fine-tuned UNI layers, settings, loader | GitHub `ORION2809/OSCC`, folder `trained_models/stage2_run_b/` |
+| The phone model | `trained_models/phone_model/`, in 13 parts that the app build joins |
+| Reports and logs of every run | `trained_models/other_runs/` |
+| Training code that had only been on Lightning | `model/` |
+| Android app source | `android/` |
+| Conversion and phone-test tools | `tools/phone/` |
+| This folder | `releases/v1.0/`, without the APK, which is rebuilt from `android/` |
+
+`RESUME.md` at the top of the repository explains how to continue from a fresh clone.
 
 ## 8. Converting the model for the phone
 
@@ -262,8 +266,9 @@ the model, so version 1.0 warns about bad photos and does not try to correct the
 
 ## 12. How to reproduce
 
-All paths are relative to the working folder that holds `OSCC/`, `OSCC-private-weights/`,
-`oralpath-convert/` and `models/`.
+In the repository, use the tools in `tools/phone/` and follow `RESUME.md`; they do the same with
+paths inside the repository. The commands below are how it ran on the original computer, in a
+working folder that holds `OSCC/`, `oralpath-convert/` and `models/`.
 
 ```bash
 # 1. Convert Run B (needs stock UNI in models/uni_b55a5ec6; the head and layer files are in OSCC/trained_models)

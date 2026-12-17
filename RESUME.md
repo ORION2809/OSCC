@@ -1,0 +1,131 @@
+# Resume guide
+
+How to pick this project up again from this repository alone, on any computer.
+
+State: **version 1.0, frozen on 17 December 2026.** What it is and how it was measured:
+[releases/v1.0/RESEARCH_GUIDE.md](releases/v1.0/RESEARCH_GUIDE.md). What to do next:
+[releases/v1.0/NEXT_STAGE_PLAN.md](releases/v1.0/NEXT_STAGE_PLAN.md).
+
+## 1. What is in this repository
+
+| Folder | What |
+|---|---|
+| `android/` | The Android app (Kotlin, Jetpack Compose) |
+| `trained_models/stage2_run_b/` | The version 1 model as trained: head, fine-tuned UNI layers, settings, loader |
+| `trained_models/phone_model/` | The same model converted for the phone, in 13 parts; the app build joins them |
+| `trained_models/other_runs/`, `trained_models/stage2_run_d_mil/` | Reports and logs of the other training runs, and the MIL model |
+| `model/` | Training, data and evaluation code |
+| `tools/phone/` | Convert the model for the phone, test on a phone, rebuild the user guide |
+| `releases/v1.0/` | The frozen release: guides, pictures, sample images, test results |
+| `docs/`, `scripts/` | The original plans, and the Colab and Kaggle automation from June 2026 |
+
+## 2. Set up a computer
+
+```bash
+git clone https://github.com/ORION2809/OSCC.git
+cd OSCC
+
+# Python 3.12, for the tools and for training
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r tools/phone/requirements.txt
+```
+
+For the app you also need JDK 17 and the Android SDK (platform 36). Tell Gradle where the SDK is,
+either with the `ANDROID_HOME` environment variable or in `android/local.properties`:
+
+```
+sdk.dir=/path/to/Android/sdk
+```
+
+## 3. Build and install the app
+
+```bash
+cd android
+./gradlew assembleRelease
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
+
+The build joins the phone model parts into `android/app/src/main/assets/` and checks the result
+against its checksum. The APK is about 377 MB.
+
+The APK is signed with the debug key of the computer that builds it. A phone that has a build from
+another computer must uninstall it first, which deletes its cases.
+
+## 4. Rebuild the phone model from the trained weights
+
+Only needed after retraining or changing the conversion. The tested phone model is already in
+`trained_models/phone_model/`.
+
+```bash
+huggingface-cli login                       # an account that has accepted MahmoodLab/UNI
+python tools/phone/fetch_uni.py             # stock UNI, 1.2 GB, into work/
+python tools/phone/convert_run_b.py         # writes work/phone_model/*.onnx and checks them
+python tools/phone/model_parts.py split     # replaces the parts in trained_models/phone_model
+```
+
+`convert_run_b.py` rebuilds Run B from stock UNI plus the head and layers in git, checks it against
+the result recorded when it was trained, and compares the phone version with the original on the
+nine sample images.
+
+## 5. Test on a phone
+
+Connect an Android phone with USB debugging on, install the app and open it once.
+
+```bash
+python tools/phone/analyze_quality.py                 # the frozen version 1.0 results, no phone needed
+
+python tools/phone/fetch_test_images.py               # 70 ORCHID test images from Kaggle (kaggle CLI, logged in)
+python tools/phone/make_quality_sets.py               # adds phone-style altered copies and non-tissue images
+adb push work/quality_sets/. /sdcard/Android/data/com.oralpath/files/
+adb push releases/v1.0/sample-images/. /sdcard/Android/data/com.oralpath/files/
+python tools/phone/phone_quality_run.py INT8          # runs every image through the app
+python tools/phone/analyze_quality.py INT8            # summary tables
+```
+
+Push the images next to each other in that folder, not into a subfolder created over adb: the app
+cannot open folders that the adb shell created. `adb shell pm clear com.oralpath` removes them again.
+
+`tools/phone/uiauto/shots.py` walks through every screen and saves screenshots, for the user guide.
+
+## 6. Train
+
+Start with [releases/v1.0/NEXT_STAGE_PLAN.md](releases/v1.0/NEXT_STAGE_PLAN.md). Two things must be
+fixed before any new run, both described in the research guide:
+
+1. UNI is loaded without its LayerScale weights in `model/training/stage2_grading/train.py`.
+2. ORCHID's own train/test split shares patients. Use a patient-separated split
+   (`scripts/build_lightning_case_disjoint_split.py`, `model/data/qa/`).
+
+Data, all public:
+
+| Dataset | Where |
+|---|---|
+| ORCHID | Kaggle `nazmulxdxd/orchid-oscc-classification`, or Zenodo records 12636426 and 12646943 |
+| Multi-OSCC | Zenodo record 16842637 (34.6 GB); labels at `github.com/guanjinquan/OSCC-PathologyImageDataset` |
+| TCGA oral cancer slides | NCI Genomic Data Commons; `model/data/datasets/gdc_source.py` downloads them |
+
+`python model/training/stage2_grading/train.py --config model/training/stage2_grading/config.lightning_run_b.yaml`
+is the command that trained Run B. The config's paths point at the Lightning Studio; change
+`dataset.manifest` and the `logging` folders for another computer.
+
+## 7. What is not in this repository, and where to get it
+
+| Not here | Why | How to get it |
+|---|---|---|
+| Stock UNI weights | Gated on Hugging Face | `python tools/phone/fetch_uni.py` |
+| Datasets | Too large; public | Section 6 |
+| The exact (unquantised) phone model, 1.2 GB | Too large; rebuildable | `python tools/phone/convert_run_b.py` |
+| The version 1.0 APK as tested | 377 MB; rebuildable | Section 3. The tested file is in the `OralPath-v1` folder on the original computer |
+| Checkpoints of Runs A and C and the patient-separated run | 1.2 GB each; weaker than Run B | Their reports are in `trained_models/other_runs/`. The files were on the Lightning Studio |
+| App signing key | Should not be public | A new debug key is created on each computer |
+
+## 8. Services this project used
+
+No passwords or tokens are stored in this repository.
+
+| Service | Used for |
+|---|---|
+| GitHub `ORION2809/OSCC` | This repository |
+| Hugging Face `MahmoodLab/UNI` | The encoder; each person needs to accept its terms |
+| Kaggle | The ORCHID mirror. Kaggle gave this project's account no GPU in June 2026, probably because the account is not phone-verified |
+| Lightning AI, Studio `optimize-training-devbox` | All training in June and July 2026. Runs were under `/home/zeus/oralpath_runs`, data under `/home/zeus/oralpath_data` |

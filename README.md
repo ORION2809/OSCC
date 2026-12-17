@@ -1,3 +1,8 @@
+> **Current state (17 December 2026): version 1.0 is frozen.** To pick the work up, read [RESUME.md](RESUME.md).
+> What was built and measured is in [releases/v1.0/RESEARCH_GUIDE.md](releases/v1.0/RESEARCH_GUIDE.md); what comes next is in
+> [releases/v1.0/NEXT_STAGE_PLAN.md](releases/v1.0/NEXT_STAGE_PLAN.md). The sections below were written in July 2026 and mix
+> plans with finished work. Where they differ from the research guide, the research guide is right.
+
 <div align="center">
   <h1>🩺 OralPath — OSCC Diagnostic Assistant</h1>
   <p><strong>AI-powered histopathological analysis of Oral Squamous Cell Carcinoma from H&E-stained biopsy slides</strong></p>

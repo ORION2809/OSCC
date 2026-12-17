@@ -23,8 +23,8 @@ permission and the telemetry start-up component that the ONNX Runtime library ad
 `Classifier.kt` runs `oralpath_run_b_int8.onnx` (or `_fp32`) with ONNX Runtime on the CPU.
 Preprocessing matches training: portrait photos are turned sideways, the whole image is
 squashed to 224×224 (as `Resize((224, 224))` did to the 1280×960 ORCHID patches) and
-ImageNet-normalised. The ONNX files are made from Run B by
-`oralpath-convert/convert_run_b.py` and are not in git.
+ImageNet-normalised. The model is kept in git as parts in `trained_models/phone_model`; the build
+joins them into `app/src/main/assets`. It is made from Run B by `tools/phone/convert_run_b.py`.
 
 ## Build and install
 
@@ -32,11 +32,11 @@ ImageNet-normalised. The ONNX files are made from Run B by
 cd android
 ./gradlew assembleRelease
 adb install -r app/build/outputs/apk/release/app-release.apk
-adb push oralpath_run_b_int8.onnx /sdcard/Android/data/com.oralpath/files/
 ```
 
-Open the app once before pushing so its files folder exists. Requires an arm64 phone,
-Android 10 or later.
+The model is inside the APK, so nothing else has to be copied to the phone. Requires an arm64
+phone, Android 10 or later. A model file pushed to `/sdcard/Android/data/com.oralpath/files/`
+takes priority over the built-in one, which is how the exact (`_fp32`) model can be tried.
 
 ## Testing from a computer
 
@@ -48,11 +48,12 @@ adb shell am start -n com.oralpath/.MainActivity --es variant FP32 --es threads 
 adb push x.png /sdcard/Android/data/com.oralpath/files/
 adb shell am start -n com.oralpath/.MainActivity --es analyze x.png
 adb logcat -s OralPath:I
-
-# Or run every test image on the phone with both model files and several thread counts
-./phone_test.sh
 ```
+
+The full phone test (clean, altered and non-tissue images, with summary tables) is in
+`tools/phone/`; see `RESUME.md`, section 5.
 
 ## Not built yet
 
-Heatmap overlay, Hindi/Telugu UI, server inference path, Stage 3 segmentation.
+Multi-photo cases, heatmap overlay, Hindi/Telugu UI, server inference path, Stage 3 segmentation.
+The plan is in `releases/v1.0/NEXT_STAGE_PLAN.md`.

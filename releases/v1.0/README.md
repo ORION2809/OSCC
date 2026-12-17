@@ -12,6 +12,9 @@ Send these three items:
 | `USER_GUIDE.pdf` | How to install and use it, with pictures of every screen. |
 | `sample-images/` | Nine slide images for trying the app without a microscope. |
 
+In the GitHub copy of this folder the APK is left out because of its size. Build it from the
+repository with `cd android && ./gradlew assembleRelease`; see `RESUME.md` there.
+
 ## Everything in this folder
 
 | Item | What |

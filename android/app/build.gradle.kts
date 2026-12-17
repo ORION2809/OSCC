@@ -1,3 +1,5 @@
+import java.security.MessageDigest
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
@@ -27,8 +29,8 @@ android {
 
     buildFeatures { compose = true }
 
-    // The model is shipped inside the APK (src/main/assets, not in git). Stored uncompressed: it does not
-    // compress, and the app copies it to its own storage on first launch.
+    // The model is shipped inside the APK. Stored uncompressed: it does not compress, and the app
+    // copies it to its own storage on first launch.
     androidResources { noCompress += "onnx" }
 
     compileOptions {
@@ -36,6 +38,44 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
+
+// The phone model is kept in git as parts in trained_models/phone_model, because GitHub refuses files
+// over 100 MB. This joins them into the asset the app ships and checks the result, so a fresh clone
+// builds with one command.
+val modelName = "oralpath_run_b_int8.onnx"
+val modelPartsDir = rootProject.projectDir.resolve("../trained_models/phone_model")
+val modelAsset = projectDir.resolve("src/main/assets/$modelName")
+val assembleModel = tasks.register("assembleModel") {
+    group = "build setup"
+    description = "Joins the phone model parts kept in git into src/main/assets."
+    val parts = modelPartsDir
+    val asset = modelAsset
+    val name = modelName
+    inputs.dir(parts)
+    outputs.file(asset)
+    doLast {
+        val files = (parts.listFiles { f -> f.name.startsWith("$name.part-") } ?: emptyArray()).sortedBy { it.name }
+        if (files.isEmpty()) throw GradleException("No phone model parts found in $parts")
+        asset.parentFile.mkdirs()
+        asset.outputStream().use { out -> files.forEach { part -> part.inputStream().use { it.copyTo(out, 1 shl 20) } } }
+        val want = parts.resolve("$name.sha256").readText().trim().substringBefore(" ")
+        val digest = MessageDigest.getInstance("SHA-256")
+        asset.inputStream().use { input ->
+            val buffer = ByteArray(1 shl 20)
+            while (true) {
+                val n = input.read(buffer)
+                if (n < 0) break
+                digest.update(buffer, 0, n)
+            }
+        }
+        val got = digest.digest().joinToString("") { byte -> "%02x".format(byte) }
+        if (got != want) {
+            asset.delete()
+            throw GradleException("The phone model parts are incomplete or damaged: checksum $got, expected $want")
+        }
+    }
+}
+tasks.named("preBuild") { dependsOn(assembleModel) }
 
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2026.06.01"))
