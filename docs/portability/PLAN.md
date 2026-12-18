@@ -21,9 +21,11 @@ um per pixel. Then, for a lab the model has never seen and without any label fro
    lab's unlabelled pictures (a bad teacher gets a weight near zero without a label being involved);
 3. the combined model adapts to the new lab, taught by the pictures it is surest about.
 
-`tools/portability/portable.py`. Ten to twenty unlabelled pictures are enough to set the weights
-(measured with the first setting: with 10 the result is the same as with all, on every held-out
-set). Ten known non-cancer pictures from the new lab set the decision threshold.
+`tools/portability/portable.py`. Ten unlabelled pictures of the new lab are enough for step 2: with
+weights read from ten pictures drawn at random, the combined score is on average within 1 point of
+the one with all pictures on every held-out set, CPTAC included, and at most 2 points lower in 19 of
+20 drawings; with twenty it is about 1 point at worst (`few_pictures.py`). Step 3 uses whatever
+unlabelled pictures there are. Ten known non-cancer pictures set the decision threshold.
 
 **Confirmed on a collection kept aside** (`CONFIRMATION.md`, 2.17). The settings above and a pass
 mark were committed to git first. Then the method was run once on CPTAC-HNSCC, 180 scanned slides of
@@ -736,6 +738,7 @@ python tools/portability/scale_choice.py                      # 2.16: every held
 python tools/portability/cptac_features.py list               # 2.17: the CPTAC slide list (needs the idc-index package)
 ORALPATH_ENCODERS=uni,phikon python tools/portability/cptac_features.py   # eight tiles of each marked CPTAC slide, read remotely
 python tools/portability/confirm_cptac.py                     # 2.17: the frozen method on CPTAC
+python tools/portability/few_pictures.py                      # section 0: how many unlabelled pictures the combination needs
 python tools/portability/confirm_kept_aside.py sinai          # the frozen method on SinaiU-OMP, once it is downloaded (steps at the top of the script)
 python tools/portability/confirm_kept_aside.py alexandria     # the same on the rest of Alexandria
 python tools/portability/scoreboard.py                        # section 0: writes SCOREBOARD.md (includes the five above)
