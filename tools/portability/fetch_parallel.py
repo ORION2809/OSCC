@@ -9,6 +9,7 @@ and repeated at any time.
   python tools/portability/fetch_parallel.py ocdc              # OCDC patches and their tumour masks (0.7 GB)
   python tools/portability/fetch_parallel.py ndb               # all 237 NDB-UFES images and their metadata (1.7 GB)
   python tools/portability/fetch_parallel.py alexandria        # check a browser download of the Alexandria images (0.7 GB)
+  python tools/portability/fetch_parallel.py sinai             # check a browser download of the SinaiU-OMP images (0.6 GB)
 """
 from __future__ import annotations
 
@@ -25,7 +26,7 @@ import requests
 from remotezip import RemoteZip
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import ALEXANDRIA, ALEXANDRIA_MENDELEY, LISTS, NDB_UFES, NDB_UFES_KAGGLE, OCDC, OCDC_KAGGLE, RAHMAN, RAHMAN_KAGGLE  # noqa: E402
+from paths import ALEXANDRIA, ALEXANDRIA_MENDELEY, LISTS, NDB_UFES, NDB_UFES_KAGGLE, OCDC, OCDC_KAGGLE, RAHMAN, RAHMAN_KAGGLE, SINAI, SINAI_MENDELEY  # noqa: E402
 
 MULTI_OSCC_URL = "https://zenodo.org/api/records/16842637/files/Multi-OSCCPI-Dataset.zip/content"
 
@@ -169,6 +170,8 @@ def main() -> int:
     what = sys.argv[1] if len(sys.argv) > 1 else "rahman"
     if what == "alexandria":
         return check_mendeley(ALEXANDRIA_MENDELEY, ALEXANDRIA)
+    if what == "sinai":
+        return check_mendeley(SINAI_MENDELEY, SINAI)
     if what == "ocdc":
         arc = RemoteArchive(lambda: kaggle_url(OCDC_KAGGLE))
         names = sorted(n for n in arc.infos if "/01-original/" in n or "/02-mask/" in n)

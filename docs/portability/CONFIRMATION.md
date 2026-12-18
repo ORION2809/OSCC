@@ -8,7 +8,7 @@ the results after.
 
 The nine held-out sets of `SCOREBOARD.md` were each held out from training, but the method's settings
 were chosen while looking at them. The latest choice is an example: the physical scale. A result only
-counts as confirmed on pictures that had no part in any choice. Two such collections exist.
+counts as confirmed on pictures that had no part in any choice. Three such collections exist.
 
 ## What is frozen
 
@@ -57,6 +57,24 @@ being computed while this file was written, and no label had been used for anyth
 **2. The rest of Alexandria** (Egypt). 542 of its 1,778 pictures are on disk and are in the scoreboard
 and among the teachers. The other 1,236 have never been downloaded. When they are, the same frozen
 method is run on them, with the Alexandria teacher left out as for any held-out lab.
+
+*Added 19 December, 01:00, before either camera collection was on disk.* What "the rest" means, fixed
+now: the 542 pictures seen are listed in `features/portability/lists/alexandria_seen_before_confirmation.json`
+(all from the 400x set: its 480 normal pictures and 62 cancer pictures). Primary: the 100x set, normal
+against OSCC, of which nothing has been seen. Also reported: the 400x cancer pictures not in that list
+against the 480 normal 400x pictures. `python tools/portability/confirm_kept_aside.py alexandria`.
+
+**3. SinaiU-OMP** (Sinai University, Egypt; Mendeley Data `y9cjhmf8rz`, January 2026, CC BY 4.0). Found
+on 19 December after the CPTAC run; never downloaded. 300 pictures taken through a microscope: 71
+normal oral mucosa, 100 OSCC, and three benign lesions (52 odontogenic keratocyst, 22 ameloblastoma,
+55 pleomorphic adenoma). No patient numbers. Primary: normal against OSCC. Also reported: normal and
+the three benign lesions together against OSCC; no teacher has seen such lesions, so this is the
+harder question. Same frozen method, same pass mark, all teachers.
+`python tools/portability/confirm_kept_aside.py sinai`.
+
+Both need a browser: the site refuses scripted downloads. The steps are at the top of
+`confirm_kept_aside.py`. The script was tried once on stand-in pictures (34 Alexandria pictures
+already seen, saved under Sinai's folder names) to see that it runs; they were deleted afterwards.
 
 ## What will be reported, whatever it shows
 
@@ -118,4 +136,10 @@ Correction to the first line of this file: it was committed at 00:01 on 19 Decem
 ### 2. The rest of Alexandria
 
 Not run yet: the 1,236 pictures are not on disk. The collection's site refuses scripted downloads, so
-they have to come through a browser.
+they have to come through a browser (`data.mendeley.com/datasets/7m9zkcx539/1`, "Download all",
+unpacked into `work/portability/alexandria/`).
+
+### 3. SinaiU-OMP
+
+Not run yet, for the same reason (`data.mendeley.com/datasets/y9cjhmf8rz/1`, unpacked into
+`work/portability/sinai/`).

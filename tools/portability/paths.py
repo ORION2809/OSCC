@@ -14,9 +14,10 @@ MULTI_OSCC = WORK / "multi_oscc"    # Multi-OSCCPI-Images/<patient id>/{01,02}_{
 NDB_UFES = WORK / "ndb_ufes"        # NDB-UFES/images/<n>.png and NDB-UFES/metadata.csv (Brazil; OSCC and leukoplakia)
 OCDC = WORK / "ocdc"                # OCDC/<training|testing>/tumor/patch/640x640/<slide>/<01-roi|02-non_roi>/<01-original|02-mask>/
 ALEXANDRIA = WORK / "alexandria"    # "First set" = 400x, "Second set" = 100x; files are named "Case <n>. <k>.jpg"
+SINAI = WORK / "sinai"              # "SinaiU-OMP Dataset/Images/Class_<n> <name>/img<nnn>.gif" (kept aside for confirmation)
 UNI_WEIGHTS = Path(os.environ.get("ORALPATH_WORK", REPO / "work")) / "uni_b55a5ec6" / "pytorch_model.bin"
 OUT = WORK / "out"
-for d in (LISTS, ORCHID, RAHMAN, MULTI_OSCC, NDB_UFES, OCDC, ALEXANDRIA, OUT):
+for d in (LISTS, ORCHID, RAHMAN, MULTI_OSCC, NDB_UFES, OCDC, ALEXANDRIA, SINAI, OUT):
     d.mkdir(parents=True, exist_ok=True)
 
 ORCHID_KAGGLE = "nazmulxdxd/orchid-oscc-classification"
@@ -24,3 +25,4 @@ RAHMAN_KAGGLE = "arastuthakur/histopathological-imaging-oral-cancer-analysis"
 NDB_UFES_KAGGLE = "avijit0001/ndb-ufes"   # exact copy of Mendeley Data bbmmm4wgr8 (237 images, 69 patients)
 OCDC_KAGGLE = "baivabmukherjee/ocdc-oral-cancer"   # copy of Mendeley Data 9bsc36jyrt: patches with and without tumour from the same slides
 ALEXANDRIA_MENDELEY = "7m9zkcx539"   # Bahaa, Alexandria University, 2026: normal and OSCC at 100x and 400x, 115 cases
+SINAI_MENDELEY = "y9cjhmf8rz"        # SinaiU-OMP, Sinai University (Egypt), January 2026: normal mucosa, OSCC and three benign lesions, 300 pictures

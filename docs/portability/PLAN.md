@@ -110,8 +110,10 @@ error of the scale estimate, which is one reason to expect the two-scale setting
 
 - CPTAC confirms the method on scanned slides. It does not confirm the choice of two scales over one
   (all three settings score 0.995 there), and it is not a new microscope-camera lab. The one untouched
-  camera material is the rest of Alexandria (1,236 pictures): the download through the browser stalled
-  at 175 of 680 MB. When it is on disk, the frozen method is run on it once (`CONFIRMATION.md`).
+  camera material is the rest of Alexandria (1,236 pictures; the download through the browser stalled
+  at 175 of 680 MB) and SinaiU-OMP (Egypt, 71 normal and 100 cancer pictures, found on 19 December).
+  Both have to come through a browser. When they are on disk, the frozen method is run on each once
+  (`CONFIRMATION.md`, `confirm_kept_aside.py`).
 - Rahman 100x is 4 points below its own model and NDB coarse 3. Other ways of adapting did not close
   it (2.8).
 - No pathologist has looked at the disputed pictures yet (2.11). The by-patient result is what the
@@ -649,7 +651,7 @@ Effort is in weeks of part-time work on this Mac. Each stage leaves something us
 | 3. Clean benchmark and honest baseline (1–2 weeks) | 3.2 and 3.3. Plain recipe for every pair of collections and every encoder. Compartment labels from the pathologist | A table of same-camera AUROC with intervals and the three no-tissue baselines |
 | 4. Close the gap (3–4 weeks) | 3.4, one ingredient at a time | On every held-out collection: same-camera AUROC ≥ 0.90 with the interval's lower end ≥ 0.85, and camera shift ≤ 0.3 standard deviations |
 | 5. New microscope (1 week) | 3.5 | Balanced accuracy ≥ 0.85 at the fixed threshold with ten normal images |
-| 5b. Confirmation on collections kept aside | Settings and pass mark committed first (`CONFIRMATION.md`) | CPTAC-HNSCC: passed, 0.995 against 1.000 (2.17). The rest of Alexandria: waiting for the download |
+| 5b. Confirmation on collections kept aside | Settings and pass mark committed first (`CONFIRMATION.md`) | CPTAC-HNSCC: passed, 0.995 against 1.000 (2.17). The rest of Alexandria and SinaiU-OMP: waiting for their browser downloads |
 | 6. Grading (2–3 weeks) | Same protocol for well/moderate/poor between ORCHID's clean camera, Multi-OSCC, TCGA and Alexandria | Reported whatever it is. Three labs so far, poorly against well differentiated, by patient: 0.79 to 0.81 held out against 0.81 to 0.92 inside (2.15). Level on TCGA, 13 points short on ORCHID and Multi-OSCC |
 | 7. App version 2 and the paper | The stage 4 model and the stage 5 set-up screen in the Android app. Preprint after stage 3, full paper after stage 5 | — |
 
@@ -729,6 +731,8 @@ python tools/portability/scale_choice.py                      # 2.16: every held
 python tools/portability/cptac_features.py list               # 2.17: the CPTAC slide list (needs the idc-index package)
 ORALPATH_ENCODERS=uni,phikon python tools/portability/cptac_features.py   # eight tiles of each marked CPTAC slide, read remotely
 python tools/portability/confirm_cptac.py                     # 2.17: the frozen method on CPTAC
+python tools/portability/confirm_kept_aside.py sinai          # the frozen method on SinaiU-OMP, once it is downloaded (steps at the top of the script)
+python tools/portability/confirm_kept_aside.py alexandria     # the same on the rest of Alexandria
 python tools/portability/scoreboard.py                        # section 0: writes SCOREBOARD.md (includes the five above)
 python tools/portability/portable.py                          # section 0: the method on every held-out collection
 python tools/portability/zero_shot.py                         # 2.12

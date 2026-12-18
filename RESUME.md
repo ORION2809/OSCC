@@ -173,7 +173,8 @@ Raw pictures are deleted once their features exist; the fetch tools below bring 
 |---|---|
 | Rahman (1,224 images, 3.1 GB) | `python tools/portability/fetch_parallel.py rahman` |
 | ORCHID (57 GB) | Streamed: `python tools/portability/stream_features.py orchid 20` fetches, embeds and deletes |
-| Alexandria (0.7 GB) | Browser download from `data.mendeley.com/datasets/7m9zkcx539/1`, unpack into `work/portability/alexandria/`, then `python tools/portability/fetch_parallel.py alexandria` checks it. Only a quarter had arrived on 18 December (542 files, features in git) |
+| Alexandria (0.7 GB) | Browser download from `data.mendeley.com/datasets/7m9zkcx539/1`, unpack into `work/portability/alexandria/`, then `python tools/portability/fetch_parallel.py alexandria` checks it. Only a quarter had arrived on 18 December (542 files, features in git). The rest is kept aside for confirmation: once it is on disk, the four commands at the top of `tools/portability/confirm_kept_aside.py` |
+| SinaiU-OMP (0.6 GB; kept aside, not downloaded yet) | Browser download from `data.mendeley.com/datasets/y9cjhmf8rz/1`, unpack into `work/portability/sinai/`, then the four commands at the top of `tools/portability/confirm_kept_aside.py` |
 | NDB-UFES (1.7 GB) | `python tools/portability/fetch_parallel.py ndb` |
 | TCGA head-and-neck slides | Never downloaded: `python tools/portability/tcga_features.py` reads a few tiles per slide over the network |
 | CPTAC head-and-neck slides (the collection kept aside) | Never downloaded: `python tools/portability/cptac_features.py` reads eight tiles per slide from the Imaging Data Commons' public bucket. The slide list is in `features/portability/lists/`; rebuilding it needs `pip install idc-index` |

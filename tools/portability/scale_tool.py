@@ -1,7 +1,7 @@
 """Scale tool, second version: read microns per pixel from the picture by looking up similar tiles of known scale.
 
   python tools/portability/scale_tool.py check             # how accurate is it, against known answers
-  python tools/portability/scale_tool.py measure ndb       # measure a collection on disk (ndb, alexandria); 40 pictures
+  python tools/portability/scale_tool.py measure ndb       # measure a collection on disk (ndb, alexandria, ocdc, sinai); 40 pictures
   python tools/portability/scale_tool.py measure ndb all   # every picture, each with its own reading
 
 A bank of reference tiles with known scale is kept as encoder features:
@@ -156,8 +156,9 @@ def measure(name: str, every: bool = False) -> int:
     from encoder import embed, load_uni
     from paths import UNI_WEIGHTS
     from scale_regressor import crop_at
-    root = {"ndb": NDB_UFES, "alexandria": ALEXANDRIA, "ocdc": OCDC}[name]
-    files = sorted(p for p in root.rglob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg") and "02-mask" not in p.parts)
+    from paths import SINAI
+    root = {"ndb": NDB_UFES, "alexandria": ALEXANDRIA, "ocdc": OCDC, "sinai": SINAI}[name]
+    files = sorted(p for p in root.rglob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".gif", ".tif", ".tiff", ".bmp") and "02-mask" not in p.parts)
     groups: dict[str, list[Path]] = {}
     for p in files:
         with Image.open(p) as im:

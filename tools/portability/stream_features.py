@@ -6,6 +6,7 @@
   python tools/portability/stream_features.py ndb dense     # NDB-UFES, each picture at the scale read by scale_tool.py
   python tools/portability/stream_features.py alexandria dense
   python tools/portability/stream_features.py ocdc std
+  python tools/portability/stream_features.py sinai dense   # SinaiU-OMP (kept aside), after scale_tool.py measure sinai
   python tools/portability/stream_features.py multioscc std # Multi-OSCC, the middle magnification of every patient, streamed from Zenodo
   python tools/portability/stream_features.py orchid 20 2   # a second, separate draw of ORCHID pictures (store "orchid2")
 
@@ -40,7 +41,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import ALEXANDRIA, LISTS, MULTI_OSCC, NDB_UFES, OCDC, ORCHID, ORCHID_KAGGLE, OUT, RAHMAN, UNI_WEIGHTS, WORK  # noqa: E402
+from paths import ALEXANDRIA, LISTS, MULTI_OSCC, NDB_UFES, OCDC, ORCHID, ORCHID_KAGGLE, OUT, RAHMAN, SINAI, UNI_WEIGHTS, WORK  # noqa: E402
 from tiles import tiles_at_factor, whole_image  # noqa: E402
 
 SETTINGS = {"whole": None, "nd16": (16.0, 2), "nd32": (32.0, 6)}
@@ -212,6 +213,30 @@ def alexandria_plan() -> list[dict]:
     return plan
 
 
+def sinai_plan() -> list[dict]:
+    """SinaiU-OMP: one folder per diagnosis ("Class_0 Normal", "Class_1 Oral Squamous Cell Carcinoma", three benign
+    lesions). No patient numbers. Each image size gets the scale the scale tool read for it (scale_tool.py measure sinai)."""
+    table = json.loads((OUT / "scale_table_v2.json").read_text())
+    plan = []
+    for p in sorted(q for q in SINAI.rglob("*") if q.suffix.lower() in (".gif", ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp")):
+        folder = p.parent.name
+        m = re.match(r"Class_(\d+)\s*(.*)", folder)
+        if not m:
+            continue
+        try:
+            with Image.open(p) as im:
+                w, h = im.size
+        except Exception:
+            continue
+        group = f"sinai_{w}x{h}"
+        if group not in table:
+            continue
+        n = int(m.group(1))
+        plan.append({"name": str(p.relative_to(SINAI)), "cls": m.group(2).strip().lower(), "label": 0 if n == 0 else 1 if n == 1 else None, "benign": n >= 2,
+                     "case": None, "split": "all", "width": w, "height": h, "group": group, "um": float(table[group]["um_per_pixel"])})
+    return plan
+
+
 def ocdc_plan() -> list[dict]:
     """OCDC: 640-pixel patches cut from scanned OSCC slides, some holding tumour (with a mask), some holding none.
     Cancer = a patch at least a quarter tumour by its mask; not cancer = a patch from the tumour-free set of the same slides."""
@@ -277,6 +302,9 @@ def main() -> int:
     elif collection == "ocdc":
         preset = sys.argv[2] if len(sys.argv) > 2 else "std"
         plan, arc, root = ocdc_plan(), None, OCDC
+    elif collection == "sinai":
+        preset = sys.argv[2] if len(sys.argv) > 2 else "dense"
+        plan, arc, root = sinai_plan(), None, SINAI
     elif collection == "multioscc":
         preset = sys.argv[2] if len(sys.argv) > 2 else "std"
         plan, arc = multioscc_plan()
