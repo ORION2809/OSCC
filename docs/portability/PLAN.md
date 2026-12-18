@@ -201,6 +201,21 @@ Mixing Rahman's two magnifications in one training set, which needs them truly m
 worse than either alone (0.33 with whole images, 0.78 at 16 px). These known ratios are the test
 any better scale tool has to pass.
 
+A first learned tool was tried the same day and also fails (`scale_regressor.py`): a ridge
+regression on the encoder's features, trained on Rahman tiles resampled by known random factors.
+
+| Check | Result |
+|---|---|
+| Rahman photos held out, both magnifications in training | Typical error 14%; 73% of tiles within 25% |
+| One Rahman magnification predicted from the other alone | Off by a factor of 2.0 to 3.4 |
+| Multi-OSCC highest to lowest (true 5.1) | 3.7 |
+| Multi-OSCC middle to lowest (true 2.5) | 2.0 |
+
+It reads scale well only for the kind of photo it was trained on. Searching for the resampling at
+which a photo matches a fixed reference scale, instead of trusting the direct reading, did not
+change that. What it needs is training photos from many set-ups with known scale (whole-slide
+scans state theirs), or nucleus outlines in place of features.
+
 ### 2.8 What did not help
 
 | Tried | Result |
@@ -231,8 +246,9 @@ tested against the known ratios of 2.7 and against Rahman's camera data sheet:
 
 1. Matching zoomed photos inside wider ones, where a collection has both (exact; Multi-OSCC has
    1,325 patients of them).
-2. A regressor on encoder features trained on copies of images rescaled by known factors, anchored
-   on collections whose scale is known.
+2. A regressor on encoder features trained on copies of images rescaled by known factors. Trained
+   on Rahman alone it fails (2.7); it needs photos from many set-ups, for which whole-slide scans
+   with their stated scale are the obvious source.
 3. Nucleus outlines from a detector that does not depend on size, replacing the blob ruler.
 
 Pass mark: within 10% on every known ratio.
@@ -247,7 +263,7 @@ Every image is brought to one physical scale close to what the encoder was train
 
 | Collection | Country | What it gives | State |
 |---|---|---|---|
-| ORCHID, 1280×960 only | India, five hospitals | Every class on one camera: 3 normal, 14 OSMF, 36 well, 32 moderate, 11 poor patients | 2,600 of 2,948 sampled images processed |
+| ORCHID, 1280×960 only | India, five hospitals | Every class on one camera: 3 normal, 14 OSMF, 36 well, 32 moderate, 11 poor patients | 2,948 sampled images processed (20 per patient) |
 | ORCHID, other cameras | India | The same class on a second camera, for camera tests | same |
 | Rahman 2020 | India (Assam) | Normal and OSCC at 100× and 400×, one Leica microscope | All 1,224 images here and verified |
 | Alexandria 2026 (Mendeley `7m9zkcx539`) | Egypt | Normal and OSCC at 100× and 400×, one Olympus microscope, 1,778 files, 115 cases, **file names carry the case number** | Needs a browser download (0.7 GB) |
@@ -354,6 +370,8 @@ python tools/portability/scale_effect.py                      # 2.3
 
 python tools/portability/fetch_multi_oscc_sample.py 4         # 12 Multi-OSCC patients
 python tools/portability/multi_oscc_scale.py                  # 2.6
+python tools/portability/scale_regressor.py features          # 2.7, the learned scale tool
+python tools/portability/scale_regressor.py report
 
 python tools/portability/features.py orchid rahman400         # first-day tests on small samples
 python tools/portability/transfer.py rahman400 orchid

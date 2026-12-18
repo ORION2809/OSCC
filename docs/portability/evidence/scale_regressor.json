@@ -1,0 +1,66 @@
+{
+ "held_out": {
+  "median_abs_error_factor": 1.1446232426096161,
+  "within_25_percent": 0.7281420765027322
+ },
+ "cross": {
+  "rahman400_to_rahman100": {
+   "predicted_native_um": 0.3254669642768634,
+   "true": 0.64
+  },
+  "rahman100_to_rahman400": {
+   "predicted_native_um": 0.5456072034817063,
+   "true": 0.16
+  }
+ },
+ "multi_oscc": {
+  "middle : lowest": {
+   "n": 22,
+   "true_median": 2.52,
+   "predicted_median": 2.009086006768423,
+   "within_10_percent": 0.18181818181818182,
+   "within_25_percent": 0.5
+  },
+  "highest : middle": {
+   "n": 17,
+   "true_median": 2.0,
+   "predicted_median": 1.799814742296902,
+   "within_10_percent": 0.23529411764705882,
+   "within_25_percent": 0.8235294117647058
+  },
+  "highest : lowest": {
+   "n": 20,
+   "true_median": 5.1,
+   "predicted_median": 3.6764698104246074,
+   "within_10_percent": 0.0,
+   "within_25_percent": 0.15
+  },
+  "predicted_um_per_pixel": {
+   "2X": 0.7629349222841444,
+   "4X": 0.3882241984744841,
+   "10X": 0.2116702383110999
+  }
+ },
+ "orchid": {
+  "orchid_1280x960": {
+   "um_per_pixel": 0.17955472602642153,
+   "field_width_um": 229.83004931381956,
+   "n": 44
+  },
+  "orchid_2048x1536": {
+   "um_per_pixel": 0.14916193294649602,
+   "field_width_um": 305.48363867442384,
+   "n": 54
+  },
+  "orchid_2592x1944": {
+   "um_per_pixel": 0.11402899718779543,
+   "field_width_um": 295.5631607107657,
+   "n": 45
+  },
+  "orchid_2880x2048": {
+   "um_per_pixel": 0.12065047227623563,
+   "field_width_um": 347.4733601555586,
+   "n": 13
+  }
+ }
+}
