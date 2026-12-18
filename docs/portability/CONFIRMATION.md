@@ -142,6 +142,29 @@ Fixed now:
 - With 31 patients the interval will be about 0.2 wide on each side. So the mark is modest: the
   result counts as support if the by-patient AUROC is 0.70 or more and its interval excludes 0.5.
 
+*Added 19 December, 04:31, with the three-lab result in and before CPTAC's grades were set against any
+score.* Multi-OSCC now has features at 0.57 and 0.80 (2,650 pictures). Poorly against well
+differentiated, each lab held out in turn, by patient (`grading.py`, `evidence/grading_scales.json`):
+
+| UNI experts at | ORCHID clean camera (36 / 11 patients) | TCGA (44 / 76) | Multi-OSCC (450 / 183) | Mean |
+|---|---|---|---|---|
+| 0.40 | 0.790 [0.56-0.99] | 0.805 [0.71-0.89] | 0.787 [0.75-0.82] | 0.794 |
+| **0.57** | 0.836 [0.63-0.98] | 0.857 [0.78-0.93] | 0.751 [0.71-0.80] | **0.815** |
+| 0.40 and 0.57 | 0.813 [0.60-0.99] | 0.831 [0.75-0.91] | 0.774 [0.73-0.81] | 0.806 |
+| Trained inside, patients held out (at 0.40 / at 0.57) | 0.919 / 0.909 | 0.814 / 0.844 | 0.924 / 0.932 | |
+
+By the rule above the candidate is **UNI at 0.57**. The margin is thin: two points on the mean, with
+ORCHID and TCGA each five points better at 0.57 and Multi-OSCC four points worse. The large gain of
+the two-lab look (ten points) did not survive the third lab. For information only, at 0.80 (no ORCHID):
+TCGA 0.793, Multi-OSCC 0.828.
+
+The script was run once with CPTAC's grades dealt out at random among the same patients
+(`confirm_grade_cptac.py dry`), to see that it runs; it writes nothing. That showed how loose 31
+patients are: over forty such shuffles a model trained inside CPTAC scores 0.54 on average with a
+spread (standard deviation) of 0.14, and reaches 0.69 or more in one shuffle out of six. So the inside
+yardstick on CPTAC will say little, and the mark stays as written: 0.70 or more by patient with an
+interval that excludes 0.5. Next commit: the run, once.
+
 
 ## Results
 
@@ -194,11 +217,53 @@ is the same for tumour and normal slides and uses no label.
 
 Correction to the first line of this file: it was committed at 00:01 on 19 December, not 00:20.
 
-### 2. The rest of Alexandria
+### 2. The rest of Alexandria (run once on 19 December 2026, 04:27, after commit a16aee0)
 
-Not run yet: the 1,236 pictures are not on disk. The collection's site refuses scripted downloads, so
-they have to come through a browser (`data.mendeley.com/datasets/7m9zkcx539/1`, "Download all",
-unpacked into `work/portability/alexandria/`).
+All 1,778 files are on disk and match Mendeley's checksums (1,778 correct, none different, none
+missing). Teachers: seven, the Alexandria teacher left out. Before the run two things were checked,
+because the Alexandria store grew from 542 to 1,778 pictures: the features of the 542 pictures seen
+before are identical in the new store (largest difference 0.0), and the CPTAC confirmation rerun gives
+the same file as before, figure for figure. `python tools/portability/confirm_kept_aside.py alexandria`;
+figures in `evidence/confirm_alexandria.json`.
+
+**Primary, the 100x set, normal against OSCC** (424 normal, 421 OSCC pictures of 102 cases; nothing of
+this set had been seen). The pictures are read at about 0.99 um per pixel, one value for the whole set
+so that scale cannot differ between the classes; that is coarser than either scale the experts work
+at, so every tile is an enlargement (2.5 times at 0.40, 1.7 times at 0.57).
+
+| Setting | Before adaptation | After adaptation | Sensitivity / specificity, threshold from ten non-cancer pictures |
+|---|---|---|---|
+| **Primary: UNI + Phikon-v2, 0.40 and 0.57** | 0.965 [0.94-0.99] | **0.975 [0.95-0.99]** | 0.92 / 0.86 |
+| UNI, 0.40 and 0.57 | 0.949 [0.91-0.98] | 0.969 [0.94-0.99] | 0.90 / 0.86 |
+| UNI, 0.40 (earlier setting) | 0.904 [0.85-0.95] | 0.926 [0.88-0.96] | 0.79 / 0.86 |
+| Trained inside the 100x set, cases held out | | 0.998 [0.99-1.00] | |
+
+**Passed:** 0.975 against a bar of 0.998, margin 0.03 (the pass line is 0.968). The lower end of the
+interval, 0.95, is below that line, so this is a pass on the figure, not beyond doubt. Intervals are
+by case. The earlier setting, UNI at 0.40 alone, would not have passed (0.926): at this magnification
+the second scale and the second encoder are what carry it. The single experts range from 0.41 (Rahman
+400x, UNI at 0.40) to 0.97 (NDB-UFES coarse, UNI at 0.57); without a label, the agreement step gave
+the 0.41 expert a weight of zero.
+
+**Also planned, the 400x cancer pictures not seen before against the 480 normal 400x pictures**
+(391 OSCC pictures; 59 cases in all). The normal pictures were in the scoreboard already.
+
+| Setting | Before adaptation | After adaptation | Sensitivity / specificity, threshold from ten non-cancer pictures |
+|---|---|---|---|
+| **Primary: UNI + Phikon-v2, 0.40 and 0.57** | 1.000 | **1.000 [1.00-1.00]** | 1.00 / 0.85 |
+| UNI, 0.40 and 0.57 | 1.000 | 1.000 | 1.00 / 0.85 |
+| UNI, 0.40 (earlier setting) | 1.000 | 1.000 | 1.00 / 0.85 |
+| Trained inside, cases held out | | 1.000 [1.00-1.00] | |
+
+**Passed:** 1.000 against 1.000. Every single expert scores 0.92 to 1.00 here. That is the figure the
+62 cancer pictures seen before already gave (scoreboard: 1.00 against 1.00); six times as many cancer
+pictures do not change it. A score this clean on both sides says the two classes of the 400x set are
+easy to tell apart, and part of that may be how the two folders were photographed; nothing in this
+collection can separate the two readings.
+
+What this adds: a second microscope-camera lab outside the teachers, 845 pictures at a magnification
+no teacher was tiled at, and the frozen setting holds within the margin where the earlier single-scale
+setting does not.
 
 ### 3. SinaiU-OMP (run once on 19 December 2026, 02:51, after commit 60c2da8)
 
@@ -257,3 +322,22 @@ What this adds to CPTAC: a microscope-camera collection from a lab the method ha
 mixed magnifications and a normal class unlike the teachers', and cancer against normal still carries
 (0.97). What it shows is missing: the method separates carcinoma from normal tissue, not carcinoma
 from other tumours. That needs teachers that hold such lesions; no label-free step can supply it.
+
+**Added after the run, not in the plan: the same with a scale read for each picture** (19 December,
+04:27; `confirm_kept_aside.py sinai_each`, `evidence/confirm_sinai_each.json`). The plan gave every
+image size one scale, and a quarter of the pictures turned out to lie more than twofold from their
+size's value. Reading the scale picture by picture changes nothing else: same pictures, same teachers,
+same frozen method.
+
+| Question | Planned run (one scale per image size) | Scale read per picture | Trained inside |
+|---|---|---|---|
+| Normal against OSCC | 0.971 [0.95-0.99], 0.92 / 0.85 | 0.990 [0.98-1.00], 0.97 / 0.87 | 0.999 |
+| Normal and benign lesions against OSCC | 0.867 [0.82-0.91], 0.62 / 0.86 | 0.881 [0.84-0.92], 0.63 / 0.86 | 0.998 |
+
+By kind of non-cancer picture, with the scale per picture: normal 0.990 (share called cancer 0.00),
+odontogenic keratocyst 0.884 (0.13), pleomorphic adenoma 0.773 (0.28), ameloblastoma 0.765 (0.30).
+
+So the narrow pass on cancer against normal was narrow because of the scale, and with the scale right
+it is one point from the inside bar. The benign tumours are not a scale problem: they stay where they
+were. The planned figures remain the result; this one was chosen after seeing them and is reported as
+what it is.

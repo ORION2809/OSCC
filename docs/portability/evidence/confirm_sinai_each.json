@@ -1,0 +1,477 @@
+{
+ "collection": "sinai_each",
+ "pictures_in_store": 291,
+ "teachers": [
+  "rahman100",
+  "rahman400",
+  "orchid_teacher",
+  "tcga",
+  "ndbfine",
+  "ndbcoarse",
+  "alexandria400",
+  "ocdc"
+ ],
+ "margin": 0.03,
+ "normal against OSCC": {
+  "pictures": [
+   71,
+   96
+  ],
+  "groups": 167,
+  "primary: UNI + Phikon-v2, 0.40 and 0.57": {
+   "combined": {
+    "auroc": 0.954,
+    "ci": [
+     0.925,
+     0.982
+    ]
+   },
+   "adapted": {
+    "auroc": 0.99,
+    "ci": [
+     0.978,
+     0.998
+    ]
+   },
+   "experts_alone": {
+    "rahman100": 0.673,
+    "rahman400": 0.496,
+    "orchid_teacher": 0.834,
+    "tcga": 0.745,
+    "ndbfine": 0.768,
+    "ndbcoarse": 0.814,
+    "alexandria400": 0.93,
+    "ocdc": 0.944,
+    "rahman100#2": 0.782,
+    "rahman400#2": 0.587,
+    "orchid_teacher#2": 0.815,
+    "tcga#2": 0.821,
+    "ndbfine#2": 0.876,
+    "ndbcoarse#2": 0.722,
+    "alexandria400#2": 0.97,
+    "ocdc#2": 0.974,
+    "rahman100#3": 0.733,
+    "rahman400#3": 0.608,
+    "orchid_teacher#3": 0.731,
+    "tcga#3": 0.841,
+    "ndbfine#3": 0.79,
+    "ndbcoarse#3": 0.753,
+    "alexandria400#3": 0.935,
+    "ocdc#3": 0.978,
+    "rahman100#4": 0.631,
+    "rahman400#4": 0.606,
+    "orchid_teacher#4": 0.766,
+    "tcga#4": 0.811,
+    "ndbfine#4": 0.805,
+    "ndbcoarse#4": 0.599,
+    "alexandria400#4": 0.931,
+    "ocdc#4": 0.984
+   },
+   "weights": {
+    "rahman100": 0.59,
+    "rahman400": 0.1,
+    "orchid_teacher": 0.76,
+    "tcga": 0.61,
+    "ndbfine": 0.72,
+    "ndbcoarse": 0.54,
+    "alexandria400": 0.85,
+    "ocdc": 0.85,
+    "rahman100#2": 0.7,
+    "rahman400#2": 0.17,
+    "orchid_teacher#2": 0.73,
+    "tcga#2": 0.7,
+    "ndbfine#2": 0.85,
+    "ndbcoarse#2": 0.43,
+    "alexandria400#2": 0.9,
+    "ocdc#2": 0.87,
+    "rahman100#3": 0.63,
+    "rahman400#3": 0.43,
+    "orchid_teacher#3": 0.59,
+    "tcga#3": 0.73,
+    "ndbfine#3": 0.68,
+    "ndbcoarse#3": 0.51,
+    "alexandria400#3": 0.8,
+    "ocdc#3": 0.88,
+    "rahman100#4": 0.59,
+    "rahman400#4": 0.41,
+    "orchid_teacher#4": 0.57,
+    "tcga#4": 0.69,
+    "ndbfine#4": 0.8,
+    "ndbcoarse#4": 0.19,
+    "alexandria400#4": 0.85,
+    "ocdc#4": 0.87
+   },
+   "sensitivity_specificity_ten_pictures": [
+    0.967,
+    0.868
+   ]
+  },
+  "UNI, 0.40 and 0.57": {
+   "combined": {
+    "auroc": 0.949,
+    "ci": [
+     0.921,
+     0.978
+    ]
+   },
+   "adapted": {
+    "auroc": 0.977,
+    "ci": [
+     0.96,
+     0.992
+    ]
+   },
+   "experts_alone": {
+    "rahman100": 0.673,
+    "rahman400": 0.496,
+    "orchid_teacher": 0.834,
+    "tcga": 0.745,
+    "ndbfine": 0.768,
+    "ndbcoarse": 0.814,
+    "alexandria400": 0.93,
+    "ocdc": 0.944,
+    "rahman100#2": 0.782,
+    "rahman400#2": 0.587,
+    "orchid_teacher#2": 0.815,
+    "tcga#2": 0.821,
+    "ndbfine#2": 0.876,
+    "ndbcoarse#2": 0.722,
+    "alexandria400#2": 0.97,
+    "ocdc#2": 0.974
+   },
+   "weights": {
+    "rahman100": 0.61,
+    "rahman400": 0.01,
+    "orchid_teacher": 0.72,
+    "tcga": 0.68,
+    "ndbfine": 0.77,
+    "ndbcoarse": 0.48,
+    "alexandria400": 0.9,
+    "ocdc": 0.87,
+    "rahman100#2": 0.67,
+    "rahman400#2": 0.12,
+    "orchid_teacher#2": 0.65,
+    "tcga#2": 0.76,
+    "ndbfine#2": 0.89,
+    "ndbcoarse#2": 0.41,
+    "alexandria400#2": 0.93,
+    "ocdc#2": 0.89
+   },
+   "sensitivity_specificity_ten_pictures": [
+    0.929,
+    0.863
+   ]
+  },
+  "UNI, 0.40 (earlier setting)": {
+   "combined": {
+    "auroc": 0.912,
+    "ci": [
+     0.868,
+     0.95
+    ]
+   },
+   "adapted": {
+    "auroc": 0.934,
+    "ci": [
+     0.897,
+     0.964
+    ]
+   },
+   "experts_alone": {
+    "rahman100": 0.673,
+    "rahman400": 0.496,
+    "orchid_teacher": 0.834,
+    "tcga": 0.745,
+    "ndbfine": 0.768,
+    "ndbcoarse": 0.814,
+    "alexandria400": 0.93,
+    "ocdc": 0.944
+   },
+   "weights": {
+    "rahman100": 0.61,
+    "rahman400": -0.03,
+    "orchid_teacher": 0.67,
+    "tcga": 0.7,
+    "ndbfine": 0.81,
+    "ndbcoarse": 0.41,
+    "alexandria400": 0.95,
+    "ocdc": 0.86
+   },
+   "sensitivity_specificity_ten_pictures": [
+    0.832,
+    0.861
+   ]
+  },
+  "inside": {
+   "nd16": [
+    0.999,
+    [
+     0.998,
+     1.0
+    ]
+   ],
+   "nd11": [
+    0.999,
+    [
+     0.997,
+     1.0
+    ]
+   ]
+  },
+  "passed": true
+ },
+ "normal and benign lesions against OSCC": {
+  "pictures": [
+   195,
+   96
+  ],
+  "groups": 291,
+  "primary: UNI + Phikon-v2, 0.40 and 0.57": {
+   "combined": {
+    "auroc": 0.86,
+    "ci": [
+     0.817,
+     0.902
+    ]
+   },
+   "adapted": {
+    "auroc": 0.881,
+    "ci": [
+     0.839,
+     0.917
+    ]
+   },
+   "experts_alone": {
+    "rahman100": 0.693,
+    "rahman400": 0.59,
+    "orchid_teacher": 0.629,
+    "tcga": 0.619,
+    "ndbfine": 0.568,
+    "ndbcoarse": 0.835,
+    "alexandria400": 0.782,
+    "ocdc": 0.854,
+    "rahman100#2": 0.803,
+    "rahman400#2": 0.508,
+    "orchid_teacher#2": 0.557,
+    "tcga#2": 0.701,
+    "ndbfine#2": 0.655,
+    "ndbcoarse#2": 0.679,
+    "alexandria400#2": 0.875,
+    "ocdc#2": 0.857,
+    "rahman100#3": 0.733,
+    "rahman400#3": 0.681,
+    "orchid_teacher#3": 0.533,
+    "tcga#3": 0.684,
+    "ndbfine#3": 0.85,
+    "ndbcoarse#3": 0.82,
+    "alexandria400#3": 0.815,
+    "ocdc#3": 0.905,
+    "rahman100#4": 0.747,
+    "rahman400#4": 0.629,
+    "orchid_teacher#4": 0.671,
+    "tcga#4": 0.721,
+    "ndbfine#4": 0.75,
+    "ndbcoarse#4": 0.676,
+    "alexandria400#4": 0.801,
+    "ocdc#4": 0.91
+   },
+   "weights": {
+    "rahman100": 0.61,
+    "rahman400": 0.18,
+    "orchid_teacher": 0.61,
+    "tcga": 0.59,
+    "ndbfine": 0.63,
+    "ndbcoarse": 0.59,
+    "alexandria400": 0.83,
+    "ocdc": 0.78,
+    "rahman100#2": 0.63,
+    "rahman400#2": 0.29,
+    "orchid_teacher#2": 0.56,
+    "tcga#2": 0.7,
+    "ndbfine#2": 0.77,
+    "ndbcoarse#2": 0.55,
+    "alexandria400#2": 0.89,
+    "ocdc#2": 0.87,
+    "rahman100#3": 0.57,
+    "rahman400#3": 0.38,
+    "orchid_teacher#3": 0.48,
+    "tcga#3": 0.67,
+    "ndbfine#3": 0.61,
+    "ndbcoarse#3": 0.55,
+    "alexandria400#3": 0.74,
+    "ocdc#3": 0.85,
+    "rahman100#4": 0.49,
+    "rahman400#4": 0.45,
+    "orchid_teacher#4": 0.58,
+    "tcga#4": 0.6,
+    "ndbfine#4": 0.71,
+    "ndbcoarse#4": 0.31,
+    "alexandria400#4": 0.8,
+    "ocdc#4": 0.86
+   },
+   "sensitivity_specificity_ten_pictures": [
+    0.634,
+    0.859
+   ]
+  },
+  "extra_not_in_the_plan": {
+   "ameloblastoma (plexiform)": {
+    "pictures": 22,
+    "auroc_against_cancer": [
+     0.765,
+     [
+      0.663,
+      0.858
+     ]
+    ],
+    "share_called_cancer": 0.296
+   },
+   "normal": {
+    "pictures": 71,
+    "auroc_against_cancer": [
+     0.99,
+     [
+      0.979,
+      0.998
+     ]
+    ],
+    "share_called_cancer": 0.002
+   },
+   "odontogenic keratocyst": {
+    "pictures": 52,
+    "auroc_against_cancer": [
+     0.884,
+     [
+      0.823,
+      0.93
+     ]
+    ],
+    "share_called_cancer": 0.13
+   },
+   "pleomorphic adenoma": {
+    "pictures": 50,
+    "auroc_against_cancer": [
+     0.773,
+     [
+      0.693,
+      0.85
+     ]
+    ],
+    "share_called_cancer": 0.282
+   }
+  },
+  "UNI, 0.40 and 0.57": {
+   "combined": {
+    "auroc": 0.804,
+    "ci": [
+     0.747,
+     0.854
+    ]
+   },
+   "adapted": {
+    "auroc": 0.821,
+    "ci": [
+     0.769,
+     0.866
+    ]
+   },
+   "experts_alone": {
+    "rahman100": 0.693,
+    "rahman400": 0.59,
+    "orchid_teacher": 0.629,
+    "tcga": 0.619,
+    "ndbfine": 0.568,
+    "ndbcoarse": 0.835,
+    "alexandria400": 0.782,
+    "ocdc": 0.854,
+    "rahman100#2": 0.803,
+    "rahman400#2": 0.508,
+    "orchid_teacher#2": 0.557,
+    "tcga#2": 0.701,
+    "ndbfine#2": 0.655,
+    "ndbcoarse#2": 0.679,
+    "alexandria400#2": 0.875,
+    "ocdc#2": 0.857
+   },
+   "weights": {
+    "rahman100": 0.61,
+    "rahman400": 0.09,
+    "orchid_teacher": 0.63,
+    "tcga": 0.67,
+    "ndbfine": 0.7,
+    "ndbcoarse": 0.49,
+    "alexandria400": 0.9,
+    "ocdc": 0.78,
+    "rahman100#2": 0.56,
+    "rahman400#2": 0.24,
+    "orchid_teacher#2": 0.55,
+    "tcga#2": 0.77,
+    "ndbfine#2": 0.81,
+    "ndbcoarse#2": 0.52,
+    "alexandria400#2": 0.91,
+    "ocdc#2": 0.89
+   },
+   "sensitivity_specificity_ten_pictures": [
+    0.522,
+    0.858
+   ]
+  },
+  "UNI, 0.40 (earlier setting)": {
+   "combined": {
+    "auroc": 0.776,
+    "ci": [
+     0.711,
+     0.834
+    ]
+   },
+   "adapted": {
+    "auroc": 0.765,
+    "ci": [
+     0.702,
+     0.829
+    ]
+   },
+   "experts_alone": {
+    "rahman100": 0.693,
+    "rahman400": 0.59,
+    "orchid_teacher": 0.629,
+    "tcga": 0.619,
+    "ndbfine": 0.568,
+    "ndbcoarse": 0.835,
+    "alexandria400": 0.782,
+    "ocdc": 0.854
+   },
+   "weights": {
+    "rahman100": 0.58,
+    "rahman400": 0.03,
+    "orchid_teacher": 0.59,
+    "tcga": 0.69,
+    "ndbfine": 0.72,
+    "ndbcoarse": 0.42,
+    "alexandria400": 0.95,
+    "ocdc": 0.78
+   },
+   "sensitivity_specificity_ten_pictures": [
+    0.473,
+    0.871
+   ]
+  },
+  "inside": {
+   "nd16": [
+    0.998,
+    [
+     0.994,
+     1.0
+    ]
+   ],
+   "nd11": [
+    0.997,
+    [
+     0.993,
+     1.0
+    ]
+   ]
+  },
+  "passed": false
+ }
+}

@@ -1,0 +1,1133 @@
+{
+ "0.40": {
+  "orchid_clean": {
+   "inside": {
+    "pictures": [
+     1319,
+     439
+    ],
+    "by_picture": [
+     0.869,
+     [
+      0.776,
+      0.948
+     ]
+    ],
+    "patients": [
+     36,
+     11
+    ],
+    "by_patient": [
+     0.919,
+     [
+      0.793,
+      0.997
+     ]
+    ]
+   },
+   "experts_alone": {
+    "tcga": 0.68,
+    "multioscc": 0.824
+   },
+   "weights": {
+    "tcga": 0.68,
+    "multioscc": 0.68
+   },
+   "combined": {
+    "auroc": 0.786,
+    "ci": [
+     0.661,
+     0.919
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     1319,
+     439
+    ],
+    "by_picture": [
+     0.78,
+     [
+      0.613,
+      0.936
+     ]
+    ],
+    "patients": [
+     36,
+     11
+    ],
+    "by_patient": [
+     0.79,
+     [
+      0.562,
+      0.994
+     ]
+    ]
+   }
+  },
+  "tcga": {
+   "inside": {
+    "pictures": [
+     44,
+     76
+    ],
+    "by_picture": [
+     0.814,
+     [
+      0.733,
+      0.897
+     ]
+    ],
+    "patients": [
+     44,
+     76
+    ],
+    "by_patient": [
+     0.814,
+     [
+      0.728,
+      0.894
+     ]
+    ]
+   },
+   "experts_alone": {
+    "orchid_clean": 0.588,
+    "multioscc": 0.731
+   },
+   "weights": {
+    "orchid_clean": 0.44,
+    "multioscc": 0.44
+   },
+   "combined": {
+    "auroc": 0.703,
+    "ci": [
+     0.603,
+     0.792
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     44,
+     76
+    ],
+    "by_picture": [
+     0.805,
+     [
+      0.714,
+      0.894
+     ]
+    ],
+    "patients": [
+     44,
+     76
+    ],
+    "by_patient": [
+     0.805,
+     [
+      0.71,
+      0.891
+     ]
+    ]
+   }
+  },
+  "multioscc": {
+   "inside": {
+    "pictures": [
+     900,
+     366
+    ],
+    "by_picture": [
+     0.889,
+     [
+      0.863,
+      0.913
+     ]
+    ],
+    "patients": [
+     450,
+     183
+    ],
+    "by_patient": [
+     0.924,
+     [
+      0.897,
+      0.947
+     ]
+    ]
+   },
+   "experts_alone": {
+    "orchid_clean": 0.68,
+    "tcga": 0.734
+   },
+   "weights": {
+    "orchid_clean": 0.59,
+    "tcga": 0.59
+   },
+   "combined": {
+    "auroc": 0.753,
+    "ci": [
+     0.718,
+     0.79
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     900,
+     366
+    ],
+    "by_picture": [
+     0.765,
+     [
+      0.732,
+      0.805
+     ]
+    ],
+    "patients": [
+     450,
+     183
+    ],
+    "by_patient": [
+     0.787,
+     [
+      0.752,
+      0.825
+     ]
+    ]
+   }
+  }
+ },
+ "0.57": {
+  "orchid_clean": {
+   "inside": {
+    "pictures": [
+     1319,
+     439
+    ],
+    "by_picture": [
+     0.874,
+     [
+      0.791,
+      0.941
+     ]
+    ],
+    "patients": [
+     36,
+     11
+    ],
+    "by_patient": [
+     0.909,
+     [
+      0.804,
+      0.995
+     ]
+    ]
+   },
+   "experts_alone": {
+    "tcga": 0.835,
+    "multioscc": 0.757
+   },
+   "weights": {
+    "tcga": 0.76,
+    "multioscc": 0.76
+   },
+   "combined": {
+    "auroc": 0.82,
+    "ci": [
+     0.692,
+     0.938
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     1319,
+     439
+    ],
+    "by_picture": [
+     0.813,
+     [
+      0.658,
+      0.946
+     ]
+    ],
+    "patients": [
+     36,
+     11
+    ],
+    "by_patient": [
+     0.836,
+     [
+      0.626,
+      0.985
+     ]
+    ]
+   }
+  },
+  "tcga": {
+   "inside": {
+    "pictures": [
+     44,
+     76
+    ],
+    "by_picture": [
+     0.844,
+     [
+      0.776,
+      0.921
+     ]
+    ],
+    "patients": [
+     44,
+     76
+    ],
+    "by_patient": [
+     0.844,
+     [
+      0.766,
+      0.913
+     ]
+    ]
+   },
+   "experts_alone": {
+    "orchid_clean": 0.694,
+    "multioscc": 0.821
+   },
+   "weights": {
+    "orchid_clean": 0.5,
+    "multioscc": 0.5
+   },
+   "combined": {
+    "auroc": 0.833,
+    "ci": [
+     0.752,
+     0.915
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     44,
+     76
+    ],
+    "by_picture": [
+     0.857,
+     [
+      0.786,
+      0.933
+     ]
+    ],
+    "patients": [
+     44,
+     76
+    ],
+    "by_patient": [
+     0.857,
+     [
+      0.782,
+      0.927
+     ]
+    ]
+   }
+  },
+  "multioscc": {
+   "inside": {
+    "pictures": [
+     900,
+     366
+    ],
+    "by_picture": [
+     0.902,
+     [
+      0.876,
+      0.925
+     ]
+    ],
+    "patients": [
+     450,
+     183
+    ],
+    "by_patient": [
+     0.932,
+     [
+      0.907,
+      0.953
+     ]
+    ]
+   },
+   "experts_alone": {
+    "orchid_clean": 0.648,
+    "tcga": 0.767
+   },
+   "weights": {
+    "orchid_clean": 0.65,
+    "tcga": 0.65
+   },
+   "combined": {
+    "auroc": 0.737,
+    "ci": [
+     0.7,
+     0.779
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     900,
+     366
+    ],
+    "by_picture": [
+     0.733,
+     [
+      0.694,
+      0.774
+     ]
+    ],
+    "patients": [
+     450,
+     183
+    ],
+    "by_patient": [
+     0.751,
+     [
+      0.71,
+      0.796
+     ]
+    ]
+   }
+  }
+ },
+ "0.80": {
+  "tcga": {
+   "inside": {
+    "pictures": [
+     42,
+     73
+    ],
+    "by_picture": [
+     0.837,
+     [
+      0.756,
+      0.903
+     ]
+    ],
+    "patients": [
+     42,
+     73
+    ],
+    "by_patient": [
+     0.837,
+     [
+      0.754,
+      0.905
+     ]
+    ]
+   },
+   "experts_alone": {
+    "multioscc": 0.74
+   },
+   "weights": {
+    "multioscc": 1.0
+   },
+   "combined": {
+    "auroc": 0.74,
+    "ci": [
+     0.644,
+     0.824
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     42,
+     73
+    ],
+    "by_picture": [
+     0.793,
+     [
+      0.696,
+      0.877
+     ]
+    ],
+    "patients": [
+     42,
+     73
+    ],
+    "by_patient": [
+     0.793,
+     [
+      0.691,
+      0.876
+     ]
+    ]
+   }
+  },
+  "multioscc": {
+   "inside": {
+    "pictures": [
+     900,
+     366
+    ],
+    "by_picture": [
+     0.877,
+     [
+      0.851,
+      0.903
+     ]
+    ],
+    "patients": [
+     450,
+     183
+    ],
+    "by_patient": [
+     0.916,
+     [
+      0.89,
+      0.938
+     ]
+    ]
+   },
+   "experts_alone": {
+    "tcga": 0.787
+   },
+   "weights": {
+    "tcga": 1.0
+   },
+   "combined": {
+    "auroc": 0.787,
+    "ci": [
+     0.758,
+     0.819
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     900,
+     366
+    ],
+    "by_picture": [
+     0.799,
+     [
+      0.768,
+      0.832
+     ]
+    ],
+    "patients": [
+     450,
+     183
+    ],
+    "by_patient": [
+     0.828,
+     [
+      0.795,
+      0.861
+     ]
+    ]
+   }
+  }
+ },
+ "0.40 + 0.57": {
+  "orchid_clean": {
+   "inside": {
+    "pictures": [
+     1319,
+     439
+    ],
+    "by_picture": [
+     0.869,
+     [
+      0.776,
+      0.948
+     ]
+    ],
+    "patients": [
+     36,
+     11
+    ],
+    "by_patient": [
+     0.919,
+     [
+      0.793,
+      0.997
+     ]
+    ]
+   },
+   "experts_alone": {
+    "tcga": 0.68,
+    "multioscc": 0.824,
+    "tcga#2": 0.835,
+    "multioscc#2": 0.757
+   },
+   "weights": {
+    "tcga": 0.74,
+    "multioscc": 0.72,
+    "tcga#2": 0.81,
+    "multioscc#2": 0.78
+   },
+   "combined": {
+    "auroc": 0.814,
+    "ci": [
+     0.685,
+     0.942
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     1319,
+     439
+    ],
+    "by_picture": [
+     0.8,
+     [
+      0.632,
+      0.949
+     ]
+    ],
+    "patients": [
+     36,
+     11
+    ],
+    "by_patient": [
+     0.813,
+     [
+      0.602,
+      0.989
+     ]
+    ]
+   }
+  },
+  "tcga": {
+   "inside": {
+    "pictures": [
+     44,
+     76
+    ],
+    "by_picture": [
+     0.814,
+     [
+      0.733,
+      0.897
+     ]
+    ],
+    "patients": [
+     44,
+     76
+    ],
+    "by_patient": [
+     0.814,
+     [
+      0.728,
+      0.894
+     ]
+    ]
+   },
+   "experts_alone": {
+    "orchid_clean": 0.588,
+    "multioscc": 0.731,
+    "orchid_clean#2": 0.694,
+    "multioscc#2": 0.821
+   },
+   "weights": {
+    "orchid_clean": 0.35,
+    "multioscc": 0.74,
+    "orchid_clean#2": 0.44,
+    "multioscc#2": 0.7
+   },
+   "combined": {
+    "auroc": 0.823,
+    "ci": [
+     0.743,
+     0.905
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     44,
+     76
+    ],
+    "by_picture": [
+     0.831,
+     [
+      0.751,
+      0.908
+     ]
+    ],
+    "patients": [
+     44,
+     76
+    ],
+    "by_patient": [
+     0.831,
+     [
+      0.751,
+      0.905
+     ]
+    ]
+   }
+  },
+  "multioscc": {
+   "inside": {
+    "pictures": [
+     900,
+     366
+    ],
+    "by_picture": [
+     0.889,
+     [
+      0.863,
+      0.913
+     ]
+    ],
+    "patients": [
+     450,
+     183
+    ],
+    "by_patient": [
+     0.924,
+     [
+      0.897,
+      0.947
+     ]
+    ]
+   },
+   "experts_alone": {
+    "orchid_clean": 0.68,
+    "tcga": 0.734,
+    "orchid_clean#2": 0.648,
+    "tcga#2": 0.767
+   },
+   "weights": {
+    "orchid_clean": 0.77,
+    "tcga": 0.57,
+    "orchid_clean#2": 0.75,
+    "tcga#2": 0.68
+   },
+   "combined": {
+    "auroc": 0.751,
+    "ci": [
+     0.714,
+     0.792
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     900,
+     366
+    ],
+    "by_picture": [
+     0.755,
+     [
+      0.719,
+      0.796
+     ]
+    ],
+    "patients": [
+     450,
+     183
+    ],
+    "by_patient": [
+     0.774,
+     [
+      0.735,
+      0.814
+     ]
+    ]
+   }
+  }
+ },
+ "0.40 + 0.80": {
+  "tcga": {
+   "inside": {
+    "pictures": [
+     42,
+     73
+    ],
+    "by_picture": [
+     0.826,
+     [
+      0.744,
+      0.893
+     ]
+    ],
+    "patients": [
+     42,
+     73
+    ],
+    "by_patient": [
+     0.826,
+     [
+      0.744,
+      0.894
+     ]
+    ]
+   },
+   "experts_alone": {
+    "multioscc": 0.725,
+    "multioscc#2": 0.74
+   },
+   "weights": {
+    "multioscc": 0.81,
+    "multioscc#2": 0.81
+   },
+   "combined": {
+    "auroc": 0.751,
+    "ci": [
+     0.653,
+     0.837
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     42,
+     73
+    ],
+    "by_picture": [
+     0.799,
+     [
+      0.714,
+      0.875
+     ]
+    ],
+    "patients": [
+     42,
+     73
+    ],
+    "by_patient": [
+     0.799,
+     [
+      0.7,
+      0.878
+     ]
+    ]
+   }
+  },
+  "multioscc": {
+   "inside": {
+    "pictures": [
+     900,
+     366
+    ],
+    "by_picture": [
+     0.889,
+     [
+      0.863,
+      0.913
+     ]
+    ],
+    "patients": [
+     450,
+     183
+    ],
+    "by_patient": [
+     0.924,
+     [
+      0.897,
+      0.947
+     ]
+    ]
+   },
+   "experts_alone": {
+    "tcga": 0.711,
+    "tcga#2": 0.787
+   },
+   "weights": {
+    "tcga": 0.82,
+    "tcga#2": 0.82
+   },
+   "combined": {
+    "auroc": 0.771,
+    "ci": [
+     0.739,
+     0.807
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     900,
+     366
+    ],
+    "by_picture": [
+     0.78,
+     [
+      0.748,
+      0.815
+     ]
+    ],
+    "patients": [
+     450,
+     183
+    ],
+    "by_patient": [
+     0.809,
+     [
+      0.775,
+      0.844
+     ]
+    ]
+   }
+  }
+ },
+ "0.57 + 0.80": {
+  "tcga": {
+   "inside": {
+    "pictures": [
+     42,
+     73
+    ],
+    "by_picture": [
+     0.842,
+     [
+      0.757,
+      0.913
+     ]
+    ],
+    "patients": [
+     42,
+     73
+    ],
+    "by_patient": [
+     0.842,
+     [
+      0.753,
+      0.912
+     ]
+    ]
+   },
+   "experts_alone": {
+    "multioscc": 0.821,
+    "multioscc#2": 0.74
+   },
+   "weights": {
+    "multioscc": 0.88,
+    "multioscc#2": 0.88
+   },
+   "combined": {
+    "auroc": 0.796,
+    "ci": [
+     0.702,
+     0.875
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     42,
+     73
+    ],
+    "by_picture": [
+     0.81,
+     [
+      0.719,
+      0.891
+     ]
+    ],
+    "patients": [
+     42,
+     73
+    ],
+    "by_patient": [
+     0.81,
+     [
+      0.718,
+      0.885
+     ]
+    ]
+   }
+  },
+  "multioscc": {
+   "inside": {
+    "pictures": [
+     900,
+     366
+    ],
+    "by_picture": [
+     0.902,
+     [
+      0.876,
+      0.925
+     ]
+    ],
+    "patients": [
+     450,
+     183
+    ],
+    "by_patient": [
+     0.932,
+     [
+      0.907,
+      0.953
+     ]
+    ]
+   },
+   "experts_alone": {
+    "tcga": 0.765,
+    "tcga#2": 0.787
+   },
+   "weights": {
+    "tcga": 0.89,
+    "tcga#2": 0.89
+   },
+   "combined": {
+    "auroc": 0.789,
+    "ci": [
+     0.757,
+     0.822
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     900,
+     366
+    ],
+    "by_picture": [
+     0.797,
+     [
+      0.767,
+      0.834
+     ]
+    ],
+    "patients": [
+     450,
+     183
+    ],
+    "by_patient": [
+     0.828,
+     [
+      0.795,
+      0.863
+     ]
+    ]
+   }
+  }
+ },
+ "0.40 + 0.57 + 0.80": {
+  "tcga": {
+   "inside": {
+    "pictures": [
+     42,
+     73
+    ],
+    "by_picture": [
+     0.826,
+     [
+      0.744,
+      0.893
+     ]
+    ],
+    "patients": [
+     42,
+     73
+    ],
+    "by_patient": [
+     0.826,
+     [
+      0.744,
+      0.894
+     ]
+    ]
+   },
+   "experts_alone": {
+    "multioscc": 0.725,
+    "multioscc#2": 0.821,
+    "multioscc#3": 0.74
+   },
+   "weights": {
+    "multioscc": 0.72,
+    "multioscc#2": 0.85,
+    "multioscc#3": 0.91
+   },
+   "combined": {
+    "auroc": 0.8,
+    "ci": [
+     0.708,
+     0.879
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     42,
+     73
+    ],
+    "by_picture": [
+     0.811,
+     [
+      0.727,
+      0.887
+     ]
+    ],
+    "patients": [
+     42,
+     73
+    ],
+    "by_patient": [
+     0.811,
+     [
+      0.713,
+      0.889
+     ]
+    ]
+   }
+  },
+  "multioscc": {
+   "inside": {
+    "pictures": [
+     900,
+     366
+    ],
+    "by_picture": [
+     0.889,
+     [
+      0.863,
+      0.913
+     ]
+    ],
+    "patients": [
+     450,
+     183
+    ],
+    "by_patient": [
+     0.924,
+     [
+      0.897,
+      0.947
+     ]
+    ]
+   },
+   "experts_alone": {
+    "tcga": 0.711,
+    "tcga#2": 0.765,
+    "tcga#3": 0.787
+   },
+   "weights": {
+    "tcga": 0.77,
+    "tcga#2": 0.92,
+    "tcga#3": 0.87
+   },
+   "combined": {
+    "auroc": 0.781,
+    "ci": [
+     0.748,
+     0.816
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     900,
+     366
+    ],
+    "by_picture": [
+     0.779,
+     [
+      0.748,
+      0.818
+     ]
+    ],
+    "patients": [
+     450,
+     183
+    ],
+    "by_patient": [
+     0.807,
+     [
+      0.773,
+      0.844
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,77 @@
+orchid_clean: 1319 well (36 patients), 1216 moderate (32 patients), 439 poor (11 patients)
+tcga: 44 well (44 patients), 216 moderate (216 patients), 76 poor (76 patients)
+multioscc: 900 well (450 patients), 1384 moderate (692 patients), 366 poor (183 patients)
+
+poorly against well differentiated, experts at 0.40 um per pixel
+   orchid_clean other labs alone: tcga 0.68, multioscc 0.82 | combined 0.79
+      trained inside     by picture 0.87 [0.78-0.95] (1319/439)   by patient 0.92 [0.79-1.00] (36/11)
+      held out, adapted  by picture 0.78 [0.61-0.94] (1319/439)   by patient 0.79 [0.56-0.99] (36/11)
+   tcga         other labs alone: orchid_clean 0.59, multioscc 0.73 | combined 0.70
+      trained inside     by picture 0.81 [0.73-0.90] (44/76)   by patient 0.81 [0.73-0.89] (44/76)
+      held out, adapted  by picture 0.81 [0.71-0.89] (44/76)   by patient 0.81 [0.71-0.89] (44/76)
+   multioscc    other labs alone: orchid_clean 0.68, tcga 0.73 | combined 0.75
+      trained inside     by picture 0.89 [0.86-0.91] (900/366)   by patient 0.92 [0.90-0.95] (450/183)
+      held out, adapted  by picture 0.77 [0.73-0.81] (900/366)   by patient 0.79 [0.75-0.82] (450/183)
+
+poorly against well differentiated, experts at 0.57 um per pixel
+   orchid_clean other labs alone: tcga 0.83, multioscc 0.76 | combined 0.82
+      trained inside     by picture 0.87 [0.79-0.94] (1319/439)   by patient 0.91 [0.80-0.99] (36/11)
+      held out, adapted  by picture 0.81 [0.66-0.95] (1319/439)   by patient 0.84 [0.63-0.98] (36/11)
+   tcga         other labs alone: orchid_clean 0.69, multioscc 0.82 | combined 0.83
+      trained inside     by picture 0.84 [0.78-0.92] (44/76)   by patient 0.84 [0.77-0.91] (44/76)
+      held out, adapted  by picture 0.86 [0.79-0.93] (44/76)   by patient 0.86 [0.78-0.93] (44/76)
+   multioscc    other labs alone: orchid_clean 0.65, tcga 0.77 | combined 0.74
+      trained inside     by picture 0.90 [0.88-0.93] (900/366)   by patient 0.93 [0.91-0.95] (450/183)
+      held out, adapted  by picture 0.73 [0.69-0.77] (900/366)   by patient 0.75 [0.71-0.80] (450/183)
+
+poorly against well differentiated, experts at 0.80 um per pixel
+   tcga         other labs alone: multioscc 0.74 | combined 0.74
+      trained inside     by picture 0.84 [0.76-0.90] (42/73)   by patient 0.84 [0.75-0.91] (42/73)
+      held out, adapted  by picture 0.79 [0.70-0.88] (42/73)   by patient 0.79 [0.69-0.88] (42/73)
+   multioscc    other labs alone: tcga 0.79 | combined 0.79
+      trained inside     by picture 0.88 [0.85-0.90] (900/366)   by patient 0.92 [0.89-0.94] (450/183)
+      held out, adapted  by picture 0.80 [0.77-0.83] (900/366)   by patient 0.83 [0.80-0.86] (450/183)
+
+poorly against well differentiated, experts at 0.40 + 0.57 um per pixel
+   orchid_clean other labs alone: tcga 0.68, multioscc 0.82, tcga#2 0.83, multioscc#2 0.76 | combined 0.81
+      trained inside     by picture 0.87 [0.78-0.95] (1319/439)   by patient 0.92 [0.79-1.00] (36/11)
+      held out, adapted  by picture 0.80 [0.63-0.95] (1319/439)   by patient 0.81 [0.60-0.99] (36/11)
+   tcga         other labs alone: orchid_clean 0.59, multioscc 0.73, orchid_clean#2 0.69, multioscc#2 0.82 | combined 0.82
+      trained inside     by picture 0.81 [0.73-0.90] (44/76)   by patient 0.81 [0.73-0.89] (44/76)
+      held out, adapted  by picture 0.83 [0.75-0.91] (44/76)   by patient 0.83 [0.75-0.91] (44/76)
+   multioscc    other labs alone: orchid_clean 0.68, tcga 0.73, orchid_clean#2 0.65, tcga#2 0.77 | combined 0.75
+      trained inside     by picture 0.89 [0.86-0.91] (900/366)   by patient 0.92 [0.90-0.95] (450/183)
+      held out, adapted  by picture 0.76 [0.72-0.80] (900/366)   by patient 0.77 [0.73-0.81] (450/183)
+
+poorly against well differentiated, experts at 0.40 + 0.80 um per pixel
+   tcga         other labs alone: multioscc 0.72, multioscc#2 0.74 | combined 0.75
+      trained inside     by picture 0.83 [0.74-0.89] (42/73)   by patient 0.83 [0.74-0.89] (42/73)
+      held out, adapted  by picture 0.80 [0.71-0.88] (42/73)   by patient 0.80 [0.70-0.88] (42/73)
+   multioscc    other labs alone: tcga 0.71, tcga#2 0.79 | combined 0.77
+      trained inside     by picture 0.89 [0.86-0.91] (900/366)   by patient 0.92 [0.90-0.95] (450/183)
+      held out, adapted  by picture 0.78 [0.75-0.81] (900/366)   by patient 0.81 [0.78-0.84] (450/183)
+
+poorly against well differentiated, experts at 0.57 + 0.80 um per pixel
+   tcga         other labs alone: multioscc 0.82, multioscc#2 0.74 | combined 0.80
+      trained inside     by picture 0.84 [0.76-0.91] (42/73)   by patient 0.84 [0.75-0.91] (42/73)
+      held out, adapted  by picture 0.81 [0.72-0.89] (42/73)   by patient 0.81 [0.72-0.89] (42/73)
+   multioscc    other labs alone: tcga 0.77, tcga#2 0.79 | combined 0.79
+      trained inside     by picture 0.90 [0.88-0.93] (900/366)   by patient 0.93 [0.91-0.95] (450/183)
+      held out, adapted  by picture 0.80 [0.77-0.83] (900/366)   by patient 0.83 [0.80-0.86] (450/183)
+
+poorly against well differentiated, experts at 0.40 + 0.57 + 0.80 um per pixel
+   tcga         other labs alone: multioscc 0.72, multioscc#2 0.82, multioscc#3 0.74 | combined 0.80
+      trained inside     by picture 0.83 [0.74-0.89] (42/73)   by patient 0.83 [0.74-0.89] (42/73)
+      held out, adapted  by picture 0.81 [0.73-0.89] (42/73)   by patient 0.81 [0.71-0.89] (42/73)
+   multioscc    other labs alone: tcga 0.71, tcga#2 0.77, tcga#3 0.79 | combined 0.78
+      trained inside     by picture 0.89 [0.86-0.91] (900/366)   by patient 0.92 [0.90-0.95] (450/183)
+      held out, adapted  by picture 0.78 [0.75-0.82] (900/366)   by patient 0.81 [0.77-0.84] (450/183)
+
+by patient, held out (trained inside):
+   0.40                 multioscc 0.79 (0.92)   orchid_clean 0.79 (0.92)   tcga 0.81 (0.81)
+   0.57                 multioscc 0.75 (0.93)   orchid_clean 0.84 (0.91)   tcga 0.86 (0.84)
+   0.80                 multioscc 0.83 (0.92)   orchid_clean n/a   tcga 0.79 (0.84)
+   0.40 + 0.57          multioscc 0.77 (0.92)   orchid_clean 0.81 (0.92)   tcga 0.83 (0.81)
+   0.40 + 0.80          multioscc 0.81 (0.92)   orchid_clean n/a   tcga 0.80 (0.83)
+   0.57 + 0.80          multioscc 0.83 (0.93)   orchid_clean n/a   tcga 0.81 (0.84)
+   0.40 + 0.57 + 0.80   multioscc 0.81 (0.92)   orchid_clean n/a   tcga 0.81 (0.83)
