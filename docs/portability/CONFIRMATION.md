@@ -72,7 +72,12 @@ the three benign lesions together against OSCC; no teacher has seen such lesions
 harder question. Same frozen method, same pass mark, all teachers.
 `python tools/portability/confirm_kept_aside.py sinai`.
 
-Both need a browser: the site refuses scripted downloads. The steps are at the top of
+*Added 19 December, 02:27, before any SinaiU-OMP picture was on disk.* A public copy of SinaiU-OMP is on
+Kaggle (`radwahashiesh/sinaiu-omp-dataset`, 303 files, 595 MB). The pictures are fetched from it and every
+file is checked against the SHA-256 that Mendeley lists for it (`fetch_parallel.py sinai`). Nothing else in
+the plan changes: same questions, same frozen method, same pass mark, run once.
+
+The rest of Alexandria still needs a browser: the site refuses scripted downloads and no copy was found. The steps are at the top of
 `confirm_kept_aside.py`. The script was tried once on stand-in pictures (34 Alexandria pictures
 already seen, saved under Sinai's folder names) to see that it runs; they were deleted afterwards.
 

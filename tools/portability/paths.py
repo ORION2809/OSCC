@@ -25,4 +25,5 @@ RAHMAN_KAGGLE = "arastuthakur/histopathological-imaging-oral-cancer-analysis"
 NDB_UFES_KAGGLE = "avijit0001/ndb-ufes"   # exact copy of Mendeley Data bbmmm4wgr8 (237 images, 69 patients)
 OCDC_KAGGLE = "baivabmukherjee/ocdc-oral-cancer"   # copy of Mendeley Data 9bsc36jyrt: patches with and without tumour from the same slides
 ALEXANDRIA_MENDELEY = "7m9zkcx539"   # Bahaa, Alexandria University, 2026: normal and OSCC at 100x and 400x, 115 cases
+SINAI_KAGGLE = "radwahashiesh/sinaiu-omp-dataset"   # copy of Mendeley Data y9cjhmf8rz; checked file by file against Mendeley's checksums
 SINAI_MENDELEY = "y9cjhmf8rz"        # SinaiU-OMP, Sinai University (Egypt), January 2026: normal mucosa, OSCC and three benign lesions, 300 pictures

@@ -173,9 +173,14 @@ def main() -> int:
         text += ["", f"Trained inside CPTAC, patients held out: {span(bar)}. Pass mark: within {cptac['margin']} of that. "
                  f"Result: {cptac[name]['adapted']['auroc']:.3f}, {'passed' if cptac['passed'] else 'not passed'}."]
         extra = cptac.get("extra_not_in_the_plan") or {}
-        if extra:
-            text += ["", "Added after the run, not part of the plan: the frozen setting " + "; ".join(
-                f"{k} {r['adapted']['auroc']:.3f} [{r['adapted']['ci'][0]:.2f}-{r['adapted']['ci'][1]:.2f}]" for k, r in extra.items()) + "."]
+        fmt = lambda r: f"{r['adapted']['auroc']:.3f} [{r['adapted']['ci'][0]:.2f}-{r['adapted']['ci'][1]:.2f}]"  # noqa: E731
+        teachers = {k: r for k, r in extra.items() if not k.startswith("patients")}
+        sites = {k: r for k, r in extra.items() if k.startswith("patients")}
+        if teachers:
+            text += ["", "Added after the run, not part of the plan. The frozen setting " + "; ".join(f"{k} {fmt(r)}" for k, r in teachers.items()) + "."]
+        if sites:
+            text += ["About half of CPTAC's patients have a tumour of the larynx. The planned scores read by site: " +
+                     "; ".join(f"{k} {fmt(r)} ({r['slides'][0]} normal and {r['slides'][1]} tumour slides)" for k, r in sites.items()) + "."]
         record["cptac_confirmation"] = cptac
     if patients:
         text += ["", "## ORCHID by patient", "",

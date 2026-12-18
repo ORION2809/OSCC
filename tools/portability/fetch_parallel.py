@@ -9,7 +9,7 @@ and repeated at any time.
   python tools/portability/fetch_parallel.py ocdc              # OCDC patches and their tumour masks (0.7 GB)
   python tools/portability/fetch_parallel.py ndb               # all 237 NDB-UFES images and their metadata (1.7 GB)
   python tools/portability/fetch_parallel.py alexandria        # check a browser download of the Alexandria images (0.7 GB)
-  python tools/portability/fetch_parallel.py sinai             # check a browser download of the SinaiU-OMP images (0.6 GB)
+  python tools/portability/fetch_parallel.py sinai             # SinaiU-OMP from its Kaggle copy, checked against Mendeley's checksums (0.6 GB)
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ import requests
 from remotezip import RemoteZip
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import ALEXANDRIA, ALEXANDRIA_MENDELEY, LISTS, NDB_UFES, NDB_UFES_KAGGLE, OCDC, OCDC_KAGGLE, RAHMAN, RAHMAN_KAGGLE, SINAI, SINAI_MENDELEY  # noqa: E402
+from paths import ALEXANDRIA, ALEXANDRIA_MENDELEY, LISTS, NDB_UFES, NDB_UFES_KAGGLE, OCDC, OCDC_KAGGLE, RAHMAN, RAHMAN_KAGGLE, SINAI, SINAI_KAGGLE, SINAI_MENDELEY  # noqa: E402
 
 MULTI_OSCC_URL = "https://zenodo.org/api/records/16842637/files/Multi-OSCCPI-Dataset.zip/content"
 
@@ -171,7 +171,15 @@ def main() -> int:
     if what == "alexandria":
         return check_mendeley(ALEXANDRIA_MENDELEY, ALEXANDRIA)
     if what == "sinai":
-        return check_mendeley(SINAI_MENDELEY, SINAI)
+        # The Kaggle copy keeps Mendeley's folders under one more folder. That outer folder is dropped here, so the
+        # pictures land where the checksum check and stream_features.py expect them.
+        arc = RemoteArchive(lambda: kaggle_url(SINAI_KAGGLE))
+        cut = "SinaiU-OMP Dataset/"
+        arc.infos = {n[n.index(cut):]: i for n, i in arc.infos.items() if cut in n}
+        print(f"SinaiU-OMP: {len(arc.infos)} files, {sum(i.file_size for i in arc.infos.values()) / 1e9:.2f} GB", flush=True)
+        failed = arc.fetch_many(sorted(arc.infos), SINAI, threads=12, label="sinai")
+        print("failed:", len(failed))
+        return 1 if failed else check_mendeley(SINAI_MENDELEY, SINAI)
     if what == "ocdc":
         arc = RemoteArchive(lambda: kaggle_url(OCDC_KAGGLE))
         names = sorted(n for n in arc.infos if "/01-original/" in n or "/02-mask/" in n)

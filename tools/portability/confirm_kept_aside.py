@@ -3,8 +3,8 @@
   python tools/portability/confirm_kept_aside.py sinai
   python tools/portability/confirm_kept_aside.py alexandria
 
-Both collections come through a browser (their site refuses scripted downloads). Once the pictures are on disk:
-  python tools/portability/fetch_parallel.py sinai                 # checks the download against the official checksums
+Alexandria comes through a browser (its site refuses scripted downloads); SinaiU-OMP has a copy on Kaggle:
+  python tools/portability/fetch_parallel.py sinai                 # fetches (sinai) or checks (alexandria) against the official checksums
   python tools/portability/scale_tool.py measure sinai             # reads the scale of each image size
   ORALPATH_ENCODERS=uni,phikon python tools/portability/stream_features.py sinai dense
   python tools/portability/confirm_kept_aside.py sinai
