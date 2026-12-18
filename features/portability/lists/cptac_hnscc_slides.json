@@ -1,0 +1,3512 @@
+[
+{
+"series": "aa0a7117-59de-4d34-bb6f-b8e2041abb77",
+"patient": "C3L-00977",
+"container": "C3L-00977-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 84.4,
+"idc_version": "v26"
+},
+{
+"series": "f8586a80-4fb1-4f6e-9963-78cb47cc4278",
+"patient": "C3L-00977",
+"container": "C3L-00977-26",
+"cls": null,
+"description": "HE",
+"size_mb": 170.3,
+"idc_version": "v26"
+},
+{
+"series": "a062eb5b-0744-42b2-b8cf-228972c6c48e",
+"patient": "C3L-00987",
+"container": "C3L-00987-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 178.4,
+"idc_version": "v26"
+},
+{
+"series": "b6523544-5018-4971-91a7-8628d8b8d1af",
+"patient": "C3L-00987",
+"container": "C3L-00987-22",
+"cls": null,
+"description": "HE",
+"size_mb": 145.9,
+"idc_version": "v26"
+},
+{
+"series": "28539090-c152-4a5f-bb5a-7a6b361c6a76",
+"patient": "C3L-00987",
+"container": "C3L-00987-23",
+"cls": null,
+"description": "HE",
+"size_mb": 391.6,
+"idc_version": "v26"
+},
+{
+"series": "70cb2b85-d857-4198-8b80-591573f7dd69",
+"patient": "C3L-00987",
+"container": "C3L-00987-24",
+"cls": null,
+"description": "HE",
+"size_mb": 344.1,
+"idc_version": "v26"
+},
+{
+"series": "6ce12d8a-9a26-46aa-ba54-91c48b91c874",
+"patient": "C3L-00987",
+"container": "C3L-00987-26",
+"cls": null,
+"description": "HE",
+"size_mb": 103.4,
+"idc_version": "v26"
+},
+{
+"series": "8071e502-abb5-4942-a442-143a6c45b1b0",
+"patient": "C3L-00987",
+"container": "C3L-00987-27",
+"cls": null,
+"description": "HE",
+"size_mb": 189.3,
+"idc_version": "v26"
+},
+{
+"series": "a763825a-f324-49eb-bea6-0ff32e85b42f",
+"patient": "C3L-00994",
+"container": "C3L-00994-21",
+"cls": null,
+"description": "HE",
+"size_mb": 366.1,
+"idc_version": "v26"
+},
+{
+"series": "6effe0ed-fea4-438d-a8c2-91a886a61271",
+"patient": "C3L-00994",
+"container": "C3L-00994-22",
+"cls": null,
+"description": "HE",
+"size_mb": 329.3,
+"idc_version": "v26"
+},
+{
+"series": "f92a4ec3-c8d1-4182-a78f-4fb5f83fe5a7",
+"patient": "C3L-00994",
+"container": "C3L-00994-23",
+"cls": null,
+"description": "HE",
+"size_mb": 330.1,
+"idc_version": "v26"
+},
+{
+"series": "427a93e5-ba8a-4186-92b9-a0397e5bf8eb",
+"patient": "C3L-00994",
+"container": "C3L-00994-24",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 330.8,
+"idc_version": "v26"
+},
+{
+"series": "603bd840-9c62-4a66-aa24-c208c48fc996",
+"patient": "C3L-00994",
+"container": "C3L-00994-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 375.0,
+"idc_version": "v26"
+},
+{
+"series": "9b3adab7-5ab3-4008-8cc5-a3f26d038a22",
+"patient": "C3L-00994",
+"container": "C3L-00994-27",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 372.5,
+"idc_version": "v26"
+},
+{
+"series": "3bff5655-e584-447a-b39e-37d442780bf8",
+"patient": "C3L-00995",
+"container": "C3L-00995-21",
+"cls": null,
+"description": "HE",
+"size_mb": 265.5,
+"idc_version": "v26"
+},
+{
+"series": "335d6d06-0ed5-4e4a-8dab-d5f7cde283af",
+"patient": "C3L-00995",
+"container": "C3L-00995-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 178.6,
+"idc_version": "v26"
+},
+{
+"series": "d84f5348-3de0-4006-8b52-864fdea90d34",
+"patient": "C3L-00995",
+"container": "C3L-00995-23",
+"cls": null,
+"description": "HE",
+"size_mb": 532.9,
+"idc_version": "v26"
+},
+{
+"series": "0963036a-e847-49c1-810e-3a5770e2fa7c",
+"patient": "C3L-00995",
+"container": "C3L-00995-24",
+"cls": null,
+"description": "HE",
+"size_mb": 461.9,
+"idc_version": "v26"
+},
+{
+"series": "b9492f78-39cb-4fbe-8433-d19e1a0667ea",
+"patient": "C3L-00995",
+"container": "C3L-00995-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 215.4,
+"idc_version": "v26"
+},
+{
+"series": "71181ca5-36b7-4e87-9c35-29f4c0d535ab",
+"patient": "C3L-00995",
+"container": "C3L-00995-27",
+"cls": null,
+"description": "HE",
+"size_mb": 275.0,
+"idc_version": "v26"
+},
+{
+"series": "45c82143-2f10-4a78-b810-f1b2cc0350a5",
+"patient": "C3L-00997",
+"container": "C3L-00997-21",
+"cls": null,
+"description": "HE",
+"size_mb": 295.2,
+"idc_version": "v26"
+},
+{
+"series": "01ec3024-5780-4e98-bd5b-69175bab53af",
+"patient": "C3L-00997",
+"container": "C3L-00997-24",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 276.2,
+"idc_version": "v26"
+},
+{
+"series": "a8008157-f59f-4c6a-b523-a4608dc51858",
+"patient": "C3L-00997",
+"container": "C3L-00997-27",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 148.5,
+"idc_version": "v26"
+},
+{
+"series": "25574f0d-605f-49bc-b072-a41166777fc1",
+"patient": "C3L-00999",
+"container": "C3L-00999-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 98.9,
+"idc_version": "v26"
+},
+{
+"series": "220b3cbb-4a86-4a0d-b7dc-2338ed4f3e70",
+"patient": "C3L-00999",
+"container": "C3L-00999-24",
+"cls": null,
+"description": "HE",
+"size_mb": 66.4,
+"idc_version": "v26"
+},
+{
+"series": "1366507d-773f-4d59-aa0b-1911eadf41db",
+"patient": "C3L-00999",
+"container": "C3L-00999-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 172.6,
+"idc_version": "v26"
+},
+{
+"series": "c2c05852-ea69-4e95-8519-ac3f5cba6e8d",
+"patient": "C3L-01138",
+"container": "C3L-01138-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 224.7,
+"idc_version": "v26"
+},
+{
+"series": "34d333a3-f165-47c6-aaff-91bf2c330e9d",
+"patient": "C3L-01138",
+"container": "C3L-01138-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 196.5,
+"idc_version": "v26"
+},
+{
+"series": "7ff55314-011f-4226-918b-86883ccc73fb",
+"patient": "C3L-01237",
+"container": "C3L-01237-24",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 258.7,
+"idc_version": "v26"
+},
+{
+"series": "36989b60-1a2f-47b3-9804-5790ac3334fa",
+"patient": "C3L-01237",
+"container": "C3L-01237-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 134.2,
+"idc_version": "v26"
+},
+{
+"series": "d36615b7-e189-459b-bdb0-12918a44a3ef",
+"patient": "C3L-02617",
+"container": "C3L-02617-21",
+"cls": null,
+"description": "HE",
+"size_mb": 546.2,
+"idc_version": "v26"
+},
+{
+"series": "15492f72-3d0b-43e5-b3cb-1df93c023175",
+"patient": "C3L-02617",
+"container": "C3L-02617-22",
+"cls": null,
+"description": "HE",
+"size_mb": 476.7,
+"idc_version": "v26"
+},
+{
+"series": "ae72c578-bb69-4109-85ec-f1da42aa098c",
+"patient": "C3L-02617",
+"container": "C3L-02617-23",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 423.5,
+"idc_version": "v26"
+},
+{
+"series": "1ab98bef-5cff-4191-828d-b9a3bf16071c",
+"patient": "C3L-02617",
+"container": "C3L-02617-24",
+"cls": null,
+"description": "HE",
+"size_mb": 434.6,
+"idc_version": "v26"
+},
+{
+"series": "cfc042a9-286c-4946-977a-8743cfe24b3a",
+"patient": "C3L-02617",
+"container": "C3L-02617-25",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 477.3,
+"idc_version": "v26"
+},
+{
+"series": "253765d3-170c-48f7-915a-d857f9e90575",
+"patient": "C3L-02617",
+"container": "C3L-02617-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 325.8,
+"idc_version": "v26"
+},
+{
+"series": "6ca8c6d4-efec-418a-87f4-26947323b8b2",
+"patient": "C3L-02617",
+"container": "C3L-02617-27",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 305.1,
+"idc_version": "v26"
+},
+{
+"series": "dc992a40-a90f-465a-9c39-6c6cc8d247c3",
+"patient": "C3L-02617",
+"container": "C3L-02617-28",
+"cls": null,
+"description": "HE",
+"size_mb": 312.6,
+"idc_version": "v26"
+},
+{
+"series": "a53e005b-b7c5-48e9-8ef4-e2d327ffa0cb",
+"patient": "C3L-02621",
+"container": "C3L-02621-21",
+"cls": null,
+"description": "HE",
+"size_mb": 369.5,
+"idc_version": "v26"
+},
+{
+"series": "f27d2970-e18d-4b6e-a062-8a606c2f2317",
+"patient": "C3L-02621",
+"container": "C3L-02621-22",
+"cls": null,
+"description": "HE",
+"size_mb": 378.1,
+"idc_version": "v26"
+},
+{
+"series": "0adbc6ff-b990-44e6-bd51-0edf04a2fda2",
+"patient": "C3L-02621",
+"container": "C3L-02621-23",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 359.3,
+"idc_version": "v26"
+},
+{
+"series": "2ccd2f16-bb31-465a-be31-32195d41f0da",
+"patient": "C3L-02621",
+"container": "C3L-02621-24",
+"cls": null,
+"description": "HE",
+"size_mb": 478.0,
+"idc_version": "v26"
+},
+{
+"series": "6c87ee76-566e-4879-a946-111d659168e4",
+"patient": "C3L-02621",
+"container": "C3L-02621-25",
+"cls": null,
+"description": "HE",
+"size_mb": 372.5,
+"idc_version": "v26"
+},
+{
+"series": "cb46414c-b939-439c-a287-8174e73af9a3",
+"patient": "C3L-02621",
+"container": "C3L-02621-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 506.1,
+"idc_version": "v26"
+},
+{
+"series": "dfb7b365-3108-4270-80d1-4dbd1ff4da0f",
+"patient": "C3L-02621",
+"container": "C3L-02621-27",
+"cls": null,
+"description": "HE",
+"size_mb": 396.7,
+"idc_version": "v26"
+},
+{
+"series": "d0732906-214a-4472-be69-66481b7be74c",
+"patient": "C3L-02621",
+"container": "C3L-02621-28",
+"cls": null,
+"description": "HE",
+"size_mb": 341.4,
+"idc_version": "v26"
+},
+{
+"series": "72eacd45-7f78-406a-b408-1dd012c3da06",
+"patient": "C3L-02651",
+"container": "C3L-02651-21",
+"cls": null,
+"description": "HE",
+"size_mb": 290.4,
+"idc_version": "v26"
+},
+{
+"series": "a8b83952-55a1-44da-b407-1eb93db6d49e",
+"patient": "C3L-02651",
+"container": "C3L-02651-22",
+"cls": null,
+"description": "HE",
+"size_mb": 471.3,
+"idc_version": "v26"
+},
+{
+"series": "9a40426e-aa07-4caa-b45c-206a9e04138f",
+"patient": "C3L-02651",
+"container": "C3L-02651-23",
+"cls": null,
+"description": "HE",
+"size_mb": 451.4,
+"idc_version": "v26"
+},
+{
+"series": "9ff4ec34-7fd1-4276-9c59-1cb8dcb388ac",
+"patient": "C3L-02651",
+"container": "C3L-02651-24",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 503.8,
+"idc_version": "v26"
+},
+{
+"series": "f88fddf6-7077-4043-9147-28a36b6bbbf8",
+"patient": "C3L-02651",
+"container": "C3L-02651-25",
+"cls": null,
+"description": "HE",
+"size_mb": 387.0,
+"idc_version": "v26"
+},
+{
+"series": "20ee1dc2-1d85-467e-87d7-47c1782326f4",
+"patient": "C3L-02651",
+"container": "C3L-02651-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 335.2,
+"idc_version": "v26"
+},
+{
+"series": "66ccd176-2429-450b-a5a4-bedc37b1a9fb",
+"patient": "C3L-02651",
+"container": "C3L-02651-27",
+"cls": null,
+"description": "HE",
+"size_mb": 466.3,
+"idc_version": "v26"
+},
+{
+"series": "923083b3-8537-4a15-8a7b-0acafd9b1fdd",
+"patient": "C3L-02651",
+"container": "C3L-02651-28",
+"cls": null,
+"description": "HE",
+"size_mb": 417.0,
+"idc_version": "v26"
+},
+{
+"series": "c16678f0-fea2-450c-b42f-7080511f2692",
+"patient": "C3L-03378",
+"container": "C3L-03378-24",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 147.7,
+"idc_version": "v26"
+},
+{
+"series": "0f8bbe6c-2a81-4ec9-b30d-e03cc5c3c137",
+"patient": "C3L-03378",
+"container": "C3L-03378-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 109.1,
+"idc_version": "v26"
+},
+{
+"series": "bd972c0f-e0ec-4225-b95b-495ec88adae0",
+"patient": "C3L-04025",
+"container": "C3L-04025-21",
+"cls": null,
+"description": "HE",
+"size_mb": 377.8,
+"idc_version": "v26"
+},
+{
+"series": "ee93cb8d-8757-4a84-a901-13c6d7606a99",
+"patient": "C3L-04025",
+"container": "C3L-04025-22",
+"cls": null,
+"description": "HE",
+"size_mb": 380.2,
+"idc_version": "v26"
+},
+{
+"series": "e4e2463a-a5ae-4285-9911-7b486168a4ea",
+"patient": "C3L-04025",
+"container": "C3L-04025-23",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 453.8,
+"idc_version": "v26"
+},
+{
+"series": "17c51eed-8d73-46f1-82ad-28ddd905e9b5",
+"patient": "C3L-04025",
+"container": "C3L-04025-24",
+"cls": null,
+"description": "HE",
+"size_mb": 614.7,
+"idc_version": "v26"
+},
+{
+"series": "8738f19d-70e2-4b13-8c12-4a3a7d82cf25",
+"patient": "C3L-04025",
+"container": "C3L-04025-25",
+"cls": null,
+"description": "HE",
+"size_mb": 448.4,
+"idc_version": "v26"
+},
+{
+"series": "8e06ed89-8d9a-40f6-898e-d1df53ad94a5",
+"patient": "C3L-04025",
+"container": "C3L-04025-26",
+"cls": null,
+"description": "HE",
+"size_mb": 194.9,
+"idc_version": "v26"
+},
+{
+"series": "60bdf052-496b-40b6-aaa5-9ffa2b8d531c",
+"patient": "C3L-04025",
+"container": "C3L-04025-27",
+"cls": null,
+"description": "HE",
+"size_mb": 301.1,
+"idc_version": "v26"
+},
+{
+"series": "9a2f35a8-c73e-4985-aae6-da3f3225cd94",
+"patient": "C3L-04025",
+"container": "C3L-04025-28",
+"cls": null,
+"description": "HE",
+"size_mb": 658.5,
+"idc_version": "v26"
+},
+{
+"series": "14bf7efc-aaf6-4355-8127-011f637166a9",
+"patient": "C3L-04354",
+"container": "C3L-04354-21",
+"cls": null,
+"description": "HE",
+"size_mb": 302.2,
+"idc_version": "v26"
+},
+{
+"series": "de23932a-3bae-40d8-b2be-617850c0bc1c",
+"patient": "C3L-04354",
+"container": "C3L-04354-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 281.7,
+"idc_version": "v26"
+},
+{
+"series": "9d41c445-6695-4dba-939d-5155fe71ada0",
+"patient": "C3L-04354",
+"container": "C3L-04354-23",
+"cls": null,
+"description": "HE",
+"size_mb": 286.3,
+"idc_version": "v26"
+},
+{
+"series": "42fe7973-b3f1-469c-9c4d-f99ddf5e2892",
+"patient": "C3L-04354",
+"container": "C3L-04354-24",
+"cls": null,
+"description": "HE",
+"size_mb": 534.1,
+"idc_version": "v26"
+},
+{
+"series": "8a999d14-7adc-485c-b36f-190c3c9f33ed",
+"patient": "C3L-04354",
+"container": "C3L-04354-25",
+"cls": null,
+"description": "HE",
+"size_mb": 366.7,
+"idc_version": "v26"
+},
+{
+"series": "8a36352b-8d98-4675-a6b5-1c5519f7a35d",
+"patient": "C3L-04354",
+"container": "C3L-04354-26",
+"cls": null,
+"description": "HE",
+"size_mb": 328.5,
+"idc_version": "v26"
+},
+{
+"series": "a3b867a1-f777-4879-9700-d9f98a72b998",
+"patient": "C3L-04354",
+"container": "C3L-04354-27",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 172.6,
+"idc_version": "v26"
+},
+{
+"series": "c759f2c1-bab0-416b-be73-b472b98bb53a",
+"patient": "C3L-04354",
+"container": "C3L-04354-28",
+"cls": null,
+"description": "HE",
+"size_mb": 365.5,
+"idc_version": "v26"
+},
+{
+"series": "30ec8a20-be1a-48c1-8549-9b3d3fae725f",
+"patient": "C3L-04791",
+"container": "C3L-04791-21",
+"cls": null,
+"description": "HE",
+"size_mb": 278.8,
+"idc_version": "v26"
+},
+{
+"series": "fbc57daa-f274-4bd9-ba86-9e06adcd9bac",
+"patient": "C3L-04791",
+"container": "C3L-04791-22",
+"cls": null,
+"description": "HE",
+"size_mb": 276.8,
+"idc_version": "v26"
+},
+{
+"series": "9c1b250e-acf6-4216-8490-0e4fde71d265",
+"patient": "C3L-04791",
+"container": "C3L-04791-23",
+"cls": null,
+"description": "HE",
+"size_mb": 629.0,
+"idc_version": "v26"
+},
+{
+"series": "d18a47ff-3835-4859-a244-dd9084e3b24c",
+"patient": "C3L-04791",
+"container": "C3L-04791-24",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 523.5,
+"idc_version": "v26"
+},
+{
+"series": "2250149b-8205-4daa-99f0-2ee649797336",
+"patient": "C3L-04791",
+"container": "C3L-04791-25",
+"cls": null,
+"description": "HE",
+"size_mb": 653.2,
+"idc_version": "v26"
+},
+{
+"series": "4395f660-636a-4c84-98b9-3f34861e02e1",
+"patient": "C3L-04791",
+"container": "C3L-04791-26",
+"cls": null,
+"description": "HE",
+"size_mb": 354.8,
+"idc_version": "v26"
+},
+{
+"series": "5e7b54d2-6ea1-42f9-a263-f3b7c9373a39",
+"patient": "C3L-04791",
+"container": "C3L-04791-27",
+"cls": null,
+"description": "HE",
+"size_mb": 363.2,
+"idc_version": "v26"
+},
+{
+"series": "99d4f6eb-24c2-4438-8c69-dffc70d1a404",
+"patient": "C3L-04791",
+"container": "C3L-04791-28",
+"cls": null,
+"description": "HE",
+"size_mb": 428.8,
+"idc_version": "v26"
+},
+{
+"series": "7b40068b-d693-4579-adc3-bb9c33a35c43",
+"patient": "C3L-04844",
+"container": "C3L-04844-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 221.1,
+"idc_version": "v26"
+},
+{
+"series": "14c3909d-b9c5-4598-95aa-afda118aa57b",
+"patient": "C3L-04844",
+"container": "C3L-04844-22",
+"cls": null,
+"description": "HE",
+"size_mb": 262.5,
+"idc_version": "v26"
+},
+{
+"series": "19f6fad2-cdd8-4c39-b150-0bb78c6444b5",
+"patient": "C3L-04844",
+"container": "C3L-04844-23",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 277.5,
+"idc_version": "v26"
+},
+{
+"series": "2045171c-4a75-44f8-b691-17312ba0acbd",
+"patient": "C3L-04849",
+"container": "C3L-04849-21",
+"cls": null,
+"description": "HE",
+"size_mb": 295.6,
+"idc_version": "v26"
+},
+{
+"series": "ee1f9552-ffa1-4a01-aff7-3eb02e1c0846",
+"patient": "C3L-04849",
+"container": "C3L-04849-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 282.0,
+"idc_version": "v26"
+},
+{
+"series": "5a49a635-9024-4714-81cd-69dd4333e18f",
+"patient": "C3L-04849",
+"container": "C3L-04849-23",
+"cls": null,
+"description": "HE",
+"size_mb": 105.2,
+"idc_version": "v26"
+},
+{
+"series": "e09abc79-704f-4813-a47c-d78c82f2cf1f",
+"patient": "C3N-00204",
+"container": "C3N-00204-21",
+"cls": null,
+"description": "HE",
+"size_mb": 83.4,
+"idc_version": "v26"
+},
+{
+"series": "3e742d70-0496-4d68-9a93-74eefb3a91d2",
+"patient": "C3N-00204",
+"container": "C3N-00204-22",
+"cls": null,
+"description": "HE",
+"size_mb": 65.8,
+"idc_version": "v26"
+},
+{
+"series": "644760ec-8af2-4789-878d-b4b37a9bc04b",
+"patient": "C3N-00204",
+"container": "C3N-00204-23",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 66.1,
+"idc_version": "v26"
+},
+{
+"series": "f23293ab-5cf0-4581-82bc-822f4b2f5ba8",
+"patient": "C3N-00204",
+"container": "C3N-00204-24",
+"cls": null,
+"description": "HE",
+"size_mb": 67.9,
+"idc_version": "v26"
+},
+{
+"series": "886a01bf-76ed-4000-b6a7-5872e2dac456",
+"patient": "C3N-00204",
+"container": "C3N-00204-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 44.6,
+"idc_version": "v26"
+},
+{
+"series": "59378d67-7253-4591-876c-dc0732cb33e8",
+"patient": "C3N-00204",
+"container": "C3N-00204-27",
+"cls": null,
+"description": "HE",
+"size_mb": 57.5,
+"idc_version": "v26"
+},
+{
+"series": "3943a43a-ebc4-442f-b30b-1bf12dc60e22",
+"patient": "C3N-00295",
+"container": "C3N-00295-21",
+"cls": null,
+"description": "HE",
+"size_mb": 423.4,
+"idc_version": "v26"
+},
+{
+"series": "239b673f-8eeb-4840-850b-71878b194c4f",
+"patient": "C3N-00295",
+"container": "C3N-00295-22",
+"cls": null,
+"description": "HE",
+"size_mb": 538.7,
+"idc_version": "v26"
+},
+{
+"series": "b81b0b44-9a06-4706-90dd-f9a855711f53",
+"patient": "C3N-00295",
+"container": "C3N-00295-23",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 457.7,
+"idc_version": "v26"
+},
+{
+"series": "f604eeeb-867e-4973-bef3-33d080060500",
+"patient": "C3N-00295",
+"container": "C3N-00295-24",
+"cls": null,
+"description": "HE",
+"size_mb": 225.9,
+"idc_version": "v26"
+},
+{
+"series": "ea29cbf7-0173-4509-89ad-b02fe6f0fc88",
+"patient": "C3N-00295",
+"container": "C3N-00295-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 290.3,
+"idc_version": "v26"
+},
+{
+"series": "f55d010c-2f4b-40a2-b4f8-76236c91a9e4",
+"patient": "C3N-00297",
+"container": "C3N-00297-21",
+"cls": null,
+"description": "HE",
+"size_mb": 311.0,
+"idc_version": "v26"
+},
+{
+"series": "bbc12ea1-4402-48a7-9d48-3d06d46c9e93",
+"patient": "C3N-00297",
+"container": "C3N-00297-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 496.2,
+"idc_version": "v26"
+},
+{
+"series": "d4637ef6-1b22-4c21-be93-39ee5786f2d5",
+"patient": "C3N-00297",
+"container": "C3N-00297-23",
+"cls": null,
+"description": "HE",
+"size_mb": 411.1,
+"idc_version": "v26"
+},
+{
+"series": "865c90fd-3300-477e-b7f6-5e7f31c1517a",
+"patient": "C3N-00297",
+"container": "C3N-00297-24",
+"cls": null,
+"description": "HE",
+"size_mb": 388.6,
+"idc_version": "v26"
+},
+{
+"series": "633575fd-3413-4d36-bc5c-c591049d709b",
+"patient": "C3N-00297",
+"container": "C3N-00297-25",
+"cls": null,
+"description": "HE",
+"size_mb": 219.1,
+"idc_version": "v26"
+},
+{
+"series": "5d543729-059e-4979-8bc7-0c0ed4c4c08a",
+"patient": "C3N-00299",
+"container": "C3N-00299-21",
+"cls": null,
+"description": "HE",
+"size_mb": 514.0,
+"idc_version": "v26"
+},
+{
+"series": "e47a7489-55c9-411e-b078-66c180f7238c",
+"patient": "C3N-00299",
+"container": "C3N-00299-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 504.0,
+"idc_version": "v26"
+},
+{
+"series": "5dc8181f-1d73-4b2a-802a-ca94471a907d",
+"patient": "C3N-00299",
+"container": "C3N-00299-23",
+"cls": null,
+"description": "HE",
+"size_mb": 611.3,
+"idc_version": "v26"
+},
+{
+"series": "cd2f303c-146b-472c-ae86-5f64ccb52904",
+"patient": "C3N-00299",
+"container": "C3N-00299-24",
+"cls": null,
+"description": "HE",
+"size_mb": 483.4,
+"idc_version": "v26"
+},
+{
+"series": "bee55b63-2cb1-49b6-bdae-d9847b5ab96a",
+"patient": "C3N-00299",
+"container": "C3N-00299-25",
+"cls": null,
+"description": "HE",
+"size_mb": 328.4,
+"idc_version": "v26"
+},
+{
+"series": "62312ab9-0547-4135-800f-f98792ebdecf",
+"patient": "C3N-00306",
+"container": "C3N-00306-21",
+"cls": null,
+"description": "HE",
+"size_mb": 427.6,
+"idc_version": "v26"
+},
+{
+"series": "9e420560-41f3-43e1-856b-c4dcd6373847",
+"patient": "C3N-00306",
+"container": "C3N-00306-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 367.6,
+"idc_version": "v26"
+},
+{
+"series": "989dbc64-4597-42e3-81ef-b39e331f88fa",
+"patient": "C3N-00306",
+"container": "C3N-00306-23",
+"cls": null,
+"description": "HE",
+"size_mb": 520.8,
+"idc_version": "v26"
+},
+{
+"series": "e0d7f852-7132-4bff-9313-ce294673d9f5",
+"patient": "C3N-00306",
+"container": "C3N-00306-24",
+"cls": null,
+"description": "HE",
+"size_mb": 448.4,
+"idc_version": "v26"
+},
+{
+"series": "16a6badd-0f58-4be0-951d-9fd6d1d850f0",
+"patient": "C3N-00306",
+"container": "C3N-00306-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 479.3,
+"idc_version": "v26"
+},
+{
+"series": "10c8d15f-d7a5-4141-a6a6-65cfeaa2255d",
+"patient": "C3N-00307",
+"container": "C3N-00307-21",
+"cls": null,
+"description": "HE",
+"size_mb": 381.7,
+"idc_version": "v26"
+},
+{
+"series": "cb10c657-f151-43a1-9b24-e86760637865",
+"patient": "C3N-00307",
+"container": "C3N-00307-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 476.7,
+"idc_version": "v26"
+},
+{
+"series": "35eceb03-fdf4-4d22-b68e-8e5f9b6e0459",
+"patient": "C3N-00307",
+"container": "C3N-00307-23",
+"cls": null,
+"description": "HE",
+"size_mb": 341.0,
+"idc_version": "v26"
+},
+{
+"series": "e5ccd69b-c46c-4f91-a6db-b483b8d523dc",
+"patient": "C3N-00307",
+"container": "C3N-00307-24",
+"cls": null,
+"description": "HE",
+"size_mb": 369.1,
+"idc_version": "v26"
+},
+{
+"series": "96177052-abde-4b61-b0dd-d412226f5b12",
+"patient": "C3N-00307",
+"container": "C3N-00307-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 416.4,
+"idc_version": "v26"
+},
+{
+"series": "12e3d77a-d113-479b-bb4f-251b6d51391a",
+"patient": "C3N-00498",
+"container": "C3N-00498-21",
+"cls": null,
+"description": "HE",
+"size_mb": 546.1,
+"idc_version": "v26"
+},
+{
+"series": "a1c52828-d465-4427-aef5-e4c0b77c2af3",
+"patient": "C3N-00498",
+"container": "C3N-00498-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 436.3,
+"idc_version": "v26"
+},
+{
+"series": "e5c84f28-d6a5-45b3-9c65-cf31e86f8a70",
+"patient": "C3N-00498",
+"container": "C3N-00498-23",
+"cls": null,
+"description": "HE",
+"size_mb": 503.2,
+"idc_version": "v26"
+},
+{
+"series": "b090a6b1-f71a-4e84-9b96-996254e66559",
+"patient": "C3N-00498",
+"container": "C3N-00498-24",
+"cls": null,
+"description": "HE",
+"size_mb": 410.2,
+"idc_version": "v26"
+},
+{
+"series": "5b873d0f-cb71-4981-bade-67f177c2bc35",
+"patient": "C3N-00498",
+"container": "C3N-00498-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 295.9,
+"idc_version": "v26"
+},
+{
+"series": "5dffc5ae-2df5-49ce-821a-9de30337e0d6",
+"patient": "C3N-00519",
+"container": "C3N-00519-21",
+"cls": null,
+"description": "HE",
+"size_mb": 506.4,
+"idc_version": "v26"
+},
+{
+"series": "d085a8b3-51f3-42e5-a676-02f4c2dbb16d",
+"patient": "C3N-00519",
+"container": "C3N-00519-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 470.9,
+"idc_version": "v26"
+},
+{
+"series": "589d7ab1-2fb1-4824-9c86-62aaf486a537",
+"patient": "C3N-00519",
+"container": "C3N-00519-23",
+"cls": null,
+"description": "HE",
+"size_mb": 451.6,
+"idc_version": "v26"
+},
+{
+"series": "d5b1c72e-2765-4c85-81fc-4b508ddddf1b",
+"patient": "C3N-00519",
+"container": "C3N-00519-24",
+"cls": null,
+"description": "HE",
+"size_mb": 408.7,
+"idc_version": "v26"
+},
+{
+"series": "43e235ea-fa3d-4fd8-8ca0-d4956f07dc63",
+"patient": "C3N-00519",
+"container": "C3N-00519-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 414.0,
+"idc_version": "v26"
+},
+{
+"series": "eb43b421-3255-40e7-a58e-aab40f8f1aa7",
+"patient": "C3N-00822",
+"container": "C3N-00822-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 93.0,
+"idc_version": "v26"
+},
+{
+"series": "a45f73ee-4b62-4ecb-9468-f555e9bf7951",
+"patient": "C3N-00822",
+"container": "C3N-00822-22",
+"cls": null,
+"description": "HE",
+"size_mb": 31.2,
+"idc_version": "v26"
+},
+{
+"series": "a42d501e-1bd5-4dc1-831f-cdcfe85dc7f4",
+"patient": "C3N-00822",
+"container": "C3N-00822-25",
+"cls": null,
+"description": "HE",
+"size_mb": 99.1,
+"idc_version": "v26"
+},
+{
+"series": "9d44f3f0-6157-4c6b-9bbd-a1151c763781",
+"patient": "C3N-00825",
+"container": "C3N-00825-23",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 100.2,
+"idc_version": "v26"
+},
+{
+"series": "ad07d9d3-b982-413e-bbf5-e9deeb35cff7",
+"patient": "C3N-00825",
+"container": "C3N-00825-24",
+"cls": null,
+"description": "HE",
+"size_mb": 78.3,
+"idc_version": "v26"
+},
+{
+"series": "efa18797-fc3a-4a0f-b970-01d7e6658d34",
+"patient": "C3N-00825",
+"container": "C3N-00825-25",
+"cls": null,
+"description": "HE",
+"size_mb": 82.6,
+"idc_version": "v26"
+},
+{
+"series": "b90c8080-e97a-48b3-93c7-f941e6b97763",
+"patient": "C3N-00828",
+"container": "C3N-00828-21",
+"cls": null,
+"description": "HE",
+"size_mb": 486.8,
+"idc_version": "v26"
+},
+{
+"series": "2a13d859-d35a-4df7-aca7-cad9ca4ab1b7",
+"patient": "C3N-00828",
+"container": "C3N-00828-22",
+"cls": null,
+"description": "HE",
+"size_mb": 539.6,
+"idc_version": "v26"
+},
+{
+"series": "2fc4ff71-a0f8-41c9-aa8b-8ddcd501cedb",
+"patient": "C3N-00828",
+"container": "C3N-00828-23",
+"cls": null,
+"description": "HE",
+"size_mb": 373.3,
+"idc_version": "v26"
+},
+{
+"series": "25eb87d1-059f-401c-ba88-77084cb231b7",
+"patient": "C3N-00828",
+"container": "C3N-00828-24",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 817.9,
+"idc_version": "v26"
+},
+{
+"series": "71aec340-8d72-4055-a5b9-0ac0a65f8938",
+"patient": "C3N-00828",
+"container": "C3N-00828-25",
+"cls": null,
+"description": "HE",
+"size_mb": 260.9,
+"idc_version": "v26"
+},
+{
+"series": "491e2a75-9340-4b6e-a263-12c045c127a9",
+"patient": "C3N-00829",
+"container": "C3N-00829-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 681.9,
+"idc_version": "v26"
+},
+{
+"series": "ed7d594b-c7d6-4eec-9abb-e195b5e2f9b0",
+"patient": "C3N-00829",
+"container": "C3N-00829-22",
+"cls": null,
+"description": "HE",
+"size_mb": 414.0,
+"idc_version": "v26"
+},
+{
+"series": "d36f7319-5eda-4767-9f46-708ea4ae65d9",
+"patient": "C3N-00829",
+"container": "C3N-00829-23",
+"cls": null,
+"description": "HE",
+"size_mb": 263.3,
+"idc_version": "v26"
+},
+{
+"series": "d1e59170-9ab9-4da7-b922-b7066e466f7d",
+"patient": "C3N-00829",
+"container": "C3N-00829-24",
+"cls": null,
+"description": "HE",
+"size_mb": 202.6,
+"idc_version": "v26"
+},
+{
+"series": "f3cacf56-8e57-433d-976a-4095c44784f9",
+"patient": "C3N-00829",
+"container": "C3N-00829-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 391.7,
+"idc_version": "v26"
+},
+{
+"series": "7d57a365-42f9-4f7c-87b2-4e5d3a599e69",
+"patient": "C3N-00846",
+"container": "C3N-00846-21",
+"cls": null,
+"description": "HE",
+"size_mb": 209.8,
+"idc_version": "v26"
+},
+{
+"series": "69f365d1-e5df-4073-ac99-9be576791570",
+"patient": "C3N-00846",
+"container": "C3N-00846-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 165.6,
+"idc_version": "v26"
+},
+{
+"series": "335676a2-203d-43ce-8746-ebf7338b27f6",
+"patient": "C3N-00846",
+"container": "C3N-00846-23",
+"cls": null,
+"description": "HE",
+"size_mb": 183.6,
+"idc_version": "v26"
+},
+{
+"series": "9571dc1a-4df9-44f0-9d0e-e72374f678b4",
+"patient": "C3N-00846",
+"container": "C3N-00846-26",
+"cls": null,
+"description": "HE",
+"size_mb": 147.1,
+"idc_version": "v26"
+},
+{
+"series": "89fb5bf3-5787-4ad2-a70b-60c99bc4215b",
+"patient": "C3N-00857",
+"container": "C3N-00857-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 147.9,
+"idc_version": "v26"
+},
+{
+"series": "cd47ae83-4135-4f68-8ad6-c73341380be5",
+"patient": "C3N-00857",
+"container": "C3N-00857-22",
+"cls": null,
+"description": "HE",
+"size_mb": 182.6,
+"idc_version": "v26"
+},
+{
+"series": "57a73fe3-2a25-4336-9e22-e54ba0dab87b",
+"patient": "C3N-00857",
+"container": "C3N-00857-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 82.5,
+"idc_version": "v26"
+},
+{
+"series": "b6788929-7642-4a0b-b5cf-2d7871895330",
+"patient": "C3N-00871",
+"container": "C3N-00871-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 88.7,
+"idc_version": "v26"
+},
+{
+"series": "fc05a024-a39c-4904-9d0d-9be7f03bad4f",
+"patient": "C3N-00871",
+"container": "C3N-00871-22",
+"cls": null,
+"description": "HE",
+"size_mb": 38.7,
+"idc_version": "v26"
+},
+{
+"series": "28c92c94-11a8-4e98-b58d-c49730dc1e79",
+"patient": "C3N-00871",
+"container": "C3N-00871-25",
+"cls": null,
+"description": "HE",
+"size_mb": 80.2,
+"idc_version": "v26"
+},
+{
+"series": "b6ea8bfe-d0d2-4844-9cb9-652b2fab94c2",
+"patient": "C3N-01337",
+"container": "C3N-01337-24",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 34.1,
+"idc_version": "v26"
+},
+{
+"series": "0c91574f-306b-45ff-afa3-c28d0ffcd8b4",
+"patient": "C3N-01337",
+"container": "C3N-01337-25",
+"cls": null,
+"description": "HE",
+"size_mb": 26.0,
+"idc_version": "v26"
+},
+{
+"series": "b3d215a8-aa83-4be3-bccb-50677b67a66f",
+"patient": "C3N-01337",
+"container": "C3N-01337-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 144.6,
+"idc_version": "v26"
+},
+{
+"series": "63625eb6-3d89-4e98-8216-a1033d6d38b5",
+"patient": "C3N-01338",
+"container": "C3N-01338-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 131.3,
+"idc_version": "v26"
+},
+{
+"series": "b7f6b9ba-1b4f-4ef9-8015-ae9dc0ddc240",
+"patient": "C3N-01338",
+"container": "C3N-01338-22",
+"cls": null,
+"description": "HE",
+"size_mb": 109.6,
+"idc_version": "v26"
+},
+{
+"series": "f756cfd2-f205-4c6a-8dac-03c1432bba5f",
+"patient": "C3N-01338",
+"container": "C3N-01338-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 225.8,
+"idc_version": "v26"
+},
+{
+"series": "66a8d98a-77b0-44f4-93b9-4eefb1e9bedc",
+"patient": "C3N-01339",
+"container": "C3N-01339-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 102.6,
+"idc_version": "v26"
+},
+{
+"series": "57764caa-0131-49f0-b30c-adce8af7368a",
+"patient": "C3N-01339",
+"container": "C3N-01339-22",
+"cls": null,
+"description": "HE",
+"size_mb": 152.1,
+"idc_version": "v26"
+},
+{
+"series": "1cffe752-5563-4500-889b-cb4aa065dfec",
+"patient": "C3N-01339",
+"container": "C3N-01339-25",
+"cls": null,
+"description": "HE",
+"size_mb": 202.9,
+"idc_version": "v26"
+},
+{
+"series": "e3671742-6e18-4db1-bdd0-97c5b2d6a048",
+"patient": "C3N-01340",
+"container": "C3N-01340-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 89.2,
+"idc_version": "v26"
+},
+{
+"series": "be13fa1a-5c71-4d0f-a7fa-9787a567967f",
+"patient": "C3N-01340",
+"container": "C3N-01340-22",
+"cls": null,
+"description": "HE",
+"size_mb": 98.3,
+"idc_version": "v26"
+},
+{
+"series": "471af225-cfad-4e46-82c0-0b6882df50d8",
+"patient": "C3N-01340",
+"container": "C3N-01340-24",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 109.1,
+"idc_version": "v26"
+},
+{
+"series": "98e7c7ef-2885-4806-9bdb-7b59c0b3e78b",
+"patient": "C3N-01620",
+"container": "C3N-01620-21",
+"cls": null,
+"description": "HE",
+"size_mb": 165.4,
+"idc_version": "v26"
+},
+{
+"series": "72429429-04c1-4cad-913f-3ee0e0062339",
+"patient": "C3N-01620",
+"container": "C3N-01620-23",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 237.3,
+"idc_version": "v26"
+},
+{
+"series": "5b9ccbe0-ab98-419f-8cfa-f8c06970fe7f",
+"patient": "C3N-01620",
+"container": "C3N-01620-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 194.3,
+"idc_version": "v26"
+},
+{
+"series": "442e530f-6a56-4bc2-919b-58585d6dc8d8",
+"patient": "C3N-01643",
+"container": "C3N-01643-23",
+"cls": null,
+"description": "HE",
+"size_mb": 69.3,
+"idc_version": "v26"
+},
+{
+"series": "56491e2e-fc69-434c-a17b-40aaa86e1292",
+"patient": "C3N-01643",
+"container": "C3N-01643-24",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 53.8,
+"idc_version": "v26"
+},
+{
+"series": "7c48dd5e-748a-43fe-bd95-65194648eca2",
+"patient": "C3N-01645",
+"container": "C3N-01645-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 157.3,
+"idc_version": "v26"
+},
+{
+"series": "b09fd082-9487-4034-96fa-4feba4b66551",
+"patient": "C3N-01645",
+"container": "C3N-01645-23",
+"cls": null,
+"description": "HE",
+"size_mb": 55.7,
+"idc_version": "v26"
+},
+{
+"series": "239cb620-d08b-423c-8d43-7e19fa722741",
+"patient": "C3N-01645",
+"container": "C3N-01645-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 298.9,
+"idc_version": "v26"
+},
+{
+"series": "2d4ac89d-dc51-4219-8b19-e87e785576c1",
+"patient": "C3N-01752",
+"container": "C3N-01752-21",
+"cls": null,
+"description": "HE",
+"size_mb": 140.6,
+"idc_version": "v26"
+},
+{
+"series": "d7267875-3dbe-42cf-bcf6-3a50db7773dc",
+"patient": "C3N-01752",
+"container": "C3N-01752-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 115.4,
+"idc_version": "v26"
+},
+{
+"series": "a864bc27-feac-4a34-b289-33f633e40aad",
+"patient": "C3N-01754",
+"container": "C3N-01754-21",
+"cls": null,
+"description": "HE",
+"size_mb": 142.4,
+"idc_version": "v26"
+},
+{
+"series": "04853fd0-8a8d-44fe-a777-7e1db3f5dd81",
+"patient": "C3N-01754",
+"container": "C3N-01754-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 173.9,
+"idc_version": "v26"
+},
+{
+"series": "4ab29500-0c1f-4c3f-97fc-f93e233ba5f2",
+"patient": "C3N-01754",
+"container": "C3N-01754-23",
+"cls": null,
+"description": "HE",
+"size_mb": 68.2,
+"idc_version": "v26"
+},
+{
+"series": "3a9e8b31-347d-4aad-b9fa-1726ef79b0d0",
+"patient": "C3N-01754",
+"container": "C3N-01754-24",
+"cls": null,
+"description": "HE",
+"size_mb": 160.5,
+"idc_version": "v26"
+},
+{
+"series": "c0673689-47f4-4aaa-845d-752df4b8e014",
+"patient": "C3N-01754",
+"container": "C3N-01754-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 145.3,
+"idc_version": "v26"
+},
+{
+"series": "b771aa35-0ef8-4e6f-bd9e-3d56c146debe",
+"patient": "C3N-01755",
+"container": "C3N-01755-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 163.1,
+"idc_version": "v26"
+},
+{
+"series": "e8ee23da-0b90-4d07-a5f3-dfb28a80c7a8",
+"patient": "C3N-01755",
+"container": "C3N-01755-22",
+"cls": null,
+"description": "HE",
+"size_mb": 141.4,
+"idc_version": "v26"
+},
+{
+"series": "cabdcb70-f361-48fd-8aa1-1f042ebd0100",
+"patient": "C3N-01755",
+"container": "C3N-01755-23",
+"cls": null,
+"description": "HE",
+"size_mb": 116.8,
+"idc_version": "v26"
+},
+{
+"series": "913143b5-4122-428e-a55d-44cc479f92ed",
+"patient": "C3N-01756",
+"container": "C3N-01756-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 212.7,
+"idc_version": "v26"
+},
+{
+"series": "e078f3c2-d27d-49a5-81a8-60f5eb5da948",
+"patient": "C3N-01756",
+"container": "C3N-01756-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 108.8,
+"idc_version": "v26"
+},
+{
+"series": "5999b711-7b36-4282-ad5e-d779cad20e49",
+"patient": "C3N-01757",
+"container": "C3N-01757-21",
+"cls": null,
+"description": "HE",
+"size_mb": 122.0,
+"idc_version": "v26"
+},
+{
+"series": "daec9e3f-aa17-4ac5-9062-eb4c6b7a0060",
+"patient": "C3N-01757",
+"container": "C3N-01757-22",
+"cls": null,
+"description": "HE",
+"size_mb": 100.7,
+"idc_version": "v26"
+},
+{
+"series": "a083b503-9789-4351-95ab-d3436384c151",
+"patient": "C3N-01757",
+"container": "C3N-01757-23",
+"cls": null,
+"description": "HE",
+"size_mb": 121.3,
+"idc_version": "v26"
+},
+{
+"series": "ea42cb63-b5b1-4c60-82d9-129c16b9046e",
+"patient": "C3N-01757",
+"container": "C3N-01757-24",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 79.2,
+"idc_version": "v26"
+},
+{
+"series": "015ac071-964a-4da7-ad9e-26057f4d3813",
+"patient": "C3N-01757",
+"container": "C3N-01757-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 111.6,
+"idc_version": "v26"
+},
+{
+"series": "ddbeba70-833e-4cf4-b5df-dba1f015bce9",
+"patient": "C3N-01758",
+"container": "C3N-01758-21",
+"cls": null,
+"description": "HE",
+"size_mb": 115.8,
+"idc_version": "v26"
+},
+{
+"series": "c56eb50b-af0d-4251-ba02-2d9fcb049e7e",
+"patient": "C3N-01758",
+"container": "C3N-01758-22",
+"cls": null,
+"description": "HE",
+"size_mb": 131.4,
+"idc_version": "v26"
+},
+{
+"series": "c9b8e660-3e72-46e0-81bc-526a8e4415cc",
+"patient": "C3N-01758",
+"container": "C3N-01758-23",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 20.3,
+"idc_version": "v26"
+},
+{
+"series": "0e5d4b36-2ffc-4dfd-8a95-6c1fb6b3d05c",
+"patient": "C3N-01758",
+"container": "C3N-01758-24",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 74.5,
+"idc_version": "v26"
+},
+{
+"series": "58d90a18-1014-4055-9fc6-a35984dc1863",
+"patient": "C3N-01858",
+"container": "C3N-01858-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 137.2,
+"idc_version": "v26"
+},
+{
+"series": "9c7c3d95-2f84-4809-8c96-cb9e817e6900",
+"patient": "C3N-01858",
+"container": "C3N-01858-22",
+"cls": null,
+"description": "HE",
+"size_mb": 195.5,
+"idc_version": "v26"
+},
+{
+"series": "50d03391-4505-4b5d-a4bb-7e7371b6075a",
+"patient": "C3N-01858",
+"container": "C3N-01858-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 123.0,
+"idc_version": "v26"
+},
+{
+"series": "d3db6586-509b-46b6-a541-fc2f8e07ad57",
+"patient": "C3N-01859",
+"container": "C3N-01859-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 139.5,
+"idc_version": "v26"
+},
+{
+"series": "5504b1e7-6900-44c7-9e2a-b879ac5dfa69",
+"patient": "C3N-01859",
+"container": "C3N-01859-24",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 124.5,
+"idc_version": "v26"
+},
+{
+"series": "a3e7e197-8153-45df-92cc-e41e9b682413",
+"patient": "C3N-01943",
+"container": "C3N-01943-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 105.4,
+"idc_version": "v26"
+},
+{
+"series": "745e6129-d756-4147-a312-8bdd483b4e99",
+"patient": "C3N-01943",
+"container": "C3N-01943-23",
+"cls": null,
+"description": "HE",
+"size_mb": 175.1,
+"idc_version": "v26"
+},
+{
+"series": "ca63bed8-d0f6-4451-b9aa-c75d608d1640",
+"patient": "C3N-01943",
+"container": "C3N-01943-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 154.1,
+"idc_version": "v26"
+},
+{
+"series": "c96362fc-5e74-4bf1-9282-d18e6d5ca5b7",
+"patient": "C3N-01944",
+"container": "C3N-01944-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 40.6,
+"idc_version": "v26"
+},
+{
+"series": "07ef9ebb-01cb-491c-a69d-545cf744843b",
+"patient": "C3N-01944",
+"container": "C3N-01944-24",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 178.1,
+"idc_version": "v26"
+},
+{
+"series": "d30ad163-770a-4983-a3f2-32ff3a5b836e",
+"patient": "C3N-01945",
+"container": "C3N-01945-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 129.6,
+"idc_version": "v26"
+},
+{
+"series": "6a80a816-6cfa-4415-bf80-74060ad40b54",
+"patient": "C3N-01945",
+"container": "C3N-01945-24",
+"cls": null,
+"description": "HE",
+"size_mb": 210.6,
+"idc_version": "v26"
+},
+{
+"series": "16a39352-c838-4b94-b9d9-7bf1f4abc3be",
+"patient": "C3N-01945",
+"container": "C3N-01945-25",
+"cls": null,
+"description": "HE",
+"size_mb": 75.5,
+"idc_version": "v26"
+},
+{
+"series": "5bc9eccd-3958-47e1-9365-2a942f580ac3",
+"patient": "C3N-01946",
+"container": "C3N-01946-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 100.3,
+"idc_version": "v26"
+},
+{
+"series": "66333518-5a1a-4974-bea9-c468253ade7b",
+"patient": "C3N-01946",
+"container": "C3N-01946-24",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 133.6,
+"idc_version": "v26"
+},
+{
+"series": "88533dd6-7211-4dcf-941a-03b9db94e15c",
+"patient": "C3N-01947",
+"container": "C3N-01947-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 46.1,
+"idc_version": "v26"
+},
+{
+"series": "35969808-5ebe-472e-b215-570c21209494",
+"patient": "C3N-01947",
+"container": "C3N-01947-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 227.4,
+"idc_version": "v26"
+},
+{
+"series": "1b1c5987-4e7c-4712-bbbe-6677e197db58",
+"patient": "C3N-01948",
+"container": "C3N-01948-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 168.5,
+"idc_version": "v26"
+},
+{
+"series": "0d4c3aa5-eb2a-4723-9af2-6883e0630387",
+"patient": "C3N-01948",
+"container": "C3N-01948-23",
+"cls": null,
+"description": "HE",
+"size_mb": 132.2,
+"idc_version": "v26"
+},
+{
+"series": "15777bf9-3be6-4111-87b9-7dd7d319f284",
+"patient": "C3N-01948",
+"container": "C3N-01948-24",
+"cls": null,
+"description": "HE",
+"size_mb": 87.1,
+"idc_version": "v26"
+},
+{
+"series": "bee6bee5-ed2d-46bc-b985-2380e4f6d51f",
+"patient": "C3N-02275",
+"container": "C3N-02275-22",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 130.3,
+"idc_version": "v26"
+},
+{
+"series": "a233a873-e57a-4a4c-a22b-eba04fc37d0e",
+"patient": "C3N-02275",
+"container": "C3N-02275-23",
+"cls": null,
+"description": "HE",
+"size_mb": 74.2,
+"idc_version": "v26"
+},
+{
+"series": "47bfc139-2903-47be-a72a-6e7e8423f1fd",
+"patient": "C3N-02275",
+"container": "C3N-02275-24",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 95.1,
+"idc_version": "v26"
+},
+{
+"series": "e790af52-ee66-4c23-9118-fe39beb69b15",
+"patient": "C3N-02279",
+"container": "C3N-02279-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 178.1,
+"idc_version": "v26"
+},
+{
+"series": "a9dc942c-6887-4732-ad33-1ae1ddf99173",
+"patient": "C3N-02279",
+"container": "C3N-02279-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 107.3,
+"idc_version": "v26"
+},
+{
+"series": "968f9c8f-bc1d-4eb4-8c32-868fab0ab595",
+"patient": "C3N-02333",
+"container": "C3N-02333-21",
+"cls": null,
+"description": "HE",
+"size_mb": 532.6,
+"idc_version": "v26"
+},
+{
+"series": "2ddaf2d1-593f-446f-a038-db5762fcd369",
+"patient": "C3N-02333",
+"container": "C3N-02333-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 907.2,
+"idc_version": "v26"
+},
+{
+"series": "a56d564e-c0ea-4b6a-8781-d63fe398b9b5",
+"patient": "C3N-02333",
+"container": "C3N-02333-23",
+"cls": null,
+"description": "HE",
+"size_mb": 383.0,
+"idc_version": "v26"
+},
+{
+"series": "eb6ffe18-a7cd-4ebe-a46e-1bff354cd847",
+"patient": "C3N-02333",
+"container": "C3N-02333-26",
+"cls": null,
+"description": "HE",
+"size_mb": 641.5,
+"idc_version": "v26"
+},
+{
+"series": "606e6a20-bc8d-4c46-b030-3ef23b68df41",
+"patient": "C3N-02693",
+"container": "C3N-02693-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 262.4,
+"idc_version": "v26"
+},
+{
+"series": "a4af131b-8415-46b3-87ee-8b89719b0544",
+"patient": "C3N-02693",
+"container": "C3N-02693-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 131.9,
+"idc_version": "v26"
+},
+{
+"series": "a84e28ae-9883-47cf-85aa-6339e12a590f",
+"patient": "C3N-02694",
+"container": "C3N-02694-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 190.0,
+"idc_version": "v26"
+},
+{
+"series": "0bdd77c9-a7e8-4593-9f97-15c5c4da6d51",
+"patient": "C3N-02694",
+"container": "C3N-02694-23",
+"cls": null,
+"description": "HE",
+"size_mb": 83.0,
+"idc_version": "v26"
+},
+{
+"series": "bcf6d209-bb6b-4602-96d3-556a7ce293d4",
+"patient": "C3N-02695",
+"container": "C3N-02695-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 119.5,
+"idc_version": "v26"
+},
+{
+"series": "eb6c9c91-fade-42f9-8530-4e4c77027548",
+"patient": "C3N-02695",
+"container": "C3N-02695-22",
+"cls": null,
+"description": "HE",
+"size_mb": 115.7,
+"idc_version": "v26"
+},
+{
+"series": "5a6c5e10-3911-4b42-a511-e26f94546f93",
+"patient": "C3N-02695",
+"container": "C3N-02695-24",
+"cls": null,
+"description": "HE",
+"size_mb": 155.6,
+"idc_version": "v26"
+},
+{
+"series": "fd41a7ea-91a1-4644-bb20-ea5aa740fdbe",
+"patient": "C3N-02700",
+"container": "C3N-02700-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 448.8,
+"idc_version": "v26"
+},
+{
+"series": "6ada0be8-61be-4a78-b178-541e62fab5b5",
+"patient": "C3N-02700",
+"container": "C3N-02700-22",
+"cls": null,
+"description": "HE",
+"size_mb": 372.5,
+"idc_version": "v26"
+},
+{
+"series": "fee3a4d4-35b1-4223-8115-3d1f2f675b98",
+"patient": "C3N-02700",
+"container": "C3N-02700-23",
+"cls": null,
+"description": "HE",
+"size_mb": 370.0,
+"idc_version": "v26"
+},
+{
+"series": "51ec6265-222f-427a-8ab6-0ae3d713a058",
+"patient": "C3N-02700",
+"container": "C3N-02700-26",
+"cls": null,
+"description": "HE",
+"size_mb": 318.3,
+"idc_version": "v26"
+},
+{
+"series": "66cd862c-0f19-4b89-b026-9a2cb0a41471",
+"patient": "C3N-02713",
+"container": "C3N-02713-21",
+"cls": null,
+"description": "HE",
+"size_mb": 611.7,
+"idc_version": "v26"
+},
+{
+"series": "ae483c37-f379-433b-baf1-633b0fed61de",
+"patient": "C3N-02713",
+"container": "C3N-02713-22",
+"cls": null,
+"description": "HE",
+"size_mb": 581.8,
+"idc_version": "v26"
+},
+{
+"series": "a4821336-8bc1-4146-aa5f-6a75d7e135b1",
+"patient": "C3N-02713",
+"container": "C3N-02713-23",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 601.0,
+"idc_version": "v26"
+},
+{
+"series": "772abdcf-608c-4ea6-a1ca-13ff80314219",
+"patient": "C3N-02713",
+"container": "C3N-02713-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 467.7,
+"idc_version": "v26"
+},
+{
+"series": "f70241ff-f5a3-4e80-8e65-631b272bae77",
+"patient": "C3N-02714",
+"container": "C3N-02714-21",
+"cls": null,
+"description": "HE",
+"size_mb": 334.4,
+"idc_version": "v26"
+},
+{
+"series": "74197a23-f8e2-44cf-a3a9-50bfcad3fc2d",
+"patient": "C3N-02714",
+"container": "C3N-02714-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 163.1,
+"idc_version": "v26"
+},
+{
+"series": "7eb2194c-c57c-4b34-840d-f8e4e835a47a",
+"patient": "C3N-02714",
+"container": "C3N-02714-23",
+"cls": null,
+"description": "HE",
+"size_mb": 506.5,
+"idc_version": "v26"
+},
+{
+"series": "5bd0c28b-b631-4ba3-b581-444add96f093",
+"patient": "C3N-02714",
+"container": "C3N-02714-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 507.9,
+"idc_version": "v26"
+},
+{
+"series": "db5572ee-9622-45dd-8d49-c2bbfd1e7598",
+"patient": "C3N-02716",
+"container": "C3N-02716-21",
+"cls": null,
+"description": "HE",
+"size_mb": 302.8,
+"idc_version": "v26"
+},
+{
+"series": "709b1656-ea27-4641-b20f-35579ca3f2d1",
+"patient": "C3N-02716",
+"container": "C3N-02716-22",
+"cls": null,
+"description": "HE",
+"size_mb": 225.8,
+"idc_version": "v26"
+},
+{
+"series": "b4629041-39b6-46ad-af43-3e986b5d721f",
+"patient": "C3N-02716",
+"container": "C3N-02716-23",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 141.7,
+"idc_version": "v26"
+},
+{
+"series": "46d4fe07-8873-4028-a917-a1249ea9f6a2",
+"patient": "C3N-02727",
+"container": "C3N-02727-21",
+"cls": null,
+"description": "HE",
+"size_mb": 464.2,
+"idc_version": "v26"
+},
+{
+"series": "17cf4244-1c6d-43d8-b995-75184fec9e4a",
+"patient": "C3N-02727",
+"container": "C3N-02727-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 378.5,
+"idc_version": "v26"
+},
+{
+"series": "eba13ba8-b1e7-4179-a02c-0dcb6c401905",
+"patient": "C3N-02727",
+"container": "C3N-02727-23",
+"cls": null,
+"description": "HE",
+"size_mb": 337.6,
+"idc_version": "v26"
+},
+{
+"series": "b6a91b23-a47b-4ea7-b876-d19f5193d09d",
+"patient": "C3N-02727",
+"container": "C3N-02727-26",
+"cls": null,
+"description": "HE",
+"size_mb": 464.3,
+"idc_version": "v26"
+},
+{
+"series": "d2348a1b-d026-472d-ba88-567717f28387",
+"patient": "C3N-02730",
+"container": "C3N-02730-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 198.9,
+"idc_version": "v26"
+},
+{
+"series": "9ed35afd-a3d0-45f6-9027-2271d6f9ad92",
+"patient": "C3N-02730",
+"container": "C3N-02730-22",
+"cls": null,
+"description": "HE",
+"size_mb": 107.4,
+"idc_version": "v26"
+},
+{
+"series": "18a9f251-f26e-476d-9700-c516436698b0",
+"patient": "C3N-02730",
+"container": "C3N-02730-23",
+"cls": null,
+"description": "HE",
+"size_mb": 83.4,
+"idc_version": "v26"
+},
+{
+"series": "b5d0dae0-807c-4b43-b704-eedb5e81d5ee",
+"patient": "C3N-02925",
+"container": "C3N-02925-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 180.9,
+"idc_version": "v26"
+},
+{
+"series": "31210211-1a25-4f99-aa59-fc35bc186adc",
+"patient": "C3N-02925",
+"container": "C3N-02925-22",
+"cls": null,
+"description": "HE",
+"size_mb": 101.1,
+"idc_version": "v26"
+},
+{
+"series": "e29b1791-98b9-49c3-bfc8-4a57ee5c0164",
+"patient": "C3N-02925",
+"container": "C3N-02925-23",
+"cls": null,
+"description": "HE",
+"size_mb": 154.0,
+"idc_version": "v26"
+},
+{
+"series": "6db05319-eab3-47ba-8dfc-342b9499933a",
+"patient": "C3N-03008",
+"container": "C3N-03008-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 244.3,
+"idc_version": "v26"
+},
+{
+"series": "3ed0507e-fe4f-429b-ae35-358293fef73b",
+"patient": "C3N-03008",
+"container": "C3N-03008-23",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 226.5,
+"idc_version": "v26"
+},
+{
+"series": "bf565b94-a3eb-4916-b349-9b2e7859afd5",
+"patient": "C3N-03009",
+"container": "C3N-03009-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 105.8,
+"idc_version": "v26"
+},
+{
+"series": "1b3a8d4e-eb8a-4320-b0b2-7a57e2cb930b",
+"patient": "C3N-03009",
+"container": "C3N-03009-23",
+"cls": null,
+"description": "HE",
+"size_mb": 130.8,
+"idc_version": "v26"
+},
+{
+"series": "a2a39aa4-fb4f-4119-b227-624ea03fe2d2",
+"patient": "C3N-03009",
+"container": "C3N-03009-25",
+"cls": null,
+"description": "HE",
+"size_mb": 110.5,
+"idc_version": "v26"
+},
+{
+"series": "120af88a-c009-4beb-813d-a240afc6b31a",
+"patient": "C3N-03011",
+"container": "C3N-03011-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 137.1,
+"idc_version": "v26"
+},
+{
+"series": "83c402c2-6b45-4e2e-9a75-f1c7dc50f06f",
+"patient": "C3N-03011",
+"container": "C3N-03011-22",
+"cls": null,
+"description": "HE",
+"size_mb": 143.9,
+"idc_version": "v26"
+},
+{
+"series": "1b95bbaf-c948-44b3-b362-c49638972a90",
+"patient": "C3N-03011",
+"container": "C3N-03011-23",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 207.8,
+"idc_version": "v26"
+},
+{
+"series": "f92f3725-3b59-4109-9179-1b102536bcba",
+"patient": "C3N-03011",
+"container": "C3N-03011-24",
+"cls": null,
+"description": "HE",
+"size_mb": 104.9,
+"idc_version": "v26"
+},
+{
+"series": "e143e319-d590-4b88-92f1-f87f18f2618b",
+"patient": "C3N-03012",
+"container": "C3N-03012-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 193.7,
+"idc_version": "v26"
+},
+{
+"series": "85c96a47-5142-4e4f-9b3a-03ebc32d3218",
+"patient": "C3N-03012",
+"container": "C3N-03012-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 183.3,
+"idc_version": "v26"
+},
+{
+"series": "901c4d36-6ed3-4289-a9af-8d178d141fff",
+"patient": "C3N-03013",
+"container": "C3N-03013-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 168.9,
+"idc_version": "v26"
+},
+{
+"series": "660ae678-2770-4c9b-96b0-8b9e53f66900",
+"patient": "C3N-03013",
+"container": "C3N-03013-23",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 120.0,
+"idc_version": "v26"
+},
+{
+"series": "d1450c44-17f8-4c30-aac9-d296f5560eaa",
+"patient": "C3N-03015",
+"container": "C3N-03015-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 195.7,
+"idc_version": "v26"
+},
+{
+"series": "140bd1e9-af14-42ff-ae35-be42f6d28754",
+"patient": "C3N-03015",
+"container": "C3N-03015-22",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 169.7,
+"idc_version": "v26"
+},
+{
+"series": "b44e5c0a-cc3f-4cb4-b78f-1a538da384fc",
+"patient": "C3N-03027",
+"container": "C3N-03027-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 175.0,
+"idc_version": "v26"
+},
+{
+"series": "9478aa45-f32c-4cbe-9479-024db68838ba",
+"patient": "C3N-03027",
+"container": "C3N-03027-23",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 155.7,
+"idc_version": "v26"
+},
+{
+"series": "b9b8ca4b-4682-4690-b43c-7d5cb5e47731",
+"patient": "C3N-03028",
+"container": "C3N-03028-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 309.5,
+"idc_version": "v26"
+},
+{
+"series": "489a5bb8-1a81-49cf-81a9-8f86e50f704e",
+"patient": "C3N-03028",
+"container": "C3N-03028-24",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 257.1,
+"idc_version": "v26"
+},
+{
+"series": "2483da02-8665-4d1a-8ddc-796dccaf031d",
+"patient": "C3N-03042",
+"container": "C3N-03042-21",
+"cls": null,
+"description": "HE",
+"size_mb": 101.9,
+"idc_version": "v26"
+},
+{
+"series": "5511f7d6-a9b7-472d-be5d-f374b2720b7b",
+"patient": "C3N-03042",
+"container": "C3N-03042-22",
+"cls": null,
+"description": "HE",
+"size_mb": 80.5,
+"idc_version": "v26"
+},
+{
+"series": "777c557e-f774-403c-b9e4-0a0d07c9fc3a",
+"patient": "C3N-03042",
+"container": "C3N-03042-23",
+"cls": null,
+"description": "HE",
+"size_mb": 175.6,
+"idc_version": "v26"
+},
+{
+"series": "182716dd-e122-43f0-9758-280520f3feeb",
+"patient": "C3N-03042",
+"container": "C3N-03042-24",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 202.0,
+"idc_version": "v26"
+},
+{
+"series": "7b98ebea-9b36-471d-b480-7247244ccc27",
+"patient": "C3N-03042",
+"container": "C3N-03042-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 332.1,
+"idc_version": "v26"
+},
+{
+"series": "8329d01f-9c65-4f13-bd5e-2f01d1f94efa",
+"patient": "C3N-03042",
+"container": "C3N-03042-26",
+"cls": null,
+"description": "HE",
+"size_mb": 192.1,
+"idc_version": "v26"
+},
+{
+"series": "d1d03c12-36cf-475e-a892-cbdedb3184d0",
+"patient": "C3N-03045",
+"container": "C3N-03045-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 136.0,
+"idc_version": "v26"
+},
+{
+"series": "012f07be-02d9-4332-9409-95691facd758",
+"patient": "C3N-03045",
+"container": "C3N-03045-22",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 188.0,
+"idc_version": "v26"
+},
+{
+"series": "87521485-c9ea-4ac3-be12-dbf2321b1ee1",
+"patient": "C3N-03226",
+"container": "C3N-03226-21",
+"cls": null,
+"description": "HE",
+"size_mb": 308.1,
+"idc_version": "v26"
+},
+{
+"series": "f2fbef50-0363-4bba-9bb6-de763cca1d40",
+"patient": "C3N-03226",
+"container": "C3N-03226-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 433.9,
+"idc_version": "v26"
+},
+{
+"series": "1383f5fb-a098-4c9c-9a36-eca38fab28fc",
+"patient": "C3N-03226",
+"container": "C3N-03226-23",
+"cls": null,
+"description": "HE",
+"size_mb": 313.6,
+"idc_version": "v26"
+},
+{
+"series": "df0186d0-6948-4933-8e8e-2bcc5d526a50",
+"patient": "C3N-03226",
+"container": "C3N-03226-26",
+"cls": null,
+"description": "HE",
+"size_mb": 533.4,
+"idc_version": "v26"
+},
+{
+"series": "9b60786d-3a75-4208-9042-2331d1745986",
+"patient": "C3N-03433",
+"container": "C3N-03433-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 217.6,
+"idc_version": "v26"
+},
+{
+"series": "43c06aa1-90f8-4d95-a995-9ece5494f42b",
+"patient": "C3N-03433",
+"container": "C3N-03433-24",
+"cls": null,
+"description": "HE",
+"size_mb": 200.2,
+"idc_version": "v26"
+},
+{
+"series": "3d24aaa0-818f-4a9f-b3d0-aee8d098aebd",
+"patient": "C3N-03456",
+"container": "C3N-03456-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 267.8,
+"idc_version": "v26"
+},
+{
+"series": "e86877d7-1dab-4e81-b95e-d758e3bb6784",
+"patient": "C3N-03457",
+"container": "C3N-03457-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 235.2,
+"idc_version": "v26"
+},
+{
+"series": "451d0f47-83cc-4c16-b5d2-5579aba2b484",
+"patient": "C3N-03457",
+"container": "C3N-03457-23",
+"cls": null,
+"description": "HE",
+"size_mb": 219.4,
+"idc_version": "v26"
+},
+{
+"series": "d41068e1-5168-49ac-b071-305198b7ab72",
+"patient": "C3N-03458",
+"container": "C3N-03458-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 239.4,
+"idc_version": "v26"
+},
+{
+"series": "80916f8b-ddde-4007-aa8c-ccaf959d6ad7",
+"patient": "C3N-03458",
+"container": "C3N-03458-24",
+"cls": null,
+"description": "HE",
+"size_mb": 289.5,
+"idc_version": "v26"
+},
+{
+"series": "eae645c9-3ebe-48ef-8ff5-2b8b6ca7ce74",
+"patient": "C3N-03487",
+"container": "C3N-03487-21",
+"cls": null,
+"description": "HE",
+"size_mb": 180.9,
+"idc_version": "v26"
+},
+{
+"series": "ff903dfa-b9d4-4d36-82f3-e804dec8d26b",
+"patient": "C3N-03487",
+"container": "C3N-03487-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 135.0,
+"idc_version": "v26"
+},
+{
+"series": "43bd5021-c0b0-44bf-a9fc-965a322cf5c7",
+"patient": "C3N-03487",
+"container": "C3N-03487-23",
+"cls": null,
+"description": "HE",
+"size_mb": 117.5,
+"idc_version": "v26"
+},
+{
+"series": "f6e94c6e-3765-4b89-b2f4-7f694881328a",
+"patient": "C3N-03487",
+"container": "C3N-03487-26",
+"cls": null,
+"description": "HE",
+"size_mb": 77.9,
+"idc_version": "v26"
+},
+{
+"series": "58b365ae-706c-4e73-9578-42720ac7d1b4",
+"patient": "C3N-03488",
+"container": "C3N-03488-21",
+"cls": null,
+"description": "HE",
+"size_mb": 523.9,
+"idc_version": "v26"
+},
+{
+"series": "8f080b17-6a87-4f4e-9888-662bbb6031b0",
+"patient": "C3N-03488",
+"container": "C3N-03488-22",
+"cls": null,
+"description": "HE",
+"size_mb": 1129.4,
+"idc_version": "v26"
+},
+{
+"series": "05c84ad0-49d7-4e98-b3df-611d7ba0a514",
+"patient": "C3N-03488",
+"container": "C3N-03488-23",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 572.0,
+"idc_version": "v26"
+},
+{
+"series": "6028ec7a-691f-4b1d-a694-a8ac834e235e",
+"patient": "C3N-03488",
+"container": "C3N-03488-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 383.0,
+"idc_version": "v26"
+},
+{
+"series": "23d62d15-4d34-441d-987a-12812caf19d8",
+"patient": "C3N-03490",
+"container": "C3N-03490-21",
+"cls": null,
+"description": "HE",
+"size_mb": 405.9,
+"idc_version": "v26"
+},
+{
+"series": "51d0a1e3-4881-4118-bb9b-6a9c5bf654b1",
+"patient": "C3N-03490",
+"container": "C3N-03490-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 377.0,
+"idc_version": "v26"
+},
+{
+"series": "5bd8cce1-8d20-4cd7-8aab-8e4e28dd4ea4",
+"patient": "C3N-03490",
+"container": "C3N-03490-23",
+"cls": null,
+"description": "HE",
+"size_mb": 550.0,
+"idc_version": "v26"
+},
+{
+"series": "2b761930-2850-4273-9719-ba47658b3492",
+"patient": "C3N-03490",
+"container": "C3N-03490-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 182.9,
+"idc_version": "v26"
+},
+{
+"series": "56c383f8-16b0-4e58-87d6-de3a6e5047df",
+"patient": "C3N-03612",
+"container": "C3N-03612-21",
+"cls": null,
+"description": "HE",
+"size_mb": 197.0,
+"idc_version": "v26"
+},
+{
+"series": "245a00d0-554e-4362-afe9-b945b6f0747f",
+"patient": "C3N-03612",
+"container": "C3N-03612-22",
+"cls": null,
+"description": "HE",
+"size_mb": 101.2,
+"idc_version": "v26"
+},
+{
+"series": "38a219d2-0454-47eb-be3c-fb44502c12cb",
+"patient": "C3N-03612",
+"container": "C3N-03612-23",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 156.5,
+"idc_version": "v26"
+},
+{
+"series": "5ec387c0-b391-42ea-bac6-f14756ac801a",
+"patient": "C3N-03612",
+"container": "C3N-03612-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 74.1,
+"idc_version": "v26"
+},
+{
+"series": "362abf1e-49b1-49f2-b5d2-345c0686fad1",
+"patient": "C3N-03619",
+"container": "C3N-03619-21",
+"cls": null,
+"description": "HE",
+"size_mb": 367.2,
+"idc_version": "v26"
+},
+{
+"series": "54e29d75-7c53-4b26-890d-c49aa092a4a6",
+"patient": "C3N-03619",
+"container": "C3N-03619-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 361.6,
+"idc_version": "v26"
+},
+{
+"series": "4e0f0ce1-7325-499b-8f6a-9ac04a1a8a4a",
+"patient": "C3N-03619",
+"container": "C3N-03619-23",
+"cls": null,
+"description": "HE",
+"size_mb": 244.5,
+"idc_version": "v26"
+},
+{
+"series": "1ad934db-23d9-465a-b208-1ddf9f3fc26d",
+"patient": "C3N-03619",
+"container": "C3N-03619-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 443.8,
+"idc_version": "v26"
+},
+{
+"series": "5ee799e2-c7d0-4471-93ce-19564ceafb46",
+"patient": "C3N-03620",
+"container": "C3N-03620-21",
+"cls": null,
+"description": "HE",
+"size_mb": 218.3,
+"idc_version": "v26"
+},
+{
+"series": "952c366d-95ee-40ef-a29b-53af9e1360df",
+"patient": "C3N-03620",
+"container": "C3N-03620-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 247.4,
+"idc_version": "v26"
+},
+{
+"series": "c9077c91-74c9-4f81-871c-3fc4cb91d669",
+"patient": "C3N-03620",
+"container": "C3N-03620-23",
+"cls": null,
+"description": "HE",
+"size_mb": 217.8,
+"idc_version": "v26"
+},
+{
+"series": "bd021eb9-bef5-4850-9343-30dd08591c57",
+"patient": "C3N-03620",
+"container": "C3N-03620-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 202.5,
+"idc_version": "v26"
+},
+{
+"series": "037dea85-ad89-4e72-80f4-70f7c06ffa26",
+"patient": "C3N-03664",
+"container": "C3N-03664-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 95.9,
+"idc_version": "v26"
+},
+{
+"series": "6054c952-d6f8-45b0-aa37-27552000745d",
+"patient": "C3N-03664",
+"container": "C3N-03664-22",
+"cls": null,
+"description": "HE",
+"size_mb": 178.1,
+"idc_version": "v26"
+},
+{
+"series": "255c81b6-7d73-4df0-9399-3f8b4bfd1662",
+"patient": "C3N-03664",
+"container": "C3N-03664-23",
+"cls": null,
+"description": "HE",
+"size_mb": 249.9,
+"idc_version": "v26"
+},
+{
+"series": "d6198d23-46d0-4b29-b001-2ba648fe2401",
+"patient": "C3N-03664",
+"container": "C3N-03664-26",
+"cls": null,
+"description": "HE",
+"size_mb": 130.2,
+"idc_version": "v26"
+},
+{
+"series": "75f215d0-4272-4423-aca5-ba2c6b748593",
+"patient": "C3N-03781",
+"container": "C3N-03781-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 154.4,
+"idc_version": "v26"
+},
+{
+"series": "351cdf75-e5e9-4b71-8bdf-a05550c9269d",
+"patient": "C3N-03781",
+"container": "C3N-03781-24",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 143.9,
+"idc_version": "v26"
+},
+{
+"series": "96795617-f487-4673-90f5-81322672ce60",
+"patient": "C3N-03782",
+"container": "C3N-03782-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 195.5,
+"idc_version": "v26"
+},
+{
+"series": "54d1b363-41a1-4729-be81-c57a4c706045",
+"patient": "C3N-03782",
+"container": "C3N-03782-22",
+"cls": null,
+"description": "HE",
+"size_mb": 264.4,
+"idc_version": "v26"
+},
+{
+"series": "b6e1f998-000c-4f1d-8d24-9bbdcbaae16d",
+"patient": "C3N-03783",
+"container": "C3N-03783-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 357.7,
+"idc_version": "v26"
+},
+{
+"series": "3340d5fb-a71d-492d-b2d9-67a628f6778e",
+"patient": "C3N-03783",
+"container": "C3N-03783-23",
+"cls": null,
+"description": "HE",
+"size_mb": 147.0,
+"idc_version": "v26"
+},
+{
+"series": "c389246e-12db-41e0-a724-a2b82da8f1af",
+"patient": "C3N-03785",
+"container": "C3N-03785-23",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 162.9,
+"idc_version": "v26"
+},
+{
+"series": "6466bbc7-1417-48de-9d63-5bf93eca9568",
+"patient": "C3N-03785",
+"container": "C3N-03785-24",
+"cls": null,
+"description": "HE",
+"size_mb": 160.3,
+"idc_version": "v26"
+},
+{
+"series": "70521af3-65e4-4ecb-8402-8365d3e85ec4",
+"patient": "C3N-03837",
+"container": "C3N-03837-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 137.1,
+"idc_version": "v26"
+},
+{
+"series": "0c2fb482-e26e-48c0-a6e9-f6fa26d24566",
+"patient": "C3N-03837",
+"container": "C3N-03837-22",
+"cls": null,
+"description": "HE",
+"size_mb": 134.8,
+"idc_version": "v26"
+},
+{
+"series": "f3d41350-9093-40d6-b456-91b2c9a0081d",
+"patient": "C3N-03837",
+"container": "C3N-03837-23",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 73.3,
+"idc_version": "v26"
+},
+{
+"series": "99de0643-0e92-43b7-b1b2-ad938212e794",
+"patient": "C3N-03841",
+"container": "C3N-03841-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 67.0,
+"idc_version": "v26"
+},
+{
+"series": "9ab10b65-1c43-4fc8-8164-12fc7b52f719",
+"patient": "C3N-03841",
+"container": "C3N-03841-22",
+"cls": null,
+"description": "HE",
+"size_mb": 53.5,
+"idc_version": "v26"
+},
+{
+"series": "05348f41-df1e-41c0-a7fe-dd9a7880627d",
+"patient": "C3N-03841",
+"container": "C3N-03841-23",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 150.4,
+"idc_version": "v26"
+},
+{
+"series": "5043a797-0f25-43d4-8e6e-f4309f5ad2b9",
+"patient": "C3N-03849",
+"container": "C3N-03849-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 53.5,
+"idc_version": "v26"
+},
+{
+"series": "43ba7338-01ef-477d-b111-cfb8d97a0f2e",
+"patient": "C3N-03849",
+"container": "C3N-03849-22",
+"cls": null,
+"description": "HE",
+"size_mb": 92.6,
+"idc_version": "v26"
+},
+{
+"series": "2c895558-34da-48cd-8840-65816468653c",
+"patient": "C3N-03849",
+"container": "C3N-03849-23",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 104.1,
+"idc_version": "v26"
+},
+{
+"series": "c703e872-2f35-470f-bde0-304c936bfc50",
+"patient": "C3N-03876",
+"container": "C3N-03876-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 84.5,
+"idc_version": "v26"
+},
+{
+"series": "9a793f8b-dc73-4545-8839-07cb5f3106f7",
+"patient": "C3N-03876",
+"container": "C3N-03876-22",
+"cls": null,
+"description": "HE",
+"size_mb": 60.4,
+"idc_version": "v26"
+},
+{
+"series": "1af7db97-3372-4651-b0ea-bd2afba0d127",
+"patient": "C3N-03876",
+"container": "C3N-03876-23",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 99.8,
+"idc_version": "v26"
+},
+{
+"series": "13220ee0-fe05-498e-91d3-cd4134fc6c66",
+"patient": "C3N-03878",
+"container": "C3N-03878-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 68.2,
+"idc_version": "v26"
+},
+{
+"series": "9ecfda48-1f93-4f5c-b8a9-feccf627c15f",
+"patient": "C3N-03878",
+"container": "C3N-03878-22",
+"cls": null,
+"description": "HE",
+"size_mb": 63.9,
+"idc_version": "v26"
+},
+{
+"series": "dfc21bd0-2ce3-4efb-adf3-e31cfbdb8263",
+"patient": "C3N-03878",
+"container": "C3N-03878-23",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 73.9,
+"idc_version": "v26"
+},
+{
+"series": "68733c7b-657c-403d-bb02-837945cc3522",
+"patient": "C3N-03888",
+"container": "C3N-03888-21",
+"cls": null,
+"description": "HE",
+"size_mb": 401.9,
+"idc_version": "v26"
+},
+{
+"series": "35f20b73-5c72-4d4e-9424-97bca2ddf6a1",
+"patient": "C3N-03888",
+"container": "C3N-03888-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 461.1,
+"idc_version": "v26"
+},
+{
+"series": "4e6ba2f4-747c-4bcd-93fb-d03051e5be6c",
+"patient": "C3N-03888",
+"container": "C3N-03888-23",
+"cls": null,
+"description": "HE",
+"size_mb": 157.6,
+"idc_version": "v26"
+},
+{
+"series": "10bde31b-450d-4e51-b0a6-59b471cf0ff3",
+"patient": "C3N-03888",
+"container": "C3N-03888-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 360.2,
+"idc_version": "v26"
+},
+{
+"series": "81620715-dad9-489e-939e-a4280ad5fcd4",
+"patient": "C3N-03889",
+"container": "C3N-03889-21",
+"cls": null,
+"description": "HE",
+"size_mb": 641.1,
+"idc_version": "v26"
+},
+{
+"series": "a5245bd6-3a2b-4d81-9fdb-f1852c11c1bf",
+"patient": "C3N-03889",
+"container": "C3N-03889-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 768.9,
+"idc_version": "v26"
+},
+{
+"series": "d0235754-ae29-469d-9691-7704a60ff00d",
+"patient": "C3N-03889",
+"container": "C3N-03889-23",
+"cls": null,
+"description": "HE",
+"size_mb": 523.1,
+"idc_version": "v26"
+},
+{
+"series": "667307be-9a49-46da-b1c5-0b0c55679fc6",
+"patient": "C3N-03889",
+"container": "C3N-03889-26",
+"cls": null,
+"description": "HE",
+"size_mb": 529.3,
+"idc_version": "v26"
+},
+{
+"series": "e456201e-08e9-4910-8899-835235f08ae2",
+"patient": "C3N-03928",
+"container": "C3N-03928-21",
+"cls": null,
+"description": "HE",
+"size_mb": 323.8,
+"idc_version": "v26"
+},
+{
+"series": "d3911df9-47e6-45ea-b58d-687a5fb075b3",
+"patient": "C3N-03928",
+"container": "C3N-03928-22",
+"cls": null,
+"description": "HE",
+"size_mb": 439.8,
+"idc_version": "v26"
+},
+{
+"series": "9f6923bc-645d-452a-b464-d10430ee441a",
+"patient": "C3N-03928",
+"container": "C3N-03928-23",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 250.2,
+"idc_version": "v26"
+},
+{
+"series": "bbb2f51b-3e24-4251-93e3-694a2f616dd2",
+"patient": "C3N-03928",
+"container": "C3N-03928-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 274.0,
+"idc_version": "v26"
+},
+{
+"series": "9d8bb1f7-d866-4367-84b4-6c8129d7bf94",
+"patient": "C3N-03933",
+"container": "C3N-03933-21",
+"cls": null,
+"description": "HE",
+"size_mb": 423.5,
+"idc_version": "v26"
+},
+{
+"series": "4fefa4fc-4e88-46ab-bda5-94a8e73e9353",
+"patient": "C3N-03933",
+"container": "C3N-03933-22",
+"cls": null,
+"description": "HE",
+"size_mb": 314.3,
+"idc_version": "v26"
+},
+{
+"series": "20749a71-abc1-47fd-a1b1-7c40d0054bb3",
+"patient": "C3N-03933",
+"container": "C3N-03933-23",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 375.9,
+"idc_version": "v26"
+},
+{
+"series": "51853bff-c59c-4660-b10b-1d2755da5358",
+"patient": "C3N-03933",
+"container": "C3N-03933-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 339.9,
+"idc_version": "v26"
+},
+{
+"series": "936c1a6f-9fb5-4842-bb00-74c4b7053154",
+"patient": "C3N-04151",
+"container": "C3N-04151-21",
+"cls": null,
+"description": "HE",
+"size_mb": 550.2,
+"idc_version": "v26"
+},
+{
+"series": "ab17ce5c-e600-4890-b1b2-662bf242bee2",
+"patient": "C3N-04151",
+"container": "C3N-04151-22",
+"cls": null,
+"description": "HE",
+"size_mb": 564.8,
+"idc_version": "v26"
+},
+{
+"series": "50dafef3-dd87-4019-a693-c39fa9079e63",
+"patient": "C3N-04151",
+"container": "C3N-04151-23",
+"cls": null,
+"description": "HE",
+"size_mb": 718.5,
+"idc_version": "v26"
+},
+{
+"series": "9ee57336-c7ef-458f-846d-4306f117a654",
+"patient": "C3N-04151",
+"container": "C3N-04151-26",
+"cls": null,
+"description": "HE",
+"size_mb": 693.4,
+"idc_version": "v26"
+},
+{
+"series": "066df8f0-9726-4c2f-9932-e4856c6de73a",
+"patient": "C3N-04152",
+"container": "C3N-04152-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 777.3,
+"idc_version": "v26"
+},
+{
+"series": "ce1696ff-e3e7-4e2d-9341-e7f8c4c3bc3d",
+"patient": "C3N-04152",
+"container": "C3N-04152-22",
+"cls": null,
+"description": "HE",
+"size_mb": 356.3,
+"idc_version": "v26"
+},
+{
+"series": "4b2cacea-274a-4fcb-b2a0-5a3fd2149e3d",
+"patient": "C3N-04152",
+"container": "C3N-04152-23",
+"cls": null,
+"description": "HE",
+"size_mb": 362.4,
+"idc_version": "v26"
+},
+{
+"series": "e6baada5-700e-40b1-9823-5484166241e5",
+"patient": "C3N-04152",
+"container": "C3N-04152-26",
+"cls": null,
+"description": "HE",
+"size_mb": 394.5,
+"idc_version": "v26"
+},
+{
+"series": "2f6b97bd-535b-44c6-bbe1-a4f22b1d8796",
+"patient": "C3N-04153",
+"container": "C3N-04153-21",
+"cls": null,
+"description": "HE",
+"size_mb": 470.9,
+"idc_version": "v26"
+},
+{
+"series": "996dc087-6c7c-4f15-a563-d4cea21a663a",
+"patient": "C3N-04153",
+"container": "C3N-04153-22",
+"cls": null,
+"description": "HE",
+"size_mb": 770.5,
+"idc_version": "v26"
+},
+{
+"series": "532181ca-aa6b-43fa-8788-2ad6976f5eef",
+"patient": "C3N-04153",
+"container": "C3N-04153-23",
+"cls": null,
+"description": "HE",
+"size_mb": 606.8,
+"idc_version": "v26"
+},
+{
+"series": "b907de58-d88e-4b8d-9c75-e9e8ac19e023",
+"patient": "C3N-04153",
+"container": "C3N-04153-26",
+"cls": null,
+"description": "HE",
+"size_mb": 614.6,
+"idc_version": "v26"
+},
+{
+"series": "a71ff01d-23b5-4d3c-b227-4b58e2191901",
+"patient": "C3N-04273",
+"container": "C3N-04273-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 205.6,
+"idc_version": "v26"
+},
+{
+"series": "7e028ed6-0dd1-4d84-b70c-c80861e8ef1c",
+"patient": "C3N-04273",
+"container": "C3N-04273-23",
+"cls": null,
+"description": "HE",
+"size_mb": 200.9,
+"idc_version": "v26"
+},
+{
+"series": "bdc07e15-b6b8-4cf1-9627-93b3da0badbe",
+"patient": "C3N-04273",
+"container": "C3N-04273-25",
+"cls": null,
+"description": "HE",
+"size_mb": 208.2,
+"idc_version": "v26"
+},
+{
+"series": "71a70a33-0906-49e8-a08f-965550165908",
+"patient": "C3N-04275",
+"container": "C3N-04275-24",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 104.6,
+"idc_version": "v26"
+},
+{
+"series": "0ec4a19b-de1d-4266-8e04-85de9daa009d",
+"patient": "C3N-04275",
+"container": "C3N-04275-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 145.3,
+"idc_version": "v26"
+},
+{
+"series": "c59149e6-72a6-4e70-91fd-e3a7a7edeee2",
+"patient": "C3N-04276",
+"container": "C3N-04276-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 101.0,
+"idc_version": "v26"
+},
+{
+"series": "c4dcb1f3-7667-42b4-a811-29668c906e4d",
+"patient": "C3N-04276",
+"container": "C3N-04276-26",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 207.5,
+"idc_version": "v26"
+},
+{
+"series": "07edf2b0-8046-41cf-816e-c9e2707cca73",
+"patient": "C3N-04277",
+"container": "C3N-04277-22",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 167.0,
+"idc_version": "v26"
+},
+{
+"series": "ab27af6c-daaa-4602-b102-346b7bee972e",
+"patient": "C3N-04277",
+"container": "C3N-04277-24",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 172.8,
+"idc_version": "v26"
+},
+{
+"series": "a52ac59b-a0c5-47d3-b317-601b78f939a8",
+"patient": "C3N-04278",
+"container": "C3N-04278-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 331.4,
+"idc_version": "v26"
+},
+{
+"series": "b9b8c9a4-c108-44a8-86b2-83f510954e30",
+"patient": "C3N-04278",
+"container": "C3N-04278-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 345.4,
+"idc_version": "v26"
+},
+{
+"series": "d4956f31-1fb2-4246-b6b6-dd8852b813c6",
+"patient": "C3N-04279",
+"container": "C3N-04279-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 226.2,
+"idc_version": "v26"
+},
+{
+"series": "b398305c-c80e-42eb-a25e-270141a4edc1",
+"patient": "C3N-04279",
+"container": "C3N-04279-25",
+"cls": "normal",
+"description": "HE normal",
+"size_mb": 96.9,
+"idc_version": "v26"
+},
+{
+"series": "d7e0d39d-f387-4f3d-a4cc-bc490e877618",
+"patient": "C3N-04280",
+"container": "C3N-04280-23",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 224.9,
+"idc_version": "v26"
+},
+{
+"series": "49ab66f7-9be0-4fcc-8c92-11e17eb853e5",
+"patient": "C3N-04611",
+"container": "C3N-04611-21",
+"cls": "tumour",
+"description": "HE tumor",
+"size_mb": 1856.7,
+"idc_version": "v26"
+},
+{
+"series": "84e7c1ac-1c7b-40dc-a11e-19d80d46d926",
+"patient": "C3N-04611",
+"container": "C3N-04611-22",
+"cls": null,
+"description": "HE",
+"size_mb": 1487.2,
+"idc_version": "v26"
+},
+{
+"series": "25a4bc29-081d-4862-b16a-0cc20ab1a4ca",
+"patient": "C3N-04611",
+"container": "C3N-04611-23",
+"cls": null,
+"description": "HE",
+"size_mb": 1250.8,
+"idc_version": "v26"
+},
+{
+"series": "792730a8-47c5-48de-ac32-a1ff47ed5b6d",
+"patient": "C3N-04611",
+"container": "C3N-04611-26",
+"cls": null,
+"description": "HE",
+"size_mb": 1037.6,
+"idc_version": "v26"
+}
+]
