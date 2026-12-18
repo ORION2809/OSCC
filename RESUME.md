@@ -171,6 +171,10 @@ python tools/portability/confirm_grade_cptac.py     # tumour grade on CPTAC, kep
 python tools/portability/sync_stores.py save        # after computing new features: copy them back, then commit
 ```
 
+Checked on 19 December 2026: a fresh clone of `main`, `sync_stores.py restore`, then `confirm_cptac.py`,
+`confirm_kept_aside.py` (alexandria, sinai, sinai_each), `grading.py` and `confirm_grade_cptac.py` give
+result files identical to those in `docs/portability/evidence/`. No picture and no encoder is needed for that.
+
 Raw pictures are deleted once their features exist; the fetch tools below bring them back.
 
 | Collection | How it gets here |
