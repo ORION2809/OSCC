@@ -94,6 +94,30 @@ hospitals and scanners with nothing tuned on it. It does not add a new microscop
 those, the rest of Alexandria is the only untouched material, and it comes from a lab of which a
 quarter has been seen.
 
+## Tumour grade: a second plan, written before its results
+
+Written 19 December 2026, 01:10. Cancer against non-cancer is the question above. Tumour grade between
+labs is the next one, and so far it carried over only in part (`PLAN.md` 2.15). A first look on the
+two labs that have features at 0.57 um per pixel showed grade carrying much better at that scale than
+at 0.40 (by patient, ORCHID held out 0.78 to 0.88, TCGA held out 0.66 to 0.76). Multi-OSCC is being
+recomputed at 0.57 and 0.80 while this is written; no three-lab result exists yet.
+
+Fixed now:
+
+- Question: poorly against well differentiated carcinoma, by patient (mean of the patient's pictures).
+- Candidates: UNI experts at 0.40, at 0.57, and at both, in the method of `portable.py` as frozen above.
+  0.80 is looked at for information only, since ORCHID has no features there.
+- Choice: the candidate with the highest mean by-patient AUROC over the three labs held out in turn
+  (ORCHID clean camera, TCGA, Multi-OSCC). `python tools/portability/grading.py`.
+- Confirmation: the chosen candidate, with all three labs as teachers, on the CPTAC-HNSCC tumour slides
+  whose patients are graded G1 or G3 in the GDC's clinical data (20 well and 11 poorly differentiated
+  patients). CPTAC's features exist already (0.40 and 0.53); its grades have not been set against any
+  score. Reported whatever it shows, with the other two candidates beside it and a model trained
+  inside CPTAC as yardstick.
+- With 31 patients the interval will be about 0.2 wide on each side. So the mark is modest: the
+  result counts as support if the by-patient AUROC is 0.70 or more and its interval excludes 0.5.
+
+
 ## Results
 
 ### 1. CPTAC-HNSCC (run on 19 December 2026, after commit e954916 that fixed the plan above)
