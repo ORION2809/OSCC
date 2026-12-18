@@ -57,6 +57,7 @@
     1.0
    ]
   ],
+  "inside_runs_held_out": null,
   "sensitivity_specificity_ten_pictures": [
    0.968,
    0.859
@@ -120,6 +121,7 @@
     1.0
    ]
   ],
+  "inside_runs_held_out": null,
   "sensitivity_specificity_ten_pictures": [
    0.928,
    0.857
@@ -181,6 +183,7 @@
     0.995
    ]
   ],
+  "inside_runs_held_out": null,
   "sensitivity_specificity_ten_pictures": [
    0.89,
    0.854
@@ -242,6 +245,7 @@
     0.985
    ]
   ],
+  "inside_runs_held_out": null,
   "sensitivity_specificity_ten_pictures": [
    0.841,
    0.862
@@ -305,6 +309,7 @@
     1.0
    ]
   ],
+  "inside_runs_held_out": null,
   "sensitivity_specificity_ten_pictures": [
    0.984,
    0.853
@@ -372,6 +377,7 @@
     0.987
    ]
   ],
+  "inside_runs_held_out": null,
   "sensitivity_specificity_ten_pictures": [
    0.757,
    0.862
@@ -439,6 +445,7 @@
     0.999
    ]
   ],
+  "inside_runs_held_out": null,
   "sensitivity_specificity_ten_pictures": [
    0.74,
    0.85
@@ -498,6 +505,13 @@
    [
     0.979,
     0.994
+   ]
+  ],
+  "inside_runs_held_out": [
+   0.925,
+   [
+    0.888,
+    0.961
    ]
   ],
   "sensitivity_specificity_ten_pictures": [
@@ -561,6 +575,13 @@
     0.979
    ]
   ],
+  "inside_runs_held_out": [
+   0.815,
+   [
+    0.726,
+    0.881
+   ]
+  ],
   "sensitivity_specificity_ten_pictures": [
    0.644,
    0.841
@@ -569,5 +590,333 @@
    190,
    483
   ]
+ },
+ "orchid_by_patient": {
+  "normal against cancer": {
+   "held_out_all_cameras": {
+    "pictures": [
+     560,
+     4015
+    ],
+    "by_picture": [
+     0.862,
+     [
+      0.825,
+      0.895
+     ]
+    ],
+    "patients": [
+     14,
+     105
+    ],
+    "by_patient": [
+     0.97,
+     [
+      0.938,
+      0.992
+     ]
+    ]
+   },
+   "held_out_clean_camera": {
+    "pictures": [
+     120,
+     2974
+    ],
+    "by_picture": [
+     0.897,
+     [
+      0.842,
+      0.961
+     ]
+    ],
+    "patients": [
+     3,
+     79
+    ],
+    "by_patient": [
+     0.996,
+     [
+      0.975,
+      1.0
+     ]
+    ]
+   },
+   "inside_clean_camera": {
+    "pictures": [
+     120,
+     2974
+    ],
+    "by_picture": [
+     0.971,
+     [
+      0.915,
+      0.998
+     ]
+    ],
+    "patients": [
+     3,
+     79
+    ],
+    "by_patient": [
+     0.996,
+     [
+      0.975,
+      1.0
+     ]
+    ]
+   },
+   "pictures_per_patient": {
+    "held_out_clean_camera": {
+     "1": 0.895,
+     "2": 0.944,
+     "5": 0.972,
+     "10": 0.982,
+     "20": 0.987,
+     "40": 0.996
+    },
+    "inside_clean_camera": {
+     "1": 0.966,
+     "2": 0.984,
+     "5": 0.993,
+     "10": 0.995,
+     "20": 0.996,
+     "40": 0.996
+    }
+   }
+  },
+  "OSMF against cancer": {
+   "held_out_all_cameras": {
+    "pictures": [
+     1196,
+     4015
+    ],
+    "by_picture": [
+     0.902,
+     [
+      0.864,
+      0.932
+     ]
+    ],
+    "patients": [
+     31,
+     105
+    ],
+    "by_patient": [
+     0.976,
+     [
+      0.952,
+      0.993
+     ]
+    ]
+   },
+   "held_out_clean_camera": {
+    "pictures": [
+     524,
+     2974
+    ],
+    "by_picture": [
+     0.877,
+     [
+      0.818,
+      0.925
+     ]
+    ],
+    "patients": [
+     14,
+     79
+    ],
+    "by_patient": [
+     0.966,
+     [
+      0.92,
+      0.996
+     ]
+    ]
+   },
+   "inside_clean_camera": {
+    "pictures": [
+     524,
+     2974
+    ],
+    "by_picture": [
+     0.969,
+     [
+      0.948,
+      0.989
+     ]
+    ],
+    "patients": [
+     14,
+     79
+    ],
+    "by_patient": [
+     0.99,
+     [
+      0.973,
+      1.0
+     ]
+    ]
+   },
+   "pictures_per_patient": {
+    "held_out_clean_camera": {
+     "1": 0.884,
+     "2": 0.921,
+     "5": 0.947,
+     "10": 0.956,
+     "20": 0.961,
+     "40": 0.966
+    },
+    "inside_clean_camera": {
+     "1": 0.972,
+     "2": 0.983,
+     "5": 0.988,
+     "10": 0.989,
+     "20": 0.99,
+     "40": 0.99
+    }
+   }
+  },
+  "normal and OSMF against cancer": {
+   "held_out_all_cameras": {
+    "pictures": [
+     1756,
+     4015
+    ],
+    "by_picture": [
+     0.891,
+     [
+      0.859,
+      0.919
+     ]
+    ],
+    "patients": [
+     45,
+     105
+    ],
+    "by_patient": [
+     0.971,
+     [
+      0.945,
+      0.989
+     ]
+    ]
+   },
+   "held_out_clean_camera": {
+    "pictures": [
+     644,
+     2974
+    ],
+    "by_picture": [
+     0.88,
+     [
+      0.841,
+      0.924
+     ]
+    ],
+    "patients": [
+     17,
+     79
+    ],
+    "by_patient": [
+     0.964,
+     [
+      0.919,
+      0.995
+     ]
+    ]
+   },
+   "inside_clean_camera": {
+    "pictures": [
+     644,
+     2974
+    ],
+    "by_picture": [
+     0.929,
+     [
+      0.88,
+      0.973
+     ]
+    ],
+    "patients": [
+     17,
+     79
+    ],
+    "by_patient": [
+     0.965,
+     [
+      0.925,
+      0.994
+     ]
+    ]
+   },
+   "pictures_per_patient": {
+    "held_out_clean_camera": {
+     "1": 0.884,
+     "2": 0.92,
+     "5": 0.946,
+     "10": 0.955,
+     "20": 0.96,
+     "40": 0.964
+    },
+    "inside_clean_camera": {
+     "1": 0.931,
+     "2": 0.947,
+     "5": 0.957,
+     "10": 0.96,
+     "20": 0.962,
+     "40": 0.965
+    }
+   }
+  }
+ },
+ "grading_by_patient": {
+  "orchid_clean": {
+   "held_out": [
+    0.79,
+    [
+     0.562,
+     0.994
+    ]
+   ],
+   "inside": [
+    0.919,
+    [
+     0.793,
+     0.997
+    ]
+   ]
+  },
+  "tcga": {
+   "held_out": [
+    0.805,
+    [
+     0.71,
+     0.891
+    ]
+   ],
+   "inside": [
+    0.814,
+    [
+     0.728,
+     0.894
+    ]
+   ]
+  },
+  "multioscc": {
+   "held_out": [
+    0.787,
+    [
+     0.752,
+     0.825
+    ]
+   ],
+   "inside": [
+    0.924,
+    [
+     0.897,
+     0.947
+    ]
+   ]
+  }
  }
 }

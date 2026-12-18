@@ -2,13 +2,13 @@
 
   python tools/portability/grading.py
 
-Poorly against well differentiated carcinoma (the two ends of the scale), and where moderately differentiated
-tumours fall between them. Labs with a grade for every tumour:
+Poorly against well differentiated carcinoma (the two ends of the scale). Labs with a grade for every tumour:
   orchid_clean  ORCHID, clean camera only (36 well, 32 moderate, 11 poor patients)
   tcga       TCGA frozen tumour slides, grade from the GDC clinical data (G1, G2, G3)
   multioscc  Multi-OSCC, tumour differentiation 0 / 1 / 2 (450 well, 692 moderate, 183 poor patients), once streamed
 Reported per lab: trained inside it (patients held out), each other lab's classifier alone, and the method of
-portable.py (other labs' classifiers combined by agreement, then adapted). Writes work/portability/out/grading.json.
+portable.py (other labs' classifiers combined by agreement, then adapted); by picture, and by patient (mean of the
+patient's pictures), since the grade is the patient's. Writes work/portability/out/grading.json.
 """
 from __future__ import annotations
 
@@ -24,7 +24,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import leave_one_out as L  # noqa: E402
 import portable as P  # noqa: E402
 from paths import LISTS, OUT  # noqa: E402
-from scoreboard import inside  # noqa: E402
+from patient_level import report  # noqa: E402
+from scoreboard import inside_scores  # noqa: E402
 
 warnings.filterwarnings("ignore")
 
@@ -86,11 +87,15 @@ def main() -> int:
     out: dict = {}
     print("\npoorly against well differentiated")
     for tgt in binary:
-        a_in, ci_in = inside(binary[tgt])
+        c = binary[tgt]
+        r_in = report(inside_scores(c), c["y"], c["group"])
         r = P.run(binary, tgt, verbose=False, keep_scores=True)
-        out[tgt] = {"inside": [round(a_in, 3), [round(v, 3) for v in ci_in]], "experts_alone": r["single"], "combined": r["agreement"], "adapted": r["adapted"]}
-        print(f"   {tgt:10s} inside {a_in:.2f} [{ci_in[0]:.2f}-{ci_in[1]:.2f}] | other labs alone: " + ", ".join(f"{s} {a:.2f}" for s, a in r["single"].items())
-              + f" | combined {r['agreement']['auroc']:.2f} [{r['agreement']['ci'][0]:.2f}-{r['agreement']['ci'][1]:.2f}] | adapted {r['adapted']['auroc']:.2f} [{r['adapted']['ci'][0]:.2f}-{r['adapted']['ci'][1]:.2f}]")
+        r_out = report(r["_scores"], r["_y"], r["_groups"])
+        out[tgt] = {"inside": r_in, "experts_alone": r["single"], "weights": r["weights"], "combined": r["agreement"], "adapted": r_out}
+        print(f"   {tgt:12s} other labs alone: " + ", ".join(f"{s} {a:.2f}" for s, a in r["single"].items()) + f" | combined {r['agreement']['auroc']:.2f}")
+        for tag, v in (("trained inside", r_in), ("held out, adapted", r_out)):
+            print(f"      {tag:18s} by picture {v['by_picture'][0]:.2f} [{v['by_picture'][1][0]:.2f}-{v['by_picture'][1][1]:.2f}] ({v['pictures'][0]}/{v['pictures'][1]})"
+                  f"   by patient {v['by_patient'][0]:.2f} [{v['by_patient'][1][0]:.2f}-{v['by_patient'][1][1]:.2f}] ({v['patients'][0]}/{v['patients'][1]})")
     (OUT / "grading.json").write_text(json.dumps(out, indent=1))
     return 0
 

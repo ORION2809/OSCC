@@ -10,7 +10,7 @@ systematically the wrong way round. Square brackets are 95% intervals. "Patient"
 in ORCHID. "Nuclei at 16 px" means the image was resampled until its nuclei are about 16 pixels
 across, then cut into 224-pixel tiles.
 
-## 0. Where it stands (18 December, evening)
+## 0. Where it stands (18 December, night)
 
 **The method.** Every picture is brought to one physical scale (about 0.4 um per pixel). Then, for a
 lab the model has never seen and without any label from it:
@@ -38,14 +38,37 @@ fair yardstick: the same recipe trained on that collection's own labels with who
 | Alexandria 400x (a quarter of it) | Egypt | 480 / 62 | 1.00 [0.99-1.00] | 1.00 [1.00-1.00] | 1.00 [1.00-1.00] | 1.00 [1.00-1.00] | 0.98 / 0.85 |
 | ORCHID, OSMF against cancer | India | 579 / 1964 | 0.90 [0.86-0.93]; one camera 0.88 | 0.90 [0.87-0.94]; one camera 0.88 | 0.90 [0.86-0.94]; one camera 0.86 | 0.96 [0.94-0.99] (one camera) | 0.76 / 0.86 |
 | ORCHID, normal against cancer | India | 280 / 1964 | 0.85 [0.81-0.88]; one camera 0.89 | 0.88 [0.84-0.91]; one camera 0.90 | 0.88 [0.83-0.92]; one camera 0.90 | 0.95 [0.86-1.00] (one camera) | 0.74 / 0.85 |
-| Rahman 100x | India (Assam) | 85 / 436 | 0.88 [0.85-0.91] | 0.88 [0.84-0.91] | 0.88 [0.84-0.91] | 0.99 [0.98-0.99] (no patient numbers) | 0.75 / 0.85 |
-| Rahman 400x | India (Assam) | 190 / 483 | 0.82 [0.78-0.85] | 0.82 [0.79-0.85] | 0.82 [0.79-0.85] | 0.96 [0.94-0.98] (no patient numbers) | 0.64 / 0.84 |
+| Rahman 100x | India (Assam) | 85 / 436 | 0.88 [0.85-0.91] | 0.88 [0.84-0.91] | 0.88 [0.84-0.91] | 0.99 [0.98-0.99] with single pictures held out; 0.93 [0.89-0.96] with runs of consecutive pictures held out | 0.75 / 0.85 |
+| Rahman 400x | India (Assam) | 190 / 483 | 0.82 [0.78-0.85] | 0.82 [0.79-0.85] | 0.82 [0.79-0.85] | 0.96 [0.94-0.98] with single pictures held out; 0.81 [0.73-0.88] with runs of consecutive pictures held out | 0.64 / 0.84 |
 
 Pass marks: 0.90 or more with the interval's lower end near 0.85, and balanced accuracy of 0.85 or
 more for the decision. **Five held-out sets from four labs in three countries pass, each within 0 to
 3 points of a model trained inside that lab.** OCDC is the cleanest of them: its tumour and
 tumour-free patches come from the same slides, so camera and stain cannot differ between the classes.
-ORCHID stays 5 to 8 points below its own model, Rahman 11 to 14.
+
+**ORCHID and Rahman, measured the way their labels allow.** By picture ORCHID stays 5 to 8 points
+below its own model, and Rahman looked 11 to 14 below. Two checks on the stored features show that
+most of both gaps comes from how these two collections are labelled and split:
+
+- *ORCHID by patient.* ORCHID's label is the patient's diagnosis, whatever the single picture shows
+  (2.11). Read by patient (mean of the patient's pictures), the same held-out scores give 0.96 to 1.00
+  on the clean camera, and a model trained inside ORCHID gives 0.96 to 1.00 (2.13). Five pictures of
+  a patient are enough for 0.95.
+- *Rahman with slides held out.* Rahman has no patient numbers, and its "trained inside" figures of
+  0.99 and 0.96 came from holding out single pictures. Its files are numbered in the order they were
+  taken, so neighbours are fields of the same slide. With runs of consecutive pictures held out, a
+  model trained inside Rahman reaches 0.93 [0.89-0.96] at 100x and 0.81 [0.73-0.88] at 400x (2.14).
+  The held-out method scores 0.88 and 0.82: level at 400x, 5 points short at 100x.
+
+| ORCHID by patient, clean camera | Held out completely | Trained inside ORCHID | Patients, not cancer / cancer |
+|---|---|---|---|
+| Normal against cancer | 1.00 [0.97-1.00] | 1.00 [0.97-1.00] | 3 / 79 |
+| OSMF against cancer | 0.97 [0.92-1.00] | 0.99 [0.97-1.00] | 14 / 79 |
+| Normal and OSMF against cancer | 0.96 [0.92-0.99] | 0.96 [0.93-0.99] | 17 / 79 |
+
+**So every held-out set is now level with a model trained inside that lab, except Rahman 100x, which
+is 5 points short.** The 0.90 mark itself is not met by picture on ORCHID (0.85 to 0.90) or Rahman
+(0.82 to 0.88); on Rahman 400x a model trained inside Rahman does not meet it either.
 
 No picture is shared between any two collections (SHA-256 of every file).
 
@@ -60,22 +83,23 @@ good one (0.79 to 0.92). The camera link of section 2.1 is what was wrong with i
 collections, carry nothing across (2.3). A 1.5-fold error costs nothing: OCDC scored 0.99 both at its
 documented scale and at the scale the tool misread (2.7).
 
-**Solved for four labs, not for all six.** What separates this from "solved":
+**What still separates this from "solved".**
 
+- Rahman 100x is 5 points below its own model. Other ways of adapting did not close it (2.8).
+- No pathologist has looked at the disputed pictures yet (2.11). The by-patient result is what the
+  label reading predicts, but it does not prove it. Two blinded sheets are ready, with no labels
+  shown: `docs/portability/rahman_review.pdf` (120 pictures) and `docs/portability/orchid_review.pdf`
+  (60 pictures). Answers go into `rahman_review_answers.csv` and `orchid_review_answers.csv`; the keys
+  are the `*_review_key.csv` files, not for the reviewer.
+- By picture, a model trained inside ORCHID is still 5 to 8 points better than the held-out one.
 - Alexandria is one quarter downloaded (all 480 normal pictures from 28 patients, 62 cancer pictures
   from 4 patients). The rest has to come through the browser; the download stalled at 175 of 680 MB.
-- Rahman and ORCHID need a pathologist to look at the disputed pictures (2.11). Two blinded sheets
-  are ready, with no labels shown: `docs/portability/rahman_review.pdf` (120 pictures) and
-  `docs/portability/orchid_review.pdf` (60 pictures). Answers go into `rahman_review_answers.csv` and
-  `orchid_review_answers.csv`; the keys are the `*_review_key.csv` files, not for the reviewer.
-- ORCHID stays at 0.88 to 0.90 where its own model reaches 0.95. Extra experts at a finer scale,
-  other settings of the adaptation step, and treating its clean camera as a microscope of its own
-  did not change that. On its clean camera almost no non-cancer picture scores high (11 of 337 above
-  the median); the loss is cancer-labelled pictures that score low, and those show bland,
-  keratinised cells (2.11).
 - Small sets: 74 pictures per NDB set, 38 normal TCGA slides, 15 OCDC patients, 4 cancer patients
-  from Alexandria.
-- Grading does not carry over yet (stage 6).
+  from Alexandria, 17 non-cancer patients on ORCHID's clean camera. By-patient figures this close
+  to 1.0 cannot tell two good models apart.
+- In Rahman, runs of consecutive pictures stand in for patients; only its authors know where one
+  patient ends.
+- Tumour grade carries over only in part: 0.79 to 0.81 held out against 0.81 to 0.92 inside (2.15).
 
 ## 1. Verdict
 
@@ -89,6 +113,10 @@ documented scale and at the scale the tool misread (2.7).
    - The best published result with a modern encoder (UNI-2, "independent external validation",
      AUC 0.9992) tested on 528 images that are all inside its own training set (2.5).
    - Multi-OSCC's stated magnifications do not fit its pictures (2.6).
+   - Rahman's pictures are consecutive fields of the same slides, and the collection has no patient
+     numbers, so every split of it by picture puts the test slide in training. A model's own-lab
+     level falls from 0.99 to 0.93 (100x) and from 0.96 to 0.81 (400x) when runs of consecutive
+     pictures are held out instead (2.14).
 3. **Measured fairly, the usual pipeline carries no information to another lab.** Trained on one
    collection with whole images and tested on ORCHID's one clean camera it scores 0.49 to 0.51.
 4. **Bringing both collections to the same physical scale recovers most of it**: 0.87 [0.74–0.95]
@@ -334,12 +362,84 @@ This is a reading by a model and a non-pathologist and needs a pathologist. If i
 three things at once: why outside models stop at 0.82 to 0.87 on Rahman, why a model trained inside
 Rahman reaches 0.98 (it can learn each slide's stain), and why Rahman's 400x pictures teach so badly.
 
+Two later checks fit this reading without a pathologist. Scored by patient, ORCHID's gap to its own
+model closes (2.13). And with whole runs of consecutive pictures held out, so that a model cannot
+learn the test slide's stain, Rahman's own model falls to 0.93 and 0.81 (2.14).
+
 ### 2.12 A baseline that is trained on nothing
 
 PLIP, an open pathology vision-language model, asked in plain words ("squamous cell carcinoma"
 against "normal squamous epithelium", "connective tissue" and so on), scores 0.67 to 0.87 on every
 collection (`zero_shot.py`). It never collapses and never excels: the floor any trained method has
 to beat.
+
+### 2.13 ORCHID by patient
+
+If the label is the patient's and some fields of a cancer slide show no cancer (2.11), a model that
+reads fields correctly must lose points by picture and none by patient. That is what happens.
+`patient_level.py`: ORCHID held out completely, both draws together (40 pictures a patient), clean
+camera; "inside" is the same recipe trained on ORCHID's clean camera with whole patients held out.
+
+| Question | By picture, held out | By picture, inside | By patient, held out | By patient, inside | Patients, not cancer / cancer |
+|---|---|---|---|---|---|
+| Normal against cancer | 0.90 [0.84-0.96] | 0.97 [0.92-1.00] | 1.00 [0.97-1.00] | 1.00 [0.97-1.00] | 3 / 79 |
+| OSMF against cancer | 0.88 [0.82-0.93] | 0.97 [0.95-0.99] | 0.97 [0.92-1.00] | 0.99 [0.97-1.00] | 14 / 79 |
+| Normal and OSMF against cancer | 0.88 [0.84-0.92] | 0.93 [0.88-0.97] | 0.96 [0.92-0.99] | 0.96 [0.93-0.99] | 17 / 79 |
+
+On all cameras, by patient, held out: 0.97 to 0.98 (45 non-cancer and 105 cancer patients).
+
+How many pictures of a patient it takes (normal and OSMF against cancer, pictures drawn at random,
+held out / inside): 1 picture 0.88 / 0.93, 2 pictures 0.92 / 0.95, 5 pictures 0.95 / 0.96, 10 pictures
+0.95 / 0.96, 20 or more 0.96 / 0.96.
+
+Limits: 17 non-cancer patients on the clean camera, and figures this close to 1.0 cannot tell two
+good models apart. By picture the inside model stays ahead. It has seen the same hospitals' slides,
+and it may also have learnt which bland-looking fields come with a cancer diagnosis there; which of
+the two it is needs the pathologist's sheet.
+
+### 2.14 Rahman's own yardstick was inflated
+
+Rahman's files are numbered 1 to N inside each class and magnification, and the collection carries
+no patient numbers. Two pictures of one class with neighbouring numbers are far more alike than two
+taken apart (cosine similarity of their features after centring):
+
+| Distance in the numbering | 1 | 2 | 5 | 20 | any two |
+|---|---|---|---|---|---|
+| 100x | 0.45 | 0.34 | 0.19 | 0.04 | 0.01 |
+| 400x | 0.58 | 0.44 | 0.25 | 0.07 | 0.02 |
+
+The numbering is the order of capture, and one slide spans roughly 5 to 20 consecutive pictures. So
+holding out single pictures, the only split the collection offers, tests a model on slides it was
+trained on. `rahman_yardstick.py`, same recipe as the scoreboard's "trained inside":
+
+| Held out inside Rahman | 100x | 400x |
+|---|---|---|
+| Single pictures | 0.99 [0.98-0.99] | 0.96 [0.94-0.98] |
+| Runs of 10 consecutive numbers | 0.95 [0.91-0.98] | 0.90 [0.86-0.94] |
+| A fifth of the numbering at a time | 0.93 [0.89-0.96] | 0.81 [0.73-0.88] |
+| For comparison: the method, Rahman held out completely | 0.88 [0.84-0.91] | 0.82 [0.79-0.85] |
+
+Runs of ten still share slides with their neighbours; a fifth of the numbering shares at most four.
+The last split is the nearest thing to holding out patients. It may also include drift over the
+months of collection, which a new patient brings as well. Any result on this collection from a split
+by picture carries this inflation.
+
+### 2.15 Tumour grade between three labs
+
+Multi-OSCC (China, 1,325 patients) was streamed from Zenodo for this: the two "4X" pictures of every
+patient, 2,650 pictures, features only. Poorly against well differentiated carcinoma, by patient,
+each lab held out completely (`grading.py`):
+
+| Held out | Patients, well / poor | Each other lab alone (by picture) | The method | Trained inside |
+|---|---|---|---|---|
+| ORCHID, clean camera | 36 / 11 | TCGA 0.68, Multi-OSCC 0.82 | 0.79 [0.56-0.99] | 0.92 [0.79-1.00] |
+| TCGA frozen slides | 44 / 76 | ORCHID 0.59, Multi-OSCC 0.73 | 0.81 [0.71-0.89] | 0.81 [0.73-0.89] |
+| Multi-OSCC | 450 / 183 | ORCHID 0.68, TCGA 0.73 | 0.79 [0.75-0.82] | 0.92 [0.90-0.95] |
+
+Grade carries between labs in part: 0.79 to 0.81 everywhere, level with the inside model on TCGA and
+13 points short on the other two. The largest lab is the best teacher, and on ORCHID it is better
+alone (0.82) than after combination. With two teachers the agreement step has nothing to weigh; it
+needs more graded labs. Moderately differentiated tumours were left out. Not solved.
 
 ### 2.8 What did not help
 
@@ -354,6 +454,7 @@ to beat.
 | Scale-band training (tiles from 0.25 to 0.6 um per pixel mixed) | Helps Rahman 100x as a teacher (0.89 on ORCHID), does not rescue Rahman 400x |
 | Extra experts at a finer scale (0.2 um per pixel) | No gain on ORCHID (0.87 to 0.90 either way); alone they are worse everywhere and fail across cameras (0.58) |
 | Treating ORCHID's clean camera as a microscope of its own | No gain (0.88) |
+| Other ways to adapt: cross-fitting by clusters of similar pictures so that near-duplicates stay together; a tile-level classifier with tile selection as the adapted model | No consistent gain on draw 1 (within 0.03 on every held-out set, both directions); Rahman and ORCHID move by less than 0.01 |
 
 ### 2.9 What this says about the groups ahead of us
 
@@ -451,7 +552,7 @@ Effort is in weeks of part-time work on this Mac. Each stage leaves something us
 | 3. Clean benchmark and honest baseline (1–2 weeks) | 3.2 and 3.3. Plain recipe for every pair of collections and every encoder. Compartment labels from the pathologist | A table of same-camera AUROC with intervals and the three no-tissue baselines |
 | 4. Close the gap (3–4 weeks) | 3.4, one ingredient at a time | On every held-out collection: same-camera AUROC ≥ 0.90 with the interval's lower end ≥ 0.85, and camera shift ≤ 0.3 standard deviations |
 | 5. New microscope (1 week) | 3.5 | Balanced accuracy ≥ 0.85 at the fixed threshold with ten normal images |
-| 6. Grading (2–3 weeks) | Same protocol for well/moderate/poor between ORCHID's clean camera, Multi-OSCC, TCGA and Alexandria | Reported whatever it is. First look, well against poorly differentiated: 0.81 inside ORCHID, 0.83 inside TCGA, 0.62 from ORCHID to TCGA and 0.73 from TCGA to ORCHID: grading does not carry over yet |
+| 6. Grading (2–3 weeks) | Same protocol for well/moderate/poor between ORCHID's clean camera, Multi-OSCC, TCGA and Alexandria | Reported whatever it is. Three labs so far, poorly against well differentiated, by patient: 0.79 to 0.81 held out against 0.81 to 0.92 inside (2.15). Level on TCGA, 13 points short on ORCHID and Multi-OSCC |
 | 7. App version 2 and the paper | The stage 4 model and the stage 5 set-up screen in the Android app. Preprint after stage 3, full paper after stage 5 | — |
 
 If stage 4 stops short, stages 1 to 3 are still new: the faults in the benchmarks, the first fair
@@ -464,8 +565,8 @@ measurement, and the size of the scale effect.
 - **"Camera" may be "hospital".** Image size marks a set-up; stain and tissue handling may differ
   with it. For the test that changes nothing. For the model it means input stripping will not remove
   everything.
-- **Rahman has no patient numbers.** Its intervals are too narrow and its inside-collection numbers
-  optimistic.
+- **Rahman has no patient numbers.** Its intervals are too narrow, and its inside-collection numbers
+  were optimistic by 6 to 15 points (2.14). Runs of consecutive pictures stand in for patients.
 - **Results moved with sample size once already.** Nothing here should be quoted outside before
   Alexandria confirms it on a third lab.
 - **Someone publishes the ORCHID finding first.** It takes an afternoon to find once you look.
@@ -519,7 +620,11 @@ python tools/portability/tcga_features.py dx 100 10           # reference tiles 
 python tools/portability/tcga_features.py 200 10 2            # second draw of TCGA; ORALPATH_ENCODERS=uni,phikon adds the second encoder
 python tools/portability/stream_features.py orchid 20 2 std   # second draw of ORCHID
 python tools/portability/leave_one_out.py                     # every pair of labs, plain recipes
-python tools/portability/scoreboard.py                        # section 0: writes SCOREBOARD.md
+python tools/portability/patient_level.py                     # 2.13: ORCHID by patient
+python tools/portability/rahman_yardstick.py                  # 2.14: Rahman with runs of consecutive pictures held out
+python tools/portability/stream_features.py multioscc std     # Multi-OSCC's two 4X pictures per patient from Zenodo, about 3 hours
+python tools/portability/grading.py                           # 2.15: tumour grade between three labs
+python tools/portability/scoreboard.py                        # section 0: writes SCOREBOARD.md (includes the four above)
 python tools/portability/portable.py                          # section 0: the method on every held-out collection
 python tools/portability/zero_shot.py                         # 2.12
 
@@ -533,8 +638,8 @@ python tools/portability/harmonise_test.py report
 
 - The Alexandria result on the complete collection (391 cancer pictures and both 100x folders are
   missing), and that Alexandria is independent of the other collections.
-- Rahman's disputed pictures, by a pathologist (2.11).
-- The whole of section 0 on a second, independent draw of ORCHID pictures and TCGA slides.
+- Rahman's and ORCHID's disputed pictures, by a pathologist (2.11); the two review sheets.
+- Where one patient ends and the next begins in Rahman's numbering (2.14); its authors know.
 - Which hospital and microscope each ORCHID image size belongs to.
 - Section 2.4 with compartment labels.
 - Multi-OSCC's absolute magnification (the ratios are measured, the level is inferred), with its

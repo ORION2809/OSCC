@@ -12,9 +12,37 @@ completely: no label of it is used. Cancer against non-cancer, AUROC with 95% in
 | Alexandria 400x (a quarter of it) | Egypt | 480 / 62 | 1.00 [0.99-1.00] | 1.00 [1.00-1.00] | 1.00 [1.00-1.00] | 1.00 [1.00-1.00] | 0.98 / 0.85 |
 | ORCHID, OSMF against cancer | India | 579 / 1964 | 0.90 [0.86-0.93]; one camera 0.88 | 0.90 [0.87-0.94]; one camera 0.88 | 0.90 [0.86-0.94]; one camera 0.86 | 0.96 [0.94-0.99] (one camera) | 0.76 / 0.86 |
 | ORCHID, normal against cancer | India | 280 / 1964 | 0.85 [0.81-0.88]; one camera 0.89 | 0.88 [0.84-0.91]; one camera 0.90 | 0.88 [0.83-0.92]; one camera 0.90 | 0.95 [0.86-1.00] (one camera) | 0.74 / 0.85 |
-| Rahman 100x | India (Assam) | 85 / 436 | 0.88 [0.85-0.91] | 0.88 [0.84-0.91] | 0.88 [0.84-0.91] | 0.99 [0.98-0.99] (no patient numbers) | 0.75 / 0.85 |
-| Rahman 400x | India (Assam) | 190 / 483 | 0.82 [0.78-0.85] | 0.82 [0.79-0.85] | 0.82 [0.79-0.85] | 0.96 [0.94-0.98] (no patient numbers) | 0.64 / 0.84 |
+| Rahman 100x | India (Assam) | 85 / 436 | 0.88 [0.85-0.91] | 0.88 [0.84-0.91] | 0.88 [0.84-0.91] | 0.99 [0.98-0.99] with single pictures held out; 0.93 [0.89-0.96] with runs of consecutive pictures held out | 0.75 / 0.85 |
+| Rahman 400x | India (Assam) | 190 / 483 | 0.82 [0.78-0.85] | 0.82 [0.79-0.85] | 0.82 [0.79-0.85] | 0.96 [0.94-0.98] with single pictures held out; 0.81 [0.73-0.88] with runs of consecutive pictures held out | 0.64 / 0.84 |
 
 Draw 1 and draw 2 are separate samples of ORCHID pictures (20 per patient each) and of TCGA tumour slides; the other
 collections are used whole. "Trained inside" is the same recipe with whole patients held out; it is the level a lab
 could reach with its own labelled data. Sensitivity and specificity are for draw 2 with UNI.
+
+Rahman's pictures are numbered in the order they were taken: two pictures with neighbouring numbers are far more alike
+than two taken apart (similarity 0.45 against 0.01 at 100x, 0.58 against 0.02 at 400x), so they are fields of the same slides.
+Holding out single pictures therefore lets a model meet the test slide in training; with a fifth of the numbering
+held out at a time, the closest thing to holding out patients, the level a model reaches inside Rahman drops to the second figure.
+
+## ORCHID by patient
+
+ORCHID's label is the patient's diagnosis, whatever the single picture shows. The same scores read by patient
+(mean of the patient's pictures; both draws together, 40 pictures a patient), ORCHID still held out completely:
+
+| Question | Held out, all cameras | Held out, clean camera | Trained inside ORCHID, clean camera | Patients on the clean camera, not cancer / cancer |
+|---|---|---|---|---|
+| Normal against cancer | 0.97 [0.94-0.99] | 1.00 [0.97-1.00] | 1.00 [0.97-1.00] | 3 / 79 |
+| OSMF against cancer | 0.98 [0.95-0.99] | 0.97 [0.92-1.00] | 0.99 [0.97-1.00] | 14 / 79 |
+| Normal and OSMF against cancer | 0.97 [0.94-0.99] | 0.96 [0.92-0.99] | 0.96 [0.93-0.99] | 17 / 79 |
+
+Pictures needed per patient (normal and OSMF against cancer, clean camera; held out / trained inside): 1 picture 0.88 / 0.93, 2 pictures 0.92 / 0.95, 5 pictures 0.95 / 0.96, 10 pictures 0.95 / 0.96, 20 pictures 0.96 / 0.96, 40 pictures 0.96 / 0.96.
+
+## Tumour grade between labs (the next problem, not solved)
+
+Poorly against well differentiated carcinoma, by patient. Same method, each lab held out completely.
+
+| Held out | Patients, well / poor | Other labs only | Trained inside that lab |
+|---|---|---|---|
+| ORCHID, clean camera (India) | 36 / 11 | 0.79 [0.56-0.99] | 0.92 [0.79-1.00] |
+| TCGA frozen slides (USA) | 44 / 76 | 0.81 [0.71-0.89] | 0.81 [0.73-0.89] |
+| Multi-OSCC (China) | 450 / 183 | 0.79 [0.75-0.82] | 0.92 [0.90-0.95] |

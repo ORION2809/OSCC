@@ -1,0 +1,74 @@
+{
+ "100x": {
+  "n": [
+   85,
+   436
+  ],
+  "similarity_by_distance_in_numbering": {
+   "1": 0.445,
+   "2": 0.339,
+   "5": 0.186,
+   "20": 0.044,
+   "any": 0.005
+  },
+  "inside": {
+   "single pictures held out": [
+    0.987,
+    [
+     0.979,
+     0.994
+    ]
+   ],
+   "runs of 10 numbers held out": [
+    0.948,
+    [
+     0.91,
+     0.979
+    ]
+   ],
+   "a fifth of the numbering held out": [
+    0.925,
+    [
+     0.888,
+     0.961
+    ]
+   ]
+  }
+ },
+ "400x": {
+  "n": [
+   190,
+   483
+  ],
+  "similarity_by_distance_in_numbering": {
+   "1": 0.582,
+   "2": 0.436,
+   "5": 0.246,
+   "20": 0.075,
+   "any": 0.023
+  },
+  "inside": {
+   "single pictures held out": [
+    0.961,
+    [
+     0.942,
+     0.979
+    ]
+   ],
+   "runs of 10 numbers held out": [
+    0.903,
+    [
+     0.864,
+     0.944
+    ]
+   ],
+   "a fifth of the numbering held out": [
+    0.815,
+    [
+     0.726,
+     0.881
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "orchid_clean": {
+  "inside": {
+   "pictures": [
+    1319,
+    439
+   ],
+   "by_picture": [
+    0.869,
+    [
+     0.776,
+     0.948
+    ]
+   ],
+   "patients": [
+    36,
+    11
+   ],
+   "by_patient": [
+    0.919,
+    [
+     0.793,
+     0.997
+    ]
+   ]
+  },
+  "experts_alone": {
+   "tcga": 0.68,
+   "multioscc": 0.824
+  },
+  "weights": {
+   "tcga": 0.68,
+   "multioscc": 0.68
+  },
+  "combined": {
+   "auroc": 0.786,
+   "ci": [
+    0.661,
+    0.919
+   ]
+  },
+  "adapted": {
+   "pictures": [
+    1319,
+    439
+   ],
+   "by_picture": [
+    0.78,
+    [
+     0.613,
+     0.936
+    ]
+   ],
+   "patients": [
+    36,
+    11
+   ],
+   "by_patient": [
+    0.79,
+    [
+     0.562,
+     0.994
+    ]
+   ]
+  }
+ },
+ "tcga": {
+  "inside": {
+   "pictures": [
+    44,
+    76
+   ],
+   "by_picture": [
+    0.814,
+    [
+     0.733,
+     0.897
+    ]
+   ],
+   "patients": [
+    44,
+    76
+   ],
+   "by_patient": [
+    0.814,
+    [
+     0.728,
+     0.894
+    ]
+   ]
+  },
+  "experts_alone": {
+   "orchid_clean": 0.588,
+   "multioscc": 0.731
+  },
+  "weights": {
+   "orchid_clean": 0.44,
+   "multioscc": 0.44
+  },
+  "combined": {
+   "auroc": 0.703,
+   "ci": [
+    0.603,
+    0.792
+   ]
+  },
+  "adapted": {
+   "pictures": [
+    44,
+    76
+   ],
+   "by_picture": [
+    0.805,
+    [
+     0.714,
+     0.894
+    ]
+   ],
+   "patients": [
+    44,
+    76
+   ],
+   "by_patient": [
+    0.805,
+    [
+     0.71,
+     0.891
+    ]
+   ]
+  }
+ },
+ "multioscc": {
+  "inside": {
+   "pictures": [
+    900,
+    366
+   ],
+   "by_picture": [
+    0.889,
+    [
+     0.863,
+     0.913
+    ]
+   ],
+   "patients": [
+    450,
+    183
+   ],
+   "by_patient": [
+    0.924,
+    [
+     0.897,
+     0.947
+    ]
+   ]
+  },
+  "experts_alone": {
+   "orchid_clean": 0.68,
+   "tcga": 0.734
+  },
+  "weights": {
+   "orchid_clean": 0.59,
+   "tcga": 0.59
+  },
+  "combined": {
+   "auroc": 0.753,
+   "ci": [
+    0.718,
+    0.79
+   ]
+  },
+  "adapted": {
+   "pictures": [
+    900,
+    366
+   ],
+   "by_picture": [
+    0.765,
+    [
+     0.732,
+     0.805
+    ]
+   ],
+   "patients": [
+    450,
+    183
+   ],
+   "by_patient": [
+    0.787,
+    [
+     0.752,
+     0.825
+    ]
+   ]
+  }
+ }
+}

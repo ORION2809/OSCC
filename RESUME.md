@@ -153,11 +153,12 @@ Working files go to `work/portability/` (not in git): downloaded images, feature
 `docs/portability/evidence/`.
 
 The computed features of every collection are kept in git under `features/portability/` (about
-250 MB), so nothing has to be downloaded to repeat the analysis:
+375 MB), so nothing has to be downloaded to repeat the analysis:
 
 ```bash
 python tools/portability/sync_stores.py restore     # after a fresh clone: features -> work/portability/out
 python tools/portability/portable.py                # the method on every held-out collection
+python tools/portability/scoreboard.py              # the whole result: docs/portability/SCOREBOARD.md
 python tools/portability/sync_stores.py save        # after computing new features: copy them back, then commit
 ```
 
@@ -170,7 +171,7 @@ Raw pictures are deleted once their features exist; the fetch tools below bring 
 | Alexandria (0.7 GB) | Browser download from `data.mendeley.com/datasets/7m9zkcx539/1`, unpack into `work/portability/alexandria/`, then `python tools/portability/fetch_parallel.py alexandria` checks it. Only a quarter had arrived on 18 December (542 files, features in git) |
 | NDB-UFES (1.7 GB) | `python tools/portability/fetch_parallel.py ndb` |
 | TCGA head-and-neck slides | Never downloaded: `python tools/portability/tcga_features.py` reads a few tiles per slide over the network |
-| Multi-OSCC (34.6 GB) | `python tools/portability/fetch_multi_oscc_sample.py` takes a few patients; full streaming is still to be written |
+| Multi-OSCC (34.6 GB) | Streamed: `python tools/portability/stream_features.py multioscc std` fetches the two "4X" pictures of each of the 1,325 patients from Zenodo, embeds and deletes (about 3 hours; features in git). `fetch_multi_oscc_sample.py` takes a few whole patients |
 
 A Kaggle access token is expected in `~/.kaggle/access_token`. This network is slow per connection
 and fast in parallel; the fetch tools use many connections for that reason.
