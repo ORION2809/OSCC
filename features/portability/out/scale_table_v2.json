@@ -250,14 +250,22 @@
   "p25": 0.18982040297044298,
   "p75": 0.23903132336317906,
   "pictures": 40,
-  "n_files": 480
+  "n_files": 480,
+  "read_again_19_december": {
+   "um_per_pixel": 0.20006754630064297,
+   "n_files": 480
+  }
  },
  "alexandria_400x_OSCC_1600x1200": {
   "um_per_pixel": 0.17346589802651635,
   "p25": 0.1570530760165233,
   "p75": 0.2144492946377815,
   "pictures": 40,
-  "n_files": 62
+  "n_files": 62,
+  "read_again_19_december": {
+   "um_per_pixel": 0.21548558305718607,
+   "n_files": 453
+  }
  },
  "ocdc_640x640": {
   "um_per_pixel": 0.7692092699839166,
@@ -265,5 +273,615 @@
   "p75": 0.91488701086101,
   "pictures": 36,
   "n_files": 1020
+ },
+ "sinai_1016x1476": {
+  "um_per_pixel": 0.18500537670748504,
+  "p25": 0.18500537670748504,
+  "p75": 0.18500537670748504,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img047.jpg": 0.1965
+  },
+  "all_pictures_median": 0.19648965821537295
+ },
+ "sinai_1039x649": {
+  "um_per_pixel": 1.2830426172344636,
+  "p25": 1.2084846991667084,
+  "p75": 1.3576005353022185,
+  "pictures": 2,
+  "n_files": 6,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img052.jpg": 1.2092,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img054.png": 1.0386
+  },
+  "all_pictures_median": 1.1239078173908426
+ },
+ "sinai_1160x1712": {
+  "um_per_pixel": 0.11969344320791488,
+  "p25": 0.11969344320791488,
+  "p75": 0.11969344320791488,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img058.jpg": 0.1282
+  },
+  "all_pictures_median": 0.1282164241108094
+ },
+ "sinai_1172x1724": {
+  "um_per_pixel": 0.3708568623286811,
+  "p25": 0.3708568623286811,
+  "p75": 0.3708568623286811,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img037.jpg": 0.3147
+  },
+  "all_pictures_median": 0.31469328258722584
+ },
+ "sinai_1184x816": {
+  "um_per_pixel": 1.6794770398841778,
+  "p25": 1.6794770398841778,
+  "p75": 1.6794770398841778,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img058.png": 1.6336
+  },
+  "all_pictures_median": 1.6336118457481548
+ },
+ "sinai_1200x1500": {
+  "um_per_pixel": 0.3069383389160193,
+  "p25": 0.18245197119451367,
+  "p75": 0.4314247066375249,
+  "pictures": 2,
+  "n_files": 2,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img032.jpg": 0.0805,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img062.jpg": 0.0786
+  },
+  "all_pictures_median": 0.07950662641817341
+ },
+ "sinai_1280x720": {
+  "um_per_pixel": 0.8513444384198978,
+  "p25": 0.8024164357967842,
+  "p75": 0.9555704464769805,
+  "pictures": 3,
+  "n_files": 3,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img011.jpg": 0.624,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img055.jpg": 0.8127,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img056.jpg": 1.0554
+  },
+  "all_pictures_median": 0.8126961843044224
+ },
+ "sinai_1472x1012": {
+  "um_per_pixel": 0.2,
+  "p25": 0.2,
+  "p75": 0.2,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img039.jpg": 0.2
+  },
+  "all_pictures_median": 0.2
+ },
+ "sinai_1472x1016": {
+  "um_per_pixel": 0.32199639884620634,
+  "p25": 0.32199639884620634,
+  "p75": 0.32199639884620634,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img046.jpg": 0.5597
+  },
+  "all_pictures_median": 0.5597075694261575
+ },
+ "sinai_1476x1016": {
+  "um_per_pixel": 0.3619840028430262,
+  "p25": 0.3619840028430262,
+  "p75": 0.3619840028430262,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img045.jpg": 0.4087
+  },
+  "all_pictures_median": 0.40874400597992416
+ },
+ "sinai_1500x1200": {
+  "um_per_pixel": 0.11288263538693029,
+  "p25": 0.11288263538693029,
+  "p75": 0.11288263538693029,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img060.jpg": 0.1121
+  },
+  "all_pictures_median": 0.11211258540675562
+ },
+ "sinai_1536x2048": {
+  "um_per_pixel": 0.10048703825816976,
+  "p25": 0.09298118487909107,
+  "p75": 0.10799289163724844,
+  "pictures": 2,
+  "n_files": 2,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img031.jpg": 0.1156,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img055.jpg": 0.0969
+  },
+  "all_pictures_median": 0.10624602975259563
+ },
+ "sinai_1724x1168": {
+  "um_per_pixel": 0.12608652396123135,
+  "p25": 0.12608652396123135,
+  "p75": 0.12608652396123135,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img040.jpg": 0.1143
+  },
+  "all_pictures_median": 0.11426885938660765
+ },
+ "sinai_1744x1172": {
+  "um_per_pixel": 0.11669758765687475,
+  "p25": 0.11669758765687475,
+  "p75": 0.11669758765687475,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img038.jpg": 0.1288
+  },
+  "all_pictures_median": 0.1288247405202713
+ },
+ "sinai_1764x1172": {
+  "um_per_pixel": 0.3094702194182408,
+  "p25": 0.3094702194182408,
+  "p75": 0.3094702194182408,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img050.jpg": 0.2982
+  },
+  "all_pictures_median": 0.2981826580164063
+ },
+ "sinai_1768x1160": {
+  "um_per_pixel": 0.13744782720064921,
+  "p25": 0.13744782720064921,
+  "p75": 0.13744782720064921,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img044.jpg": 0.1208
+  },
+  "all_pictures_median": 0.12083010696120729
+ },
+ "sinai_1772x1168": {
+  "um_per_pixel": 0.7697221455059022,
+  "p25": 0.7487856408673516,
+  "p75": 0.7906586501444528,
+  "pictures": 2,
+  "n_files": 2,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img052.jpg": 0.7423,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img053.jpg": 0.8116
+  },
+  "all_pictures_median": 0.7769571850422314
+ },
+ "sinai_1772x1181": {
+  "um_per_pixel": 0.1639411784469526,
+  "p25": 0.07974572518219505,
+  "p75": 0.2,
+  "pictures": 23,
+  "n_files": 23,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img005.jpg": 0.1944,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img006.jpg": 0.0989,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img007.jpg": 0.0899,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img008.jpg": 0.2,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img010.jpg": 0.3443,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img011.jpg": 0.0983,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img012.jpg": 0.1847,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img013.jpg": 0.1786,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img014.jpg": 0.1747,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img015.jpg": 0.1944,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img016.jpg": 0.0547,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img017.jpg": 0.2,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img019.jpg": 0.0476,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img020.jpg": 0.0852,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img021.jpg": 0.2168,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img022.jpg": 0.2,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img023.jpg": 0.3309,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img025.jpg": 0.0603,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img026.jpg": 0.3546,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img027.jpg": 0.1653,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img028.jpg": 0.1723,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img029.jpg": 0.162,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img030.jpg": 0.0854
+  },
+  "all_pictures_median": 0.17465591194262825
+ },
+ "sinai_1825x1181": {
+  "um_per_pixel": 0.06391117651957871,
+  "p25": 0.06391117651957871,
+  "p75": 0.06391117651957871,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img024.jpg": 0.0645
+  },
+  "all_pictures_median": 0.06453945420201528
+ },
+ "sinai_1920x1080": {
+  "um_per_pixel": 0.27530377428539254,
+  "p25": 0.22902411673782205,
+  "p75": 0.9161577922490951,
+  "pictures": 40,
+  "n_files": 54,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img004.jpg": 1.1324,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img005.jpg": 0.25,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img006.jpg": 0.2297,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img007.jpg": 0.2726,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img008.jpg": 1.0179,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img009.jpg": 0.2052,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img010.jpg": 0.1905,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img012.jpg": 0.7423,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img013.jpg": 0.2394,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img014.jpg": 0.2732,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img015.jpg": 0.2044,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img017.jpg": 1.2256,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img019.jpg": 0.2254,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img020.jpg": 0.2251,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img021.jpg": 0.2106,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img022.jpg": 0.201,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img023.jpg": 1.2312,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img024.jpg": 0.1868,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img025.jpg": 0.2147,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img026.jpg": 0.2319,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img027.jpg": 1.2582,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img028.jpg": 0.2682,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img029.jpg": 0.3075,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img030.jpg": 0.2732,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img031.jpg": 1.2582,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img032.jpg": 0.3127,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img033.jpg": 0.3127,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img034.jpg": 1.1476,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img035.jpg": 0.2421,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img036.jpg": 1.2258,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img037.jpg": 0.9049,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img038.jpg": 0.2632,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img039.jpg": 1.1006,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img040.jpg": 0.9979,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img041.jpg": 0.2493,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img042.jpg": 0.201,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img043.jpg": 0.265,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img044.jpg": 1.0943,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img045.jpg": 0.2996,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img046.jpg": 0.2148,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img047.jpg": 1.2332,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img048.jpg": 0.2771,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img049.jpg": 0.2715,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img050.jpg": 1.1055,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img051.jpg": 0.2873,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img052.jpg": 0.2516,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img053.jpg": 0.3156,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img063.JPG": 0.7866,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img064.JPG": 0.6016,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img065.JPG": 0.3283,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img066.JPG": 0.2211,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img067.JPG": 0.6792,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img068.JPG": 0.6919,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img069.JPG": 0.6739
+  },
+  "all_pictures_median": 0.28219180652502507
+ },
+ "sinai_2048x1536": {
+  "um_per_pixel": 0.27373850925254095,
+  "p25": 0.14863342932429055,
+  "p75": 0.38893222170994196,
+  "pictures": 37,
+  "n_files": 155,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img035.jpg": 0.0554,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img043.jpg": 1.2995,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img059.jpg": 0.0603,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img065.jpg": 0.1148,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img068.jpg": 0.0576,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img069.jpg": 0.0632,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img001.tif": 0.6962,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img002.tif": 0.3294,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img016.jpg": 0.132,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img054.jpg": 0.7574,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img057.jpg": 0.1302,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img059.tif": 0.3103,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img070.jpg": 0.8118,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img072.jpg": 0.6992,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img073.jpg": 0.3054,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img074.jpg": 0.692,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img076.jpg": 0.5059,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img077.jpg": 0.1271,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img089.jpg": 0.833,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img090.jpg": 0.1294,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img091.jpg": 0.2478,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img092.jpg": 0.1432,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img094.jpg": 0.4484,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img098.jpg": 0.1698,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img099.jpg": 0.1629,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img100.jpg": 0.2414,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img001.jpg": 0.1767,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img002.jpg": 0.3024,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img003.jpg": 0.3608,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img004.jpg": 0.2011,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img005.jpg": 0.2073,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img006.jpg": 0.3443,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img007.jpg": 0.4069,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img008.jpg": 0.2097,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img009.jpg": 0.1475,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img010.jpg": 0.2005,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img011.jpg": 0.1548,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img012.jpg": 0.4056,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img013.jpg": 0.4056,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img014.jpg": 0.2334,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img015.jpg": 0.3633,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img016.jpg": 0.2675,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img017.jpg": 0.3486,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img018.jpg": 0.295,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img019.jpg": 0.2992,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img020.jpg": 0.231,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img021.jpg": 0.3256,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img022.jpg": 0.2073,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img023.jpg": 0.2951,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img024.jpg": 0.2843,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img025.jpg": 0.3399,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img026.jpg": 0.2821,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img027.jpg": 0.2843,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img028.jpg": 0.391,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img029.jpg": 0.2804,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img030.jpg": 0.2364,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img031.jpg": 0.3268,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img032.jpg": 0.2779,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img033.jpg": 0.3889,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img034.jpg": 0.336,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img035.jpg": 0.295,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img036.jpg": 0.2119,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img037.jpg": 0.2512,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img038.jpg": 0.1996,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img039.jpg": 0.4813,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img040.jpg": 0.3698,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img041.jpg": 0.3444,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img042.jpg": 0.2833,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img043.jpg": 0.3508,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img044.jpg": 0.3918,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img045.jpg": 0.391,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img046.jpg": 0.3666,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img047.jpg": 0.3081,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img048.jpg": 0.3401,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img049.jpg": 0.2073,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img050.jpg": 0.2232,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img051.jpg": 0.3788,
+   "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img052.jpg": 0.4056,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img001.jpg": 0.3673,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img002.jpg": 0.1494,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img003.jpg": 0.1964,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img004.jpg": 0.7838,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img005.jpg": 0.8365,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img006.jpg": 0.8463,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img007.jpg": 0.8691,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img008.jpg": 0.8691,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img009.jpg": 0.8691,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img010.jpg": 0.8652,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img011.jpg": 0.0896,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img012.jpg": 0.8844,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img013.jpg": 0.8395,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img014.jpg": 0.9027,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img015.jpg": 1.0118,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img016.jpg": 0.5019,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img017.jpg": 0.5091,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img018.jpg": 0.5856,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img019.jpg": 0.5258,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img020.jpg": 0.5004,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img021.jpg": 0.5167,
+   "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img022.jpg": 0.1689,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img002.jpg": 0.2543,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img003.jpg": 0.4299,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img004.jpg": 0.2097,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img006.jpg": 0.2227,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img007.jpg": 0.3889,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img009.jpg": 0.2,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img011.jpg": 0.1116,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img012.jpg": 0.2227,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img013.jpg": 0.1438,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img014.jpg": 0.1118,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img015.jpg": 0.2181,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img016.jpg": 0.2355,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img017.jpg": 0.2334,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img018.jpg": 0.3295,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img019.jpg": 0.2812,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img020.jpg": 0.4357,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img021.jpg": 0.1358,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img022.jpg": 0.3711,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img023.jpg": 0.1192,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img024.jpg": 0.3769,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img025.jpg": 0.3671,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img026.jpg": 0.1494,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img027.jpg": 0.2019,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img028.jpg": 0.4153,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img029.jpg": 0.3673,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img030.jpg": 0.2355,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img031.jpg": 0.2397,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img032.jpg": 0.4052,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img033.jpg": 0.1888,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img034.jpg": 0.1863,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img035.jpg": 0.1678,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img036.jpg": 0.1478,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img037.jpg": 0.2,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img038.jpg": 0.6066,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img039.jpg": 0.1923,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img040.jpg": 0.2,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img041.jpg": 0.2708,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img042.jpg": 0.2077,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img043.jpg": 0.1487,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img044.jpg": 0.5019,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img045.jpg": 0.5,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img046.jpg": 0.4721,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img047.jpg": 0.4828,
+   "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img048.jpg": 0.5128
+  },
+  "all_pictures_median": 0.2971492439853219
+ },
+ "sinai_2101x1575": {
+  "um_per_pixel": 0.16351332259901857,
+  "p25": 0.16351332259901857,
+  "p75": 0.16351332259901857,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img001.gif": 0.104
+  },
+  "all_pictures_median": 0.10396925546949326
+ },
+ "sinai_2960x2032": {
+  "um_per_pixel": 0.06391117651957871,
+  "p25": 0.06391117651957871,
+  "p75": 0.06391117651957871,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img003.jpg": 0.0618
+  },
+  "all_pictures_median": 0.06176559706183615
+ },
+ "sinai_2960x2160": {
+  "um_per_pixel": 0.14025819611517018,
+  "p25": 0.14025819611517018,
+  "p75": 0.14025819611517018,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img002.jpg": 0.1283
+  },
+  "all_pictures_median": 0.12829425329784774
+ },
+ "sinai_2992x2048": {
+  "um_per_pixel": 0.10134867003016143,
+  "p25": 0.10134867003016143,
+  "p75": 0.10134867003016143,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img004.jpg": 0.1176
+  },
+  "all_pictures_median": 0.11755185712254453
+ },
+ "sinai_3000x4500": {
+  "um_per_pixel": 0.04907462486653371,
+  "p25": 0.041082645532595316,
+  "p75": 0.0723041219721644,
+  "pictures": 3,
+  "n_files": 3,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img033.jpg": 0.032,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img048.jpg": 0.0327,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img056.jpg": 0.0911
+  },
+  "all_pictures_median": 0.03271713703097546
+ },
+ "sinai_3136x2352": {
+  "um_per_pixel": 0.7019667135288712,
+  "p25": 0.5345343964028061,
+  "p75": 0.8394623999278163,
+  "pictures": 5,
+  "n_files": 5,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img009.jpg": 0.0636,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img079.JPG": 1.6532,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img080.JPG": 0.6129,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img081.JPG": 0.8711,
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img082.JPG": 0.6159
+  },
+  "all_pictures_median": 0.6159363294284298
+ },
+ "sinai_4500x3000": {
+  "um_per_pixel": 0.05374681859522462,
+  "p25": 0.04431621667737503,
+  "p75": 0.06458995380674071,
+  "pictures": 15,
+  "n_files": 15,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img034.jpg": 0.0361,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img036.jpg": 0.0514,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img041.jpg": 0.0447,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img042.jpg": 0.1186,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img049.jpg": 0.0436,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img051.jpg": 0.0489,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img054.jpg": 0.038,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img057.jpg": 0.0837,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img061.jpg": 0.063,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img063.jpg": 0.1866,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img064.jpg": 0.0736,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img066.jpg": 0.0578,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img067.jpg": 0.0501,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img070.jpg": 0.0488,
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img071.jpg": 0.0591
+  },
+  "all_pictures_median": 0.05144333912302797
+ },
+ "sinai_640x480": {
+  "um_per_pixel": 0.9333936853184838,
+  "p25": 0.9333936853184838,
+  "p75": 0.9333936853184838,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_0 Normal/img018.jpg": 0.9539
+  },
+  "all_pictures_median": 0.9538591931794594
+ },
+ "sinai_720x673": {
+  "um_per_pixel": 1.0066933788375132,
+  "p25": 1.0066933788375132,
+  "p75": 1.0066933788375132,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img084.jpg": 0.9749
+  },
+  "all_pictures_median": 0.9748621982109921
+ },
+ "sinai_836x627": {
+  "um_per_pixel": 1.1213874923851808,
+  "p25": 1.1213874923851808,
+  "p75": 1.1213874923851808,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img083.jpg": 1.0844
+  },
+  "all_pictures_median": 1.0844070651434117
+ },
+ "sinai_932x838": {
+  "um_per_pixel": 1.4072308805348044,
+  "p25": 1.4072308805348044,
+  "p75": 1.4072308805348044,
+  "pictures": 1,
+  "n_files": 1,
+  "per_image": {
+   "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img018.jpg": 1.0236
+  },
+  "all_pictures_median": 1.023583674209052
+ },
+ "alexandria_100X_OSCC_1600x1200": {
+  "um_per_pixel": 1.0314341862299523,
+  "p25": 0.9100018805064021,
+  "p75": 1.14359864475701,
+  "pictures": 40,
+  "n_files": 421
+ },
+ "alexandria_100x_normal_epithelium_1600x1200": {
+  "um_per_pixel": 0.9530226735262364,
+  "p25": 0.8955814166914635,
+  "p75": 1.016742088514047,
+  "pictures": 40,
+  "n_files": 424
  }
 }

@@ -1,0 +1,258 @@
+{
+ "choice": {
+  "chosen": "0.57",
+  "mean_by_patient_three_labs": {
+   "0.40": 0.794,
+   "0.57": 0.815,
+   "0.40 + 0.57": 0.806
+  }
+ },
+ "mark": 0.7,
+ "candidates": {
+  "0.40": {
+   "teachers": [
+    "orchid_clean",
+    "tcga",
+    "multioscc"
+   ],
+   "experts_alone": {
+    "orchid_clean": 0.525,
+    "tcga": 0.825,
+    "multioscc": 0.796
+   },
+   "weights": {
+    "orchid_clean": 0.24,
+    "tcga": 0.71,
+    "multioscc": 0.64
+   },
+   "combined": {
+    "auroc": 0.858,
+    "ci": [
+     0.714,
+     0.97
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     20,
+     12
+    ],
+    "by_picture": [
+     0.838,
+     [
+      0.682,
+      0.957
+     ]
+    ],
+    "patients": [
+     20,
+     11
+    ],
+    "by_patient": [
+     0.845,
+     [
+      0.7,
+      0.958
+     ]
+    ]
+   }
+  },
+  "0.57": {
+   "teachers": [
+    "orchid_clean",
+    "tcga",
+    "multioscc"
+   ],
+   "experts_alone": {
+    "orchid_clean": 0.604,
+    "tcga": 0.758,
+    "multioscc": 0.746
+   },
+   "weights": {
+    "orchid_clean": 0.51,
+    "tcga": 0.6,
+    "multioscc": 0.56
+   },
+   "combined": {
+    "auroc": 0.788,
+    "ci": [
+     0.625,
+     0.946
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     20,
+     12
+    ],
+    "by_picture": [
+     0.888,
+     [
+      0.754,
+      0.986
+     ]
+    ],
+    "patients": [
+     20,
+     11
+    ],
+    "by_patient": [
+     0.882,
+     [
+      0.735,
+      0.978
+     ]
+    ]
+   }
+  },
+  "0.40 + 0.57": {
+   "teachers": [
+    "orchid_clean",
+    "tcga",
+    "multioscc"
+   ],
+   "experts_alone": {
+    "orchid_clean": 0.525,
+    "tcga": 0.825,
+    "multioscc": 0.796,
+    "orchid_clean#2": 0.604,
+    "tcga#2": 0.758,
+    "multioscc#2": 0.746
+   },
+   "weights": {
+    "orchid_clean": 0.33,
+    "tcga": 0.82,
+    "multioscc": 0.66,
+    "orchid_clean#2": 0.53,
+    "tcga#2": 0.7,
+    "multioscc#2": 0.65
+   },
+   "combined": {
+    "auroc": 0.833,
+    "ci": [
+     0.677,
+     0.965
+    ]
+   },
+   "adapted": {
+    "pictures": [
+     20,
+     12
+    ],
+    "by_picture": [
+     0.892,
+     [
+      0.749,
+      0.992
+     ]
+    ],
+    "patients": [
+     20,
+     11
+    ],
+    "by_patient": [
+     0.882,
+     [
+      0.741,
+      0.987
+     ]
+    ]
+   }
+  }
+ },
+ "inside": {
+  "0.40": {
+   "pictures": [
+    20,
+    12
+   ],
+   "by_picture": [
+    0.787,
+    [
+     0.6,
+     0.946
+    ]
+   ],
+   "patients": [
+    20,
+    11
+   ],
+   "by_patient": [
+    0.768,
+    [
+     0.581,
+     0.936
+    ]
+   ]
+  },
+  "0.57": {
+   "pictures": [
+    20,
+    12
+   ],
+   "by_picture": [
+    0.783,
+    [
+     0.596,
+     0.945
+    ]
+   ],
+   "patients": [
+    20,
+    11
+   ],
+   "by_patient": [
+    0.764,
+    [
+     0.576,
+     0.933
+    ]
+   ]
+  }
+ },
+ "supported": true,
+ "extra_not_in_the_plan": {
+  "patients_by_site_well_poorly": {
+   "mouth": [
+    13,
+    2
+   ],
+   "larynx": [
+    7,
+    8
+   ],
+   "other": [
+    0,
+    1
+   ]
+  },
+  "poorly_against_well_inside_mouth": [
+   0.808,
+   [
+    0.455,
+    1.0
+   ]
+  ],
+  "poorly_against_well_inside_larynx": [
+   0.786,
+   [
+    0.5,
+    0.982
+   ]
+  ],
+  "larynx_against_mouth_among_well": [
+   0.692,
+   [
+    0.385,
+    0.945
+   ]
+  ],
+  "larynx_against_mouth_among_poorly": [
+   0.688,
+   [
+    0.111,
+    1.0
+   ]
+  ]
+ }
+}

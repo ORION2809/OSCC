@@ -341,3 +341,41 @@ So the narrow pass on cancer against normal was narrow because of the scale, and
 it is one point from the inside bar. The benign tumours are not a scale problem: they stay where they
 were. The planned figures remain the result; this one was chosen after seeing them and is reported as
 what it is.
+
+### 4. Tumour grade on CPTAC-HNSCC (run once on 19 December 2026, 04:31, after commit 9165e5c)
+
+Poorly against well differentiated carcinoma on CPTAC's tumour slides, 20 patients graded G1 and 11
+graded G3 (32 slides). Teachers: ORCHID's clean camera, TCGA and Multi-OSCC; no label from CPTAC.
+CPTAC's second scale is 0.53 um per pixel, used where the teachers have 0.57.
+`python tools/portability/confirm_grade_cptac.py`; figures in `evidence/confirm_grade_cptac.json`.
+
+| UNI experts at | Before adaptation, by slide | After adaptation, by patient |
+|---|---|---|
+| 0.40 | 0.858 [0.71-0.97] | 0.845 [0.70-0.96] |
+| **0.57 (the candidate the three labs chose)** | 0.788 [0.63-0.95] | **0.882 [0.73-0.98]** |
+| 0.40 and 0.57 | 0.833 [0.68-0.97] | 0.882 [0.74-0.99] |
+| Trained inside CPTAC, patients held out (at 0.40 / at 0.57) | | 0.768 [0.58-0.94] / 0.764 [0.58-0.93] |
+
+**Supported:** 0.882 by patient against a mark of 0.70, and the interval excludes 0.5. All three
+candidates clear the mark, so the result does not hang on the choice of scale. The experts taught
+elsewhere do better than a model trained on CPTAC's own 31 patients, which says only that 31 patients
+are too few to train on. The single experts alone score 0.60 (ORCHID), 0.76 (TCGA) and 0.75
+(Multi-OSCC) at 0.57.
+
+Added after the run, not in the plan: grade and tumour site go together in CPTAC. Of the 20 well
+differentiated tumours 13 are of the mouth and 7 of the larynx; of the 11 poorly differentiated ones 2
+are of the mouth, 8 of the larynx and 1 elsewhere. A score that told larynx from mouth would
+therefore look like a grade score. The chosen candidate's patient scores, read apart:
+
+| Read | Patients | AUROC |
+|---|---|---|
+| Poorly against well, tumours of the mouth only | 13 / 2 | 0.808 [0.45-1.00] |
+| Poorly against well, tumours of the larynx only | 7 / 8 | 0.786 [0.50-0.98] |
+| Larynx against mouth among the well differentiated | 13 mouth / 7 larynx | 0.692 [0.39-0.94] |
+| Larynx against mouth among the poorly differentiated | 2 mouth / 8 larynx | 0.688 [0.11-1.00] |
+
+So part of the 0.88 is the site: the score leans towards the larynx (0.69 at equal grade). Inside
+one site the grade still shows, at about 0.8, which is what the three labs gave between themselves
+(0.75 to 0.86); with fifteen patients a site neither interval excludes 0.5. The honest reading:
+grade carries to a fourth lab at about 0.8, the planned figure of 0.88 flatters it, and thirty-one
+patients cannot settle more than that.

@@ -27,10 +27,11 @@ numbers are far more alike than two taken apart (similarity 0.45 against 0.01 at
 Its yardstick therefore holds out a fifth of the numbering at a time, the closest thing to holding out patients. Holding
 out single pictures instead lets a model meet the test slide in training and gives 0.99 [0.98-0.99] at 100x and 0.96 [0.94-0.98] at 400x.
 
-## Confirmation on a collection kept aside
+## Confirmation on collections kept aside
+
+The settings and the pass mark were committed before any of these collections was scored, and each was run once (`CONFIRMATION.md`).
 
 CPTAC-HNSCC: 69 normal and 111 tumour slides of 110 patients, another consortium and other hospitals than TCGA.
-The settings and the pass mark were committed before these slides were scored (`CONFIRMATION.md`).
 
 | Setting | Before adaptation | After adaptation | Sensitivity / specificity, ten normal slides |
 |---|---|---|---|
@@ -40,7 +41,26 @@ The settings and the pass mark were committed before these slides were scored (`
 
 Trained inside CPTAC, patients held out: 1.00 [1.00-1.00]. Pass mark: within 0.03 of that. Result: 0.995, passed.
 
-Added after the run, not part of the plan: the frozen setting without the TCGA teacher 0.991 [0.98-1.00]; microscope-camera teachers only (no TCGA, no OCDC) 0.976 [0.96-0.99].
+Added after the run, not part of the plan. The frozen setting without the TCGA teacher 0.991 [0.98-1.00]; microscope-camera teachers only (no TCGA, no OCDC) 0.976 [0.96-0.99].
+About half of CPTAC's patients have a tumour of the larynx. The planned scores read by site: patients with a tumour of the mouth 0.985 [0.96-1.00] (25 normal and 53 tumour slides); patients with a tumour of the larynx 1.000 [1.00-1.00] (38 normal and 50 tumour slides).
+
+SinaiU-OMP (Sinai University, Egypt): pictures through a microscope from a lab never seen. Its normal class is normal tissue of many kinds, and it holds three benign lesions that no teacher has seen.
+
+| Question | Not cancer / cancer | Before adaptation | After adaptation | Trained inside it | Sensitivity / specificity, ten of its non-cancer pictures | Within 0.03 of inside |
+|---|---|---|---|---|---|---|
+| Normal against OSCC | 71 / 96 | 0.921 [0.88-0.96] | **0.971 [0.95-0.99]** | 1.000 | 0.92 / 0.85 | yes |
+| Normal and benign lesions against OSCC | 195 / 96 | 0.829 [0.77-0.89] | **0.867 [0.82-0.91]** | 0.999 | 0.62 / 0.86 | no |
+
+Added after the run, not part of the plan. The same scores by kind of non-cancer picture (AUROC against the cancer pictures; share called cancer): ameloblastoma (plexiform) 0.75, 0.31; normal 0.97, 0.01; odontogenic keratocyst 0.87, 0.11; pleomorphic adenoma 0.76, 0.29.
+
+Added after the run, not part of the plan. With a scale read for each picture instead of one per image size: normal against OSCC 0.990; normal and benign lesions against OSCC 0.881.
+
+The rest of Alexandria (Egypt): pictures through a microscope. A quarter of this lab's pictures had been seen; its teacher is left out here, as for any held-out lab.
+
+| Question | Not cancer / cancer | Before adaptation | After adaptation | Trained inside it | Sensitivity / specificity, ten of its non-cancer pictures | Within 0.03 of inside |
+|---|---|---|---|---|---|---|
+| 100x, normal against OSCC (nothing of it seen before) | 424 / 421 | 0.965 [0.94-0.99] | **0.975 [0.95-0.99]** | 0.998 | 0.92 / 0.86 | yes |
+| 400x, unseen cancer pictures against the normal pictures | 480 / 391 | 1.000 [1.00-1.00] | **1.000 [1.00-1.00]** | 1.000 | 1.00 / 0.85 | yes |
 
 ## ORCHID by patient
 
@@ -64,3 +84,16 @@ Poorly against well differentiated carcinoma, by patient. Same method, each lab 
 | ORCHID, clean camera (India) | 36 / 11 | 0.79 [0.56-0.99] | 0.92 [0.79-1.00] |
 | TCGA frozen slides (USA) | 44 / 76 | 0.81 [0.71-0.89] | 0.81 [0.73-0.89] |
 | Multi-OSCC (China) | 450 / 183 | 0.79 [0.75-0.82] | 0.92 [0.90-0.95] |
+
+The table above is the first pass, at 0.40 um per pixel. The scale was then chosen by a rule fixed beforehand (highest mean over
+the three labs), and the chosen candidate was run once on CPTAC-HNSCC, kept aside (`CONFIRMATION.md`). By patient:
+
+| UNI experts at | ORCHID, clean camera (India) | TCGA frozen slides (USA) | Multi-OSCC (China) | Mean | CPTAC-HNSCC, kept aside |
+|---|---|---|---|---|---|
+| 0.40 | 0.790 | 0.805 | 0.787 | 0.794 | 0.84 [0.70-0.96] |
+| **0.57 (chosen)** | 0.836 | 0.857 | 0.751 | 0.815 | 0.88 [0.73-0.98] |
+| 0.40 + 0.57 | 0.813 | 0.831 | 0.774 | 0.806 | 0.88 [0.74-0.99] |
+
+CPTAC: 20 well and 11 poorly differentiated patients. Mark: 0.70 or more with an interval that excludes 0.5; supported. A model trained inside CPTAC, patients held out: 0.77 [0.58-0.94] at 0.40 and 0.76 [0.58-0.93] at 0.57.
+
+Added after the run, not part of the plan. Grade and tumour site are tied in CPTAC (well / poorly: mouth 13 / 2, larynx 7 / 8). Inside one site the chosen candidate gives 0.81 [0.46-1.00] (mouth) and 0.79 [0.50-0.98] (larynx); at equal grade its score leans towards the larynx (0.69 [0.39-0.94] among the well differentiated).

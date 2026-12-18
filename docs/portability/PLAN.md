@@ -153,7 +153,9 @@ error of the scale estimate, which is one reason to expect the two-scale setting
   tell two good models apart.
 - In Rahman, runs of consecutive pictures stand in for patients; only its authors know where one
   patient ends.
-- Tumour grade carries over only in part: 0.79 to 0.81 held out against 0.81 to 0.92 inside (2.15).
+- Tumour grade carries over only in part: at the scale the three labs chose (0.57), 0.75 to 0.86
+  held out against 0.84 to 0.93 inside, and about 0.8 on CPTAC, kept aside, once its link between
+  grade and tumour site is taken out (0.88 as planned; 2.15).
 
 ## 1. Verdict
 
@@ -503,6 +505,27 @@ Grade carries between labs in part: 0.79 to 0.81 everywhere, level with the insi
 alone (0.82) than after combination. With two teachers the agreement step has nothing to weigh; it
 needs more graded labs. Moderately differentiated tumours were left out. Not solved.
 
+**Added 19 December: the scale, and a fourth lab** (`CONFIRMATION.md`, grade plan and result 4). The
+plan was committed before the three-lab result at other scales existed. By patient, held out:
+
+| UNI experts at | ORCHID clean camera | TCGA | Multi-OSCC | Mean | CPTAC-HNSCC, kept aside (20 / 11 patients) |
+|---|---|---|---|---|---|
+| 0.40 | 0.790 | 0.805 | 0.787 | 0.794 | 0.845 [0.70-0.96] |
+| **0.57** | 0.836 | 0.857 | 0.751 | **0.815** | **0.882 [0.73-0.98]** |
+| 0.40 and 0.57 | 0.813 | 0.831 | 0.774 | 0.806 | 0.882 [0.74-0.99] |
+| Trained inside (at 0.40 / 0.57) | 0.919 / 0.909 | 0.814 / 0.844 | 0.924 / 0.932 | | 0.768 / 0.764 |
+
+- The rule fixed beforehand (highest mean over the three labs) picks 0.57, by two points: ORCHID and
+  TCGA gain five each, Multi-OSCC loses four. At 0.80, which ORCHID cannot be tiled at, TCGA 0.793
+  and Multi-OSCC 0.828.
+- On CPTAC, never used for grade, the chosen candidate scores 0.882 by patient; the mark was 0.70
+  with an interval that excludes 0.5. Supported, and all three candidates clear it.
+- Added after the run: in CPTAC grade and site are tied (poorly differentiated: 8 of 11 larynx; well:
+  13 of 20 mouth). Inside one site the score gives 0.81 (mouth, 13 / 2 patients) and 0.79 (larynx,
+  7 / 8), neither interval excluding 0.5; at equal grade it leans towards the larynx (0.69). So grade
+  carries to a fourth lab at about 0.8, as between the first three, and 0.88 flatters it.
+- Still 7 points below a model trained inside ORCHID and 18 below one trained inside Multi-OSCC. Not solved.
+
 ### 2.16 Two scales instead of one
 
 The first standard scale, 0.40 um per pixel ("nuclei at 16 px"), was a convenience. Both encoders were
@@ -722,7 +745,7 @@ Effort is in weeks of part-time work on this Mac. Each stage leaves something us
 | 4. Close the gap (3–4 weeks) | 3.4, one ingredient at a time | On every held-out collection: same-camera AUROC ≥ 0.90 with the interval's lower end ≥ 0.85, and camera shift ≤ 0.3 standard deviations |
 | 5. New microscope (1 week) | 3.5 | Balanced accuracy ≥ 0.85 at the fixed threshold with ten normal images |
 | 5b. Confirmation on collections kept aside | Settings and pass mark committed first (`CONFIRMATION.md`) | CPTAC-HNSCC: passed, 0.995 against 1.000 (2.17). Alexandria 100x: passed, 0.975 against 0.998. SinaiU-OMP, cancer against normal: passed at the edge, 0.971 against 1.000; with benign lesions among the non-cancer pictures: not passed, 0.867 against 0.999 (2.18) |
-| 6. Grading (2–3 weeks) | Same protocol for well/moderate/poor between ORCHID's clean camera, Multi-OSCC, TCGA and Alexandria | Reported whatever it is. Three labs so far, poorly against well differentiated, by patient: 0.79 to 0.81 held out against 0.81 to 0.92 inside (2.15). Level on TCGA, 13 points short on ORCHID and Multi-OSCC |
+| 6. Grading (2–3 weeks) | Same protocol for well/moderate/poor between ORCHID's clean camera, Multi-OSCC, TCGA and Alexandria | Reported whatever it is. Three labs, poorly against well differentiated, by patient, at 0.57: 0.75 to 0.86 held out against 0.84 to 0.93 inside; level on TCGA, 7 points short on ORCHID, 18 on Multi-OSCC. Kept aside (CPTAC, 31 patients): 0.88, mark 0.70, supported; about 0.8 inside one tumour site (2.15) |
 | 7. App version 2 and the paper | The stage 4 model and the stage 5 set-up screen in the Android app. Preprint after stage 3, full paper after stage 5 | — |
 
 If stage 4 stops short, stages 1 to 3 are still new: the faults in the benchmarks, the first fair

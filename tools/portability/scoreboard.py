@@ -192,6 +192,7 @@ def main() -> int:
             text += ["", "## Confirmation on collections kept aside"]
         text += ["", about, "",
                  "| Question | Not cancer / cancer | Before adaptation | After adaptation | Trained inside it | Sensitivity / specificity, ten of its non-cancer pictures | Within 0.03 of inside |", "|---|---|---|---|---|---|---|"]
+        notes = []
         for q, r in k.items():
             if isinstance(r, dict) and "pictures" in r:
                 prim = r[next(x for x in r if x.startswith("primary"))]
@@ -201,8 +202,14 @@ def main() -> int:
                             f"**{prim['adapted']['auroc']:.3f} [{prim['adapted']['ci'][0]:.2f}-{prim['adapted']['ci'][1]:.2f}]** | {bar[0]:.3f} | {ss[0]:.2f} / {ss[1]:.2f} | {'yes' if r['passed'] else 'no'} |")
                 by_kind = r.get("extra_not_in_the_plan")
                 if by_kind:
-                    text += ["", "Added after the run, not part of the plan. The same scores by kind of non-cancer picture (AUROC against the cancer pictures; share called cancer): "
-                             + "; ".join(f"{kind} {v['auroc_against_cancer'][0]:.2f}, {v['share_called_cancer']:.2f}" for kind, v in by_kind.items()) + "."]
+                    notes += ["", "Added after the run, not part of the plan. The same scores by kind of non-cancer picture (AUROC against the cancer pictures; share called cancer): "
+                              + "; ".join(f"{kind} {v['auroc_against_cancer'][0]:.2f}, {v['share_called_cancer']:.2f}" for kind, v in by_kind.items()) + "."]
+        text += notes
+        each = saved(f"confirm_{name}_each.json")                 # the extra with a scale read for every picture
+        if each:
+            got = [f"{q} {r[next(x for x in r if x.startswith('primary'))]['adapted']['auroc']:.3f}" for q, r in each.items() if isinstance(r, dict) and "pictures" in r]
+            text += ["", "Added after the run, not part of the plan. With a scale read for each picture instead of one per image size: " + "; ".join(got) + "."]
+            record[f"{name}_each_extra"] = each
         record[f"{name}_confirmation"] = k
     if patients:
         text += ["", "## ORCHID by patient", "",
@@ -227,6 +234,27 @@ def main() -> int:
         for t, r in grades.items():
             text.append(f"| {label.get(t, t)} | {r['adapted']['patients'][0]} / {r['adapted']['patients'][1]} | {span(r['adapted']['by_patient'])} | {span(r['inside']['by_patient'])} |")
         record["grading_by_patient"] = {t: {"held_out": r["adapted"]["by_patient"], "inside": r["inside"]["by_patient"]} for t, r in grades.items()}
+        by_scale, conf = saved("grading_scales.json"), saved("confirm_grade_cptac.json")
+        if by_scale and conf:
+            labs = [t for t in label if all(t in by_scale[c] for c in conf["candidates"])]
+            text += ["", "The table above is the first pass, at 0.40 um per pixel. The scale was then chosen by a rule fixed beforehand (highest mean over",
+                     "the three labs), and the chosen candidate was run once on CPTAC-HNSCC, kept aside (`CONFIRMATION.md`). By patient:", "",
+                     "| UNI experts at | " + " | ".join(label[t] for t in labs) + " | Mean | CPTAC-HNSCC, kept aside |", "|---|" + "---|" * (len(labs) + 2)]
+            for c, r in conf["candidates"].items():
+                name = f"**{c} (chosen)**" if c == conf["choice"]["chosen"] else c
+                text.append(f"| {name} | " + " | ".join(f"{by_scale[c][t]['adapted']['by_patient'][0]:.3f}" for t in labs)
+                            + f" | {conf['choice']['mean_by_patient_three_labs'][c]:.3f} | {span(r['adapted']['by_patient'])} |")
+            chosen = conf["candidates"][conf["choice"]["chosen"]]["adapted"]
+            text += ["", f"CPTAC: {chosen['patients'][0]} well and {chosen['patients'][1]} poorly differentiated patients. Mark: {conf['mark']:.2f} or more with an interval that excludes 0.5; "
+                     f"{'supported' if conf['supported'] else 'not supported'}. A model trained inside CPTAC, patients held out: "
+                     + " and ".join(f"{span(v['by_patient'])} at {k}" for k, v in conf["inside"].items()) + "."]
+            x = conf.get("extra_not_in_the_plan")
+            if x:
+                n = x["patients_by_site_well_poorly"]
+                text += ["", f"Added after the run, not part of the plan. Grade and tumour site are tied in CPTAC (well / poorly: mouth {n['mouth'][0]} / {n['mouth'][1]}, larynx {n['larynx'][0]} / {n['larynx'][1]}). "
+                         f"Inside one site the chosen candidate gives {span(x['poorly_against_well_inside_mouth'])} (mouth) and {span(x['poorly_against_well_inside_larynx'])} (larynx); "
+                         f"at equal grade its score leans towards the larynx ({span(x['larynx_against_mouth_among_well'])} among the well differentiated)."]
+            record["grading_confirmation"] = conf
     (REPO / "docs" / "portability" / "SCOREBOARD.md").write_text("\n".join(text) + "\n")
     (OUT / "scoreboard.json").write_text(json.dumps(record, indent=1))
     print("\n".join(text))
