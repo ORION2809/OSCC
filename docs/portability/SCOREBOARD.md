@@ -7,7 +7,7 @@ setting (`CONFIRMATION.md`); the column after it is the setting used until 18 De
 
 | Held out | Where | Not cancer / cancer | Draw 1, UNI | Draw 2, UNI | Draw 2, UNI + Phikon-v2 | Draw 2, UNI at 0.40 only | Trained inside that collection | Sensitivity / specificity, threshold from ten of its non-cancer pictures |
 |---|---|---|---|---|---|---|---|---|
-| TCGA frozen slides, 25+ hospitals | USA | 35 / 170 | 0.94 [0.89-0.97] | 0.97 [0.94-0.99] | **0.98 [0.95-0.99]** | 0.99 [0.97-1.00] | 1.00 [1.00-1.00] | 0.94 / 0.86 |
+| TCGA frozen slides, 27 hospitals | Mostly USA; also Canada, Poland, Brazil | 35 / 170 | 0.94 [0.89-0.97] | 0.97 [0.94-0.99] | **0.98 [0.95-0.99]** | 0.99 [0.97-1.00] | 1.00 [1.00-1.00] | 0.94 / 0.86 |
 | OCDC, tumour and tumour-free patches of the same slides | Brazil (Uberlandia) | 569 / 314 | 0.97 [0.93-0.99] | 0.97 [0.93-0.99] | **0.97 [0.93-0.99]** | 0.97 [0.94-0.99] | 0.99 [0.96-1.00] | 0.93 / 0.86 |
 | NDB-UFES, fine pictures | Brazil (Vitoria) | 28 / 46 | 0.95 [0.90-0.99] | 0.95 [0.90-0.99] | **0.96 [0.92-0.99]** | 0.95 [0.90-0.99] | 0.96 [0.92-1.00] (no patient numbers) | 0.90 / 0.87 |
 | NDB-UFES, coarse pictures | Brazil (Vitoria) | 29 / 45 | 0.93 [0.87-0.98] | 0.93 [0.87-0.98] | **0.94 [0.89-0.99]** | 0.91 [0.83-0.97] | 0.97 [0.93-1.00] (no patient numbers) | 0.88 / 0.87 |
@@ -31,7 +31,7 @@ out single pictures instead lets a model meet the test slide in training and giv
 
 The settings and the pass mark were committed before any of these collections was scored, and each was run once (`CONFIRMATION.md`).
 
-CPTAC-HNSCC: 69 normal and 111 tumour slides of 110 patients, another consortium and other hospitals than TCGA.
+CPTAC-HNSCC: 69 normal and 111 tumour slides of 110 patients, another consortium than TCGA; nearly all of its patients were born in Poland, Ukraine, Bulgaria, China or Russia.
 
 | Setting | Before adaptation | After adaptation | Sensitivity / specificity, ten normal slides |
 |---|---|---|---|
@@ -82,13 +82,13 @@ Poorly against well differentiated carcinoma, by patient. Same method, each lab 
 | Held out | Patients, well / poor | Other labs only | Trained inside that lab |
 |---|---|---|---|
 | ORCHID, clean camera (India) | 36 / 11 | 0.79 [0.56-0.99] | 0.92 [0.79-1.00] |
-| TCGA frozen slides (USA) | 44 / 76 | 0.81 [0.71-0.89] | 0.81 [0.73-0.89] |
+| TCGA frozen slides (mostly USA) | 44 / 76 | 0.81 [0.71-0.89] | 0.81 [0.73-0.89] |
 | Multi-OSCC (China) | 450 / 183 | 0.79 [0.75-0.82] | 0.92 [0.90-0.95] |
 
 The table above is the first pass, at 0.40 um per pixel. The scale was then chosen by a rule fixed beforehand (highest mean over
 the three labs), and the chosen candidate was run once on CPTAC-HNSCC, kept aside (`CONFIRMATION.md`). By patient:
 
-| UNI experts at | ORCHID, clean camera (India) | TCGA frozen slides (USA) | Multi-OSCC (China) | Mean | CPTAC-HNSCC, kept aside |
+| UNI experts at | ORCHID, clean camera (India) | TCGA frozen slides (mostly USA) | Multi-OSCC (China) | Mean | CPTAC-HNSCC, kept aside |
 |---|---|---|---|---|---|
 | 0.40 | 0.790 | 0.805 | 0.787 | 0.794 | 0.84 [0.70-0.96] |
 | **0.57 (chosen)** | 0.836 | 0.857 | 0.751 | 0.815 | 0.88 [0.73-0.98] |

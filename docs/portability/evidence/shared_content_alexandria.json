@@ -1,0 +1,42 @@
+{
+ "pictures": 1778,
+ "limit": 0.95,
+ "against": {
+  "rahman": {
+   "pictures": 1224,
+   "highest_correlation": 0.878,
+   "pairs": []
+  },
+  "ndb": {
+   "pictures": 237,
+   "highest_correlation": 0.802,
+   "pairs": []
+  },
+  "alexandria itself": {
+   "pictures": 1778,
+   "highest_correlation": 1.0,
+   "pairs": [
+    [
+     "First set/400x OSCC/Case 19. 1.jpg",
+     "First set/400x OSCC/Case 22. 8.jpg",
+     1.0
+    ],
+    [
+     "First set/400x OSCC/Case 19. 3.jpg",
+     "First set/400x OSCC/Case 22. 10.jpg",
+     1.0
+    ],
+    [
+     "First set/400x OSCC/Case 19. 2.jpg",
+     "First set/400x OSCC/Case 22. 9.jpg",
+     1.0
+    ],
+    [
+     "Second set/100X OSCC/Case 30. 3.jpg",
+     "Second set/100X OSCC/Case 31. 1.jpg",
+     1.0
+    ]
+   ]
+  }
+ }
+}

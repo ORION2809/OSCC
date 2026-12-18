@@ -69,7 +69,7 @@ collection's own labels with whole patients held out, at the better of the two s
 
 | Held out | Where | Not cancer / cancer | Draw 1, UNI | Draw 2, UNI | Draw 2, UNI + Phikon-v2 | Draw 2, UNI at 0.40 only | Trained inside that collection | Sensitivity / specificity, threshold from ten of its non-cancer pictures |
 |---|---|---|---|---|---|---|---|---|
-| TCGA frozen slides, 25+ hospitals | USA | 35 / 170 | 0.94 [0.89-0.97] | 0.97 [0.94-0.99] | **0.98 [0.95-0.99]** | 0.99 [0.97-1.00] | 1.00 [1.00-1.00] | 0.94 / 0.86 |
+| TCGA frozen slides, 27 hospitals | Mostly USA; also Canada, Poland, Brazil | 35 / 170 | 0.94 [0.89-0.97] | 0.97 [0.94-0.99] | **0.98 [0.95-0.99]** | 0.99 [0.97-1.00] | 1.00 [1.00-1.00] | 0.94 / 0.86 |
 | OCDC, tumour and tumour-free patches of the same slides | Brazil (Uberlandia) | 569 / 314 | 0.97 [0.93-0.99] | 0.97 [0.93-0.99] | **0.97 [0.93-0.99]** | 0.97 [0.94-0.99] | 0.99 [0.96-1.00] | 0.93 / 0.86 |
 | NDB-UFES, fine pictures | Brazil (Vitoria) | 28 / 46 | 0.95 [0.90-0.99] | 0.95 [0.90-0.99] | **0.96 [0.92-0.99]** | 0.95 [0.90-0.99] | 0.96 [0.92-1.00] (no patient numbers) | 0.90 / 0.87 |
 | NDB-UFES, coarse pictures | Brazil (Vitoria) | 29 / 45 | 0.93 [0.87-0.98] | 0.93 [0.87-0.98] | **0.94 [0.89-0.99]** | 0.91 [0.83-0.97] | 0.97 [0.93-1.00] (no patient numbers) | 0.88 / 0.87 |
@@ -588,6 +588,12 @@ result, `evidence/confirm_cptac.json` the figures.
   collections as teachers 0.976 [0.96-0.99]. The result does not rest on TCGA being similar material.
 - These files carry no table of tile positions, so tiles come from random places in the file, which
   favours dense tissue. It is the same for both classes and uses no label.
+- Where CPTAC's patients come from: the GDC names no hospital for them, only a country of birth,
+  which is Poland for 61 of the 110, Ukraine 26, Bulgaria 7, China 7, Russia 3, Armenia 1, the United
+  States 2, not given 3 (GDC API, 19 December). The TCGA slides used here come from 27 hospitals,
+  mostly in the United States and Canada, but one of them is the Greater Poland Cancer Center (19 of
+  375 patients). So "other hospitals than TCGA", as the plan put it, is likely for most of CPTAC and
+  not established for its Polish patients. The run without the TCGA teacher (0.991) covers that case.
 - CPTAC's "head and neck" is about half larynx (49 of 110 patients; 53 mouth, 8 elsewhere; all squamous
   cell carcinoma). Read by site, the same scores give 0.985 [0.96-1.00] on the patients with a tumour
   of the mouth (25 normal and 53 tumour slides) and 1.000 on the larynx (added after the run).
@@ -613,6 +619,10 @@ pinned to those 542 (`lists/alexandria_seen_before_confirmation.json`) and left 
 - The 391 cancer pictures of the 400x set not seen before, against its 480 normal pictures: 1.000
   against 1.000. The classes of that set are easy to tell apart, perhaps in part by how the two
   folders were photographed.
+- No Alexandria picture is a re-saved copy of a Rahman or NDB-UFES picture (thumbnails of all 1,778
+  against every picture of the two; closest pair 0.88, a copy would be near 1; `shared_content.py
+  alexandria`). Inside Alexandria four pictures are filed under two cases each, all OSCC; that
+  touches only the inside bar.
 
 **SinaiU-OMP** (Sinai University, Egypt, January 2026). 300 pictures, no patient numbers: 71 normal,
 100 OSCC, 52 odontogenic keratocyst, 22 ameloblastoma, 55 pleomorphic adenoma. About 35 image sizes
@@ -840,7 +850,7 @@ python tools/portability/few_pictures.py                      # section 0: how m
 python tools/portability/fetch_parallel.py sinai              # 2.18: SinaiU-OMP from its Kaggle copy, checked against Mendeley's SHA-256
 python tools/portability/scale_tool.py measure sinai
 ORALPATH_ENCODERS=uni,phikon python tools/portability/stream_features.py sinai dense       # and sinai_each: a scale read per picture
-python tools/portability/shared_content.py sinai              # is any picture a re-saved copy of a teacher's picture?
+python tools/portability/shared_content.py sinai              # is any picture a re-saved copy of a teacher's picture? (also: alexandria)
 python tools/portability/confirm_kept_aside.py sinai          # 2.18: the frozen method on SinaiU-OMP (sinai_each: the extra)
 ORALPATH_ENCODERS=uni,phikon python tools/portability/stream_features.py alexandria dense  # the whole collection, both encoders
 python tools/portability/confirm_kept_aside.py alexandria     # 2.18: the same on the rest of Alexandria
@@ -862,10 +872,9 @@ python tools/portability/harmonise_test.py report
 
 ## 8. To verify before anything is said in public
 
-- The frozen method on the rest of Alexandria (391 cancer pictures and both 100x folders are
-  missing), run once as `CONFIRMATION.md` says, and that Alexandria is independent of the other
-  collections.
-- Which hospitals CPTAC-HNSCC's slides come from, to state how far they are from TCGA's.
+- The hospitals behind CPTAC-HNSCC's slides: only the patients' countries of birth are public
+  (2.17). TCGA includes one Polish centre, and 61 of CPTAC's patients were born in Poland; whether
+  any hospital is shared is not known.
 - Rahman's and ORCHID's disputed pictures, by a pathologist (2.11); the two review sheets.
 - Where one patient ends and the next begins in Rahman's numbering (2.14); its authors know.
 - Which hospital and microscope each ORCHID image size belongs to.

@@ -32,7 +32,7 @@ import portable as P  # noqa: E402
 from paths import OUT, REPO  # noqa: E402
 
 warnings.filterwarnings("ignore")
-NAMES = {"tcga": ("TCGA frozen slides, 25+ hospitals", "USA"), "ocdc": ("OCDC, tumour and tumour-free patches of the same slides", "Brazil (Uberlandia)"),
+NAMES = {"tcga": ("TCGA frozen slides, 27 hospitals", "Mostly USA; also Canada, Poland, Brazil"), "ocdc": ("OCDC, tumour and tumour-free patches of the same slides", "Brazil (Uberlandia)"),
          "ndbfine": ("NDB-UFES, fine pictures", "Brazil (Vitoria)"), "ndbcoarse": ("NDB-UFES, coarse pictures", "Brazil (Vitoria)"),
          "alexandria400": ("Alexandria 400x (a quarter of it)", "Egypt"), "orchid_osmf": ("ORCHID, OSMF against cancer", "India"),
          "orchid": ("ORCHID, normal against cancer", "India"), "rahman100": ("Rahman 100x", "India (Assam)"), "rahman400": ("Rahman 400x", "India (Assam)")}
@@ -164,7 +164,7 @@ def main() -> int:
         bar = max(cptac["inside"].values(), key=lambda v: v[0])
         text += ["", "## Confirmation on collections kept aside", "",
                  "The settings and the pass mark were committed before any of these collections was scored, and each was run once (`CONFIRMATION.md`).", "",
-                 f"CPTAC-HNSCC: {cptac['slides'][0]} normal and {cptac['slides'][1]} tumour slides of {cptac['patients']} patients, another consortium and other hospitals than TCGA.", "",
+                 f"CPTAC-HNSCC: {cptac['slides'][0]} normal and {cptac['slides'][1]} tumour slides of {cptac['patients']} patients, another consortium than TCGA; nearly all of its patients were born in Poland, Ukraine, Bulgaria, China or Russia.", "",
                  "| Setting | Before adaptation | After adaptation | Sensitivity / specificity, ten normal slides |", "|---|---|---|---|"]
         for k, r in cptac.items():
             if isinstance(r, dict) and "adapted" in r:
@@ -227,7 +227,7 @@ def main() -> int:
                      + ", ".join(f"{c} picture{'s' if c != '1' else ''} {h[c]:.2f} / {i[c]:.2f}" for c in h) + "."]
         record["orchid_by_patient"] = {q: {**r["both_draws"], "pictures_per_patient": r.get("pictures_per_patient")} for q, r in patients.items()}
     if grades:
-        label = {"orchid_clean": "ORCHID, clean camera (India)", "tcga": "TCGA frozen slides (USA)", "multioscc": "Multi-OSCC (China)"}
+        label = {"orchid_clean": "ORCHID, clean camera (India)", "tcga": "TCGA frozen slides (mostly USA)", "multioscc": "Multi-OSCC (China)"}
         text += ["", "## Tumour grade between labs (the next problem, not solved)", "",
                  "Poorly against well differentiated carcinoma, by patient. Same method, each lab held out completely.", "",
                  "| Held out | Patients, well / poor | Other labs only | Trained inside that lab |", "|---|---|---|---|"]

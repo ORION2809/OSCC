@@ -265,6 +265,13 @@ What this adds: a second microscope-camera lab outside the teachers, 845 picture
 no teacher was tiled at, and the frozen setting holds within the margin where the earlier single-scale
 setting does not.
 
+Added after the run (19 December, 04:47): are the pictures new to the teachers? Thumbnails of all
+1,778 Alexandria pictures were compared with every picture of Rahman and NDB-UFES; the closest pairs
+correlate 0.88 and 0.80, where a copy would be near 1 (`shared_content.py alexandria`,
+`evidence/shared_content_alexandria.json`). Inside Alexandria four pictures appear twice under
+different case numbers (three of 400x OSCC cases 19 and 22, one of 100x OSCC cases 30 and 31); they
+are within one class and touch only the inside bar.
+
 ### 3. SinaiU-OMP (run once on 19 December 2026, 02:51, after commit 60c2da8)
 
 291 of the 300 pictures: nine come at sizes too small to cut a tile from (four OSCC, five pleomorphic
@@ -404,4 +411,15 @@ Alexandria and 2.6 on SinaiU-OMP. SinaiU-OMP does not lean on the other Egyptian
 without Rahman, TCGA, Alexandria or OCDC. So on microscope-camera pictures the method at this margin
 needs all the teachers it has; more teaching labs is the way to widen it, and taking ORCHID or
 Rahman away sometimes helps, which says not every teacher is good for every lab.
+
+### 6. Correction on CPTAC's hospitals (19 December, 04:48)
+
+The plan above calls CPTAC-HNSCC "other hospitals and another consortium than TCGA". The consortium
+is another one. The hospitals are not named in the public data; only a country of birth is given:
+Poland 61 of the 110 patients, Ukraine 26, Bulgaria 7, China 7, Russia 3, Armenia 1, United States 2,
+not given 3. The TCGA slides used as a teacher come from 27 hospitals, mostly in the United States
+and Canada, and one of them is the Greater Poland Cancer Center (19 of 375 patients). So a shared
+hospital cannot be ruled out for CPTAC's Polish patients. The result does not depend on it: without
+the TCGA teacher the frozen method scores 0.991 on CPTAC, and with only the microscope-camera
+teachers 0.976 (result 1).
 
