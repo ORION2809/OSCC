@@ -20,36 +20,48 @@ picture itself by a scale tool. Then, for a lab the model has never seen and wit
    lab's unlabelled pictures (a bad teacher gets a weight near zero without a label being involved);
 3. the combined model adapts to the new lab, taught by the pictures it is surest about.
 
-`tools/portability/portable.py`. Ten to twenty unlabelled pictures are enough to set the weights.
+`tools/portability/portable.py`. Ten to twenty unlabelled pictures are enough to set the weights
+(with 10 the result is the same as with all, on every held-out set). Ten known non-cancer pictures
+from the new lab set the decision threshold.
 
 **The score.** Each row is a collection held out completely. Cancer against non-cancer, frozen UNI
-encoder, patients resampled for the intervals.
+encoder, patients resampled for the intervals. The last column is the decision, not the ranking:
+sensitivity and specificity with the threshold set from ten non-cancer pictures of that lab.
 
-| Held out | Country | Not cancer / cancer | Best single lab (needs labels to know) | Combined, no labels | Combined and adapted |
-|---|---|---|---|---|---|
-| TCGA frozen slides, 25 hospitals | USA | 37 / 183 slides | 0.95 | 0.93 [0.86-0.97] | **0.96 [0.92-0.99]** |
-| NDB-UFES, fine pictures | Brazil | 28 / 46 | 0.93 | 0.94 [0.87-0.98] | **0.95 [0.89-0.99]** |
-| NDB-UFES, coarse pictures | Brazil | 29 / 45 | 0.90 | 0.87 [0.79-0.95] | **0.92 [0.85-0.98]** |
-| Alexandria 400x (partial download) | Egypt | 480 / 62 | 1.00 | 1.00 | **1.00 [0.99-1.00]** |
-| ORCHID, OSMF against cancer | India | 617 / 2,051 | n/a | 0.87; one camera 0.86 | 0.90 [0.85-0.93]; one camera 0.88 |
-| ORCHID, normal against cancer | India | 280 / 2,051 | 0.86 | 0.82; one camera 0.90 | 0.85 [0.81-0.89]; one camera 0.89 |
-| Rahman 100x | India | 85 / 436 | 0.84 | 0.87 [0.83-0.90] | 0.85 [0.81-0.89] |
-| Rahman 400x | India | 190 / 483 | 0.82 | 0.82 [0.78-0.85] | 0.82 [0.79-0.85] |
+| Held out | Country | Not cancer / cancer | Best single lab (needs labels to know) | Combined, no labels | Combined and adapted | Sens. / spec. |
+|---|---|---|---|---|---|---|
+| TCGA frozen slides, 25 hospitals | USA | 37 / 183 slides | 0.95 | 0.94 [0.90-0.98] | **0.95 [0.91-0.98]** | 0.85 / 0.88 |
+| NDB-UFES, fine pictures | Brazil | 28 / 46 | 0.93 | 0.95 [0.89-0.99] | **0.95 [0.89-0.99]** | 0.89 / 0.84 |
+| NDB-UFES, coarse pictures | Brazil | 29 / 45 | 0.90 | 0.90 [0.82-0.96] | **0.92 [0.85-0.98]** | 0.86 / 0.88 |
+| Alexandria 400x (partial download) | Egypt | 480 / 62 | 1.00 | 1.00 | **0.99 [0.97-1.00]** | 0.97 / 0.86 |
+| ORCHID, OSMF against cancer | India | 617 / 2,051 | 0.92 | 0.88; one camera 0.86 | 0.90 [0.85-0.93]; one camera 0.88 | 0.74 / 0.85 |
+| ORCHID, normal against cancer | India | 280 / 2,051 | 0.86 | 0.82; one camera 0.90 | 0.85 [0.81-0.89]; one camera 0.90 | 0.68 / 0.86 |
+| Rahman 100x | India | 85 / 436 | 0.84 | 0.87 [0.84-0.90] | 0.86 [0.83-0.90] | 0.71 / 0.85 |
+| Rahman 400x | India | 190 / 483 | 0.82 | 0.83 [0.80-0.86] | 0.84 [0.81-0.87] | 0.68 / 0.86 |
 
-Pass mark: 0.90 or more with the interval's lower end at 0.85 or more. Four held-out sets from three
-countries pass. ORCHID is at the mark within one camera. The two Rahman sets do not pass, and there
-the labels are part of the reason (2.11).
+Pass marks: 0.90 or more with the interval's lower end at 0.85 or more, and balanced accuracy of
+0.85 or more for the decision. Four held-out sets from three countries pass both. ORCHID is at the
+ranking mark within one camera and below the decision mark. The two Rahman sets do not pass, and
+there the labels are part of the reason (2.11).
+
+No picture is shared between any two collections (SHA-256 of every file on disk).
+
+**One finding closes a loop.** Trained on all its cameras, where class and camera coincide, ORCHID
+is the worst teacher for other labs (0.46 to 0.79). Trained on its one clean camera alone it is a
+good one (0.79 to 0.92). The camera link of section 2.1 is what was wrong with it.
 
 **Not yet solved.** What separates this from "solved":
 
 - Alexandria is one quarter downloaded (all 480 normal pictures from 28 patients, 62 cancer pictures
-  from 4 patients). The rest has to come through the browser; the download stalled.
-- Rahman needs a pathologist to look at the disputed pictures
-  (`work/portability/out/rahman_disagreements_*.png`).
+  from 4 patients). The rest has to come through the browser; the download stalled at 175 of 680 MB.
+- Rahman needs a pathologist to look at the disputed pictures. A blinded sheet is ready:
+  `docs/portability/rahman_review.pdf` (120 pictures, no labels shown) with
+  `rahman_review_answers.csv` to fill in; the key is `rahman_review_key.csv`.
 - ORCHID's clean camera has three normal patients; OSMF against cancer (14 against 79 patients) is
-  the sturdier ORCHID number.
-- One encoder so far. A second open one (Phikon-v2) is being added; the stronger ones are gated.
-- Everything is one day old. Nothing here has been repeated on a second run of the sampling.
+  the sturdier ORCHID number, and it is at 0.88 to 0.90, not above it.
+- One encoder and one draw of ORCHID pictures and TCGA slides so far. A second draw and a second
+  open encoder (Phikon-v2) are being computed, with the method frozen as it stands here.
+- Small sets: 74 pictures per NDB set, 37 normal TCGA slides, 4 cancer patients from Alexandria.
 
 ## 1. Verdict
 
