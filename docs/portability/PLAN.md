@@ -159,15 +159,15 @@ the true ratio between two magnifications without assuming anything about nuclei
 
 | Pair | Stated ratio | Measured |
 |---|---|---|
-| middle against lowest | 2 | 2.5 in 21 sections, 2.0 in 2 (one patient), 1 unclear |
+| middle against lowest | 2 | 2.5 in 20 sections, 2.0 in 2 (one patient), 2 unclear |
 | highest against middle | 2.5 | 2.0 in 15 sections, 2.5 in 2 (the same patient), 7 unclear |
 | highest against lowest | 5 | 5.1 in all 20 sections with a clear match |
 
 So the middle magnification is not the stated one for most patients, and patients differ. The
-absolute level is off too: nuclei in the highest-magnification photos are about 30 pixels across in
-2592-pixel-wide images, against about 137 pixels in ORCHID's ×1000 images of the same width. The
-most likely reading is ×40, ×100 and ×200 (objectives 4, 10 and 20). Anyone who pools ORCHID with
-Multi-OSCC "at ×1000" is mixing pictures four to five times apart in scale.
+absolute level looks off too: nuclei in the highest-magnification photos are about 25 to 30 pixels
+across in 2592-pixel-wide images, against about 137 pixels in ORCHID's ×1000 images of the same
+width. The most likely reading is ×40, ×100 and ×200 (objectives 4, 10 and 20). Anyone who pools
+ORCHID with Multi-OSCC "at ×1000" is mixing pictures four to six times apart in scale.
 
 The same check gave the nucleus ruler its error: it reads 4.0 between lowest and highest where the
 true ratio is 5.1, so it under-reads large, textured nuclei by about a fifth.
