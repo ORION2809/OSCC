@@ -141,9 +141,10 @@ No passwords or tokens are stored in this repository.
 
 Read [docs/portability/PLAN.md](docs/portability/PLAN.md) first: what was found, what is being built, the
 stages and their pass marks. Section 7 of the plan lists the commands in order. The settings were frozen
-on 19 December and confirmed on a collection kept aside:
-[docs/portability/CONFIRMATION.md](docs/portability/CONFIRMATION.md). The same frozen method is still to
-be run once on the rest of Alexandria, when its download is complete.
+on 19 December and then run once on each collection kept aside (CPTAC-HNSCC, the rest of Alexandria,
+SinaiU-OMP), and tumour grade once on CPTAC:
+[docs/portability/CONFIRMATION.md](docs/portability/CONFIRMATION.md). No public collection is left
+untouched. The largest open gap is carcinoma against benign tumours (plan, section 0).
 
 ```bash
 pip install -r tools/phone/requirements.txt -r tools/portability/requirements.txt
@@ -156,14 +157,17 @@ Working files go to `work/portability/` (not in git): downloaded images, feature
 `docs/portability/evidence/`.
 
 The computed features of every collection are kept in git under `features/portability/` (about
-560 MB: two encoders, scales of about 0.40, 0.57 and 0.80 um per pixel), so nothing has to be
+860 MB: two encoders, scales of about 0.40, 0.57 and 0.80 um per pixel), so nothing has to be
 downloaded to repeat the analysis:
 
 ```bash
 python tools/portability/sync_stores.py restore     # after a fresh clone: features -> work/portability/out
 python tools/portability/portable.py                # the method on every held-out collection
 python tools/portability/scoreboard.py              # the whole result: docs/portability/SCOREBOARD.md
-python tools/portability/confirm_cptac.py           # the frozen method on the collection kept aside
+python tools/portability/confirm_cptac.py           # the frozen method on the scanned slides kept aside
+python tools/portability/confirm_kept_aside.py alexandria   # ... on the rest of Alexandria (also: sinai, sinai_each)
+python tools/portability/grading.py                 # tumour grade between three labs, every scale
+python tools/portability/confirm_grade_cptac.py     # tumour grade on CPTAC, kept aside
 python tools/portability/sync_stores.py save        # after computing new features: copy them back, then commit
 ```
 
@@ -173,12 +177,12 @@ Raw pictures are deleted once their features exist; the fetch tools below bring 
 |---|---|
 | Rahman (1,224 images, 3.1 GB) | `python tools/portability/fetch_parallel.py rahman` |
 | ORCHID (57 GB) | Streamed: `python tools/portability/stream_features.py orchid 20` fetches, embeds and deletes |
-| Alexandria (0.7 GB) | Browser download from `data.mendeley.com/datasets/7m9zkcx539/1`, unpack into `work/portability/alexandria/`, then `python tools/portability/fetch_parallel.py alexandria` checks it. Only a quarter had arrived on 18 December (542 files, features in git). The rest is kept aside for confirmation: once it is on disk, the four commands at the top of `tools/portability/confirm_kept_aside.py` |
-| SinaiU-OMP (0.6 GB; kept aside, not downloaded yet) | Browser download from `data.mendeley.com/datasets/y9cjhmf8rz/1`, unpack into `work/portability/sinai/`, then the four commands at the top of `tools/portability/confirm_kept_aside.py` |
+| Alexandria (0.7 GB, 1,778 files) | `python tools/portability/fetch_parallel.py alexandria` takes it from a public copy on Kaggle (`shuvoalok/duplicate-aware-oscc-datset`, folder "Alexandria OSCC") and keeps only files whose SHA-256 is in Mendeley's listing (`7m9zkcx539`), under Mendeley's names. Mendeley itself refuses scripted downloads. Then `python tools/portability/scale_tool.py measure alexandria` and `ORALPATH_ENCODERS=uni,phikon python tools/portability/stream_features.py alexandria dense`. The teacher and the scoreboard row use only the 542 pictures listed in `features/portability/lists/alexandria_seen_before_confirmation.json` |
+| SinaiU-OMP (0.6 GB, 303 files) | `python tools/portability/fetch_parallel.py sinai` takes it from Kaggle (`radwahashiesh/sinaiu-omp-dataset`) and checks every file against Mendeley's SHA-256 (`y9cjhmf8rz`). Then the commands at the top of `tools/portability/confirm_kept_aside.py`; `stream_features.py sinai_each dense` is the variant with a scale read for each picture. `shared_content.py sinai` looks for re-saved copies of other collections' pictures |
 | NDB-UFES (1.7 GB) | `python tools/portability/fetch_parallel.py ndb` |
 | TCGA head-and-neck slides | Never downloaded: `python tools/portability/tcga_features.py` reads a few tiles per slide over the network |
 | CPTAC head-and-neck slides (the collection kept aside) | Never downloaded: `python tools/portability/cptac_features.py` reads eight tiles per slide from the Imaging Data Commons' public bucket. The slide list is in `features/portability/lists/`; rebuilding it needs `pip install idc-index` |
-| Multi-OSCC (34.6 GB) | Streamed: `python tools/portability/stream_features.py multioscc std` fetches the two "4X" pictures of each of the 1,325 patients from Zenodo, embeds and deletes (about 3 hours; features in git). `fetch_multi_oscc_sample.py` takes a few whole patients |
+| Multi-OSCC (34.6 GB) | Streamed: `python tools/portability/stream_features.py multioscc std` (0.40 um per pixel; `multioscc grade` for 0.57 and 0.80) fetches the two "4X" pictures of each of the 1,325 patients from Zenodo, embeds and deletes (about 3 hours; features in git). `fetch_multi_oscc_sample.py` takes a few whole patients |
 
 A Kaggle access token is expected in `~/.kaggle/access_token`. This network is slow per connection
 and fast in parallel; the fetch tools use many connections for that reason.

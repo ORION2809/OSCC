@@ -138,8 +138,9 @@ error of the scale estimate, which is one reason to expect the two-scale setting
   0.001, and in both the interval's lower end (0.95) is below the pass line. CPTAC's pass is clear.
   The inside bars of both camera collections are flattered where class and source coincide
   (SinaiU-OMP's normal and cancer pictures come from different sources).
-- Nothing is left untouched. Every public collection found has now been used, so a further
-  confirmation needs pictures from a lab outside this list, taken for the purpose.
+- No human collection is left untouched. Every public collection of human oral tissue found has
+  now been used (OralEpitheliumDB, mouse tongue, was seen and not opened), so a further confirmation
+  needs pictures from a lab outside this list, taken for the purpose.
 - Rahman 100x is 4 points below its own model and NDB coarse 3. Other ways of adapting did not close
   it (2.8).
 - No pathologist has looked at the disputed pictures yet (2.11). The by-patient result is what the
@@ -805,7 +806,7 @@ python tools/portability/scale_tool.py check                  # 2.7, third attem
 python tools/portability/fetch_parallel.py ndb                # NDB-UFES, 1.7 GB
 python tools/portability/scale_tool.py measure ndb all        # 2.10
 python tools/portability/stream_features.py ndb dense
-python tools/portability/fetch_parallel.py alexandria         # checks a browser download against the official checksums
+python tools/portability/fetch_parallel.py alexandria         # from its Kaggle copy, every file matched to Mendeley's SHA-256
 python tools/portability/scale_tool.py measure alexandria
 python tools/portability/stream_features.py alexandria dense
 python tools/portability/fetch_parallel.py ocdc               # OCDC patches and masks, 0.7 GB
@@ -825,8 +826,17 @@ python tools/portability/cptac_features.py list               # 2.17: the CPTAC 
 ORALPATH_ENCODERS=uni,phikon python tools/portability/cptac_features.py   # eight tiles of each marked CPTAC slide, read remotely
 python tools/portability/confirm_cptac.py                     # 2.17: the frozen method on CPTAC
 python tools/portability/few_pictures.py                      # section 0: how many unlabelled pictures the combination needs
-python tools/portability/confirm_kept_aside.py sinai          # the frozen method on SinaiU-OMP, once it is downloaded (steps at the top of the script)
-python tools/portability/confirm_kept_aside.py alexandria     # the same on the rest of Alexandria
+python tools/portability/fetch_parallel.py sinai              # 2.18: SinaiU-OMP from its Kaggle copy, checked against Mendeley's SHA-256
+python tools/portability/scale_tool.py measure sinai
+ORALPATH_ENCODERS=uni,phikon python tools/portability/stream_features.py sinai dense       # and sinai_each: a scale read per picture
+python tools/portability/shared_content.py sinai              # is any picture a re-saved copy of a teacher's picture?
+python tools/portability/confirm_kept_aside.py sinai          # 2.18: the frozen method on SinaiU-OMP (sinai_each: the extra)
+ORALPATH_ENCODERS=uni,phikon python tools/portability/stream_features.py alexandria dense  # the whole collection, both encoders
+python tools/portability/confirm_kept_aside.py alexandria     # 2.18: the same on the rest of Alexandria
+python tools/portability/stream_features.py multioscc grade   # 2.15: Multi-OSCC at 0.57 and 0.80, about 3.5 hours
+python tools/portability/tcga_features.py at um80 0.80 1 10   # TCGA at 0.80 (then draw 2)
+python tools/portability/grading.py                           # 2.15: every scale and pair of scales
+python tools/portability/confirm_grade_cptac.py               # 2.15: tumour grade on CPTAC, kept aside
 python tools/portability/scoreboard.py                        # section 0: writes SCOREBOARD.md (includes the five above)
 python tools/portability/portable.py                          # section 0: the method on every held-out collection
 python tools/portability/zero_shot.py                         # 2.12
