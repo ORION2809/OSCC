@@ -77,6 +77,20 @@ Kaggle (`radwahashiesh/sinaiu-omp-dataset`, 303 files, 595 MB). The pictures are
 file is checked against the SHA-256 that Mendeley lists for it (`fetch_parallel.py sinai`). Nothing else in
 the plan changes: same questions, same frozen method, same pass mark, run once.
 
+*Added 19 December, 02:36, with the pictures on disk and before any score.* All 303 files match Mendeley's
+checksums. What the pictures are, from the scale readings and a look at sixteen of them:
+
+- About 35 image sizes, from 318 x 222 to 4500 x 3000, and magnifications that differ several-fold inside
+  one size. The plan gives each image size one scale, so many pictures will be tiled at the wrong scale.
+  That is run as planned; a run with a scale read per picture is added afterwards, marked as an extra.
+- The normal class is normal tissue of many kinds (salivary gland, bone, tooth, muscle, mucosa), some with
+  arrows and letters drawn on, strongly stained. No teacher has seen normal gland or bone. The cancer
+  pictures come mostly at two sizes, some with scale bars. So class and source are tied here, as in
+  ORCHID: a model trained inside this collection can tell the classes by source, and the inside bar
+  will flatter it.
+- No file has the same bytes as a file of Rahman, NDB-UFES, OCDC or Alexandria. Half the pictures have
+  Rahman's pixel size, so re-saved copies are being looked for as well (`shared_content.py`).
+
 The rest of Alexandria still needs a browser: the site refuses scripted downloads and no copy was found. The steps are at the top of
 `confirm_kept_aside.py`. The script was tried once on stand-in pictures (34 Alexandria pictures
 already seen, saved under Sinai's folder names) to see that it runs; they were deleted afterwards.

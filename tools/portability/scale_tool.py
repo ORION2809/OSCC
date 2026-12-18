@@ -187,6 +187,9 @@ def measure(name: str, every: bool = False) -> int:
                 vals.append(reader.picture(embed(model, tiles), np.array(fa)))
                 per_image[str(p.relative_to(root))] = round(vals[-1], 4)
         v = np.array(vals)
+        if not len(v):                                            # too small to cut tiles from: the group gets no scale and is left out
+            print(f"{g:44s} no picture could be read ({len(paths)} files)", flush=True)
+            continue
         table[g] = {"um_per_pixel": float(np.median(v)), "p25": float(np.percentile(v, 25)), "p75": float(np.percentile(v, 75)), "pictures": int(len(v)), "n_files": len(paths)}
         if every:
             table[g]["per_image"] = per_image
