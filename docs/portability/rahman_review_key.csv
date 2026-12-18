@@ -1,0 +1,121 @@
+number,file,magnification,label,model_percentile,why
+1,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_1.jpg,400x,normal,8.2,label and model agree
+2,First Set/100x OSCC Histopathological Images/OSCC_100x_253.jpg,100x,cancer,77.9,label and model agree
+3,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_97.jpg,400x,normal,72.7,"labelled normal, model says cancer"
+4,Second Set/400x OSCC Histopathological Images/OSCC_400x_481.jpg,400x,cancer,9.8,"labelled cancer, model says not cancer"
+5,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_123.jpg,400x,normal,62.7,"labelled normal, model says cancer"
+6,Second Set/400x OSCC Histopathological Images/OSCC_400x_15.jpg,400x,cancer,4.8,"labelled cancer, model says not cancer"
+7,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_141.jpg,400x,normal,69.1,"labelled normal, model says cancer"
+8,First Set/100x OSCC Histopathological Images/OSCC_100x_18.jpg,100x,cancer,3.3,"labelled cancer, model says not cancer"
+9,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_87.jpg,100x,normal,28.0,"labelled normal, model says cancer"
+10,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_96.jpg,400x,normal,91.4,"labelled normal, model says cancer"
+11,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_76.jpg,100x,normal,16.7,label and model agree
+12,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_51.jpg,400x,normal,62.0,"labelled normal, model says cancer"
+13,First Set/100x OSCC Histopathological Images/OSCC_100x_73.jpg,100x,cancer,3.6,"labelled cancer, model says not cancer"
+14,First Set/100x OSCC Histopathological Images/OSCC_100x_13.jpg,100x,cancer,6.3,"labelled cancer, model says not cancer"
+15,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_39.jpg,100x,normal,20.3,label and model agree
+16,Second Set/400x OSCC Histopathological Images/OSCC_400x_490.jpg,400x,cancer,5.8,"labelled cancer, model says not cancer"
+17,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_62.jpg,100x,normal,2.9,label and model agree
+18,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_159.jpg,400x,normal,10.8,label and model agree
+19,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_3.jpg,100x,normal,27.8,"labelled normal, model says cancer"
+20,First Set/100x OSCC Histopathological Images/OSCC_100x_365.jpg,100x,cancer,78.5,label and model agree
+21,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_77.jpg,100x,normal,44.7,"labelled normal, model says cancer"
+22,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_23.jpg,400x,normal,2.8,label and model agree
+23,Second Set/400x OSCC Histopathological Images/OSCC_400x_287.jpg,400x,cancer,8.9,"labelled cancer, model says not cancer"
+24,Second Set/400x OSCC Histopathological Images/OSCC_400x_256.jpg,400x,cancer,95.1,label and model agree
+25,Second Set/400x OSCC Histopathological Images/OSCC_400x_356.jpg,400x,cancer,96.1,label and model agree
+26,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_187.jpg,400x,normal,68.6,"labelled normal, model says cancer"
+27,Second Set/400x OSCC Histopathological Images/OSCC_400x_489.jpg,400x,cancer,7.0,"labelled cancer, model says not cancer"
+28,First Set/100x OSCC Histopathological Images/OSCC_100x_74.jpg,100x,cancer,7.3,"labelled cancer, model says not cancer"
+29,First Set/100x OSCC Histopathological Images/OSCC_100x_194.jpg,100x,cancer,80.0,label and model agree
+30,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_65.jpg,400x,normal,6.4,label and model agree
+31,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_52.jpg,400x,normal,60.3,"labelled normal, model says cancer"
+32,Second Set/400x OSCC Histopathological Images/OSCC_400x_378.jpg,400x,cancer,0.4,"labelled cancer, model says not cancer"
+33,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_55.jpg,400x,normal,60.6,"labelled normal, model says cancer"
+34,Second Set/400x OSCC Histopathological Images/OSCC_400x_13.jpg,400x,cancer,0.7,"labelled cancer, model says not cancer"
+35,Second Set/400x OSCC Histopathological Images/OSCC_400x_238.jpg,400x,cancer,82.8,label and model agree
+36,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_121.jpg,400x,normal,52.9,"labelled normal, model says cancer"
+37,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_135.jpg,400x,normal,3.4,label and model agree
+38,First Set/100x OSCC Histopathological Images/OSCC_100x_19.jpg,100x,cancer,2.5,"labelled cancer, model says not cancer"
+39,First Set/100x OSCC Histopathological Images/OSCC_100x_16.jpg,100x,cancer,2.7,"labelled cancer, model says not cancer"
+40,First Set/100x OSCC Histopathological Images/OSCC_100x_184.jpg,100x,cancer,87.5,label and model agree
+41,First Set/100x OSCC Histopathological Images/OSCC_100x_75.jpg,100x,cancer,6.7,"labelled cancer, model says not cancer"
+42,Second Set/400x OSCC Histopathological Images/OSCC_400x_181.jpg,400x,cancer,90.9,label and model agree
+43,Second Set/400x OSCC Histopathological Images/OSCC_400x_143.jpg,400x,cancer,5.5,"labelled cancer, model says not cancer"
+44,Second Set/400x OSCC Histopathological Images/OSCC_400x_193.jpg,400x,cancer,86.5,label and model agree
+45,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_61.jpg,100x,normal,18.6,label and model agree
+46,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_186.jpg,400x,normal,61.7,"labelled normal, model says cancer"
+47,First Set/100x OSCC Histopathological Images/OSCC_100x_117.jpg,100x,cancer,81.8,label and model agree
+48,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_50.jpg,100x,normal,5.0,label and model agree
+49,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_150.jpg,400x,normal,7.9,label and model agree
+50,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_67.jpg,100x,normal,33.0,"labelled normal, model says cancer"
+51,Second Set/400x OSCC Histopathological Images/OSCC_400x_110.jpg,400x,cancer,82.5,label and model agree
+52,Second Set/400x OSCC Histopathological Images/OSCC_400x_12.jpg,400x,cancer,9.2,"labelled cancer, model says not cancer"
+53,First Set/100x OSCC Histopathological Images/OSCC_100x_421.jpg,100x,cancer,1.3,"labelled cancer, model says not cancer"
+54,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_66.jpg,100x,normal,30.1,"labelled normal, model says cancer"
+55,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_71.jpg,400x,normal,2.5,label and model agree
+56,Second Set/400x OSCC Histopathological Images/OSCC_400x_29.jpg,400x,cancer,96.4,label and model agree
+57,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_185.jpg,400x,normal,57.4,"labelled normal, model says cancer"
+58,Second Set/400x OSCC Histopathological Images/OSCC_400x_399.jpg,400x,cancer,0.6,"labelled cancer, model says not cancer"
+59,First Set/100x OSCC Histopathological Images/OSCC_100x_310.jpg,100x,cancer,8.6,"labelled cancer, model says not cancer"
+60,First Set/100x OSCC Histopathological Images/OSCC_100x_70.jpg,100x,cancer,4.2,"labelled cancer, model says not cancer"
+61,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_137.jpg,400x,normal,1.8,label and model agree
+62,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_184.jpg,400x,normal,54.5,"labelled normal, model says cancer"
+63,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_140.jpg,400x,normal,63.6,"labelled normal, model says cancer"
+64,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_9.jpg,100x,normal,7.1,label and model agree
+65,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_145.jpg,400x,normal,52.5,"labelled normal, model says cancer"
+66,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_64.jpg,100x,normal,28.6,"labelled normal, model says cancer"
+67,First Set/100x OSCC Histopathological Images/OSCC_100x_63.jpg,100x,cancer,4.6,"labelled cancer, model says not cancer"
+68,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_58.jpg,100x,normal,59.1,"labelled normal, model says cancer"
+69,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_124.jpg,400x,normal,58.7,"labelled normal, model says cancer"
+70,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_44.jpg,100x,normal,61.0,"labelled normal, model says cancer"
+71,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_82.jpg,100x,normal,35.5,"labelled normal, model says cancer"
+72,First Set/100x OSCC Histopathological Images/OSCC_100x_330.jpg,100x,cancer,95.0,label and model agree
+73,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_79.jpg,100x,normal,20.0,label and model agree
+74,First Set/100x OSCC Histopathological Images/OSCC_100x_154.jpg,100x,cancer,91.0,label and model agree
+75,Second Set/400x OSCC Histopathological Images/OSCC_400x_16.jpg,400x,cancer,1.9,"labelled cancer, model says not cancer"
+76,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_56.jpg,400x,normal,58.1,"labelled normal, model says cancer"
+77,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_1.jpg,100x,normal,11.9,label and model agree
+78,First Set/100x OSCC Histopathological Images/OSCC_100x_90.jpg,100x,cancer,5.6,"labelled cancer, model says not cancer"
+79,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_43.jpg,100x,normal,48.9,"labelled normal, model says cancer"
+80,Second Set/400x OSCC Histopathological Images/OSCC_400x_436.jpg,400x,cancer,94.4,label and model agree
+81,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_117.jpg,400x,normal,53.6,"labelled normal, model says cancer"
+82,Second Set/400x OSCC Histopathological Images/OSCC_400x_222.jpg,400x,cancer,94.9,label and model agree
+83,First Set/100x OSCC Histopathological Images/OSCC_100x_17.jpg,100x,cancer,1.5,"labelled cancer, model says not cancer"
+84,Second Set/400x OSCC Histopathological Images/OSCC_400x_488.jpg,400x,cancer,2.7,"labelled cancer, model says not cancer"
+85,Second Set/400x OSCC Histopathological Images/OSCC_400x_14.jpg,400x,cancer,1.6,"labelled cancer, model says not cancer"
+86,Second Set/400x OSCC Histopathological Images/OSCC_400x_377.jpg,400x,cancer,0.0,"labelled cancer, model says not cancer"
+87,First Set/100x OSCC Histopathological Images/OSCC_100x_71.jpg,100x,cancer,1.2,"labelled cancer, model says not cancer"
+88,First Set/100x OSCC Histopathological Images/OSCC_100x_12.jpg,100x,cancer,4.0,"labelled cancer, model says not cancer"
+89,First Set/100x OSCC Histopathological Images/OSCC_100x_211.jpg,100x,cancer,83.3,label and model agree
+90,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_125.jpg,400x,normal,52.7,"labelled normal, model says cancer"
+91,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_48.jpg,100x,normal,53.0,"labelled normal, model says cancer"
+92,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_34.jpg,100x,normal,32.6,"labelled normal, model says cancer"
+93,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_45.jpg,100x,normal,59.3,"labelled normal, model says cancer"
+94,Second Set/400x OSCC Histopathological Images/OSCC_400x_142.jpg,400x,cancer,9.1,"labelled cancer, model says not cancer"
+95,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_146.jpg,400x,normal,55.6,"labelled normal, model says cancer"
+96,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_68.jpg,100x,normal,34.5,"labelled normal, model says cancer"
+97,First Set/100x OSCC Histopathological Images/OSCC_100x_122.jpg,100x,cancer,85.8,label and model agree
+98,First Set/100x OSCC Histopathological Images/OSCC_100x_76.jpg,100x,cancer,4.8,"labelled cancer, model says not cancer"
+99,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_25.jpg,100x,normal,28.8,"labelled normal, model says cancer"
+100,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_19.jpg,100x,normal,1.9,label and model agree
+101,Second Set/400x OSCC Histopathological Images/OSCC_400x_482.jpg,400x,cancer,8.8,"labelled cancer, model says not cancer"
+102,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_65.jpg,100x,normal,38.8,"labelled normal, model says cancer"
+103,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_28.jpg,100x,normal,31.1,"labelled normal, model says cancer"
+104,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_37.jpg,100x,normal,29.9,"labelled normal, model says cancer"
+105,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_61.jpg,400x,normal,4.5,label and model agree
+106,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_85.jpg,100x,normal,38.6,"labelled normal, model says cancer"
+107,First Set/100x OSCC Histopathological Images/OSCC_100x_115.jpg,100x,cancer,94.0,label and model agree
+108,First Set/100x OSCC Histopathological Images/OSCC_100x_9.jpg,100x,cancer,6.0,"labelled cancer, model says not cancer"
+109,First Set/100x OSCC Histopathological Images/OSCC_100x_312.jpg,100x,cancer,8.4,"labelled cancer, model says not cancer"
+110,Second Set/400x OSCC Histopathological Images/OSCC_400x_398.jpg,400x,cancer,3.7,"labelled cancer, model says not cancer"
+111,Second Set/400x OSCC Histopathological Images/OSCC_400x_350.jpg,400x,cancer,90.5,label and model agree
+112,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_74.jpg,400x,normal,5.9,label and model agree
+113,Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_95.jpg,400x,normal,93.6,"labelled normal, model says cancer"
+114,Second Set/400x OSCC Histopathological Images/OSCC_400x_410.jpg,400x,cancer,8.6,"labelled cancer, model says not cancer"
+115,Second Set/400x OSCC Histopathological Images/OSCC_400x_146.jpg,400x,cancer,9.5,"labelled cancer, model says not cancer"
+116,First Set/100x OSCC Histopathological Images/OSCC_100x_311.jpg,100x,cancer,5.2,"labelled cancer, model says not cancer"
+117,Second Set/400x OSCC Histopathological Images/OSCC_400x_11.jpg,400x,cancer,3.0,"labelled cancer, model says not cancer"
+118,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_47.jpg,100x,normal,55.7,"labelled normal, model says cancer"
+119,First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_51.jpg,100x,normal,3.1,label and model agree
+120,First Set/100x OSCC Histopathological Images/OSCC_100x_8.jpg,100x,cancer,6.9,"labelled cancer, model says not cancer"

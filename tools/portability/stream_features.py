@@ -5,6 +5,9 @@
   python tools/portability/stream_features.py rahman dense  # many tiles per image at two matched scales
   python tools/portability/stream_features.py ndb dense     # NDB-UFES, each picture at the scale read by scale_tool.py
   python tools/portability/stream_features.py alexandria dense
+  python tools/portability/stream_features.py orchid 20 2   # a second, separate draw of ORCHID pictures (store "orchid2")
+
+Set ORALPATH_ENCODERS=uni,phikon to compute a second encoder in the same pass; its stores end in "__phikon".
 
 ORCHID is 57 GB and this disk has little room, so its images are fetched 200 at a time straight out of the
 Kaggle archive, turned into features, and removed again (images that were already on disk are left alone).
@@ -22,6 +25,7 @@ Store: work/portability/out/store_<collection>[_<preset>]/part_NNNN.npz and inde
 from __future__ import annotations
 
 import json
+import os
 import random
 import re
 import shutil
@@ -38,33 +42,35 @@ from paths import ALEXANDRIA, LISTS, NDB_UFES, ORCHID, ORCHID_KAGGLE, OUT, RAHMA
 from tiles import tiles_at_factor, whole_image  # noqa: E402
 
 SETTINGS = {"whole": None, "nd16": (16.0, 2), "nd32": (32.0, 6)}
-PRESETS = {"standard": SETTINGS, "dense": {"nd11": (11.3, 16), "nd16": (16.0, 16)}}
+PRESETS = {"standard": SETTINGS, "dense": {"nd11": (11.3, 16), "nd16": (16.0, 16)}, "std": {"nd16": (16.0, 16)}}
+ENCODERS = [e for e in os.environ.get("ORALPATH_ENCODERS", "uni").split(",") if e]
 CLASSES = ("normal", "osmf", "wdoscc", "mdoscc", "pdoscc")
 STANDARD_UM = 0.40            # "nuclei at 16 px" corresponds to about this many microns per pixel
 CHUNK = 200
 MIN_FREE_GB = 3.0
 
 
-def store_dir(collection: str, preset: str = "standard") -> Path:
-    d = OUT / (f"store_{collection}" if preset == "standard" else f"store_{collection}_{preset}")
+def store_dir(collection: str, preset: str = "standard", encoder: str = "uni") -> Path:
+    name = f"store_{collection}" if preset == "standard" else f"store_{collection}_{preset}"
+    d = OUT / (name if encoder == "uni" else f"{name}__{encoder}")
     d.mkdir(parents=True, exist_ok=True)
     return d
 
 
-def load_index(collection: str, preset: str = "standard") -> list[dict]:
-    p = store_dir(collection, preset) / "index.json"
+def load_index(collection: str, preset: str = "standard", encoder: str = "uni") -> list[dict]:
+    p = store_dir(collection, preset, encoder) / "index.json"
     return json.loads(p.read_text()) if p.exists() else []
 
 
-def load_store(collection: str, pooled: bool = True, preset: str = "standard") -> tuple[list[dict], dict]:
+def load_store(collection: str, pooled: bool = True, preset: str = "standard", encoder: str = "uni") -> tuple[list[dict], dict]:
     """Records and features of a collection. pooled=True gives one vector per image (the mean over its tiles)."""
-    index = load_index(collection, preset)
+    index = load_index(collection, preset, encoder)
     settings = PRESETS[preset]
     parts: dict[int, dict] = {}
     feats: dict[str, list] = {s: [] for s in settings}
     for rec in index:
         if rec["part"] not in parts:
-            with np.load(store_dir(collection, preset) / f"part_{rec['part']:04d}.npz") as z:
+            with np.load(store_dir(collection, preset, encoder) / f"part_{rec['part']:04d}.npz") as z:
                 parts[rec["part"]] = {k: z[k] for k in z.files}
         for s in settings:
             a = parts[rec["part"]][f"{s}|{rec['name']}"].astype(np.float32)
@@ -79,9 +85,11 @@ def acquisition_stats(img: Image.Image) -> dict:
             "sharp": round(float(ndi.laplace(grey).var()), 1)}
 
 
-def embed_images(model, items: list[tuple[dict, Path]], group_d: dict[str, float], settings: dict = SETTINGS) -> tuple[dict, list[dict]]:
+def embed_images(models: dict, items: list[tuple[dict, Path]], group_d: dict[str, float], settings: dict = SETTINGS) -> tuple[dict, list[dict]]:
+    """Features of every image for every encoder in `models` (name -> model): {encoder: {key: tiles x features}}, records."""
     from encoder import embed
-    out, recs = {}, []
+    out: dict[str, dict] = {e: {} for e in models}
+    recs = []
     for rec, path in items:
         try:
             img = Image.open(path).convert("RGB")
@@ -99,14 +107,16 @@ def embed_images(model, items: list[tuple[dict, Path]], group_d: dict[str, float
             tiles = [whole_image(img)] if spec is None else tiles_at_factor(img, factor, max_tiles=spec[1])[0]
             spans.append((s, len(batch), len(batch) + len(tiles)))
             batch += tiles
-        emb = embed(model, batch)
-        for s, a, b in spans:
-            out[f"{s}|{rec['name']}"] = emb[a:b].astype(np.float16)
+        for e, model in models.items():
+            emb = embed(model, batch)
+            for s, a, b in spans:
+                out[e][f"{s}|{rec['name']}"] = emb[a:b].astype(np.float16)
         recs.append({**rec, **acquisition_stats(img)})
     return out, recs
 
 
-def orchid_plan(per_case: int) -> tuple[list[dict], object]:
+def orchid_plan(per_case: int, draw: int = 1) -> tuple[list[dict], object]:
+    """`per_case` pictures per patient folder. A later draw takes pictures that no earlier draw took."""
     from fetch_parallel import RemoteArchive, kaggle_url
     sizes = json.loads((LISTS / "orchid_sizes.json").read_text())
     arc = RemoteArchive(lambda: kaggle_url(ORCHID_KAGGLE))
@@ -129,7 +139,7 @@ def orchid_plan(per_case: int) -> tuple[list[dict], object]:
     for case in sorted(by_case):
         items = by_case[case]
         rng.shuffle(items)
-        plan += items[:per_case]
+        plan += items[(draw - 1) * per_case:draw * per_case]
     rng.shuffle(plan)                                           # every chunk then holds a mix of cases and classes
     return plan, arc
 
@@ -194,8 +204,11 @@ def main() -> int:
     table = json.loads((OUT / "scale_table.json").read_text())
     group_d = {g: v["median_px"] for g, v in table["groups"].items()}
     if collection == "orchid":
-        plan, arc = orchid_plan(int(sys.argv[2]) if len(sys.argv) > 2 else 20)
+        draw = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+        plan, arc = orchid_plan(int(sys.argv[2]) if len(sys.argv) > 2 else 20, draw)
         root = ORCHID
+        collection = "orchid" if draw == 1 else f"orchid{draw}"
+        preset = sys.argv[4] if len(sys.argv) > 4 else "standard"
     elif collection == "rahman":
         preset = sys.argv[2] if len(sys.argv) > 2 else "standard"
         plan, arc, root = rahman_plan(), None, RAHMAN
@@ -212,16 +225,16 @@ def main() -> int:
     else:
         print(__doc__)
         return 2
-    index = load_index(collection, preset)
-    have = {r["name"] for r in index}
-    todo = [r for r in plan if r["name"] not in have]
-    print(f"{collection}: {len(plan)} images planned, {len(have)} already in the store, {len(todo)} to do", flush=True)
+    indexes = {e: load_index(collection, preset, e) for e in ENCODERS}
+    have = {e: {r["name"] for r in indexes[e]} for e in ENCODERS}
+    todo = [r for r in plan if any(r["name"] not in have[e] for e in ENCODERS)]
+    print(f"{collection} ({', '.join(ENCODERS)}): {len(plan)} images planned, {len(todo)} to do", flush=True)
     if not todo:
         return 0
-    from encoder import load_uni
-    model = load_uni(UNI_WEIGHTS)
-    sd = store_dir(collection, preset)
-    part = max([r["part"] for r in index], default=-1) + 1
+    import encoder as enc
+    models = {e: enc.load(e) for e in ENCODERS}
+    parts = {e: max([r["part"] for r in indexes[e]], default=-1) + 1 for e in ENCODERS}
+    part = max(parts.values())
     t0 = time.time()
     for i in range(0, len(todo), CHUNK):
         chunk = todo[i:i + CHUNK]
@@ -234,17 +247,25 @@ def main() -> int:
             failed = set(arc.fetch_many(missing, root, threads=16, label=f"part {part}"))
             fetched = [root / n for n in missing if n not in failed]
             chunk = [r for r in chunk if r["name"] not in failed]
-        feats, recs = embed_images(model, [(r, root / r["name"]) for r in chunk], group_d, PRESETS[preset])
-        tmp = sd / f"part_{part:04d}.tmp.npz"
-        np.savez(tmp, **feats)
-        tmp.replace(sd / f"part_{part:04d}.npz")
-        index += [{**r, "part": part} for r in recs]
-        (sd / "index.json.tmp").write_text(json.dumps(index))
-        (sd / "index.json.tmp").replace(sd / "index.json")
+        feats, recs = embed_images(models, [(r, root / r["name"]) for r in chunk], group_d, PRESETS[preset])
+        for e in ENCODERS:
+            sd = store_dir(collection, preset, e)
+            new = [r for r in recs if r["name"] not in have[e]]
+            if not new:
+                continue
+            keep = {r["name"] for r in new}
+            tmp = sd / f"part_{parts[e]:04d}.tmp.npz"
+            np.savez(tmp, **{k: v for k, v in feats[e].items() if k.split("|", 1)[1] in keep})
+            tmp.replace(sd / f"part_{parts[e]:04d}.npz")
+            indexes[e] += [{**r, "part": parts[e]} for r in new]
+            have[e] |= keep
+            (sd / "index.json.tmp").write_text(json.dumps(indexes[e]))
+            (sd / "index.json.tmp").replace(sd / "index.json")
+            parts[e] += 1
         for p in fetched:                                        # only what this run downloaded
             p.unlink(missing_ok=True)
         part += 1
-        print(f"{collection} ({preset}): {len(index)} images in the store, {time.time() - t0:.0f}s", flush=True)
+        print(f"{collection} ({preset}): {min(len(indexes[e]) for e in ENCODERS)} images in the store, {time.time() - t0:.0f}s", flush=True)
     return 0
 
 

@@ -6,7 +6,10 @@ Every collection is reduced to "bags": one image (or one slide) = a set of tile 
 scale of about 0.4 um per pixel, a label (0 not cancer, 1 cancer), a patient or image id, and a camera.
 
   rahman100, rahman400   normal against OSCC, one lab (never used to train for each other)
-  orchid                 normal against OSCC; reported on the one clean camera and on all cameras
+  orchid                 normal against OSCC; reported on the one clean camera and on all cameras (test only)
+  orchid_teacher         ORCHID's clean camera only, normal and OSMF against OSCC (training only): with all
+                         cameras, where class and camera coincide, ORCHID teaches badly (0.46 to 0.79 on the
+                         other labs); from the clean camera alone it teaches well (0.79 to 0.92)
   tcga                   normal tissue against tumour slides, 28 hospitals
   ndbfine, ndbcoarse     leukoplakia without dysplasia against OSCC, one lab, its two unlabelled magnifications
 
@@ -34,14 +37,27 @@ from paths import OUT  # noqa: E402
 
 warnings.filterwarnings("ignore")
 CANCER = ("wdoscc", "mdoscc", "pdoscc")
-LAB = {"rahman100": "rahman", "rahman400": "rahman", "orchid": "orchid", "tcga": "tcga", "ndbfine": "ndb", "ndbcoarse": "ndb",
+TEST_ONLY, TRAIN_ONLY = ("orchid",), ("orchid_teacher",)
+LAB = {"rahman100": "rahman", "rahman400": "rahman", "orchid": "orchid", "orchid_teacher": "orchid", "tcga": "tcga", "ndbfine": "ndb", "ndbcoarse": "ndb",
        "alexandria100": "alexandria", "alexandria400": "alexandria"}
 
 
-def load_collections() -> dict[str, dict]:
-    """name -> {"bags": [array (tiles, 1024)], "y": labels, "group": ids, "stratum": camera, "extra": {...}}"""
+def load_collections(encoder: str = "uni", draw: int = 1) -> dict[str, dict]:
+    """name -> {"bags": [array (tiles, features)], "y": labels, "group": ids, "stratum": camera}.
+
+    `draw` picks which sample of ORCHID pictures and TCGA slides is used (the other collections are used whole)."""
     from confirm import rahman_keep
-    from stream_features import load_store, store_dir
+    from stream_features import load_store as _load_store
+    from stream_features import store_dir as _store_dir
+
+    def store_dir(name, preset):
+        return _store_dir(name, preset, encoder)
+
+    def load_store(name, pooled=False, preset="standard"):
+        if preset == "dense" and not (_store_dir(name, "dense", encoder) / "index.json").exists():
+            preset = "std"                                        # the lighter preset holds the same nd16 tiles
+        return _load_store(name, pooled=pooled, preset=preset, encoder=encoder)
+
     out: dict[str, dict] = {}
     rec, dense = load_store("rahman", pooled=False, preset="dense")
     if rec:
@@ -50,18 +66,22 @@ def load_collections() -> dict[str, dict]:
             idx = [i for i, r in enumerate(rec) if keep[i] and r["split"] == mag]
             out[f"rahman{mag[:3]}"] = {"bags": [dense["nd16"][i] for i in idx], "y": np.array([1 if rec[i]["cls"] == "oscc" else 0 for i in idx]),
                                        "group": np.array([rec[i]["name"] for i in idx]), "stratum": np.array(["one"] * len(idx))}
-    rec, feats = load_store("orchid", pooled=False)
+    orchid_store = "orchid" if draw == 1 else f"orchid{draw}"
+    rec, feats = load_store(orchid_store, pooled=False, preset="standard" if (_store_dir(orchid_store, "standard", encoder) / "index.json").exists() else "std")
     if rec:
         idx = [i for i, r in enumerate(rec) if r["cls"] != "osmf"]
         out["orchid"] = {"bags": [feats["nd16"][i] for i in idx], "y": np.array([1 if rec[i]["cls"] in CANCER else 0 for i in idx]),
                          "group": np.array([rec[i]["case"] for i in idx]), "stratum": np.array([str(rec[i]["width"]) for i in idx])}
-    if (OUT / "store_tcga" / "index.json").exists():
-        from tcga_features import load_tcga
-        rec, std, _ = load_tcga()
+        idx = [i for i, r in enumerate(rec) if r["width"] == 1280]
+        out["orchid_teacher"] = {"bags": [feats["nd16"][i] for i in idx], "y": np.array([1 if rec[i]["cls"] in CANCER else 0 for i in idx]),
+                                 "group": np.array([rec[i]["case"] for i in idx]), "stratum": np.array(["1280"] * len(idx))}
+    from tcga_features import load_tcga, store_path
+    if (store_path(draw, encoder) / "index.json").exists():
+        rec, std, _ = load_tcga(draw, encoder)
         out["tcga"] = {"bags": std, "y": np.array([1 if r["cls"] == "tumour" else 0 for r in rec]), "group": np.array([r["patient"] for r in rec]),
                        "stratum": np.array([r["hospital"] or "?" for r in rec])}
     for store, parts in (("ndb", {"ndbfine": "fine", "ndbcoarse": "coarse"}), ("alexandria", {"alexandria400": "400x", "alexandria100": "100x"})):
-        if (store_dir(store, "dense") / "index.json").exists():
+        if (store_dir(store, "dense") / "index.json").exists() or (store_dir(store, "std") / "index.json").exists():
             rec, dense = load_store(store, pooled=False, preset="dense")
             for name, split in parts.items():
                 idx = [i for i, r in enumerate(rec) if r.get("label") is not None and r["split"] == split]
@@ -161,12 +181,12 @@ def same_stratum_auc(y, z, stratum) -> float:
 
 def main() -> int:
     cols = load_collections()
-    targets = sys.argv[1:] or list(cols)
+    targets = sys.argv[1:] or [k for k in cols if k not in TRAIN_ONLY]
     print("collections: " + ", ".join(f"{k} ({int((v['y'] == 0).sum())} not cancer, {int((v['y'] == 1).sum())} cancer)" for k, v in cols.items()))
     out: dict = {}
     for tgt in targets:
         test = cols[tgt]
-        sources = [k for k in cols if LAB[k] != LAB[tgt]]
+        sources = [k for k in cols if LAB[k] != LAB[tgt] and k not in TEST_ONLY]
         combos = [[s] for s in sources] + ([sources] if len(sources) > 1 else [])
         print(f"\n=== tested on {tgt} (never seen in training) ===")
         out[tgt] = {}

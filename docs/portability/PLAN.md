@@ -31,7 +31,7 @@ encoder, patients resampled for the intervals.
 | NDB-UFES, fine pictures | Brazil | 28 / 46 | 0.93 | 0.94 [0.87-0.98] | **0.95 [0.89-0.99]** |
 | NDB-UFES, coarse pictures | Brazil | 29 / 45 | 0.90 | 0.87 [0.79-0.95] | **0.92 [0.85-0.98]** |
 | Alexandria 400x (partial download) | Egypt | 480 / 62 | 1.00 | 1.00 | **1.00 [0.99-1.00]** |
-| ORCHID, OSMF against cancer | India | 559 / 2,051 | n/a | 0.87; one camera 0.86 | 0.90 [0.85-0.93]; one camera 0.88 |
+| ORCHID, OSMF against cancer | India | 617 / 2,051 | n/a | 0.87; one camera 0.86 | 0.90 [0.85-0.93]; one camera 0.88 |
 | ORCHID, normal against cancer | India | 280 / 2,051 | 0.86 | 0.82; one camera 0.90 | 0.85 [0.81-0.89]; one camera 0.89 |
 | Rahman 100x | India | 85 / 436 | 0.84 | 0.87 [0.83-0.90] | 0.85 [0.81-0.89] |
 | Rahman 400x | India | 190 / 483 | 0.82 | 0.82 [0.78-0.85] | 0.82 [0.79-0.85] |

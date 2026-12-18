@@ -29,6 +29,32 @@ def load_uni(weights: Path) -> torch.nn.Module:
     return model.eval().to(device())
 
 
+class _ClassToken(torch.nn.Module):
+    """Wraps a transformers vision model so that calling it returns the class-token feature."""
+
+    def __init__(self, model: torch.nn.Module):
+        super().__init__()
+        self.model = model
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.model(pixel_values=x).last_hidden_state[:, 0]
+
+
+def load_phikon_v2() -> torch.nn.Module:
+    """Phikon-v2 (owkin/phikon-v2, ViT-L/16, open): the second encoder, to check that results do not hinge on UNI."""
+    from transformers import AutoModel
+    return _ClassToken(AutoModel.from_pretrained("owkin/phikon-v2")).eval().to(device())
+
+
+def load(name: str) -> torch.nn.Module:
+    if name == "uni":
+        from paths import UNI_WEIGHTS
+        return load_uni(UNI_WEIGHTS)
+    if name == "phikon":
+        return load_phikon_v2()
+    raise ValueError(name)
+
+
 def to_batch(tiles: list[Image.Image]) -> torch.Tensor:
     arr = np.stack([(np.asarray(t.convert("RGB").resize((224, 224), Image.BICUBIC), dtype=np.float32) / 255.0 - MEAN) / STD for t in tiles])
     return torch.from_numpy(arr).permute(0, 3, 1, 2)
