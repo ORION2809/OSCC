@@ -3,8 +3,12 @@
 How to pick this project up again from this repository alone, on any computer.
 
 State: **version 1.0, frozen on 17 December 2026.** What it is and how it was measured:
-[releases/v1.0/RESEARCH_GUIDE.md](releases/v1.0/RESEARCH_GUIDE.md). What to do next:
-[releases/v1.0/NEXT_STAGE_PLAN.md](releases/v1.0/NEXT_STAGE_PLAN.md).
+[releases/v1.0/RESEARCH_GUIDE.md](releases/v1.0/RESEARCH_GUIDE.md).
+
+What to do next, since 18 December 2026: **[docs/portability/PLAN.md](docs/portability/PLAN.md)**, a model
+and a test that work across image collections and do not rely on which microscope took the picture
+(section 9 below). It replaces the research direction in
+[releases/v1.0/NEXT_STAGE_PLAN.md](releases/v1.0/NEXT_STAGE_PLAN.md); the app fixes listed there still stand.
 
 ## 1. What is in this repository
 
@@ -16,6 +20,8 @@ State: **version 1.0, frozen on 17 December 2026.** What it is and how it was me
 | `trained_models/other_runs/`, `trained_models/stage2_run_d_mil/` | Reports and logs of the other training runs, and the MIL model |
 | `model/` | Training, data and evaluation code |
 | `tools/phone/` | Convert the model for the phone, test on a phone, rebuild the user guide |
+| `tools/portability/` | The portability study: fetch collections, measure them, encoder features, transfer tests |
+| `docs/portability/` | Its plan, first results, and the evidence files behind the two findings |
 | `releases/v1.0/` | The frozen release: guides, pictures, sample images, test results |
 | `docs/`, `scripts/` | The original plans, and the Colab and Kaggle automation from June 2026 |
 
@@ -129,3 +135,29 @@ No passwords or tokens are stored in this repository.
 | Hugging Face `MahmoodLab/UNI` | The encoder; each person needs to accept its terms |
 | Kaggle | The ORCHID mirror. Kaggle gave this project's account no GPU in June 2026, probably because the account is not phone-verified |
 | Lightning AI, Studio `optimize-training-devbox` | All training in June and July 2026. Runs were under `/home/zeus/oralpath_runs`, data under `/home/zeus/oralpath_data` |
+
+
+## 9. The portability study (started 18 December 2026)
+
+Read [docs/portability/PLAN.md](docs/portability/PLAN.md) first: what was found, what is being built, the
+stages and their pass marks. Section 7 of the plan lists the commands in order.
+
+```bash
+pip install -r tools/phone/requirements.txt -r tools/portability/requirements.txt
+python tools/phone/fetch_uni.py                         # stock UNI into work/
+python tools/portability/orchid_confound.py             # needs orchid_image_sizes.py to have run once
+```
+
+Working files go to `work/portability/` (not in git): downloaded images, feature stores
+(`out/store_<collection>/`), result files. The evidence that should not be lost is copied to
+`docs/portability/evidence/`.
+
+| Collection | How it gets here |
+|---|---|
+| Rahman (1,224 images, 3.1 GB) | `python tools/portability/fetch_parallel.py rahman` |
+| ORCHID (57 GB) | Streamed: `python tools/portability/stream_features.py orchid 20` fetches, embeds and deletes |
+| Alexandria (0.7 GB) | Browser download from `data.mendeley.com/datasets/7m9zkcx539/1`, unpack into `work/portability/alexandria/`, then `python tools/portability/fetch_parallel.py alexandria` checks it |
+| Multi-OSCC (34.6 GB) | `python tools/portability/fetch_multi_oscc_sample.py` takes a few patients; full streaming is still to be written |
+
+A Kaggle access token is expected in `~/.kaggle/access_token`. This network is slow per connection
+and fast in parallel; the fetch tools use many connections for that reason.

@@ -1,0 +1,197 @@
+"""Encoder features for a whole collection on a small disk: fetch a batch of images, embed them, delete them.
+
+  python tools/portability/stream_features.py orchid [images per case folder, default 20]
+  python tools/portability/stream_features.py rahman        # uses the files on disk, deletes nothing
+
+ORCHID is 57 GB and this disk has little room, so its images are fetched 200 at a time straight out of the
+Kaggle archive, turned into features, and removed again (images that were already on disk are left alone).
+Stopping and starting again continues where it left off.
+
+Per image, features are kept for three settings (one row per tile, half precision):
+  whole   the whole image squashed to 224 x 224
+  nd16    resampled so the group's nuclei are 16 px across, up to 2 tiles
+  nd32    resampled so the group's nuclei are 32 px across, up to 6 tiles
+plus two cheap acquisition measurements (mean colour and sharpness).
+
+Store: work/portability/out/store_<collection>/part_NNNN.npz and index.json. Read it with load_store().
+"""
+from __future__ import annotations
+
+import json
+import random
+import re
+import shutil
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage as ndi
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paths import LISTS, ORCHID, ORCHID_KAGGLE, OUT, RAHMAN, UNI_WEIGHTS, WORK  # noqa: E402
+from tiles import tiles_at_factor, whole_image  # noqa: E402
+
+SETTINGS = {"whole": None, "nd16": (16.0, 2), "nd32": (32.0, 6)}
+CLASSES = ("normal", "osmf", "wdoscc", "mdoscc", "pdoscc")
+CHUNK = 200
+MIN_FREE_GB = 3.0
+
+
+def store_dir(collection: str) -> Path:
+    d = OUT / f"store_{collection}"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def load_index(collection: str) -> list[dict]:
+    p = store_dir(collection) / "index.json"
+    return json.loads(p.read_text()) if p.exists() else []
+
+
+def load_store(collection: str, pooled: bool = True) -> tuple[list[dict], dict[str, np.ndarray] | dict[str, list[np.ndarray]]]:
+    """Records and features of a collection. pooled=True gives one vector per image (the mean over its tiles)."""
+    index = load_index(collection)
+    parts: dict[int, dict] = {}
+    feats: dict[str, list] = {s: [] for s in SETTINGS}
+    for rec in index:
+        if rec["part"] not in parts:
+            with np.load(store_dir(collection) / f"part_{rec['part']:04d}.npz") as z:
+                parts[rec["part"]] = {k: z[k] for k in z.files}
+        for s in SETTINGS:
+            a = parts[rec["part"]][f"{s}|{rec['name']}"].astype(np.float32)
+            feats[s].append(a.mean(axis=0) if pooled else a)
+    return index, ({s: np.stack(v) for s, v in feats.items()} if pooled and index else feats)
+
+
+def acquisition_stats(img: Image.Image) -> dict:
+    small = np.asarray(img.convert("RGB").resize((512, 512), Image.BILINEAR), dtype=np.float32)
+    grey = small @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
+    return {"mean_rgb": [round(float(v), 1) for v in small.reshape(-1, 3).mean(axis=0)],
+            "sharp": round(float(ndi.laplace(grey).var()), 1)}
+
+
+def embed_images(model, items: list[tuple[dict, Path]], group_d: dict[str, float]) -> tuple[dict, list[dict]]:
+    from encoder import embed
+    out, recs = {}, []
+    for rec, path in items:
+        try:
+            img = Image.open(path).convert("RGB")
+            img.load()
+        except Exception as exc:
+            print("  unreadable:", path.name, exc, flush=True)
+            continue
+        d = group_d.get(rec["group"])
+        if d is None:
+            continue
+        batch, spans = [], []
+        for s, spec in SETTINGS.items():
+            tiles = [whole_image(img)] if spec is None else tiles_at_factor(img, spec[0] / d, max_tiles=spec[1])[0]
+            spans.append((s, len(batch), len(batch) + len(tiles)))
+            batch += tiles
+        emb = embed(model, batch)
+        for s, a, b in spans:
+            out[f"{s}|{rec['name']}"] = emb[a:b].astype(np.float16)
+        recs.append({**rec, **acquisition_stats(img)})
+    return out, recs
+
+
+def orchid_plan(per_case: int) -> tuple[list[dict], object]:
+    from fetch_parallel import RemoteArchive, kaggle_url
+    sizes = json.loads((LISTS / "orchid_sizes.json").read_text())
+    arc = RemoteArchive(lambda: kaggle_url(ORCHID_KAGGLE))
+    by_case: dict[str, list[dict]] = {}
+    seen_crc = set()
+    for name in sorted(arc.infos):
+        parts = name.split("/")
+        cls = next((p.lower() for p in parts if p.lower() in CLASSES), None)
+        if cls is None or not name.lower().endswith(".png") or not sizes.get(name):
+            continue
+        crc = arc.infos[name].CRC
+        if (crc, arc.infos[name].file_size) in seen_crc:       # a byte-identical copy of an image already listed
+            continue
+        seen_crc.add((crc, arc.infos[name].file_size))
+        w, h = sizes[name]
+        by_case.setdefault(parts[-2], []).append({"name": name, "cls": cls, "case": parts[-2], "split": parts[0], "width": w, "height": h,
+                                                  "group": f"orchid_{w}x{h}", "crc": crc})
+    rng = random.Random(7)
+    plan = []
+    for case in sorted(by_case):
+        items = by_case[case]
+        rng.shuffle(items)
+        plan += items[:per_case]
+    rng.shuffle(plan)                                           # every chunk then holds a mix of cases and classes
+    return plan, arc
+
+
+def rahman_plan() -> list[dict]:
+    plan = []
+    for p in sorted(RAHMAN.rglob("*.jpg")):
+        m = re.match(r"(Normal|OSCC)_(100|400)x_", p.name)
+        if not m:
+            continue
+        try:
+            with Image.open(p) as im:
+                w, h = im.size
+        except Exception:
+            continue
+        plan.append({"name": str(p.relative_to(RAHMAN)), "cls": m.group(1).lower(), "case": None, "split": f"{m.group(2)}x",
+                     "width": w, "height": h, "group": f"rahman{m.group(2)}_{w}x{h}"})
+    return plan
+
+
+def main() -> int:
+    collection = sys.argv[1]
+    table = json.loads((OUT / "scale_table.json").read_text())
+    group_d = {g: v["median_px"] for g, v in table["groups"].items()}
+    if collection == "orchid":
+        plan, arc = orchid_plan(int(sys.argv[2]) if len(sys.argv) > 2 else 20)
+        root = ORCHID
+    elif collection == "rahman":
+        plan, arc, root = rahman_plan(), None, RAHMAN
+        for g in {r["group"] for r in plan} - set(group_d):     # an image size not measured yet: use the same magnification's value
+            same = [v for k, v in group_d.items() if k.split("_")[0] == g.split("_")[0]]
+            if same:
+                group_d[g] = float(np.median(same))
+    else:
+        print(__doc__)
+        return 2
+    index = load_index(collection)
+    have = {r["name"] for r in index}
+    todo = [r for r in plan if r["name"] not in have]
+    print(f"{collection}: {len(plan)} images planned, {len(have)} already in the store, {len(todo)} to do", flush=True)
+    if not todo:
+        return 0
+    from encoder import load_uni
+    model = load_uni(UNI_WEIGHTS)
+    sd = store_dir(collection)
+    part = max([r["part"] for r in index], default=-1) + 1
+    t0 = time.time()
+    for i in range(0, len(todo), CHUNK):
+        chunk = todo[i:i + CHUNK]
+        if shutil.disk_usage(WORK).free / 1e9 < MIN_FREE_GB:
+            print("stopping: less than", MIN_FREE_GB, "GB free on disk", flush=True)
+            return 1
+        fetched: list[Path] = []
+        if arc is not None:
+            missing = [r["name"] for r in chunk if not (root / r["name"]).exists()]
+            failed = set(arc.fetch_many(missing, root, threads=16, label=f"part {part}"))
+            fetched = [root / n for n in missing if n not in failed]
+            chunk = [r for r in chunk if r["name"] not in failed]
+        feats, recs = embed_images(model, [(r, root / r["name"]) for r in chunk], group_d)
+        tmp = sd / f"part_{part:04d}.tmp.npz"
+        np.savez(tmp, **feats)
+        tmp.replace(sd / f"part_{part:04d}.npz")
+        index += [{**r, "part": part} for r in recs]
+        (sd / "index.json.tmp").write_text(json.dumps(index))
+        (sd / "index.json.tmp").replace(sd / "index.json")
+        for p in fetched:                                        # only what this run downloaded
+            p.unlink(missing_ok=True)
+        part += 1
+        print(f"{collection}: {len(index)} images in the store, {time.time() - t0:.0f}s", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

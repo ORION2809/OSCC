@@ -1,0 +1,66 @@
+{
+ "images": {
+  "normal": {
+   "2048x1536": 1159,
+   "1280x960": 343
+  },
+  "osmf": {
+   "1280x960": 1063,
+   "2048x1536": 1952
+  },
+  "wdoscc": {
+   "1280x960": 3276,
+   "2880x2048": 368,
+   "2592x1944": 367
+  },
+  "mdoscc": {
+   "2592x1944": 1077,
+   "1280x960": 2803
+  },
+  "pdoscc": {
+   "1280x960": 1315,
+   "2592x1944": 982
+  }
+ },
+ "cases": {
+  "normal|1280x960": 3,
+  "normal|2048x1536": 11,
+  "normal|2592x1944": 0,
+  "normal|2880x2048": 0,
+  "osmf|1280x960": 14,
+  "osmf|2048x1536": 17,
+  "osmf|2592x1944": 0,
+  "osmf|2880x2048": 0,
+  "wdoscc|1280x960": 36,
+  "wdoscc|2048x1536": 0,
+  "wdoscc|2592x1944": 3,
+  "wdoscc|2880x2048": 5,
+  "mdoscc|1280x960": 32,
+  "mdoscc|2048x1536": 0,
+  "mdoscc|2592x1944": 10,
+  "mdoscc|2880x2048": 0,
+  "pdoscc|1280x960": 11,
+  "pdoscc|2048x1536": 0,
+  "pdoscc|2592x1944": 9,
+  "pdoscc|2880x2048": 0
+ },
+ "cases_with_mixed_sizes": 1,
+ "size_only_rule": {
+  "normal_vs_cancer": {
+   "images": 11690,
+   "accuracy": 0.9706586826347305,
+   "balanced_accuracy": 0.8858189081225033,
+   "sensitivity": 1.0,
+   "specificity": 0.7716378162450066,
+   "share_of_images_on_a_one_class_camera": 0.33815226689478184
+  },
+  "noncancer_vs_cancer": {
+   "images": 14705,
+   "accuracy": 0.9043862631757905,
+   "balanced_accuracy": 0.84436572946646,
+   "sensitivity": 1.0,
+   "specificity": 0.6887314589329201,
+   "share_of_images_on_a_one_class_camera": 0.40156409384563074
+  }
+ }
+}

@@ -1,0 +1,1560 @@
+{
+"images": {
+"orchid/ORCHID_test/test/mdoscc/o-3-00-01/o-3-00-01-009.png": {
+"group": "orchid_2592x1944",
+"cls": "mdoscc",
+"diameter_px": 137.34,
+"width": 2592
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-01/o-3-00-01-013.png": {
+"group": "orchid_2592x1944",
+"cls": "mdoscc",
+"diameter_px": 116.02,
+"width": 2592
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-01/o-3-00-01-075.png": {
+"group": "orchid_2592x1944",
+"cls": "mdoscc",
+"diameter_px": 163.59,
+"width": 2592
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-02/o-3-00-02-008.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 64.59,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-02/o-3-00-02-050.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 54.6,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-02/o-3-00-02-092.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 64.88,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-03/o-3-00-03-044.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 65.0,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-03/o-3-00-03-055.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 64.22,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-03/o-3-00-03-068.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 75.41,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-04/o-3-00-04-040.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 64.87,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-04/o-3-00-04-089.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 38.25,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-025.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 65.1,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-074.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 76.52,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-05/o-3-00-05-102.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 75.77,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-06/o-3-00-06-009.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 64.27,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-06/o-3-00-06-032.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 76.41,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-07/o-3-00-07-002.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 75.85,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-07/o-3-00-07-026.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 64.41,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-08/o-3-00-08-014.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 54.22,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-08/o-3-00-08-041.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 54.15,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-08/o-3-00-08-046.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 54.02,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-09/o-3-00-09-013.png": {
+"group": "orchid_2592x1944",
+"cls": "mdoscc",
+"diameter_px": 68.98,
+"width": 2592
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-09/o-3-00-09-100.png": {
+"group": "orchid_2592x1944",
+"cls": "mdoscc",
+"diameter_px": 97.17,
+"width": 2592
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-10/o-3-00-10-036.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 54.06,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-10/o-3-00-10-085.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 76.82,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-10/o-3-00-10-107.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 75.71,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-11/o-3-00-11-021.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 76.69,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-11/o-3-00-11-023.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 76.66,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-12/o-3-00-12-069.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 64.59,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-12/o-3-00-12-106.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 64.07,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-12/o-3-00-12-112.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 76.11,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-13/o-3-00-13-005.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 76.38,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-13/o-3-00-13-104.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 45.87,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-13/o-3-00-13-107.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 45.87,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-14/o-3-00-14-072.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 38.53,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-14/o-3-00-14-097.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 38.21,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-14/o-3-00-14-103.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 45.67,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-15/o-3-00-15-078.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 54.72,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-15/o-3-00-15-109.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 64.54,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-16/o-3-00-16-001.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 76.2,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-16/o-3-00-16-036.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 64.26,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-19/o-3-00-19-040.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 54.37,
+"width": 1280
+},
+"orchid/ORCHID_test/test/mdoscc/o-3-00-23/o-3-00-23-001.png": {
+"group": "orchid_1280x960",
+"cls": "mdoscc",
+"diameter_px": 75.77,
+"width": 1280
+},
+"orchid/ORCHID_test/test/normal/o-0-00-01/o-0-00-01-001.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 64.86,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-01/o-0-00-01-041.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 45.61,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-01/o-0-00-01-090.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 64.8,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-01/o-0-00-01-117.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 76.48,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-01/o-0-00-01-122.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 45.74,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-02/o-0-00-02-010.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 108.63,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-03/o-0-00-03-003.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 108.11,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-03/o-0-00-03-084.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 77.31,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-03/o-0-00-03-100.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 108.83,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-04/o-0-00-04-037.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 54.34,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-05/o-0-00-05-017.png": {
+"group": "orchid_1280x960",
+"cls": "normal",
+"diameter_px": 38.66,
+"width": 1280
+},
+"orchid/ORCHID_test/test/normal/o-0-00-05/o-0-00-05-028.png": {
+"group": "orchid_1280x960",
+"cls": "normal",
+"diameter_px": 54.47,
+"width": 1280
+},
+"orchid/ORCHID_test/test/normal/o-0-00-05/o-0-00-05-050.png": {
+"group": "orchid_1280x960",
+"cls": "normal",
+"diameter_px": 54.3,
+"width": 1280
+},
+"orchid/ORCHID_test/test/normal/o-0-00-05/o-0-00-05-076.png": {
+"group": "orchid_1280x960",
+"cls": "normal",
+"diameter_px": 76.36,
+"width": 1280
+},
+"orchid/ORCHID_test/test/normal/o-0-00-06/o-0-00-06-011.png": {
+"group": "orchid_1280x960",
+"cls": "normal",
+"diameter_px": 54.38,
+"width": 1280
+},
+"orchid/ORCHID_test/test/normal/o-0-00-06/o-0-00-06-049.png": {
+"group": "orchid_1280x960",
+"cls": "normal",
+"diameter_px": 64.57,
+"width": 1280
+},
+"orchid/ORCHID_test/test/normal/o-0-00-06/o-0-00-06-065.png": {
+"group": "orchid_1280x960",
+"cls": "normal",
+"diameter_px": 94.95,
+"width": 1280
+},
+"orchid/ORCHID_test/test/normal/o-0-00-06/o-0-00-06-079.png": {
+"group": "orchid_1280x960",
+"cls": "normal",
+"diameter_px": 76.07,
+"width": 1280
+},
+"orchid/ORCHID_test/test/normal/o-0-00-06/o-0-00-06-089.png": {
+"group": "orchid_1280x960",
+"cls": "normal",
+"diameter_px": 54.49,
+"width": 1280
+},
+"orchid/ORCHID_test/test/normal/o-0-00-06/o-0-00-06-102.png": {
+"group": "orchid_1280x960",
+"cls": "normal",
+"diameter_px": 77.45,
+"width": 1280
+},
+"orchid/ORCHID_test/test/normal/o-0-00-07/o-0-00-07-009.png": {
+"group": "orchid_1280x960",
+"cls": "normal",
+"diameter_px": 54.07,
+"width": 1280
+},
+"orchid/ORCHID_test/test/normal/o-0-00-07/o-0-00-07-040.png": {
+"group": "orchid_1280x960",
+"cls": "normal",
+"diameter_px": 54.14,
+"width": 1280
+},
+"orchid/ORCHID_test/test/normal/o-0-00-08/o-0-00-08-001.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 108.85,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-08/o-0-00-08-013.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 107.94,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-08/o-0-00-08-102.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 108.23,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-08/o-0-00-08-118.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 108.73,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-08/o-0-00-08-119.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 91.38,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-09/o-0-00-09-010.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 76.99,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-09/o-0-00-09-018.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 91.06,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-09/o-0-00-09-076.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 64.31,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-09/o-0-00-09-108.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 64.64,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-10/o-0-00-10-022.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 90.71,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-10/o-0-00-10-027.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 90.72,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-10/o-0-00-10-029.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 107.69,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-10/o-0-00-10-106.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 77.1,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-10/o-0-00-10-150.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 90.63,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-11/o-0-00-11-070.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 91.81,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-11/o-0-00-11-075.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 45.48,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-11/o-0-00-11-095.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 76.88,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-11/o-0-00-11-112.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 108.48,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-11/o-0-00-11-114.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 32.17,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-12/o-0-00-12-026.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 91.27,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-12/o-0-00-12-050.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 64.83,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-13/o-0-00-13-038.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 107.99,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-13/o-0-00-13-042.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 76.95,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-13/o-0-00-13-060.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 64.98,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-13/o-0-00-13-088.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 76.72,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-14/o-0-00-14-030.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 45.66,
+"width": 2048
+},
+"orchid/ORCHID_test/test/normal/o-0-00-14/o-0-00-14-044.png": {
+"group": "orchid_2048x1536",
+"cls": "normal",
+"diameter_px": 92.53,
+"width": 2048
+},
+"orchid/ORCHID_test/test/osmf/o-1-00-01/o-1-00-01-040.png": {
+"group": "orchid_1280x960",
+"cls": "osmf",
+"diameter_px": 38.52,
+"width": 1280
+},
+"orchid/ORCHID_test/test/osmf/o-1-00-02/o-1-00-02-010.png": {
+"group": "orchid_1280x960",
+"cls": "osmf",
+"diameter_px": 45.38,
+"width": 1280
+},
+"orchid/ORCHID_test/test/osmf/o-1-00-03/o-1-00-03-006.png": {
+"group": "orchid_1280x960",
+"cls": "osmf",
+"diameter_px": 75.71,
+"width": 1280
+},
+"orchid/ORCHID_test/test/osmf/o-1-00-04/o-1-00-04-024.png": {
+"group": "orchid_1280x960",
+"cls": "osmf",
+"diameter_px": 77.08,
+"width": 1280
+},
+"orchid/ORCHID_test/test/osmf/o-1-00-05/o-1-00-05-001.png": {
+"group": "orchid_1280x960",
+"cls": "osmf",
+"diameter_px": 64.18,
+"width": 1280
+},
+"orchid/ORCHID_test/test/osmf/o-1-00-06/o-1-00-06-102.png": {
+"group": "orchid_1280x960",
+"cls": "osmf",
+"diameter_px": 76.54,
+"width": 1280
+},
+"orchid/ORCHID_test/test/osmf/o-1-00-07/o-1-00-07-029.png": {
+"group": "orchid_1280x960",
+"cls": "osmf",
+"diameter_px": 64.61,
+"width": 1280
+},
+"orchid/ORCHID_test/test/osmf/o-1-00-08/o-1-00-08-045.png": {
+"group": "orchid_1280x960",
+"cls": "osmf",
+"diameter_px": 64.55,
+"width": 1280
+},
+"orchid/ORCHID_test/test/osmf/o-1-00-09/o-1-00-09-028.png": {
+"group": "orchid_1280x960",
+"cls": "osmf",
+"diameter_px": 75.99,
+"width": 1280
+},
+"orchid/ORCHID_test/test/osmf/o-1-00-10/o-1-00-10-052.png": {
+"group": "orchid_1280x960",
+"cls": "osmf",
+"diameter_px": 64.43,
+"width": 1280
+},
+"orchid/ORCHID_test/test/osmf/o-1-00-11/o-1-00-11-014.png": {
+"group": "orchid_1280x960",
+"cls": "osmf",
+"diameter_px": 76.57,
+"width": 1280
+},
+"orchid/ORCHID_test/test/osmf/o-1-00-12/o-1-00-12-068.png": {
+"group": "orchid_1280x960",
+"cls": "osmf",
+"diameter_px": 64.33,
+"width": 1280
+},
+"orchid/ORCHID_test/test/osmf/o-1-00-13/o-1-00-13-137.png": {
+"group": "orchid_2048x1536",
+"cls": "osmf",
+"diameter_px": 108.38,
+"width": 2048
+},
+"orchid/ORCHID_test/test/osmf/o-1-00-14/o-1-00-14-027.png": {
+"group": "orchid_2048x1536",
+"cls": "osmf",
+"diameter_px": 129.2,
+"width": 2048
+},
+"orchid/ORCHID_test/test/osmf/o-1-00-15/o-1-00-15-019.png": {
+"group": "orchid_1280x960",
+"cls": "osmf",
+"diameter_px": 64.25,
+"width": 1280
+},
+"orchid/ORCHID_test/test/osmf/o-1-00-22/o-1-00-22-001.png": {
+"group": "orchid_2048x1536",
+"cls": "osmf",
+"diameter_px": 108.75,
+"width": 2048
+},
+"orchid/ORCHID_test/test/pdoscc/o-4-00-01/o-4-00-01-029.png": {
+"group": "orchid_1280x960",
+"cls": "pdoscc",
+"diameter_px": 64.59,
+"width": 1280
+},
+"orchid/ORCHID_test/test/pdoscc/o-4-00-02/o-4-00-02-083.png": {
+"group": "orchid_1280x960",
+"cls": "pdoscc",
+"diameter_px": 64.29,
+"width": 1280
+},
+"orchid/ORCHID_test/test/pdoscc/o-4-00-03/o-4-00-03-080.png": {
+"group": "orchid_1280x960",
+"cls": "pdoscc",
+"diameter_px": 76.81,
+"width": 1280
+},
+"orchid/ORCHID_test/test/pdoscc/o-4-00-04/o-4-00-04-001.png": {
+"group": "orchid_1280x960",
+"cls": "pdoscc",
+"diameter_px": 64.71,
+"width": 1280
+},
+"orchid/ORCHID_test/test/pdoscc/o-4-00-04/o-4-00-04-047.png": {
+"group": "orchid_1280x960",
+"cls": "pdoscc",
+"diameter_px": 64.77,
+"width": 1280
+},
+"orchid/ORCHID_test/test/pdoscc/o-4-00-05/o-4-00-05-025.png": {
+"group": "orchid_2592x1944",
+"cls": "pdoscc",
+"diameter_px": 161.94,
+"width": 2592
+},
+"orchid/ORCHID_test/test/pdoscc/o-4-00-06/o-4-00-06-055.png": {
+"group": "orchid_2592x1944",
+"cls": "pdoscc",
+"diameter_px": 115.69,
+"width": 2592
+},
+"orchid/ORCHID_test/test/pdoscc/o-4-00-07/o-4-00-07-045.png": {
+"group": "orchid_2592x1944",
+"cls": "pdoscc",
+"diameter_px": 137.34,
+"width": 2592
+},
+"orchid/ORCHID_test/test/pdoscc/o-4-00-08/o-4-00-08-037.png": {
+"group": "orchid_2592x1944",
+"cls": "pdoscc",
+"diameter_px": 136.87,
+"width": 2592
+},
+"orchid/ORCHID_test/test/pdoscc/o-4-00-09/o-4-00-09-076.png": {
+"group": "orchid_1280x960",
+"cls": "pdoscc",
+"diameter_px": 64.71,
+"width": 1280
+},
+"orchid/ORCHID_test/test/pdoscc/o-4-00-10/o-4-00-10-001.png": {
+"group": "orchid_1280x960",
+"cls": "pdoscc",
+"diameter_px": 54.49,
+"width": 1280
+},
+"orchid/ORCHID_test/test/pdoscc/o-4-00-10/o-4-00-10-079.png": {
+"group": "orchid_1280x960",
+"cls": "pdoscc",
+"diameter_px": 38.59,
+"width": 1280
+},
+"orchid/ORCHID_test/test/pdoscc/o-4-00-11/o-4-00-11-085.png": {
+"group": "orchid_1280x960",
+"cls": "pdoscc",
+"diameter_px": 64.88,
+"width": 1280
+},
+"orchid/ORCHID_test/test/pdoscc/o-4-00-12/o-4-00-12-073.png": {
+"group": "orchid_2592x1944",
+"cls": "pdoscc",
+"diameter_px": 193.56,
+"width": 2592
+},
+"orchid/ORCHID_test/test/pdoscc/o-4-00-13/o-4-00-13-090.png": {
+"group": "orchid_1280x960",
+"cls": "pdoscc",
+"diameter_px": 76.64,
+"width": 1280
+},
+"orchid/ORCHID_test/test/pdoscc/o-4-00-14/o-4-00-14-034.png": {
+"group": "orchid_2592x1944",
+"cls": "pdoscc",
+"diameter_px": 97.35,
+"width": 2592
+},
+"orchid/ORCHID_test/test/wdoscc/o-2-00-01/o-2-00-01-009.png": {
+"group": "orchid_1280x960",
+"cls": "wdoscc",
+"diameter_px": 54.22,
+"width": 1280
+},
+"orchid/ORCHID_test/test/wdoscc/o-2-00-02/o-2-00-02-018.png": {
+"group": "orchid_2880x2048",
+"cls": "wdoscc",
+"diameter_px": 75.99,
+"width": 2880
+},
+"orchid/ORCHID_test/test/wdoscc/o-2-00-03/o-2-00-03-074.png": {
+"group": "orchid_2880x2048",
+"cls": "wdoscc",
+"diameter_px": 54.14,
+"width": 2880
+},
+"orchid/ORCHID_test/test/wdoscc/o-2-00-04/o-2-00-04-021.png": {
+"group": "orchid_1280x960",
+"cls": "wdoscc",
+"diameter_px": 64.63,
+"width": 1280
+},
+"orchid/ORCHID_test/test/wdoscc/o-2-00-05/o-2-00-05-016.png": {
+"group": "orchid_2880x2048",
+"cls": "wdoscc",
+"diameter_px": 107.2,
+"width": 2880
+},
+"orchid/ORCHID_test/test/wdoscc/o-2-00-06/o-2-00-06-018.png": {
+"group": "orchid_1280x960",
+"cls": "wdoscc",
+"diameter_px": 54.06,
+"width": 1280
+},
+"orchid/ORCHID_test/test/wdoscc/o-2-00-07/o-2-00-07-024.png": {
+"group": "orchid_1280x960",
+"cls": "wdoscc",
+"diameter_px": 45.72,
+"width": 1280
+},
+"orchid/ORCHID_test/test/wdoscc/o-2-00-08/o-2-00-08-002.png": {
+"group": "orchid_1280x960",
+"cls": "wdoscc",
+"diameter_px": 54.32,
+"width": 1280
+},
+"orchid/ORCHID_test/test/wdoscc/o-2-00-09/o-2-00-09-020.png": {
+"group": "orchid_1280x960",
+"cls": "wdoscc",
+"diameter_px": 54.39,
+"width": 1280
+},
+"orchid/ORCHID_test/test/wdoscc/o-2-00-10/o-2-00-10-026.png": {
+"group": "orchid_1280x960",
+"cls": "wdoscc",
+"diameter_px": 64.6,
+"width": 1280
+},
+"orchid/ORCHID_test/test/wdoscc/o-2-00-11/o-2-00-11-051.png": {
+"group": "orchid_1280x960",
+"cls": "wdoscc",
+"diameter_px": 64.23,
+"width": 1280
+},
+"orchid/ORCHID_test/test/wdoscc/o-2-00-12/o-2-00-12-067.png": {
+"group": "orchid_1280x960",
+"cls": "wdoscc",
+"diameter_px": 64.05,
+"width": 1280
+},
+"orchid/ORCHID_test/test/wdoscc/o-2-00-13/o-2-00-13-019.png": {
+"group": "orchid_1280x960",
+"cls": "wdoscc",
+"diameter_px": 77.86,
+"width": 1280
+},
+"orchid/ORCHID_test/test/wdoscc/o-2-00-14/o-2-00-14-031.png": {
+"group": "orchid_1280x960",
+"cls": "wdoscc",
+"diameter_px": 45.66,
+"width": 1280
+},
+"orchid/ORCHID_test/test/wdoscc/o-2-00-21/o-2-00-21-001.png": {
+"group": "orchid_1280x960",
+"cls": "wdoscc",
+"diameter_px": 54.81,
+"width": 1280
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_1.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 9.64,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_10.jpg": {
+"group": "rahman100_1536x2048",
+"cls": "normal",
+"diameter_px": 9.64,
+"width": 1536
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_11.jpg": {
+"group": "rahman100_1536x2048",
+"cls": "normal",
+"diameter_px": 9.62,
+"width": 1536
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_12.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 9.63,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_13.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 9.56,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_14.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 9.58,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_15.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 9.57,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_16.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 6.77,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_17.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 5.72,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_18.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 6.79,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_19.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 9.62,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_2.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 9.65,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_20.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 11.5,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_21.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 8.08,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_22.jpg": {
+"group": "rahman100_1536x2048",
+"cls": "normal",
+"diameter_px": 9.6,
+"width": 1536
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_23.jpg": {
+"group": "rahman100_1536x2048",
+"cls": "normal",
+"diameter_px": 9.57,
+"width": 1536
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_24.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 8.08,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_25.jpg": {
+"group": "rahman100_1536x2048",
+"cls": "normal",
+"diameter_px": 8.1,
+"width": 1536
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_26.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 9.55,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_27.jpg": {
+"group": "rahman100_1536x2048",
+"cls": "normal",
+"diameter_px": 9.6,
+"width": 1536
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_29.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 11.39,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_3.jpg": {
+"group": "rahman100_1536x2048",
+"cls": "normal",
+"diameter_px": 9.6,
+"width": 1536
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_32.jpg": {
+"group": "rahman100_1536x2048",
+"cls": "normal",
+"diameter_px": 9.6,
+"width": 1536
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_37.jpg": {
+"group": "rahman100_1536x2048",
+"cls": "normal",
+"diameter_px": 5.73,
+"width": 1536
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_40.jpg": {
+"group": "rahman100_1536x2048",
+"cls": "normal",
+"diameter_px": 9.63,
+"width": 1536
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_42.jpg": {
+"group": "rahman100_1536x2048",
+"cls": "normal",
+"diameter_px": 8.11,
+"width": 1536
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_45.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 8.09,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_49.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 9.57,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_50.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 9.58,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_52.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 8.09,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_58.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 8.11,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_68.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 8.11,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_75.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 8.06,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_8.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 9.62,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_81.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 6.76,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_82.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 5.7,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_88.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 9.55,
+"width": 2048
+},
+"rahman/First Set/100x Normal Oral Cavity Histopathological Images/Normal_100x_89.jpg": {
+"group": "rahman100_2048x1536",
+"cls": "normal",
+"diameter_px": 8.1,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_100.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 27.09,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_112.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 8.09,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_113.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 6.78,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_124.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 5.69,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_132.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 32.16,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_133.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 32.33,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_134.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 27.27,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_147.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 38.16,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_156.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 32.57,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_161.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 45.48,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_163.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 45.69,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_165.jpg": {
+"group": "rahman400_1536x2048",
+"cls": "normal",
+"diameter_px": 38.3,
+"width": 1536
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_167.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 38.49,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_176.jpg": {
+"group": "rahman400_1536x2048",
+"cls": "normal",
+"diameter_px": 38.45,
+"width": 1536
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_184.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 32.18,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_19.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 27.17,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_193.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 32.22,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_197.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 32.4,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_23.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 32.43,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_24.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 32.34,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_28.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 32.37,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_38.jpg": {
+"group": "rahman400_1536x2048",
+"cls": "normal",
+"diameter_px": 32.23,
+"width": 1536
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_39.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 32.27,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_45.jpg": {
+"group": "rahman400_1536x2048",
+"cls": "normal",
+"diameter_px": 32.46,
+"width": 1536
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_50.jpg": {
+"group": "rahman400_1536x2048",
+"cls": "normal",
+"diameter_px": 32.19,
+"width": 1536
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_7.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 38.36,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_76.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 38.0,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_79.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 38.03,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_9.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 38.27,
+"width": 2048
+},
+"rahman/Second Set/400x Normal Oral Cavity Histopathological Images/Normal_400x_97.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "normal",
+"diameter_px": 38.3,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_101.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 38.06,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_106.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 27.13,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_140.jpg": {
+"group": "rahman400_1536x2048",
+"cls": "oscc",
+"diameter_px": 32.37,
+"width": 1536
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_152.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 16.16,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_168.jpg": {
+"group": "rahman400_1536x2048",
+"cls": "oscc",
+"diameter_px": 19.18,
+"width": 1536
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_174.jpg": {
+"group": "rahman400_1536x2048",
+"cls": "oscc",
+"diameter_px": 22.83,
+"width": 1536
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_179.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 27.18,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_185.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 19.25,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_195.jpg": {
+"group": "rahman400_1536x2048",
+"cls": "oscc",
+"diameter_px": 13.57,
+"width": 1536
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_215.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 9.61,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_228.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 27.21,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_231.jpg": {
+"group": "rahman400_1536x2048",
+"cls": "oscc",
+"diameter_px": 38.19,
+"width": 1536
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_233.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 32.32,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_247.jpg": {
+"group": "rahman400_1536x2048",
+"cls": "oscc",
+"diameter_px": 9.59,
+"width": 1536
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_259.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 38.33,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_29.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 38.45,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_294.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 32.23,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_310.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 32.32,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_33.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 32.29,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_353.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 32.18,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_364.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 27.03,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_395.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 32.31,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_401.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 38.48,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_422.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 38.14,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_438.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 38.47,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_45.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 27.21,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_474.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 45.84,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_477.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 38.54,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_480.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 38.15,
+"width": 2048
+},
+"rahman/Second Set/400x OSCC Histopathological Images/OSCC_400x_7.jpg": {
+"group": "rahman400_2048x1536",
+"cls": "oscc",
+"diameter_px": 32.16,
+"width": 2048
+},
+"multi_oscc/Multi-OSCCPI-Images/356922/01_10X.jpg": {
+"group": "multioscc10X_2592x1944",
+"cls": "oscc",
+"diameter_px": 24.15,
+"width": 2592
+},
+"multi_oscc/Multi-OSCCPI-Images/356922/01_2X.jpg": {
+"group": "multioscc2X_2592x1944",
+"cls": "oscc",
+"diameter_px": 5.13,
+"width": 2592
+},
+"multi_oscc/Multi-OSCCPI-Images/356922/01_4X.jpg": {
+"group": "multioscc4X_2592x1944",
+"cls": "oscc",
+"diameter_px": 10.23,
+"width": 2592
+},
+"multi_oscc/Multi-OSCCPI-Images/356922/02_2X.jpg": {
+"group": "multioscc2X_2592x1944",
+"cls": "oscc",
+"diameter_px": 6.07,
+"width": 2592
+},
+"multi_oscc/Multi-OSCCPI-Images/356922/02_4X.jpg": {
+"group": "multioscc4X_2592x1944",
+"cls": "oscc",
+"diameter_px": 10.25,
+"width": 2592
+},
+"multi_oscc/Multi-OSCCPI-Images/739426/01_10X.jpg": {
+"group": "multioscc10X_2592x1944",
+"cls": "oscc",
+"diameter_px": 24.39,
+"width": 2592
+},
+"multi_oscc/Multi-OSCCPI-Images/739426/01_2X.jpg": {
+"group": "multioscc2X_2592x1944",
+"cls": "oscc",
+"diameter_px": 8.57,
+"width": 2592
+},
+"multi_oscc/Multi-OSCCPI-Images/739426/01_4X.jpg": {
+"group": "multioscc4X_2592x1944",
+"cls": "oscc",
+"diameter_px": 12.23,
+"width": 2592
+},
+"multi_oscc/Multi-OSCCPI-Images/739426/02_10X.jpg": {
+"group": "multioscc10X_2592x1944",
+"cls": "oscc",
+"diameter_px": 24.41,
+"width": 2592
+},
+"multi_oscc/Multi-OSCCPI-Images/739426/02_2X.jpg": {
+"group": "multioscc2X_2592x1944",
+"cls": "oscc",
+"diameter_px": 6.09,
+"width": 2592
+},
+"multi_oscc/Multi-OSCCPI-Images/739426/02_4X.jpg": {
+"group": "multioscc4X_2592x1944",
+"cls": "oscc",
+"diameter_px": 12.18,
+"width": 2592
+}
+},
+"groups": {
+"multioscc10X_2592x1944": {
+"n": 3,
+"median_px": 24.39,
+"p25": 24.27,
+"p75": 24.4
+},
+"multioscc2X_2592x1944": {
+"n": 4,
+"median_px": 6.08,
+"p25": 5.83,
+"p75": 6.71
+},
+"multioscc4X_2592x1944": {
+"n": 4,
+"median_px": 11.21,
+"p25": 10.25,
+"p75": 12.19
+},
+"orchid_1280x960": {
+"n": 85,
+"median_px": 64.43,
+"p25": 54.32,
+"p75": 75.77
+},
+"orchid_2048x1536": {
+"n": 40,
+"median_px": 90.67,
+"p25": 64.85,
+"p75": 108.02
+},
+"orchid_2592x1944": {
+"n": 11,
+"median_px": 136.87,
+"p25": 106.52,
+"p75": 149.64
+},
+"orchid_2880x2048": {
+"n": 3,
+"median_px": 75.99,
+"p25": 65.06,
+"p75": 91.59
+},
+"rahman100_1536x2048": {
+"n": 11,
+"median_px": 9.6,
+"p25": 8.84,
+"p75": 9.61
+},
+"rahman100_2048x1536": {
+"n": 27,
+"median_px": 9.55,
+"p25": 8.08,
+"p75": 9.6
+},
+"rahman400_1536x2048": {
+"n": 11,
+"median_px": 32.23,
+"p25": 21.0,
+"p75": 35.33
+},
+"rahman400_2048x1536": {
+"n": 49,
+"median_px": 32.32,
+"p25": 27.21,
+"p75": 38.16
+}
+}
+}

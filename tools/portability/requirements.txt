@@ -1,0 +1,4 @@
+# In addition to tools/phone/requirements.txt (torch, timm, pillow, numpy, scikit-learn).
+scipy
+requests
+remotezip

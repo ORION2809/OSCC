@@ -1,0 +1,182 @@
+"""Download chosen files out of a remote zip archive, many at once.
+
+One connection to Kaggle or Zenodo is slow from this network (about 1 MB/s) but connections add up (about
+6 MB/s with 24), so each file is fetched with its own range request on its own connection. Every file is
+checked against the checksum stored in the archive, and written only when complete, so a run can be stopped
+and repeated at any time.
+
+  python tools/portability/fetch_parallel.py rahman            # all 1,224 Rahman images (3.1 GB)
+  python tools/portability/fetch_parallel.py alexandria        # check a browser download of the Alexandria images (0.7 GB)
+"""
+from __future__ import annotations
+
+import struct
+import sys
+import threading
+import time
+import zlib
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import Callable
+
+import requests
+from remotezip import RemoteZip
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paths import ALEXANDRIA, ALEXANDRIA_MENDELEY, LISTS, RAHMAN, RAHMAN_KAGGLE  # noqa: E402
+
+MULTI_OSCC_URL = "https://zenodo.org/api/records/16842637/files/Multi-OSCCPI-Dataset.zip/content"
+
+
+def kaggle_url(dataset: str) -> str:
+    """A temporary direct link to a Kaggle dataset's archive."""
+    token = (Path.home() / ".kaggle" / "access_token").read_text().strip()
+    r = requests.get(f"https://www.kaggle.com/api/v1/datasets/download/{dataset}",
+                     headers={"Authorization": f"Bearer {token}"}, allow_redirects=False, timeout=60)
+    r.raise_for_status()
+    return r.headers["Location"]
+
+
+class RemoteArchive:
+    def __init__(self, get_url: Callable[[], str]):
+        self._get_url = get_url
+        self._lock = threading.Lock()
+        self._local = threading.local()
+        self.url = get_url()
+        with RemoteZip(self.url) as z:
+            self.infos = {i.filename: i for i in z.infolist() if not i.is_dir()}
+
+    def _refresh(self, old: str) -> None:
+        with self._lock:
+            if self.url == old:                       # another thread may already have renewed it
+                self.url = self._get_url()
+
+    def read(self, name: str) -> bytes:
+        info = self.infos[name]
+        if not hasattr(self._local, "session"):
+            self._local.session = requests.Session()
+        start = info.header_offset
+        end = start + 30 + len(info.filename.encode()) + 1024 + info.compress_size      # a little past the data
+        last = None
+        for attempt in range(5):
+            url = self.url
+            try:
+                r = self._local.session.get(url, headers={"Range": f"bytes={start}-{end}"}, timeout=180)
+                if r.status_code in (400, 401, 403):  # the temporary link has expired
+                    self._refresh(url)
+                    continue
+                r.raise_for_status()
+                b = r.content
+                if b[:4] != b"PK\x03\x04":
+                    raise ValueError("not a zip entry")
+                name_len, extra_len = struct.unpack("<HH", b[26:30])
+                data = b[30 + name_len + extra_len:30 + name_len + extra_len + info.compress_size]
+                if info.compress_type == 8:
+                    data = zlib.decompress(data, -15)
+                elif info.compress_type != 0:
+                    raise ValueError(f"unsupported compression {info.compress_type}")
+                if zlib.crc32(data) != info.CRC:
+                    raise ValueError("checksum mismatch")
+                return data
+            except Exception as exc:
+                last = exc
+                time.sleep(2 + 3 * attempt)
+        raise RuntimeError(f"{name}: {last}")
+
+    def fetch_many(self, names: list[str], dest: Path, threads: int = 16, label: str = "") -> list[str]:
+        """Fetch `names` into `dest` (keeping their folders). Returns the names that could not be fetched."""
+        todo = [n for n in names if not ((dest / n).exists() and (dest / n).stat().st_size == self.infos[n].file_size)]
+        failed: list[str] = []
+        done = [0, 0]
+        t0 = time.time()
+
+        def work(name: str) -> None:
+            try:
+                data = self.read(name)
+                out = dest / name
+                out.parent.mkdir(parents=True, exist_ok=True)
+                tmp = out.with_name(out.name + ".part")
+                tmp.write_bytes(data)
+                tmp.replace(out)
+                size = len(data)
+            except Exception as exc:
+                failed.append(name)
+                size = 0
+                print(f"  failed: {exc}", flush=True)
+            with self._lock:
+                done[0] += 1
+                done[1] += size
+                if done[0] % 100 == 0 or done[0] == len(todo):
+                    dt = time.time() - t0
+                    print(f"  {label} {done[0]}/{len(todo)} files, {done[1] / 1e9:.2f} GB, {done[1] / dt / 1e6:.1f} MB/s", flush=True)
+
+        with ThreadPoolExecutor(threads) as pool:
+            list(pool.map(work, todo))
+        return failed
+
+
+def mendeley_listing(dataset: str, version: int = 1) -> list[dict]:
+    """Every file of a public Mendeley Data dataset: folder, name, size, link and SHA-256."""
+    head = {"Accept": "application/json", "User-Agent": "python-requests"}
+    base = f"https://data.mendeley.com/public-api/datasets/{dataset}"
+    folders = requests.get(f"{base}/folders/{version}", headers=head, timeout=120).json()
+    by_id = {f["id"]: f for f in folders}
+
+    def full(f: dict) -> str:
+        parts = [f["name"]]
+        while f.get("parent_id") in by_id:
+            f = by_id[f["parent_id"]]
+            parts.append(f["name"])
+        return "/".join(reversed(parts))
+
+    out = []
+    for f in folders:
+        files = requests.get(f"{base}/files", params={"folder_id": f["id"], "version": version}, headers=head, timeout=120).json()
+        out += [{"folder": full(f), "name": x["filename"], "size": x.get("size"), "url": x["content_details"]["download_url"],
+                 "sha256": x["content_details"].get("sha256_hash")} for x in files]
+    return out
+
+
+def check_mendeley(dataset: str, dest: Path) -> int:
+    """Compare the files in `dest` with the dataset's public listing (name, size, SHA-256).
+
+    Mendeley Data refuses scripted downloads of the files themselves, so the images have to be downloaded in a
+    browser ("Download All" on the dataset page) and unpacked into `dest`. This only checks the result.
+    """
+    import hashlib
+    import json
+    listing = mendeley_listing(dataset)
+    (LISTS / f"mendeley_{dataset}_files.json").write_text(json.dumps(listing))
+    local = {p.name: p for p in dest.rglob("*") if p.is_file()}
+    ok = bad = missing = 0
+    for x in listing:
+        p = local.get(x["name"]) if (dest / x["folder"] / x["name"]).exists() is False else dest / x["folder"] / x["name"]
+        if p is None:
+            missing += 1
+        elif x.get("sha256") and hashlib.sha256(p.read_bytes()).hexdigest() != x["sha256"]:
+            bad += 1
+        else:
+            ok += 1
+    print(f"{dataset}: {len(listing)} files listed ({sum(x['size'] for x in listing) / 1e9:.2f} GB); in {dest}: {ok} correct, {bad} different, {missing} missing")
+    if missing:
+        print(f"Download it in a browser from https://data.mendeley.com/datasets/{dataset}/1 and unpack it into {dest}")
+    return 1 if (bad or missing) else 0
+
+
+def main() -> int:
+    what = sys.argv[1] if len(sys.argv) > 1 else "rahman"
+    if what == "alexandria":
+        return check_mendeley(ALEXANDRIA_MENDELEY, ALEXANDRIA)
+    if what != "rahman":
+        print(__doc__)
+        return 2
+    arc = RemoteArchive(lambda: kaggle_url(RAHMAN_KAGGLE))
+    names = sorted(n for n in arc.infos if n.lower().endswith(".jpg"))
+    print(f"Rahman: {len(names)} images, {sum(arc.infos[n].file_size for n in names) / 1e9:.2f} GB", flush=True)
+    failed = arc.fetch_many(names, RAHMAN, threads=16, label="rahman")
+    print("failed:", len(failed))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
