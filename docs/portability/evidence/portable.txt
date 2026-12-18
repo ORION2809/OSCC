@@ -1,0 +1,52 @@
+collections: rahman100 (85/436), rahman400 (190/483), orchid (280/2051), tcga (37/183), ndbfine (28/46), ndbcoarse (29/45), alexandria400 (480/62)
+
+=== rahman100: 85 not cancer, 436 cancer ===
+   experts alone:  orchid 0.61, tcga 0.78, ndbfine 0.84, ndbcoarse 0.83, alexandria400 0.82
+   weights:        orchid +0.02, tcga +0.74, ndbfine +0.85, ndbcoarse +0.74, alexandria400 +0.90
+   average    0.88 [0.84-0.92]
+   agreement  0.87 [0.83-0.90]
+   adapted    0.85 [0.81-0.89]
+
+=== rahman400: 190 not cancer, 483 cancer ===
+   experts alone:  orchid 0.46, tcga 0.75, ndbfine 0.82, ndbcoarse 0.77, alexandria400 0.77
+   weights:        orchid +0.18, tcga +0.81, ndbfine +0.80, ndbcoarse +0.63, alexandria400 +0.97
+   average    0.79 [0.75-0.82]
+   agreement  0.82 [0.78-0.85]
+   adapted    0.83 [0.80-0.86]
+
+=== orchid: 280 not cancer, 2051 cancer ===
+   experts alone:  rahman100 0.86, rahman400 0.54, tcga 0.64, ndbfine 0.62, ndbcoarse 0.84, alexandria400 0.86
+   weights:        rahman100 +0.70, rahman400 +0.52, tcga +0.61, ndbfine +0.65, ndbcoarse +0.65, alexandria400 +0.95
+   average    0.80 [0.75-0.86]   within one camera or hospital 0.89
+   agreement  0.82 [0.77-0.87]   within one camera or hospital 0.90
+   adapted    0.86 [0.83-0.90]   within one camera or hospital 0.90
+
+=== tcga: 37 not cancer, 183 cancer ===
+   experts alone:  rahman100 0.86, rahman400 0.62, orchid 0.56, ndbfine 0.95, ndbcoarse 0.86, alexandria400 0.92
+   weights:        rahman100 +0.71, rahman400 +0.34, orchid +0.34, ndbfine +0.66, ndbcoarse +0.77, alexandria400 +0.81
+   average    0.90 [0.83-0.95]   within one camera or hospital 0.84
+   agreement  0.93 [0.86-0.97]   within one camera or hospital 0.90
+   adapted    0.96 [0.91-0.99]   within one camera or hospital 0.92
+
+=== ndbfine: 28 not cancer, 46 cancer ===
+   experts alone:  rahman100 0.93, rahman400 0.92, orchid 0.79, tcga 0.93, alexandria400 0.92
+   weights:        rahman100 +0.93, rahman400 +0.82, orchid +0.73, tcga +0.83, alexandria400 +0.92
+   average    0.94 [0.87-0.99]
+   agreement  0.94 [0.87-0.99]
+   adapted    0.95 [0.90-0.99]
+
+=== ndbcoarse: 29 not cancer, 45 cancer ===
+   experts alone:  rahman100 0.90, rahman400 0.43, orchid 0.72, tcga 0.75, alexandria400 0.87
+   weights:        rahman100 +0.82, rahman400 +0.11, orchid +0.63, tcga +0.69, alexandria400 +0.99
+   average    0.84 [0.74-0.92]
+   agreement  0.87 [0.79-0.95]
+   adapted    0.91 [0.84-0.97]
+
+=== alexandria400: 480 not cancer, 62 cancer ===
+   experts alone:  rahman100 0.99, rahman400 0.94, orchid 0.93, tcga 1.00, ndbfine 0.99, ndbcoarse 1.00
+   weights:        rahman100 +0.71, rahman400 +0.42, orchid +0.46, tcga +0.80, ndbfine +0.69, ndbcoarse +0.66
+   average    1.00 [1.00-1.00]
+   agreement  1.00 [1.00-1.00]
+   adapted    0.97 [0.94-1.00]
+
+summary (adapted):  rahman100 0.85  rahman400 0.83  orchid 0.86  tcga 0.96  ndbfine 0.95  ndbcoarse 0.91  alexandria400 0.97

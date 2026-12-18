@@ -4,6 +4,7 @@
   python tools/portability/stream_features.py rahman        # uses the files on disk, deletes nothing
   python tools/portability/stream_features.py rahman dense  # many tiles per image at two matched scales
   python tools/portability/stream_features.py ndb dense     # NDB-UFES, each picture at the scale read by scale_tool.py
+  python tools/portability/stream_features.py alexandria dense
 
 ORCHID is 57 GB and this disk has little room, so its images are fetched 200 at a time straight out of the
 Kaggle archive, turned into features, and removed again (images that were already on disk are left alone).
@@ -33,7 +34,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import LISTS, NDB_UFES, ORCHID, ORCHID_KAGGLE, OUT, RAHMAN, UNI_WEIGHTS, WORK  # noqa: E402
+from paths import ALEXANDRIA, LISTS, NDB_UFES, ORCHID, ORCHID_KAGGLE, OUT, RAHMAN, UNI_WEIGHTS, WORK  # noqa: E402
 from tiles import tiles_at_factor, whole_image  # noqa: E402
 
 SETTINGS = {"whole": None, "nd16": (16.0, 2), "nd32": (32.0, 6)}
@@ -168,6 +169,25 @@ def ndb_plan() -> list[dict]:
     return plan
 
 
+def alexandria_plan() -> list[dict]:
+    """Alexandria: "First set" is 400x, "Second set" 100x; files are named "Case <n>. <k>.jpg". One scale per set (the
+    median reading over its folders), so that the scale itself cannot differ between the classes."""
+    table = json.loads((OUT / "scale_table_v2.json").read_text())
+    plan = []
+    for set_name, split in (("First set", "400x"), ("Second set", "100x")):
+        files = sorted((ALEXANDRIA / set_name).rglob("*.jpg")) if (ALEXANDRIA / set_name).exists() else []
+        reads = [v["um_per_pixel"] for k, v in table.items() if k.startswith("alexandria_") and split.lower()[:3] in k.lower()]
+        if not files or not reads:
+            continue
+        um = float(np.median(reads))
+        for p in files:
+            m = re.match(r"Case\s*(\d+)", p.name)
+            cls = "oscc" if "oscc" in p.parent.name.lower() else "normal"
+            plan.append({"name": str(p.relative_to(ALEXANDRIA)), "cls": cls, "label": 1 if cls == "oscc" else 0, "case": f"{cls}-{split}-{m.group(1) if m else p.stem}",
+                         "split": split, "width": 1600, "height": 1200, "group": f"alexandria{split}", "um": um})
+    return plan
+
+
 def main() -> int:
     collection = sys.argv[1]
     preset = "standard"
@@ -186,6 +206,9 @@ def main() -> int:
     elif collection == "ndb":
         preset = sys.argv[2] if len(sys.argv) > 2 else "dense"
         plan, arc, root = ndb_plan(), None, NDB_UFES
+    elif collection == "alexandria":
+        preset = sys.argv[2] if len(sys.argv) > 2 else "dense"
+        plan, arc, root = alexandria_plan(), None, ALEXANDRIA
     else:
         print(__doc__)
         return 2

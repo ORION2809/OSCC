@@ -1,0 +1,958 @@
+{
+ "rahman100": {
+  "orchid|mean|pooled": {
+   "auroc": 0.597,
+   "ci": [
+    0.545,
+    0.658
+   ]
+  },
+  "orchid|select|pooled": {
+   "auroc": 0.608,
+   "ci": [
+    0.56,
+    0.665
+   ]
+  },
+  "orchid|mean|own": {
+   "auroc": 0.606,
+   "ci": [
+    0.555,
+    0.664
+   ]
+  },
+  "orchid|select|own": {
+   "auroc": 0.606,
+   "ci": [
+    0.556,
+    0.667
+   ]
+  },
+  "tcga|mean|pooled": {
+   "auroc": 0.749,
+   "ci": [
+    0.694,
+    0.8
+   ]
+  },
+  "tcga|select|pooled": {
+   "auroc": 0.778,
+   "ci": [
+    0.727,
+    0.826
+   ]
+  },
+  "tcga|mean|own": {
+   "auroc": 0.746,
+   "ci": [
+    0.688,
+    0.797
+   ]
+  },
+  "tcga|select|own": {
+   "auroc": 0.771,
+   "ci": [
+    0.719,
+    0.821
+   ]
+  },
+  "ndbfine|mean|pooled": {
+   "auroc": 0.796,
+   "ci": [
+    0.745,
+    0.846
+   ]
+  },
+  "ndbfine|select|pooled": {
+   "auroc": 0.839,
+   "ci": [
+    0.787,
+    0.886
+   ]
+  },
+  "ndbfine|mean|own": {
+   "auroc": 0.809,
+   "ci": [
+    0.761,
+    0.857
+   ]
+  },
+  "ndbfine|select|own": {
+   "auroc": 0.847,
+   "ci": [
+    0.798,
+    0.893
+   ]
+  },
+  "ndbcoarse|mean|pooled": {
+   "auroc": 0.802,
+   "ci": [
+    0.755,
+    0.855
+   ]
+  },
+  "ndbcoarse|select|pooled": {
+   "auroc": 0.828,
+   "ci": [
+    0.786,
+    0.875
+   ]
+  },
+  "ndbcoarse|mean|own": {
+   "auroc": 0.8,
+   "ci": [
+    0.752,
+    0.852
+   ]
+  },
+  "ndbcoarse|select|own": {
+   "auroc": 0.827,
+   "ci": [
+    0.783,
+    0.873
+   ]
+  },
+  "orchid+tcga+ndbfine+ndbcoarse|mean|pooled": {
+   "auroc": 0.796,
+   "ci": [
+    0.745,
+    0.852
+   ]
+  },
+  "orchid+tcga+ndbfine+ndbcoarse|select|pooled": {
+   "auroc": 0.811,
+   "ci": [
+    0.759,
+    0.86
+   ]
+  },
+  "orchid+tcga+ndbfine+ndbcoarse|mean|own": {
+   "auroc": 0.818,
+   "ci": [
+    0.768,
+    0.871
+   ]
+  },
+  "orchid+tcga+ndbfine+ndbcoarse|select|own": {
+   "auroc": 0.862,
+   "ci": [
+    0.825,
+    0.9
+   ]
+  }
+ },
+ "rahman400": {
+  "orchid|mean|pooled": {
+   "auroc": 0.495,
+   "ci": [
+    0.452,
+    0.55
+   ]
+  },
+  "orchid|select|pooled": {
+   "auroc": 0.462,
+   "ci": [
+    0.417,
+    0.516
+   ]
+  },
+  "orchid|mean|own": {
+   "auroc": 0.494,
+   "ci": [
+    0.451,
+    0.551
+   ]
+  },
+  "orchid|select|own": {
+   "auroc": 0.458,
+   "ci": [
+    0.41,
+    0.512
+   ]
+  },
+  "tcga|mean|pooled": {
+   "auroc": 0.734,
+   "ci": [
+    0.694,
+    0.773
+   ]
+  },
+  "tcga|select|pooled": {
+   "auroc": 0.746,
+   "ci": [
+    0.704,
+    0.783
+   ]
+  },
+  "tcga|mean|own": {
+   "auroc": 0.722,
+   "ci": [
+    0.68,
+    0.762
+   ]
+  },
+  "tcga|select|own": {
+   "auroc": 0.735,
+   "ci": [
+    0.69,
+    0.772
+   ]
+  },
+  "ndbfine|mean|pooled": {
+   "auroc": 0.808,
+   "ci": [
+    0.769,
+    0.845
+   ]
+  },
+  "ndbfine|select|pooled": {
+   "auroc": 0.821,
+   "ci": [
+    0.781,
+    0.858
+   ]
+  },
+  "ndbfine|mean|own": {
+   "auroc": 0.807,
+   "ci": [
+    0.768,
+    0.843
+   ]
+  },
+  "ndbfine|select|own": {
+   "auroc": 0.821,
+   "ci": [
+    0.782,
+    0.858
+   ]
+  },
+  "ndbcoarse|mean|pooled": {
+   "auroc": 0.747,
+   "ci": [
+    0.71,
+    0.782
+   ]
+  },
+  "ndbcoarse|select|pooled": {
+   "auroc": 0.774,
+   "ci": [
+    0.74,
+    0.81
+   ]
+  },
+  "ndbcoarse|mean|own": {
+   "auroc": 0.734,
+   "ci": [
+    0.695,
+    0.771
+   ]
+  },
+  "ndbcoarse|select|own": {
+   "auroc": 0.763,
+   "ci": [
+    0.727,
+    0.801
+   ]
+  },
+  "orchid+tcga+ndbfine+ndbcoarse|mean|pooled": {
+   "auroc": 0.723,
+   "ci": [
+    0.677,
+    0.771
+   ]
+  },
+  "orchid+tcga+ndbfine+ndbcoarse|select|pooled": {
+   "auroc": 0.65,
+   "ci": [
+    0.605,
+    0.695
+   ]
+  },
+  "orchid+tcga+ndbfine+ndbcoarse|mean|own": {
+   "auroc": 0.746,
+   "ci": [
+    0.7,
+    0.789
+   ]
+  },
+  "orchid+tcga+ndbfine+ndbcoarse|select|own": {
+   "auroc": 0.737,
+   "ci": [
+    0.698,
+    0.776
+   ]
+  }
+ },
+ "orchid": {
+  "rahman100|mean|pooled": {
+   "auroc": 0.818,
+   "ci": [
+    0.748,
+    0.874
+   ],
+   "same_camera": 0.853
+  },
+  "rahman100|select|pooled": {
+   "auroc": 0.857,
+   "ci": [
+    0.807,
+    0.902
+   ],
+   "same_camera": 0.881
+  },
+  "rahman100|mean|own": {
+   "auroc": 0.802,
+   "ci": [
+    0.727,
+    0.861
+   ],
+   "same_camera": 0.849
+  },
+  "rahman100|select|own": {
+   "auroc": 0.836,
+   "ci": [
+    0.783,
+    0.888
+   ],
+   "same_camera": 0.876
+  },
+  "rahman400|mean|pooled": {
+   "auroc": 0.556,
+   "ci": [
+    0.464,
+    0.652
+   ],
+   "same_camera": 0.593
+  },
+  "rahman400|select|pooled": {
+   "auroc": 0.543,
+   "ci": [
+    0.441,
+    0.649
+   ],
+   "same_camera": 0.582
+  },
+  "rahman400|mean|own": {
+   "auroc": 0.57,
+   "ci": [
+    0.479,
+    0.665
+   ],
+   "same_camera": 0.613
+  },
+  "rahman400|select|own": {
+   "auroc": 0.568,
+   "ci": [
+    0.467,
+    0.67
+   ],
+   "same_camera": 0.616
+  },
+  "tcga|mean|pooled": {
+   "auroc": 0.705,
+   "ci": [
+    0.643,
+    0.771
+   ],
+   "same_camera": 0.851
+  },
+  "tcga|select|pooled": {
+   "auroc": 0.642,
+   "ci": [
+    0.567,
+    0.726
+   ],
+   "same_camera": 0.838
+  },
+  "tcga|mean|own": {
+   "auroc": 0.668,
+   "ci": [
+    0.605,
+    0.742
+   ],
+   "same_camera": 0.849
+  },
+  "tcga|select|own": {
+   "auroc": 0.6,
+   "ci": [
+    0.521,
+    0.693
+   ],
+   "same_camera": 0.837
+  },
+  "ndbfine|mean|pooled": {
+   "auroc": 0.626,
+   "ci": [
+    0.538,
+    0.716
+   ],
+   "same_camera": 0.853
+  },
+  "ndbfine|select|pooled": {
+   "auroc": 0.616,
+   "ci": [
+    0.524,
+    0.707
+   ],
+   "same_camera": 0.847
+  },
+  "ndbfine|mean|own": {
+   "auroc": 0.638,
+   "ci": [
+    0.546,
+    0.726
+   ],
+   "same_camera": 0.859
+  },
+  "ndbfine|select|own": {
+   "auroc": 0.624,
+   "ci": [
+    0.532,
+    0.714
+   ],
+   "same_camera": 0.855
+  },
+  "ndbcoarse|mean|pooled": {
+   "auroc": 0.844,
+   "ci": [
+    0.78,
+    0.901
+   ],
+   "same_camera": 0.896
+  },
+  "ndbcoarse|select|pooled": {
+   "auroc": 0.842,
+   "ci": [
+    0.77,
+    0.905
+   ],
+   "same_camera": 0.908
+  },
+  "ndbcoarse|mean|own": {
+   "auroc": 0.831,
+   "ci": [
+    0.763,
+    0.893
+   ],
+   "same_camera": 0.896
+  },
+  "ndbcoarse|select|own": {
+   "auroc": 0.828,
+   "ci": [
+    0.75,
+    0.897
+   ],
+   "same_camera": 0.908
+  },
+  "rahman100+rahman400+tcga+ndbfine+ndbcoarse|mean|pooled": {
+   "auroc": 0.658,
+   "ci": [
+    0.55,
+    0.752
+   ],
+   "same_camera": 0.84
+  },
+  "rahman100+rahman400+tcga+ndbfine+ndbcoarse|select|pooled": {
+   "auroc": 0.696,
+   "ci": [
+    0.605,
+    0.783
+   ],
+   "same_camera": 0.83
+  },
+  "rahman100+rahman400+tcga+ndbfine+ndbcoarse|mean|own": {
+   "auroc": 0.667,
+   "ci": [
+    0.554,
+    0.761
+   ],
+   "same_camera": 0.841
+  },
+  "rahman100+rahman400+tcga+ndbfine+ndbcoarse|select|own": {
+   "auroc": 0.673,
+   "ci": [
+    0.574,
+    0.764
+   ],
+   "same_camera": 0.855
+  }
+ },
+ "tcga": {
+  "rahman100|mean|pooled": {
+   "auroc": 0.843,
+   "ci": [
+    0.763,
+    0.905
+   ],
+   "same_camera": 0.795
+  },
+  "rahman100|select|pooled": {
+   "auroc": 0.856,
+   "ci": [
+    0.763,
+    0.915
+   ],
+   "same_camera": 0.875
+  },
+  "rahman100|mean|own": {
+   "auroc": 0.872,
+   "ci": [
+    0.792,
+    0.936
+   ],
+   "same_camera": 0.846
+  },
+  "rahman100|select|own": {
+   "auroc": 0.875,
+   "ci": [
+    0.786,
+    0.935
+   ],
+   "same_camera": 0.896
+  },
+  "rahman400|mean|pooled": {
+   "auroc": 0.603,
+   "ci": [
+    0.51,
+    0.697
+   ],
+   "same_camera": 0.466
+  },
+  "rahman400|select|pooled": {
+   "auroc": 0.624,
+   "ci": [
+    0.543,
+    0.714
+   ],
+   "same_camera": 0.462
+  },
+  "rahman400|mean|own": {
+   "auroc": 0.632,
+   "ci": [
+    0.543,
+    0.723
+   ],
+   "same_camera": 0.493
+  },
+  "rahman400|select|own": {
+   "auroc": 0.662,
+   "ci": [
+    0.58,
+    0.749
+   ],
+   "same_camera": 0.496
+  },
+  "orchid|mean|pooled": {
+   "auroc": 0.617,
+   "ci": [
+    0.491,
+    0.727
+   ],
+   "same_camera": 0.624
+  },
+  "orchid|select|pooled": {
+   "auroc": 0.555,
+   "ci": [
+    0.43,
+    0.669
+   ],
+   "same_camera": 0.547
+  },
+  "orchid|mean|own": {
+   "auroc": 0.618,
+   "ci": [
+    0.499,
+    0.726
+   ],
+   "same_camera": 0.639
+  },
+  "orchid|select|own": {
+   "auroc": 0.555,
+   "ci": [
+    0.435,
+    0.667
+   ],
+   "same_camera": 0.559
+  },
+  "ndbfine|mean|pooled": {
+   "auroc": 0.969,
+   "ci": [
+    0.93,
+    0.994
+   ],
+   "same_camera": 0.951
+  },
+  "ndbfine|select|pooled": {
+   "auroc": 0.955,
+   "ci": [
+    0.915,
+    0.983
+   ],
+   "same_camera": 0.929
+  },
+  "ndbfine|mean|own": {
+   "auroc": 0.969,
+   "ci": [
+    0.933,
+    0.994
+   ],
+   "same_camera": 0.956
+  },
+  "ndbfine|select|own": {
+   "auroc": 0.957,
+   "ci": [
+    0.918,
+    0.984
+   ],
+   "same_camera": 0.945
+  },
+  "ndbcoarse|mean|pooled": {
+   "auroc": 0.873,
+   "ci": [
+    0.782,
+    0.944
+   ],
+   "same_camera": 0.834
+  },
+  "ndbcoarse|select|pooled": {
+   "auroc": 0.859,
+   "ci": [
+    0.774,
+    0.93
+   ],
+   "same_camera": 0.766
+  },
+  "ndbcoarse|mean|own": {
+   "auroc": 0.863,
+   "ci": [
+    0.772,
+    0.937
+   ],
+   "same_camera": 0.819
+  },
+  "ndbcoarse|select|own": {
+   "auroc": 0.837,
+   "ci": [
+    0.746,
+    0.919
+   ],
+   "same_camera": 0.743
+  },
+  "rahman100+rahman400+orchid+ndbfine+ndbcoarse|mean|pooled": {
+   "auroc": 0.8,
+   "ci": [
+    0.724,
+    0.867
+   ],
+   "same_camera": 0.716
+  },
+  "rahman100+rahman400+orchid+ndbfine+ndbcoarse|select|pooled": {
+   "auroc": 0.756,
+   "ci": [
+    0.66,
+    0.848
+   ],
+   "same_camera": 0.721
+  },
+  "rahman100+rahman400+orchid+ndbfine+ndbcoarse|mean|own": {
+   "auroc": 0.839,
+   "ci": [
+    0.767,
+    0.904
+   ],
+   "same_camera": 0.718
+  },
+  "rahman100+rahman400+orchid+ndbfine+ndbcoarse|select|own": {
+   "auroc": 0.825,
+   "ci": [
+    0.742,
+    0.902
+   ],
+   "same_camera": 0.747
+  }
+ },
+ "ndbfine": {
+  "rahman100|mean|pooled": {
+   "auroc": 0.922,
+   "ci": [
+    0.854,
+    0.976
+   ]
+  },
+  "rahman100|select|pooled": {
+   "auroc": 0.925,
+   "ci": [
+    0.861,
+    0.975
+   ]
+  },
+  "rahman100|mean|own": {
+   "auroc": 0.926,
+   "ci": [
+    0.86,
+    0.978
+   ]
+  },
+  "rahman100|select|own": {
+   "auroc": 0.927,
+   "ci": [
+    0.865,
+    0.976
+   ]
+  },
+  "rahman400|mean|pooled": {
+   "auroc": 0.947,
+   "ci": [
+    0.883,
+    0.994
+   ]
+  },
+  "rahman400|select|pooled": {
+   "auroc": 0.921,
+   "ci": [
+    0.862,
+    0.976
+   ]
+  },
+  "rahman400|mean|own": {
+   "auroc": 0.95,
+   "ci": [
+    0.887,
+    0.996
+   ]
+  },
+  "rahman400|select|own": {
+   "auroc": 0.927,
+   "ci": [
+    0.87,
+    0.981
+   ]
+  },
+  "orchid|mean|pooled": {
+   "auroc": 0.762,
+   "ci": [
+    0.641,
+    0.861
+   ]
+  },
+  "orchid|select|pooled": {
+   "auroc": 0.785,
+   "ci": [
+    0.669,
+    0.877
+   ]
+  },
+  "orchid|mean|own": {
+   "auroc": 0.723,
+   "ci": [
+    0.6,
+    0.833
+   ]
+  },
+  "orchid|select|own": {
+   "auroc": 0.76,
+   "ci": [
+    0.642,
+    0.859
+   ]
+  },
+  "tcga|mean|pooled": {
+   "auroc": 0.925,
+   "ci": [
+    0.843,
+    0.977
+   ]
+  },
+  "tcga|select|pooled": {
+   "auroc": 0.928,
+   "ci": [
+    0.85,
+    0.977
+   ]
+  },
+  "tcga|mean|own": {
+   "auroc": 0.922,
+   "ci": [
+    0.839,
+    0.974
+   ]
+  },
+  "tcga|select|own": {
+   "auroc": 0.922,
+   "ci": [
+    0.839,
+    0.972
+   ]
+  },
+  "rahman100+rahman400+orchid+tcga|mean|pooled": {
+   "auroc": 0.953,
+   "ci": [
+    0.894,
+    0.994
+   ]
+  },
+  "rahman100+rahman400+orchid+tcga|select|pooled": {
+   "auroc": 0.948,
+   "ci": [
+    0.887,
+    0.989
+   ]
+  },
+  "rahman100+rahman400+orchid+tcga|mean|own": {
+   "auroc": 0.943,
+   "ci": [
+    0.88,
+    0.989
+   ]
+  },
+  "rahman100+rahman400+orchid+tcga|select|own": {
+   "auroc": 0.943,
+   "ci": [
+    0.878,
+    0.988
+   ]
+  }
+ },
+ "ndbcoarse": {
+  "rahman100|mean|pooled": {
+   "auroc": 0.882,
+   "ci": [
+    0.797,
+    0.956
+   ]
+  },
+  "rahman100|select|pooled": {
+   "auroc": 0.896,
+   "ci": [
+    0.818,
+    0.964
+   ]
+  },
+  "rahman100|mean|own": {
+   "auroc": 0.888,
+   "ci": [
+    0.81,
+    0.959
+   ]
+  },
+  "rahman100|select|own": {
+   "auroc": 0.91,
+   "ci": [
+    0.833,
+    0.974
+   ]
+  },
+  "rahman400|mean|pooled": {
+   "auroc": 0.586,
+   "ci": [
+    0.437,
+    0.711
+   ]
+  },
+  "rahman400|select|pooled": {
+   "auroc": 0.428,
+   "ci": [
+    0.293,
+    0.578
+   ]
+  },
+  "rahman400|mean|own": {
+   "auroc": 0.612,
+   "ci": [
+    0.472,
+    0.745
+   ]
+  },
+  "rahman400|select|own": {
+   "auroc": 0.458,
+   "ci": [
+    0.314,
+    0.602
+   ]
+  },
+  "orchid|mean|pooled": {
+   "auroc": 0.736,
+   "ci": [
+    0.625,
+    0.84
+   ]
+  },
+  "orchid|select|pooled": {
+   "auroc": 0.725,
+   "ci": [
+    0.619,
+    0.828
+   ]
+  },
+  "orchid|mean|own": {
+   "auroc": 0.688,
+   "ci": [
+    0.565,
+    0.809
+   ]
+  },
+  "orchid|select|own": {
+   "auroc": 0.695,
+   "ci": [
+    0.584,
+    0.802
+   ]
+  },
+  "tcga|mean|pooled": {
+   "auroc": 0.76,
+   "ci": [
+    0.643,
+    0.866
+   ]
+  },
+  "tcga|select|pooled": {
+   "auroc": 0.751,
+   "ci": [
+    0.639,
+    0.857
+   ]
+  },
+  "tcga|mean|own": {
+   "auroc": 0.762,
+   "ci": [
+    0.647,
+    0.867
+   ]
+  },
+  "tcga|select|own": {
+   "auroc": 0.746,
+   "ci": [
+    0.633,
+    0.849
+   ]
+  },
+  "rahman100+rahman400+orchid+tcga|mean|pooled": {
+   "auroc": 0.789,
+   "ci": [
+    0.679,
+    0.891
+   ]
+  },
+  "rahman100+rahman400+orchid+tcga|select|pooled": {
+   "auroc": 0.843,
+   "ci": [
+    0.752,
+    0.93
+   ]
+  },
+  "rahman100+rahman400+orchid+tcga|mean|own": {
+   "auroc": 0.764,
+   "ci": [
+    0.65,
+    0.867
+   ]
+  },
+  "rahman100+rahman400+orchid+tcga|select|own": {
+   "auroc": 0.795,
+   "ci": [
+    0.68,
+    0.904
+   ]
+  }
+ }
+}

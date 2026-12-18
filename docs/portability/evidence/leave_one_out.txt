@@ -1,0 +1,141 @@
+collections: rahman100 (85 not cancer, 436 cancer), rahman400 (190 not cancer, 483 cancer), orchid (280 not cancer, 2051 cancer), tcga (37 not cancer, 183 cancer), ndbfine (28 not cancer, 46 cancer), ndbcoarse (29 not cancer, 45 cancer)
+
+=== tested on rahman100 (never seen in training) ===
+  train orchid                             mean   pool  0.60 [0.54-0.66]
+  train orchid                             select pool  0.61 [0.56-0.66]
+  train orchid                             mean   own   0.61 [0.56-0.66]
+  train orchid                             select own   0.61 [0.56-0.67]
+  train tcga                               mean   pool  0.75 [0.69-0.80]
+  train tcga                               select pool  0.78 [0.73-0.83]
+  train tcga                               mean   own   0.75 [0.69-0.80]
+  train tcga                               select own   0.77 [0.72-0.82]
+  train ndbfine                            mean   pool  0.80 [0.75-0.85]
+  train ndbfine                            select pool  0.84 [0.79-0.89]
+  train ndbfine                            mean   own   0.81 [0.76-0.86]
+  train ndbfine                            select own   0.85 [0.80-0.89]
+  train ndbcoarse                          mean   pool  0.80 [0.76-0.85]
+  train ndbcoarse                          select pool  0.83 [0.79-0.87]
+  train ndbcoarse                          mean   own   0.80 [0.75-0.85]
+  train ndbcoarse                          select own   0.83 [0.78-0.87]
+  train orchid+tcga+ndbfine+ndbcoarse      mean   pool  0.80 [0.75-0.85]
+  train orchid+tcga+ndbfine+ndbcoarse      select pool  0.81 [0.76-0.86]
+  train orchid+tcga+ndbfine+ndbcoarse      mean   own   0.82 [0.77-0.87]
+  train orchid+tcga+ndbfine+ndbcoarse      select own   0.86 [0.82-0.90]
+
+=== tested on rahman400 (never seen in training) ===
+  train orchid                             mean   pool  0.49 [0.45-0.55]
+  train orchid                             select pool  0.46 [0.42-0.52]
+  train orchid                             mean   own   0.49 [0.45-0.55]
+  train orchid                             select own   0.46 [0.41-0.51]
+  train tcga                               mean   pool  0.73 [0.69-0.77]
+  train tcga                               select pool  0.75 [0.70-0.78]
+  train tcga                               mean   own   0.72 [0.68-0.76]
+  train tcga                               select own   0.74 [0.69-0.77]
+  train ndbfine                            mean   pool  0.81 [0.77-0.85]
+  train ndbfine                            select pool  0.82 [0.78-0.86]
+  train ndbfine                            mean   own   0.81 [0.77-0.84]
+  train ndbfine                            select own   0.82 [0.78-0.86]
+  train ndbcoarse                          mean   pool  0.75 [0.71-0.78]
+  train ndbcoarse                          select pool  0.77 [0.74-0.81]
+  train ndbcoarse                          mean   own   0.73 [0.70-0.77]
+  train ndbcoarse                          select own   0.76 [0.73-0.80]
+  train orchid+tcga+ndbfine+ndbcoarse      mean   pool  0.72 [0.68-0.77]
+  train orchid+tcga+ndbfine+ndbcoarse      select pool  0.65 [0.60-0.69]
+  train orchid+tcga+ndbfine+ndbcoarse      mean   own   0.75 [0.70-0.79]
+  train orchid+tcga+ndbfine+ndbcoarse      select own   0.74 [0.70-0.78]
+
+=== tested on orchid (never seen in training) ===
+  train rahman100                          mean   pool  0.82 [0.75-0.87]  same camera or hospital 0.85
+  train rahman100                          select pool  0.86 [0.81-0.90]  same camera or hospital 0.88
+  train rahman100                          mean   own   0.80 [0.73-0.86]  same camera or hospital 0.85
+  train rahman100                          select own   0.84 [0.78-0.89]  same camera or hospital 0.88
+  train rahman400                          mean   pool  0.56 [0.46-0.65]  same camera or hospital 0.59
+  train rahman400                          select pool  0.54 [0.44-0.65]  same camera or hospital 0.58
+  train rahman400                          mean   own   0.57 [0.48-0.66]  same camera or hospital 0.61
+  train rahman400                          select own   0.57 [0.47-0.67]  same camera or hospital 0.62
+  train tcga                               mean   pool  0.71 [0.64-0.77]  same camera or hospital 0.85
+  train tcga                               select pool  0.64 [0.57-0.73]  same camera or hospital 0.84
+  train tcga                               mean   own   0.67 [0.60-0.74]  same camera or hospital 0.85
+  train tcga                               select own   0.60 [0.52-0.69]  same camera or hospital 0.84
+  train ndbfine                            mean   pool  0.63 [0.54-0.72]  same camera or hospital 0.85
+  train ndbfine                            select pool  0.62 [0.52-0.71]  same camera or hospital 0.85
+  train ndbfine                            mean   own   0.64 [0.55-0.73]  same camera or hospital 0.86
+  train ndbfine                            select own   0.62 [0.53-0.71]  same camera or hospital 0.85
+  train ndbcoarse                          mean   pool  0.84 [0.78-0.90]  same camera or hospital 0.90
+  train ndbcoarse                          select pool  0.84 [0.77-0.91]  same camera or hospital 0.91
+  train ndbcoarse                          mean   own   0.83 [0.76-0.89]  same camera or hospital 0.90
+  train ndbcoarse                          select own   0.83 [0.75-0.90]  same camera or hospital 0.91
+  train rahman100+rahman400+tcga+ndbfine+ndbcoarse mean   pool  0.66 [0.55-0.75]  same camera or hospital 0.84
+  train rahman100+rahman400+tcga+ndbfine+ndbcoarse select pool  0.70 [0.61-0.78]  same camera or hospital 0.83
+  train rahman100+rahman400+tcga+ndbfine+ndbcoarse mean   own   0.67 [0.55-0.76]  same camera or hospital 0.84
+  train rahman100+rahman400+tcga+ndbfine+ndbcoarse select own   0.67 [0.57-0.76]  same camera or hospital 0.85
+
+=== tested on tcga (never seen in training) ===
+  train rahman100                          mean   pool  0.84 [0.76-0.91]  same camera or hospital 0.80
+  train rahman100                          select pool  0.86 [0.76-0.92]  same camera or hospital 0.88
+  train rahman100                          mean   own   0.87 [0.79-0.94]  same camera or hospital 0.85
+  train rahman100                          select own   0.87 [0.79-0.93]  same camera or hospital 0.90
+  train rahman400                          mean   pool  0.60 [0.51-0.70]  same camera or hospital 0.47
+  train rahman400                          select pool  0.62 [0.54-0.71]  same camera or hospital 0.46
+  train rahman400                          mean   own   0.63 [0.54-0.72]  same camera or hospital 0.49
+  train rahman400                          select own   0.66 [0.58-0.75]  same camera or hospital 0.50
+  train orchid                             mean   pool  0.62 [0.49-0.73]  same camera or hospital 0.62
+  train orchid                             select pool  0.56 [0.43-0.67]  same camera or hospital 0.55
+  train orchid                             mean   own   0.62 [0.50-0.73]  same camera or hospital 0.64
+  train orchid                             select own   0.56 [0.44-0.67]  same camera or hospital 0.56
+  train ndbfine                            mean   pool  0.97 [0.93-0.99]  same camera or hospital 0.95
+  train ndbfine                            select pool  0.96 [0.91-0.98]  same camera or hospital 0.93
+  train ndbfine                            mean   own   0.97 [0.93-0.99]  same camera or hospital 0.96
+  train ndbfine                            select own   0.96 [0.92-0.98]  same camera or hospital 0.94
+  train ndbcoarse                          mean   pool  0.87 [0.78-0.94]  same camera or hospital 0.83
+  train ndbcoarse                          select pool  0.86 [0.77-0.93]  same camera or hospital 0.77
+  train ndbcoarse                          mean   own   0.86 [0.77-0.94]  same camera or hospital 0.82
+  train ndbcoarse                          select own   0.84 [0.75-0.92]  same camera or hospital 0.74
+  train rahman100+rahman400+orchid+ndbfine+ndbcoarse mean   pool  0.80 [0.72-0.87]  same camera or hospital 0.72
+  train rahman100+rahman400+orchid+ndbfine+ndbcoarse select pool  0.76 [0.66-0.85]  same camera or hospital 0.72
+  train rahman100+rahman400+orchid+ndbfine+ndbcoarse mean   own   0.84 [0.77-0.90]  same camera or hospital 0.72
+  train rahman100+rahman400+orchid+ndbfine+ndbcoarse select own   0.83 [0.74-0.90]  same camera or hospital 0.75
+
+=== tested on ndbfine (never seen in training) ===
+  train rahman100                          mean   pool  0.92 [0.85-0.98]
+  train rahman100                          select pool  0.92 [0.86-0.97]
+  train rahman100                          mean   own   0.93 [0.86-0.98]
+  train rahman100                          select own   0.93 [0.86-0.98]
+  train rahman400                          mean   pool  0.95 [0.88-0.99]
+  train rahman400                          select pool  0.92 [0.86-0.98]
+  train rahman400                          mean   own   0.95 [0.89-1.00]
+  train rahman400                          select own   0.93 [0.87-0.98]
+  train orchid                             mean   pool  0.76 [0.64-0.86]
+  train orchid                             select pool  0.78 [0.67-0.88]
+  train orchid                             mean   own   0.72 [0.60-0.83]
+  train orchid                             select own   0.76 [0.64-0.86]
+  train tcga                               mean   pool  0.92 [0.84-0.98]
+  train tcga                               select pool  0.93 [0.85-0.98]
+  train tcga                               mean   own   0.92 [0.84-0.97]
+  train tcga                               select own   0.92 [0.84-0.97]
+  train rahman100+rahman400+orchid+tcga    mean   pool  0.95 [0.89-0.99]
+  train rahman100+rahman400+orchid+tcga    select pool  0.95 [0.89-0.99]
+  train rahman100+rahman400+orchid+tcga    mean   own   0.94 [0.88-0.99]
+  train rahman100+rahman400+orchid+tcga    select own   0.94 [0.88-0.99]
+
+=== tested on ndbcoarse (never seen in training) ===
+  train rahman100                          mean   pool  0.88 [0.80-0.96]
+  train rahman100                          select pool  0.90 [0.82-0.96]
+  train rahman100                          mean   own   0.89 [0.81-0.96]
+  train rahman100                          select own   0.91 [0.83-0.97]
+  train rahman400                          mean   pool  0.59 [0.44-0.71]
+  train rahman400                          select pool  0.43 [0.29-0.58]
+  train rahman400                          mean   own   0.61 [0.47-0.74]
+  train rahman400                          select own   0.46 [0.31-0.60]
+  train orchid                             mean   pool  0.74 [0.63-0.84]
+  train orchid                             select pool  0.72 [0.62-0.83]
+  train orchid                             mean   own   0.69 [0.57-0.81]
+  train orchid                             select own   0.70 [0.58-0.80]
+  train tcga                               mean   pool  0.76 [0.64-0.87]
+  train tcga                               select pool  0.75 [0.64-0.86]
+  train tcga                               mean   own   0.76 [0.65-0.87]
+  train tcga                               select own   0.75 [0.63-0.85]
+  train rahman100+rahman400+orchid+tcga    mean   pool  0.79 [0.68-0.89]
+  train rahman100+rahman400+orchid+tcga    select pool  0.84 [0.75-0.93]
+  train rahman100+rahman400+orchid+tcga    mean   own   0.76 [0.65-0.87]
+  train rahman100+rahman400+orchid+tcga    select own   0.80 [0.68-0.90]

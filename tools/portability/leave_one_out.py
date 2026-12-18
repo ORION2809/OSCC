@@ -67,7 +67,7 @@ def load_collections() -> dict[str, dict]:
                 idx = [i for i, r in enumerate(rec) if r.get("label") is not None and r["split"] == split]
                 out[name] = {"bags": [dense["nd16"][i] for i in idx], "y": np.array([rec[i]["label"] for i in idx]),
                              "group": np.array([str(rec[i].get("case") or rec[i]["name"]) for i in idx]), "stratum": np.array(["one"] * len(idx))}
-    return out
+    return {k: v for k, v in out.items() if (v["y"] == 0).sum() >= 5 and (v["y"] == 1).sum() >= 5}       # both classes present
 
 
 def standardise(train: list[dict], test: dict, own: bool) -> tuple[list[list[np.ndarray]], list[np.ndarray]]:

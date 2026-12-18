@@ -1,0 +1,60 @@
+{
+ "rahman100": {
+  "short": {
+   "auroc": 0.672
+  },
+  "sentences": {
+   "auroc": 0.724
+  }
+ },
+ "rahman400": {
+  "short": {
+   "auroc": 0.696
+  },
+  "sentences": {
+   "auroc": 0.713
+  }
+ },
+ "orchid": {
+  "short": {
+   "auroc": 0.797,
+   "clean_camera": 0.863
+  },
+  "sentences": {
+   "auroc": 0.755,
+   "clean_camera": 0.84
+  }
+ },
+ "ndbcoarse": {
+  "short": {
+   "auroc": 0.759
+  },
+  "sentences": {
+   "auroc": 0.737
+  }
+ },
+ "ndbcoarse (dysplasia vs OSCC)": {
+  "short": {
+   "auroc": 0.691
+  },
+  "sentences": {
+   "auroc": 0.657
+  }
+ },
+ "ndbfine": {
+  "short": {
+   "auroc": 0.873
+  },
+  "sentences": {
+   "auroc": 0.874
+  }
+ },
+ "ndbfine (dysplasia vs OSCC)": {
+  "short": {
+   "auroc": 0.796
+  },
+  "sentences": {
+   "auroc": 0.778
+  }
+ }
+}

@@ -1,13 +1,55 @@
 # Plan: an oral cancer model that works on another lab's microscope
 
-Written 18 December 2026 after a day of tests on real images; second version of the same day. The
+Written 18 December 2026 after a day of tests on real images; third version of the same day. The
 first version said that magnification does not matter. That came from 60 training images and a test
-set that mixed cameras, and the full samples overturned it (section 2.3).
+set that mixed cameras, and the full samples overturned it (section 2.3). Section 0 is the state at
+the end of the day; sections 1 and 2 are how it was reached.
 
 Numbers are AUROC unless stated: 0.5 is a coin flip, 1.0 is perfect, below 0.5 means the model is
 systematically the wrong way round. Square brackets are 95% intervals. "Patient" means a case folder
 in ORCHID. "Nuclei at 16 px" means the image was resampled until its nuclei are about 16 pixels
 across, then cut into 224-pixel tiles.
+
+## 0. Where it stands (18 December, evening)
+
+**The method.** Every picture is brought to one physical scale (about 0.4 um per pixel), read from the
+picture itself by a scale tool. Then, for a lab the model has never seen and without any label from it:
+
+1. one classifier per training lab, each trained on that lab alone;
+2. the classifiers are combined with weights read from how they agree with each other on the new
+   lab's unlabelled pictures (a bad teacher gets a weight near zero without a label being involved);
+3. the combined model adapts to the new lab, taught by the pictures it is surest about.
+
+`tools/portability/portable.py`. Ten to twenty unlabelled pictures are enough to set the weights.
+
+**The score.** Each row is a collection held out completely. Cancer against non-cancer, frozen UNI
+encoder, patients resampled for the intervals.
+
+| Held out | Country | Not cancer / cancer | Best single lab (needs labels to know) | Combined, no labels | Combined and adapted |
+|---|---|---|---|---|---|
+| TCGA frozen slides, 25 hospitals | USA | 37 / 183 slides | 0.95 | 0.93 [0.86-0.97] | **0.96 [0.92-0.99]** |
+| NDB-UFES, fine pictures | Brazil | 28 / 46 | 0.93 | 0.94 [0.87-0.98] | **0.95 [0.89-0.99]** |
+| NDB-UFES, coarse pictures | Brazil | 29 / 45 | 0.90 | 0.87 [0.79-0.95] | **0.92 [0.85-0.98]** |
+| Alexandria 400x (partial download) | Egypt | 480 / 62 | 1.00 | 1.00 | **1.00 [0.99-1.00]** |
+| ORCHID, OSMF against cancer | India | 559 / 2,051 | n/a | 0.87; one camera 0.86 | 0.90 [0.85-0.93]; one camera 0.88 |
+| ORCHID, normal against cancer | India | 280 / 2,051 | 0.86 | 0.82; one camera 0.90 | 0.85 [0.81-0.89]; one camera 0.89 |
+| Rahman 100x | India | 85 / 436 | 0.84 | 0.87 [0.83-0.90] | 0.85 [0.81-0.89] |
+| Rahman 400x | India | 190 / 483 | 0.82 | 0.82 [0.78-0.85] | 0.82 [0.79-0.85] |
+
+Pass mark: 0.90 or more with the interval's lower end at 0.85 or more. Four held-out sets from three
+countries pass. ORCHID is at the mark within one camera. The two Rahman sets do not pass, and there
+the labels are part of the reason (2.11).
+
+**Not yet solved.** What separates this from "solved":
+
+- Alexandria is one quarter downloaded (all 480 normal pictures from 28 patients, 62 cancer pictures
+  from 4 patients). The rest has to come through the browser; the download stalled.
+- Rahman needs a pathologist to look at the disputed pictures
+  (`work/portability/out/rahman_disagreements_*.png`).
+- ORCHID's clean camera has three normal patients; OSMF against cancer (14 against 79 patients) is
+  the sturdier ORCHID number.
+- One encoder so far. A second open one (Phikon-v2) is being added; the stronger ones are gated.
+- Everything is one day old. Nothing here has been repeated on a second run of the sampling.
 
 ## 1. Verdict
 
@@ -186,7 +228,7 @@ pixels across in 2592-pixel-wide images, against about 137 pixels in ORCHID's ×
 same width. The most likely reading is ×40, ×100 and ×200. Anyone who pools ORCHID with Multi-OSCC
 "at ×1000" is mixing pictures four to six times apart in scale.
 
-### 2.7 The scale tool is not accurate enough yet
+### 2.7 The scale tool: two failures, then one that nearly passes
 
 The nucleus ruler (`scale.py`) finds the blob size at which the haematoxylin channel responds most.
 Against known answers it under-reads large, textured nuclei:
@@ -213,8 +255,53 @@ regression on the encoder's features, trained on Rahman tiles resampled by known
 
 It reads scale well only for the kind of photo it was trained on. Searching for the resampling at
 which a photo matches a fixed reference scale, instead of trusting the direct reading, did not
-change that. What it needs is training photos from many set-ups with known scale (whole-slide
-scans state theirs), or nucleus outlines in place of features.
+change that.
+
+**Third attempt, nearly passing (`scale_tool.py`).** No fitted model: a tile takes the median scale
+of its 15 most similar reference tiles of known scale. The reference bank is Rahman tiles resampled
+by known factors plus tiles from 220 TCGA slides (25 hospitals), whose files state their scale.
+
+| Check | True | Read |
+|---|---|---|
+| Multi-OSCC highest to lowest | 5.10 | 5.19 |
+| Multi-OSCC middle to lowest | 2.52 | 2.23 |
+| Multi-OSCC highest to middle | 2.00 | 2.17 |
+| Rahman 100x, with no Rahman tile in the bank | 0.64 um/px (camera data sheet) | 0.667 |
+| TCGA tiles from hospitals not in the bank | stated in the file | typical error 0%; 80% of single tiles within 25% |
+
+Limits: the bank must cover the scale being read (with TCGA alone nothing finer than 0.25 um per
+pixel can be read, so Rahman 400x and ORCHID need the Rahman tiles), and the reading shifts by about
+20% with what is in the picture (Alexandria's cancer folder reads 0.17, its normal folder 0.21), so
+a scale is set per acquisition set, never per class or per picture.
+
+### 2.10 NDB-UFES is two magnifications mixed without labels
+
+Read picture by picture, NDB-UFES's 237 images fall into two clean groups: 119 at about 0.19 um per
+pixel and 118 at about 0.80 (ratio 4.2), with every diagnosis split evenly between them. The dataset
+does not say so. Squashing all of them to one size, as its users do, mixes two scales four times
+apart. Here each picture is resampled by its own group's scale.
+
+### 2.11 Rahman's labels describe the patient, not the picture
+
+Five classifiers trained on five other labs agree on which Rahman pictures are "wrong". Looking at
+them (`work/portability/out/rahman_disagreements_rahman400.png`, `..._rahman100.png`):
+
+- labelled normal, scored as cancer by all: fields with concentric keratin whorls (keratin pearls,
+  a hallmark of well-differentiated carcinoma), and mucosa with dense inflammation;
+- labelled cancer, scored as benign by all: one slide's series of orderly, heavily keratinised
+  epithelium in a magenta stain, intact thin epithelium over loose connective tissue, and grey
+  out-of-focus pictures.
+
+This is a reading by a model and a non-pathologist and needs a pathologist. If it holds, it explains
+three things at once: why outside models stop at 0.82 to 0.87 on Rahman, why a model trained inside
+Rahman reaches 0.98 (it can learn each slide's stain), and why Rahman's 400x pictures teach so badly.
+
+### 2.12 A baseline that is trained on nothing
+
+PLIP, an open pathology vision-language model, asked in plain words ("squamous cell carcinoma"
+against "normal squamous epithelium", "connective tissue" and so on), scores 0.67 to 0.87 on every
+collection (`zero_shot.py`). It never collapses and never excels: the floor any trained method has
+to beat.
 
 ### 2.8 What did not help
 
@@ -225,6 +312,8 @@ scans state theirs), or nucleus outlines in place of features.
 | Subtracting up to 30 camera directions from the features | Did not repair the reversal |
 | Training on tiles, or only on tiles similar to the target's | No gain |
 | Pooling Rahman's two magnifications | Worse than the better one alone |
+| Pooling all training labs into one classifier | Worse than the best single lab on most held-out sets (for example 0.70 against 0.86 on ORCHID); what works is one classifier per lab, combined afterwards (section 0) |
+| Scale-band training (tiles from 0.25 to 0.6 um per pixel mixed) | Helps Rahman 100x as a teacher (0.89 on ORCHID), does not rescue Rahman 400x |
 
 ### 2.9 What this says about the groups ahead of us
 
@@ -266,9 +355,11 @@ Every image is brought to one physical scale close to what the encoder was train
 | ORCHID, 1280×960 only | India, five hospitals | Every class on one camera: 3 normal, 14 OSMF, 36 well, 32 moderate, 11 poor patients | 2,948 sampled images processed (20 per patient) |
 | ORCHID, other cameras | India | The same class on a second camera, for camera tests | same |
 | Rahman 2020 | India (Assam) | Normal and OSCC at 100× and 400×, one Leica microscope | All 1,224 images here and verified |
-| Alexandria 2026 (Mendeley `7m9zkcx539`) | Egypt | Normal and OSCC at 100× and 400×, one Olympus microscope, 1,778 files, 115 cases, **file names carry the case number** | Needs a browser download (0.7 GB) |
+| Alexandria 2026 (Mendeley `7m9zkcx539`) | Egypt | Normal and OSCC at 100× and 400×, one Olympus microscope, 1,778 files, 115 cases, **file names carry the case number** | 542 of 1,778 files here (browser download stalled at a quarter), all identical to the official checksums |
 | Multi-OSCC 2025 | China | 1,325 OSCC patients, three magnifications, grade and outcome labels | 12 patients here; rest to be streamed |
-| OCDC 2023, NDB-UFES 2023 | Brazil | Tumour outlines inside single images; OSCC against leukoplakia | To be examined |
+| TCGA-HNSC frozen tissue slides | USA, 28 hospitals | Tumour and normal tissue from the same hospitals and patients; scale stated in every file | 220 slides read remotely, features only |
+| NDB-UFES 2023 | Brazil | OSCC against leukoplakia with and without dysplasia, 237 pictures, two unlabelled magnifications | All here (Kaggle copy `avijit0001/ndb-ufes`) |
+| OCDC 2023 | Brazil | Tumour outlines inside single images | To be examined |
 
 Rules:
 
@@ -302,10 +393,11 @@ ImageNet network as the floor) and chosen by clean transfer and camera shift.
 
 ### 3.5 Putting it on a new microscope
 
-A new lab photographs about ten fields of normal mucosa. The scale tool measures that microscope,
-the normal fields set the zero point of the score, and the app refuses to answer if the
-measurements fall outside the range the model was proven on. No cancer labels are needed. Tested by
-treating each held-out collection as the new lab.
+A new lab supplies ten to twenty unlabelled pictures of its usual material. The scale tool measures
+that microscope and the pictures set the combination weights (tested: with 10 pictures the result is
+the same as with all of them, on every held-out collection). Normal fields are still needed to fix
+the decision threshold, and the app refuses to answer if the measurements fall outside the range the
+model was proven on. No cancer labels are needed.
 
 ## 4. Stages and pass marks
 
@@ -370,8 +462,20 @@ python tools/portability/scale_effect.py                      # 2.3
 
 python tools/portability/fetch_multi_oscc_sample.py 4         # 12 Multi-OSCC patients
 python tools/portability/multi_oscc_scale.py                  # 2.6
-python tools/portability/scale_regressor.py features          # 2.7, the learned scale tool
+python tools/portability/scale_regressor.py features          # 2.7, the learned scale tool (also builds the Rahman reference tiles)
 python tools/portability/scale_regressor.py report
+
+python tools/portability/tcga_features.py 200 10              # 220 TCGA slides read remotely: tiles at 0.4 um/px and reference tiles
+python tools/portability/scale_tool.py check                  # 2.7, third attempt
+python tools/portability/fetch_parallel.py ndb                # NDB-UFES, 1.7 GB
+python tools/portability/scale_tool.py measure ndb all        # 2.10
+python tools/portability/stream_features.py ndb dense
+python tools/portability/fetch_parallel.py alexandria         # checks a browser download against the official checksums
+python tools/portability/scale_tool.py measure alexandria
+python tools/portability/stream_features.py alexandria dense
+python tools/portability/leave_one_out.py                     # every pair of labs, plain recipes
+python tools/portability/portable.py                          # section 0: the method on every held-out collection
+python tools/portability/zero_shot.py                         # 2.12
 
 python tools/portability/features.py orchid rahman400         # first-day tests on small samples
 python tools/portability/transfer.py rahman400 orchid
@@ -381,8 +485,10 @@ python tools/portability/harmonise_test.py report
 
 ## 8. To verify before anything is said in public
 
-- Everything in 2.3 on a third lab (Alexandria), and that Alexandria is independent of the other
-  collections (1,778 files listed, 1,714 described).
+- The Alexandria result on the complete collection (391 cancer pictures and both 100x folders are
+  missing), and that Alexandria is independent of the other collections.
+- Rahman's disputed pictures, by a pathologist (2.11).
+- The whole of section 0 on a second, independent draw of ORCHID pictures and TCGA slides.
 - Which hospital and microscope each ORCHID image size belongs to.
 - Section 2.4 with compartment labels.
 - Multi-OSCC's absolute magnification (the ratios are measured, the level is inferred), with its
@@ -398,7 +504,10 @@ python tools/portability/harmonise_test.py report
   `arastuthakur/histopathological-imaging-oral-cancer-analysis`.
 - Alexandria: Bahaa, Mendeley Data `7m9zkcx539`, 2026.
 - Multi-OSCC: arXiv 2507.16360; Zenodo 16842637.
-- OCDC: arXiv 2303.10172. NDB-UFES: Mendeley Data `bbmmm4wgr8`.
+- OCDC: arXiv 2303.10172. NDB-UFES: Mendeley Data `bbmmm4wgr8`; Kaggle copy `avijit0001/ndb-ufes`.
+- TCGA-HNSC slides: NCI Genomic Data Commons, read with byte-range requests.
+- PLIP: Huang et al., Nature Medicine 2023, `vinid/plip`.
+- Combining predictors without labels: Parisi, Strino, Nadler, Kluger, PNAS 2014.
 - Yan, Sun, Wang: Translational Cancer Research 15(7), 2026, doi 10.21037/tcr-2026-0470; Kaggle
   `mangalmanan/oscc-normal`.
 - Hua and Zhou, Frontiers in Medicine, September 2026 (Rahman → ORCHID, duplicate images).
