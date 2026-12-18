@@ -162,9 +162,9 @@ def main() -> int:
     if cptac:
         name = next(k for k in cptac if k.startswith("primary"))
         bar = max(cptac["inside"].values(), key=lambda v: v[0])
-        text += ["", "## Confirmation on a collection kept aside", "",
-                 f"CPTAC-HNSCC: {cptac['slides'][0]} normal and {cptac['slides'][1]} tumour slides of {cptac['patients']} patients, another consortium and other hospitals than TCGA.",
-                 "The settings and the pass mark were committed before these slides were scored (`CONFIRMATION.md`).", "",
+        text += ["", "## Confirmation on collections kept aside", "",
+                 "The settings and the pass mark were committed before any of these collections was scored, and each was run once (`CONFIRMATION.md`).", "",
+                 f"CPTAC-HNSCC: {cptac['slides'][0]} normal and {cptac['slides'][1]} tumour slides of {cptac['patients']} patients, another consortium and other hospitals than TCGA.", "",
                  "| Setting | Before adaptation | After adaptation | Sensitivity / specificity, ten normal slides |", "|---|---|---|---|"]
         for k, r in cptac.items():
             if isinstance(r, dict) and "adapted" in r:
@@ -182,6 +182,28 @@ def main() -> int:
             text += ["About half of CPTAC's patients have a tumour of the larynx. The planned scores read by site: " +
                      "; ".join(f"{k} {fmt(r)} ({r['slides'][0]} normal and {r['slides'][1]} tumour slides)" for k, r in sites.items()) + "."]
         record["cptac_confirmation"] = cptac
+    kept = {"sinai": "SinaiU-OMP (Sinai University, Egypt): pictures through a microscope from a lab never seen. Its normal class is normal tissue of many kinds, and it holds three benign lesions that no teacher has seen.",
+            "alexandria": "The rest of Alexandria (Egypt): pictures through a microscope. A quarter of this lab's pictures had been seen; its teacher is left out here, as for any held-out lab."}
+    for name, about in kept.items():
+        k = saved(f"confirm_{name}.json")
+        if not k:
+            continue
+        if not cptac:
+            text += ["", "## Confirmation on collections kept aside"]
+        text += ["", about, "",
+                 "| Question | Not cancer / cancer | Before adaptation | After adaptation | Trained inside it | Sensitivity / specificity, ten of its non-cancer pictures | Within 0.03 of inside |", "|---|---|---|---|---|---|---|"]
+        for q, r in k.items():
+            if isinstance(r, dict) and "pictures" in r:
+                prim = r[next(x for x in r if x.startswith("primary"))]
+                bar = max(r["inside"].values(), key=lambda v: v[0])
+                ss = prim["sensitivity_specificity_ten_pictures"]
+                text.append(f"| {q[0].upper() + q[1:]} | {r['pictures'][0]} / {r['pictures'][1]} | {prim['combined']['auroc']:.3f} [{prim['combined']['ci'][0]:.2f}-{prim['combined']['ci'][1]:.2f}] | "
+                            f"**{prim['adapted']['auroc']:.3f} [{prim['adapted']['ci'][0]:.2f}-{prim['adapted']['ci'][1]:.2f}]** | {bar[0]:.3f} | {ss[0]:.2f} / {ss[1]:.2f} | {'yes' if r['passed'] else 'no'} |")
+                by_kind = r.get("extra_not_in_the_plan")
+                if by_kind:
+                    text += ["", "Added after the run, not part of the plan. The same scores by kind of non-cancer picture (AUROC against the cancer pictures; share called cancer): "
+                             + "; ".join(f"{kind} {v['auroc_against_cancer'][0]:.2f}, {v['share_called_cancer']:.2f}" for kind, v in by_kind.items()) + "."]
+        record[f"{name}_confirmation"] = k
     if patients:
         text += ["", "## ORCHID by patient", "",
                  "ORCHID's label is the patient's diagnosis, whatever the single picture shows. The same scores read by patient",

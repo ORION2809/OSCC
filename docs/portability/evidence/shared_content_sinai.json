@@ -1,0 +1,57 @@
+{
+ "pictures": 300,
+ "limit": 0.95,
+ "against": {
+  "rahman": {
+   "pictures": 1224,
+   "highest_correlation": 0.842,
+   "pairs": []
+  },
+  "ndb": {
+   "pictures": 237,
+   "highest_correlation": 0.755,
+   "pairs": []
+  },
+  "alexandria (pictures on disk)": {
+   "pictures": 1778,
+   "highest_correlation": 0.731,
+   "pairs": []
+  },
+  "sinai itself": {
+   "pictures": 300,
+   "highest_correlation": 1.0,
+   "pairs": [
+    [
+     "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img061.jpg",
+     "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img078.jpg",
+     1.0
+    ],
+    [
+     "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img075.jpg",
+     "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img096.jpg",
+     1.0
+    ],
+    [
+     "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img044.jpg",
+     "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img045.jpg",
+     0.999
+    ],
+    [
+     "SinaiU-OMP Dataset/Images/Class_0 Normal/img005.jpg",
+     "SinaiU-OMP Dataset/Images/Class_0 Normal/img006.jpg",
+     0.99
+    ],
+    [
+     "SinaiU-OMP Dataset/Images/Class_0 Normal/img019.jpg",
+     "SinaiU-OMP Dataset/Images/Class_0 Normal/img020.jpg",
+     0.982
+    ],
+    [
+     "SinaiU-OMP Dataset/Images/Class_0 Normal/img052.jpg",
+     "SinaiU-OMP Dataset/Images/Class_0 Normal/img053.jpg",
+     0.975
+    ]
+   ]
+  }
+ }
+}

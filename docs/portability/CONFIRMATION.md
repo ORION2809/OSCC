@@ -200,7 +200,60 @@ Not run yet: the 1,236 pictures are not on disk. The collection's site refuses s
 they have to come through a browser (`data.mendeley.com/datasets/7m9zkcx539/1`, "Download all",
 unpacked into `work/portability/alexandria/`).
 
-### 3. SinaiU-OMP
+### 3. SinaiU-OMP (run once on 19 December 2026, 02:51, after commit 60c2da8)
 
-Not run yet, for the same reason (`data.mendeley.com/datasets/y9cjhmf8rz/1`, unpacked into
-`work/portability/sinai/`).
+291 of the 300 pictures: nine come at sizes too small to cut a tile from (four OSCC, five pleomorphic
+adenoma). Teachers: all eight. `python tools/portability/confirm_kept_aside.py sinai`; figures in
+`evidence/confirm_sinai.json`.
+
+**Primary, normal against OSCC** (71 normal, 96 OSCC pictures):
+
+| Setting | Before adaptation | After adaptation | Sensitivity / specificity, threshold from ten non-cancer pictures |
+|---|---|---|---|
+| **Primary: UNI + Phikon-v2, 0.40 and 0.57** | 0.921 [0.88-0.96] | **0.971 [0.95-0.99]** | 0.92 / 0.85 |
+| UNI, 0.40 and 0.57 | 0.924 [0.88-0.96] | 0.980 [0.96-0.99] | 0.93 / 0.85 |
+| UNI, 0.40 (earlier setting) | 0.908 [0.86-0.95] | 0.965 [0.94-0.98] | 0.90 / 0.85 |
+| Trained inside SinaiU-OMP, pictures held out | | 1.000 [1.00-1.00] | |
+
+**Passed, at the edge of the margin:** 0.971 against a bar of 1.000, margin 0.03. Before adaptation the
+combined experts score 0.92; adapting to the collection's own unlabelled pictures adds five points.
+The bar is flattered, as noted before the run: normal and cancer pictures come from different sources
+here, and a model trained inside can tell them by source.
+
+**Also planned, normal and the three benign lesions against OSCC** (195 not cancer, 96 OSCC):
+
+| Setting | Before adaptation | After adaptation | Sensitivity / specificity, threshold from ten non-cancer pictures |
+|---|---|---|---|
+| **Primary: UNI + Phikon-v2, 0.40 and 0.57** | 0.829 [0.77-0.89] | **0.867 [0.82-0.91]** | 0.62 / 0.86 |
+| UNI, 0.40 and 0.57 | 0.801 [0.74-0.86] | 0.840 [0.79-0.89] | 0.57 / 0.86 |
+| UNI, 0.40 (earlier setting) | 0.795 [0.74-0.85] | 0.803 [0.74-0.86] | 0.52 / 0.86 |
+| Trained inside SinaiU-OMP, pictures held out | | 0.999 [1.00-1.00] | |
+
+**Not passed:** 0.867 against 0.999. With a threshold from ten non-cancer pictures, 62% of the cancers
+are found at 86% specificity. On this question both encoders at both scales is the best of the three
+settings (on the primary question UNI at both scales is one point higher).
+
+Added after the run, not in the plan: the same scores read by kind of non-cancer picture.
+
+| Kind | Pictures | AUROC against the OSCC pictures | Share called cancer |
+|---|---|---|---|
+| Normal tissue | 71 | 0.973 [0.95-0.99] | 0.01 |
+| Odontogenic keratocyst | 52 | 0.874 [0.82-0.92] | 0.11 |
+| Pleomorphic adenoma | 50 | 0.761 [0.68-0.84] | 0.29 |
+| Ameloblastoma | 22 | 0.752 [0.65-0.85] | 0.31 |
+
+The two benign tumours are what the method confuses with carcinoma: about three in ten of their
+pictures are called cancer, against one in a hundred normal pictures. The teachers know normal tissue
+and carcinoma; none has seen a benign tumour.
+
+Are the pictures new to the teachers? No file has the bytes of a teacher's file, and no picture is a
+re-saved copy either: thumbnails of all 300 were compared with every picture of Rahman, NDB-UFES and
+Alexandria, and the closest pair correlates 0.84, where a copy would be near 1 (`shared_content.py`,
+`evidence/shared_content_sinai.json`). ORCHID, OCDC and the scanned slides were not compared. Inside
+SinaiU-OMP six pairs are near-copies of each other, each pair within one class; that touches only the
+inside bar.
+
+What this adds to CPTAC: a microscope-camera collection from a lab the method had never seen, with
+mixed magnifications and a normal class unlike the teachers', and cancer against normal still carries
+(0.97). What it shows is missing: the method separates carcinoma from normal tissue, not carcinoma
+from other tumours. That needs teachers that hold such lesions; no label-free step can supply it.

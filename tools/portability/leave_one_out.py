@@ -36,7 +36,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import OUT  # noqa: E402
+from paths import LISTS, OUT  # noqa: E402
 
 warnings.filterwarnings("ignore")
 CANCER = ("wdoscc", "mdoscc", "pdoscc")
@@ -98,8 +98,13 @@ def load_collections(encoder: str = "uni", draw: int = 1, scale: str | None = No
                        "stratum": np.array([r["hospital"] or "?" for r in rec]), "id": np.array([r["file_id"] for r in rec])}
     for store, parts in (("ndb", {"ndbfine": "fine", "ndbcoarse": "coarse"}), ("alexandria", {"alexandria400": "400x", "alexandria100": "100x"}), ("ocdc", {"ocdc": None})):
         rec, bags = tiles_of(store, encoder, scale)
+        # The frozen setting has a quarter of Alexandria as teacher and held-out set: the 542 pictures that were on
+        # disk before the confirmation (docs/portability/CONFIRMATION.md). The rest was fetched for the confirmation
+        # and sits in the same store; it stays out of here, so that every earlier figure keeps its teachers.
+        seen_file = LISTS / "alexandria_seen_before_confirmation.json"
+        seen = set(json.loads(seen_file.read_text())) if store == "alexandria" and seen_file.exists() else None
         for name, split in parts.items():
-            idx = [i for i, r in enumerate(rec) if r.get("label") is not None and (split is None or r["split"] == split)]
+            idx = [i for i, r in enumerate(rec) if r.get("label") is not None and (split is None or r["split"] == split) and (seen is None or r["name"] in seen)]
             out[name] = {"bags": [bags[i] for i in idx], "y": np.array([rec[i]["label"] for i in idx]),
                          "group": np.array([str(rec[i].get("case") or rec[i]["name"]) for i in idx]), "stratum": np.array(["one"] * len(idx)),
                          "id": np.array([rec[i]["name"] for i in idx])}

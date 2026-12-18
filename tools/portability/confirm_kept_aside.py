@@ -73,6 +73,25 @@ def main() -> int:
             sens, spec = decision(r["_scores"], r["_y"])
             res[label] = {"combined": r["agreement"], "adapted": r["adapted"], "experts_alone": r["single"], "weights": r["weights"],
                           "sensitivity_specificity_ten_pictures": [round(sens, 3), round(spec, 3)]}
+            if label == next(iter(VARIANTS)) and len({rec[i]["cls"] for i in idx if rec[i]["label"] != 1}) > 1:
+                # Added after the run, not part of the plan: the same scores read by kind of non-cancer picture.
+                # AUROC of each kind against the cancer pictures, and the share of that kind above the threshold
+                # that ten non-cancer pictures set (drawn from all kinds together, 200 drawings).
+                z, yy, kinds = r["_scores"], r["_y"], np.array([rec[i]["cls"] for i in idx])
+                rng, neg, over = np.random.default_rng(0), np.flatnonzero(yy == 0), {k: [] for k in sorted(set(kinds[yy == 0]))}
+                for _ in range(200):
+                    a = rng.choice(neg, size=10, replace=False)
+                    thr = z[a].mean() + 1.2816 * z[a].std(ddof=1)
+                    rest = np.setdiff1d(np.arange(len(yy)), a)
+                    for k in over:
+                        over[k].append(float((z[rest][kinds[rest] == k] > thr).mean()))
+                res["extra_not_in_the_plan"] = {}
+                for k in over:
+                    m = (kinds == k) | (yy == 1)
+                    a_k, ci_k = L.auc_ci(yy[m], z[m], tests[ids[0]]["group"][m])
+                    res["extra_not_in_the_plan"][k] = {"pictures": int((kinds == k).sum()), "auroc_against_cancer": [round(a_k, 3), [round(v, 3) for v in ci_k]],
+                                                      "share_called_cancer": round(float(np.mean(over[k])), 3)}
+                    print(f"      extra, {k:28s} {int((kinds == k).sum()):3d} pictures: against cancer {a_k:.3f} [{ci_k[0]:.2f}-{ci_k[1]:.2f}], called cancer {np.mean(over[k]):.2f}")
             print(f"   {label:42s} combined {r['agreement']['auroc']:.3f}, adapted {r['adapted']['auroc']:.3f} [{r['adapted']['ci'][0]:.2f}-{r['adapted']['ci'][1]:.2f}], "
                   f"sensitivity {sens:.2f} / specificity {spec:.2f}")
         yard = {}
