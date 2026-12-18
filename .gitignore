@@ -98,3 +98,4 @@ releases/**/__pycache__/
 
 # Downloads and outputs of tools/phone (UNI, test images, converted models)
 work/
+!docs/portability/*.pdf
