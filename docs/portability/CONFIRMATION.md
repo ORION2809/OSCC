@@ -58,7 +58,7 @@ being computed while this file was written, and no label had been used for anyth
 and among the teachers. The other 1,236 have never been downloaded. When they are, the same frozen
 method is run on them, with the Alexandria teacher left out as for any held-out lab.
 
-*Added 19 December, 01:00, before either camera collection was on disk.* What "the rest" means, fixed
+*Added 19 December, 00:50, before either camera collection was on disk.* What "the rest" means, fixed
 now: the 542 pictures seen are listed in `features/portability/lists/alexandria_seen_before_confirmation.json`
 (all from the 400x set: its 480 normal pictures and 62 cancer pictures). Primary: the 100x set, normal
 against OSCC, of which nothing has been seen. Also reported: the 400x cancer pictures not in that list
@@ -126,6 +126,18 @@ taken away:
 
 So experts taught only on photographs taken through microscopes in India, Brazil and Egypt reach 0.98
 on scanned slides of a consortium they never saw.
+
+Also added after the run: the tumour site of each patient, from the GDC's clinical data. CPTAC's
+"head and neck" is about half larynx: of the 110 patients, 49 have a tumour of the larynx, 53 of the
+mouth (tongue, floor of mouth, lip, gum, cheek), 8 elsewhere. All are squamous cell carcinoma. The
+planned scores of the frozen method, read by site (a patient's normal slides count with that patient):
+
+| Patients with a tumour of the | Normal / tumour slides | AUROC |
+|---|---|---|
+| Mouth | 25 / 53 | 0.985 [0.96-1.00] |
+| Larynx | 38 / 50 | 1.000 [1.00-1.00] |
+
+The result holds on the mouth alone, on fewer slides.
 
 A note on how the tiles were read. The CPTAC files have no table of tile positions, so tiles come from
 random places in the file, which favours dense tissue over fat and empty glass (`idc_slide.py`). This

@@ -256,6 +256,34 @@
     0.937,
     0.864
    ]
+  },
+  "patients with a tumour of the mouth": {
+   "slides": [
+    25,
+    53
+   ],
+   "patients": 53,
+   "adapted": {
+    "auroc": 0.985,
+    "ci": [
+     0.959,
+     0.999
+    ]
+   }
+  },
+  "patients with a tumour of the larynx": {
+   "slides": [
+    38,
+    50
+   ],
+   "patients": 49,
+   "adapted": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   }
   }
  }
 }

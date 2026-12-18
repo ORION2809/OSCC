@@ -49,7 +49,8 @@ PRESETS = {"standard": SETTINGS, "dense": {"nd11": (11.3, 16), "nd16": (16.0, 16
            "fine": {"nd32": (32.0, 16)},                        # about 0.2 um per pixel, for collections photographed finely enough
            "wide": {"nd16": (16.0, 64)},                        # for low-magnification pictures, where 16 tiles cover a tenth of the field
            "um57": {"nd11": (11.3, 16)},                        # about 0.57 um per pixel, close to the 0.5 the encoders were trained at
-           "um80": {"nd8": (8.0, 16)}}                          # about 0.80 um per pixel
+           "um80": {"nd8": (8.0, 16)},                          # about 0.80 um per pixel
+           "grade": {"nd11": (11.3, 16), "nd8": (8.0, 8)}}      # the coarser scales, where tumour grade carries between labs
 ENCODERS = [e for e in os.environ.get("ORALPATH_ENCODERS", "uni").split(",") if e]
 CLASSES = ("normal", "osmf", "wdoscc", "mdoscc", "pdoscc")
 STANDARD_UM = 0.40            # "nuclei at 16 px" corresponds to about this many microns per pixel

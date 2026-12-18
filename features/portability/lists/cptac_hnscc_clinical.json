@@ -1,0 +1,442 @@
+{
+"C3N-03782": {
+"grade": "G1",
+"site": "Floor of mouth, NOS"
+},
+"C3N-02925": {
+"grade": "G2",
+"site": "Tongue, NOS"
+},
+"C3N-03841": {
+"grade": "G3",
+"site": "Head, face or neck, NOS"
+},
+"C3N-01339": {
+"grade": "G3",
+"site": "Larynx, NOS"
+},
+"C3N-03027": {
+"grade": "G2",
+"site": "Floor of mouth, NOS"
+},
+"C3N-01620": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-04280": {
+"grade": "G1",
+"site": "Larynx, NOS"
+},
+"C3N-01643": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-01859": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3L-04025": {
+"grade": "G2",
+"site": "Cheek mucosa"
+},
+"C3N-01947": {
+"grade": "G2",
+"site": "Floor of mouth, NOS"
+},
+"C3N-00829": {
+"grade": "G2",
+"site": "Tongue, NOS"
+},
+"C3N-01752": {
+"grade": "G2",
+"site": "Tongue, NOS"
+},
+"C3N-03837": {
+"grade": "G1",
+"site": "Lip, NOS"
+},
+"C3N-01858": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-02700": {
+"grade": "G1",
+"site": "Lip, NOS"
+},
+"C3N-04276": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-03849": {
+"grade": "G1",
+"site": "Larynx, NOS"
+},
+"C3N-04277": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-00295": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-02716": {
+"grade": "G1",
+"site": "Lip, NOS"
+},
+"C3N-03008": {
+"grade": "G2",
+"site": "Floor of mouth, NOS"
+},
+"C3N-04279": {
+"grade": "G2",
+"site": "Floor of mouth, NOS"
+},
+"C3N-03619": {
+"grade": "G2",
+"site": "Tongue, NOS"
+},
+"C3N-03612": {
+"grade": "G2",
+"site": "Oropharynx, NOS"
+},
+"C3N-04273": {
+"grade": "G2",
+"site": "Oropharynx, NOS"
+},
+"C3N-03781": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-00306": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-01756": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-01943": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-01755": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-03933": {
+"grade": "G2",
+"site": "Floor of mouth, NOS"
+},
+"C3N-03011": {
+"grade": "G3",
+"site": "Larynx, NOS"
+},
+"C3N-03226": {
+"grade": "G2",
+"site": "Tongue, NOS"
+},
+"C3N-01754": {
+"grade": "G2",
+"site": "Tongue, NOS"
+},
+"C3N-03045": {
+"grade": "G1",
+"site": "Tongue, NOS"
+},
+"C3N-02713": {
+"grade": "G3",
+"site": "Larynx, NOS"
+},
+"C3N-03458": {
+"grade": "G1",
+"site": "Floor of mouth, NOS"
+},
+"C3L-00997": {
+"grade": "G2",
+"site": "Oropharynx, NOS"
+},
+"C3N-02714": {
+"grade": "G2",
+"site": "Tongue, NOS"
+},
+"C3N-02727": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-01944": {
+"grade": "G3",
+"site": "Tongue, NOS"
+},
+"C3N-00846": {
+"grade": "G1",
+"site": "Tongue, NOS"
+},
+"C3N-04152": {
+"grade": "G2",
+"site": "Oropharynx, NOS"
+},
+"C3L-02651": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-03028": {
+"grade": "G2",
+"site": "Floor of mouth, NOS"
+},
+"C3N-03889": {
+"grade": "G2",
+"site": "Gum, NOS"
+},
+"C3L-00977": {
+"grade": "G1",
+"site": "Overlapping lesion of lip, oral cavity and pharynx"
+},
+"C3L-04844": {
+"grade": "G2",
+"site": "Tonsil, NOS"
+},
+"C3N-02730": {
+"grade": "G2",
+"site": "Tongue, NOS"
+},
+"C3N-01338": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-03456": {
+"grade": "G2",
+"site": "Floor of mouth, NOS"
+},
+"C3N-03490": {
+"grade": "G2",
+"site": "Base of tongue, NOS"
+},
+"C3N-01946": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-03876": {
+"grade": "G1",
+"site": "Larynx, NOS"
+},
+"C3L-03378": {
+"grade": "G2",
+"site": "Overlapping lesion of lip, oral cavity and pharynx"
+},
+"C3N-00857": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-03888": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3L-01237": {
+"grade": "G2",
+"site": "Floor of mouth, NOS"
+},
+"C3N-04611": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-02275": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3L-02621": {
+"grade": "G3",
+"site": "Larynx, NOS"
+},
+"C3L-02617": {
+"grade": "G3",
+"site": "Larynx, NOS"
+},
+"C3N-00871": {
+"grade": "G2",
+"site": "Overlapping lesion of lip, oral cavity and pharynx"
+},
+"C3N-02694": {
+"grade": "G2",
+"site": "Tongue, NOS"
+},
+"C3N-03620": {
+"grade": "G2",
+"site": "Tongue, NOS"
+},
+"C3N-02279": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-03012": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3L-04354": {
+"grade": "G3",
+"site": "Larynx, NOS"
+},
+"C3L-00995": {
+"grade": "G1",
+"site": "Cheek mucosa"
+},
+"C3N-00828": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-01948": {
+"grade": "G2",
+"site": "Tongue, NOS"
+},
+"C3N-04278": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-01758": {
+"grade": "G2",
+"site": "Floor of mouth, NOS"
+},
+"C3L-04849": {
+"grade": "G2",
+"site": "Floor of mouth, NOS"
+},
+"C3N-01337": {
+"grade": "G1",
+"site": "Larynx, NOS"
+},
+"C3N-03488": {
+"grade": "G2",
+"site": "Head, face or neck, NOS"
+},
+"C3N-03785": {
+"grade": "G2",
+"site": "Tongue, NOS"
+},
+"C3N-04275": {
+"grade": "G1",
+"site": "Larynx, NOS"
+},
+"C3L-00999": {
+"grade": "G1",
+"site": "Floor of mouth, NOS"
+},
+"C3N-00822": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-01945": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-03433": {
+"grade": "G2",
+"site": "Tongue, NOS"
+},
+"C3N-03009": {
+"grade": "G2",
+"site": "Floor of mouth, NOS"
+},
+"C3L-01138": {
+"grade": "G1",
+"site": "Larynx, NOS"
+},
+"C3N-01757": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-00299": {
+"grade": "G2",
+"site": "Lip, NOS"
+},
+"C3N-02695": {
+"grade": "G1",
+"site": "Floor of mouth, NOS"
+},
+"C3N-00204": {
+"grade": "G3",
+"site": "Larynx, NOS"
+},
+"C3N-00297": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-03664": {
+"grade": "G2",
+"site": "Floor of mouth, NOS"
+},
+"C3N-00825": {
+"grade": "G2",
+"site": "Tongue, NOS"
+},
+"C3L-00987": {
+"grade": "G2",
+"site": "Tongue, NOS"
+},
+"C3N-03783": {
+"grade": "G1",
+"site": "Gum, NOS"
+},
+"C3N-00519": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-03457": {
+"grade": "G2",
+"site": "Floor of mouth, NOS"
+},
+"C3L-04791": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-03928": {
+"grade": "G1",
+"site": "Tongue, NOS"
+},
+"C3N-00498": {
+"grade": "G2",
+"site": "Overlapping lesion of lip, oral cavity and pharynx"
+},
+"C3N-03013": {
+"grade": "G2",
+"site": "Tongue, NOS"
+},
+"C3N-03878": {
+"grade": "G1",
+"site": "Larynx, NOS"
+},
+"C3L-00994": {
+"grade": "G2",
+"site": "Tongue, NOS"
+},
+"C3N-02693": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-01340": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-01645": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-03015": {
+"grade": "G3",
+"site": "Floor of mouth, NOS"
+},
+"C3N-03042": {
+"grade": "G2",
+"site": "Overlapping lesion of lip, oral cavity and pharynx"
+},
+"C3N-02333": {
+"grade": "G2",
+"site": "Larynx, NOS"
+},
+"C3N-03487": {
+"grade": "G2",
+"site": "Gum, NOS"
+},
+"C3N-00307": {
+"grade": "G3",
+"site": "Larynx, NOS"
+}
+}

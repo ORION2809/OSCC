@@ -46,7 +46,7 @@ LAB = {"rahman100": "rahman", "rahman400": "rahman", "orchid": "orchid", "orchid
 
 
 SCALE = os.environ.get("ORALPATH_SCALE", "nd16")              # "nd16": about 0.40 um per pixel; "nd11": about 0.57
-STORES = {"nd16": ("dense", "standard", "std"), "nd11": ("um57", "dense"), "nd8": ("um80",)}
+STORES = {"nd16": ("dense", "standard", "std"), "nd11": ("um57", "dense", "grade"), "nd8": ("um80", "grade")}
 TCGA_TAG = {"nd16": "", "nd11": "um57", "nd8": "um80"}
 
 
