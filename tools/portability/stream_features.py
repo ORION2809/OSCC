@@ -214,9 +214,11 @@ def alexandria_plan() -> list[dict]:
     return plan
 
 
-def sinai_plan() -> list[dict]:
+def sinai_plan(each: bool = False) -> list[dict]:
     """SinaiU-OMP: one folder per diagnosis ("Class_0 Normal", "Class_1 Oral Squamous Cell Carcinoma", three benign
-    lesions). No patient numbers. Each image size gets the scale the scale tool read for it (scale_tool.py measure sinai)."""
+    lesions). No patient numbers. Each image size gets the scale the scale tool read for it (scale_tool.py measure sinai).
+    each=True (collection "sinai_each", an extra after the planned run): every picture gets its own reading instead
+    (scale_tool.py measure sinai all), since one image size holds several magnifications here."""
     table = json.loads((OUT / "scale_table_v2.json").read_text())
     plan = []
     for p in sorted(q for q in SINAI.rglob("*") if q.suffix.lower() in (".gif", ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp")):
@@ -233,8 +235,10 @@ def sinai_plan() -> list[dict]:
         if group not in table:
             continue
         n = int(m.group(1))
-        plan.append({"name": str(p.relative_to(SINAI)), "cls": m.group(2).strip().lower(), "label": 0 if n == 0 else 1 if n == 1 else None, "benign": n >= 2,
-                     "case": None, "split": "all", "width": w, "height": h, "group": group, "um": float(table[group]["um_per_pixel"])})
+        name = str(p.relative_to(SINAI))
+        um = table[group].get("per_image", {}).get(name, table[group]["um_per_pixel"]) if each else table[group]["um_per_pixel"]
+        plan.append({"name": name, "cls": m.group(2).strip().lower(), "label": 0 if n == 0 else 1 if n == 1 else None, "benign": n >= 2,
+                     "case": None, "split": "all", "width": w, "height": h, "group": group, "um": float(um)})
     return plan
 
 
@@ -303,9 +307,9 @@ def main() -> int:
     elif collection == "ocdc":
         preset = sys.argv[2] if len(sys.argv) > 2 else "std"
         plan, arc, root = ocdc_plan(), None, OCDC
-    elif collection == "sinai":
+    elif collection in ("sinai", "sinai_each"):
         preset = sys.argv[2] if len(sys.argv) > 2 else "dense"
-        plan, arc, root = sinai_plan(), None, SINAI
+        plan, arc, root = sinai_plan(each=collection == "sinai_each"), None, SINAI
     elif collection == "multioscc":
         preset = sys.argv[2] if len(sys.argv) > 2 else "std"
         plan, arc = multioscc_plan()

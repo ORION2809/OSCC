@@ -91,7 +91,13 @@ checksums. What the pictures are, from the scale readings and a look at sixteen 
 - No file has the same bytes as a file of Rahman, NDB-UFES, OCDC or Alexandria. Half the pictures have
   Rahman's pixel size, so re-saved copies are being looked for as well (`shared_content.py`).
 
-The rest of Alexandria still needs a browser: the site refuses scripted downloads and no copy was found. The steps are at the top of
+*Added 19 December, 02:38, before any further Alexandria picture was on disk.* The whole Alexandria
+collection is also on Kaggle, inside a combined dataset (`shuvoalok/duplicate-aware-oscc-datset`, folder
+"Alexandria OSCC", 1,778 files, under other folder names). Each file is fetched from it, matched to
+Mendeley's listing by its SHA-256 and saved under Mendeley's folder and name; a file whose checksum is not
+in the listing is not kept (`fetch_parallel.py alexandria`). The scale of the two 400x groups stays as read
+in November, since the teacher's features were made with it; the 100x groups are read now. Nothing else
+in the plan changes: same questions, same frozen method, same pass mark, run once. The steps are at the top of
 `confirm_kept_aside.py`. The script was tried once on stand-in pictures (34 Alexandria pictures
 already seen, saved under Sinai's folder names) to see that it runs; they were deleted afterwards.
 

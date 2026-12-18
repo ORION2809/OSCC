@@ -8,7 +8,7 @@ and repeated at any time.
   python tools/portability/fetch_parallel.py rahman            # all 1,224 Rahman images (3.1 GB)
   python tools/portability/fetch_parallel.py ocdc              # OCDC patches and their tumour masks (0.7 GB)
   python tools/portability/fetch_parallel.py ndb               # all 237 NDB-UFES images and their metadata (1.7 GB)
-  python tools/portability/fetch_parallel.py alexandria        # check a browser download of the Alexandria images (0.7 GB)
+  python tools/portability/fetch_parallel.py alexandria        # Alexandria from a Kaggle copy, matched to Mendeley's listing by checksum (0.7 GB)
   python tools/portability/fetch_parallel.py sinai             # SinaiU-OMP from its Kaggle copy, checked against Mendeley's checksums (0.6 GB)
 """
 from __future__ import annotations
@@ -26,7 +26,7 @@ import requests
 from remotezip import RemoteZip
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import ALEXANDRIA, ALEXANDRIA_MENDELEY, LISTS, NDB_UFES, NDB_UFES_KAGGLE, OCDC, OCDC_KAGGLE, RAHMAN, RAHMAN_KAGGLE, SINAI, SINAI_KAGGLE, SINAI_MENDELEY  # noqa: E402
+from paths import ALEXANDRIA, ALEXANDRIA_KAGGLE, ALEXANDRIA_MENDELEY, LISTS, NDB_UFES, NDB_UFES_KAGGLE, OCDC, OCDC_KAGGLE, RAHMAN, RAHMAN_KAGGLE, SINAI, SINAI_KAGGLE, SINAI_MENDELEY  # noqa: E402
 
 MULTI_OSCC_URL = "https://zenodo.org/api/records/16842637/files/Multi-OSCCPI-Dataset.zip/content"
 
@@ -166,9 +166,54 @@ def check_mendeley(dataset: str, dest: Path) -> int:
     return 1 if (bad or missing) else 0
 
 
+def fetch_by_checksum(kaggle: str, folder: str, dataset: str, dest: Path) -> None:
+    """Fetch a Mendeley dataset from a Kaggle copy that uses other folder names: every file under `folder` is read,
+    matched to Mendeley's listing by its SHA-256 and saved under Mendeley's own folder and name. A file whose
+    checksum is not in the listing is not kept."""
+    import hashlib
+    by_sha: dict[str, list[dict]] = {}
+    for x in mendeley_listing(dataset):
+        by_sha.setdefault(x["sha256"], []).append(x)
+    have = {s for s, xs in by_sha.items() if all((dest / x["folder"] / x["name"]).exists() and (dest / x["folder"] / x["name"]).stat().st_size == x["size"] for x in xs)}
+    if len(have) == len(by_sha):
+        return
+    sizes_wanted = {xs[0]["size"] for s, xs in by_sha.items() if s not in have}
+    arc = RemoteArchive(lambda: kaggle_url(kaggle))
+    names = sorted(n for n in arc.infos if folder in n and "audit" not in n and arc.infos[n].file_size in sizes_wanted)
+    print(f"{dataset}: {len(by_sha) - len(have)} files wanted, {len(names)} candidates in the Kaggle copy, {sum(arc.infos[n].file_size for n in names) / 1e9:.2f} GB", flush=True)
+    count = {"kept": 0, "unknown": 0, "failed": 0}
+    lock = threading.Lock()
+
+    def work(n: str) -> None:
+        try:
+            data = arc.read(n)
+        except Exception as exc:
+            print(f"  failed: {exc}", flush=True)
+            with lock:
+                count["failed"] += 1
+            return
+        xs = by_sha.get(hashlib.sha256(data).hexdigest())
+        if xs:
+            for x in xs:
+                out = dest / x["folder"] / x["name"]
+                out.parent.mkdir(parents=True, exist_ok=True)
+                tmp = out.with_name(out.name + ".part")
+                tmp.write_bytes(data)
+                tmp.replace(out)
+        with lock:
+            count["kept" if xs else "unknown"] += 1
+            done = sum(count.values())
+            if done % 200 == 0 or done == len(names):
+                print(f"  {done}/{len(names)} read: {count}", flush=True)
+
+    with ThreadPoolExecutor(12) as pool:
+        list(pool.map(work, names))
+
+
 def main() -> int:
     what = sys.argv[1] if len(sys.argv) > 1 else "rahman"
     if what == "alexandria":
+        fetch_by_checksum(ALEXANDRIA_KAGGLE, "Alexandria OSCC/", ALEXANDRIA_MENDELEY, ALEXANDRIA)
         return check_mendeley(ALEXANDRIA_MENDELEY, ALEXANDRIA)
     if what == "sinai":
         # The Kaggle copy keeps Mendeley's folders under one more folder. That outer folder is dropped here, so the

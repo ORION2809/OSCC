@@ -3,7 +3,7 @@
   python tools/portability/confirm_kept_aside.py sinai
   python tools/portability/confirm_kept_aside.py alexandria
 
-Alexandria comes through a browser (its site refuses scripted downloads); SinaiU-OMP has a copy on Kaggle:
+Mendeley Data refuses scripted downloads; both collections have a copy on Kaggle, checked against Mendeley's checksums:
   python tools/portability/fetch_parallel.py sinai                 # fetches (sinai) or checks (alexandria) against the official checksums
   python tools/portability/scale_tool.py measure sinai             # reads the scale of each image size
   ORALPATH_ENCODERS=uni,phikon python tools/portability/stream_features.py sinai dense
@@ -40,7 +40,7 @@ warnings.filterwarnings("ignore")
 
 def questions(name: str, rec: list[dict]) -> dict[str, list[tuple[int, int]]]:
     """question -> [(position in the store, label)]; the first question is the primary one."""
-    if name == "sinai":
+    if name.startswith("sinai"):                              # "sinai_each": the extra with a scale read per picture
         return {"normal against OSCC": [(i, r["label"]) for i, r in enumerate(rec) if r["label"] is not None],
                 "normal and benign lesions against OSCC": [(i, 1 if r["label"] == 1 else 0) for i, r in enumerate(rec)]}
     seen = set(json.loads((LISTS / "alexandria_seen_before_confirmation.json").read_text()))
