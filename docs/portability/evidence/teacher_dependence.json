@@ -1,0 +1,320 @@
+{
+ "margin": 0.03,
+ "CPTAC-HNSCC, normal against tumour slides": {
+  "inside": 1.0,
+  "teacher_taken_away": {
+   "none (the planned run)": {
+    "combined": 0.99,
+    "adapted": [
+     0.995,
+     [
+      0.988,
+      1.0
+     ]
+    ],
+    "within_margin": true
+   },
+   "Rahman": {
+    "combined": 0.99,
+    "adapted": [
+     0.998,
+     [
+      0.995,
+      1.0
+     ]
+    ],
+    "within_margin": true
+   },
+   "ORCHID": {
+    "combined": 0.993,
+    "adapted": [
+     0.995,
+     [
+      0.987,
+      1.0
+     ]
+    ],
+    "within_margin": true
+   },
+   "TCGA": {
+    "combined": 0.985,
+    "adapted": [
+     0.991,
+     [
+      0.98,
+      0.999
+     ]
+    ],
+    "within_margin": true
+   },
+   "NDB-UFES": {
+    "combined": 0.987,
+    "adapted": [
+     0.988,
+     [
+      0.976,
+      0.997
+     ]
+    ],
+    "within_margin": true
+   },
+   "Alexandria": {
+    "combined": 0.993,
+    "adapted": [
+     0.999,
+     [
+      0.998,
+      1.0
+     ]
+    ],
+    "within_margin": true
+   },
+   "OCDC": {
+    "combined": 0.983,
+    "adapted": [
+     0.991,
+     [
+      0.98,
+      0.998
+     ]
+    ],
+    "within_margin": true
+   }
+  }
+ },
+ "Alexandria, 100x, normal against OSCC (nothing of it seen before)": {
+  "inside": 0.998,
+  "teacher_taken_away": {
+   "none (the planned run)": {
+    "combined": 0.965,
+    "adapted": [
+     0.975,
+     [
+      0.95,
+      0.993
+     ]
+    ],
+    "within_margin": true
+   },
+   "Rahman": {
+    "combined": 0.969,
+    "adapted": [
+     0.983,
+     [
+      0.966,
+      0.994
+     ]
+    ],
+    "within_margin": true
+   },
+   "ORCHID": {
+    "combined": 0.965,
+    "adapted": [
+     0.975,
+     [
+      0.95,
+      0.992
+     ]
+    ],
+    "within_margin": true
+   },
+   "TCGA": {
+    "combined": 0.967,
+    "adapted": [
+     0.977,
+     [
+      0.953,
+      0.993
+     ]
+    ],
+    "within_margin": true
+   },
+   "NDB-UFES": {
+    "combined": 0.952,
+    "adapted": [
+     0.963,
+     [
+      0.928,
+      0.99
+     ]
+    ],
+    "within_margin": false
+   },
+   "OCDC": {
+    "combined": 0.96,
+    "adapted": [
+     0.973,
+     [
+      0.945,
+      0.992
+     ]
+    ],
+    "within_margin": true
+   }
+  }
+ },
+ "SinaiU-OMP, normal against OSCC": {
+  "inside": 1.0,
+  "teacher_taken_away": {
+   "none (the planned run)": {
+    "combined": 0.921,
+    "adapted": [
+     0.971,
+     [
+      0.95,
+      0.99
+     ]
+    ],
+    "within_margin": true
+   },
+   "Rahman": {
+    "combined": 0.942,
+    "adapted": [
+     0.962,
+     [
+      0.936,
+      0.985
+     ]
+    ],
+    "within_margin": false
+   },
+   "ORCHID": {
+    "combined": 0.929,
+    "adapted": [
+     0.974,
+     [
+      0.953,
+      0.992
+     ]
+    ],
+    "within_margin": true
+   },
+   "TCGA": {
+    "combined": 0.911,
+    "adapted": [
+     0.963,
+     [
+      0.934,
+      0.986
+     ]
+    ],
+    "within_margin": false
+   },
+   "NDB-UFES": {
+    "combined": 0.934,
+    "adapted": [
+     0.971,
+     [
+      0.948,
+      0.989
+     ]
+    ],
+    "within_margin": true
+   },
+   "Alexandria": {
+    "combined": 0.901,
+    "adapted": [
+     0.949,
+     [
+      0.92,
+      0.977
+     ]
+    ],
+    "within_margin": false
+   },
+   "OCDC": {
+    "combined": 0.883,
+    "adapted": [
+     0.945,
+     [
+      0.913,
+      0.976
+     ]
+    ],
+    "within_margin": false
+   }
+  }
+ },
+ "SinaiU-OMP, normal and benign lesions against OSCC": {
+  "inside": 0.999,
+  "teacher_taken_away": {
+   "none (the planned run)": {
+    "combined": 0.829,
+    "adapted": [
+     0.867,
+     [
+      0.818,
+      0.909
+     ]
+    ],
+    "within_margin": false
+   },
+   "Rahman": {
+    "combined": 0.815,
+    "adapted": [
+     0.805,
+     [
+      0.743,
+      0.861
+     ]
+    ],
+    "within_margin": false
+   },
+   "ORCHID": {
+    "combined": 0.854,
+    "adapted": [
+     0.897,
+     [
+      0.855,
+      0.931
+     ]
+    ],
+    "within_margin": false
+   },
+   "TCGA": {
+    "combined": 0.845,
+    "adapted": [
+     0.876,
+     [
+      0.831,
+      0.913
+     ]
+    ],
+    "within_margin": false
+   },
+   "NDB-UFES": {
+    "combined": 0.826,
+    "adapted": [
+     0.856,
+     [
+      0.806,
+      0.902
+     ]
+    ],
+    "within_margin": false
+   },
+   "Alexandria": {
+    "combined": 0.818,
+    "adapted": [
+     0.85,
+     [
+      0.794,
+      0.895
+     ]
+    ],
+    "within_margin": false
+   },
+   "OCDC": {
+    "combined": 0.791,
+    "adapted": [
+     0.827,
+     [
+      0.772,
+      0.874
+     ]
+    ],
+    "within_margin": false
+   }
+  }
+ }
+}

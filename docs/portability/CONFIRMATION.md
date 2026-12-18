@@ -379,3 +379,29 @@ one site the grade still shows, at about 0.8, which is what the three labs gave 
 (0.75 to 0.86); with fifteen patients a site neither interval excludes 0.5. The honest reading:
 grade carries to a fourth lab at about 0.8, the planned figure of 0.88 flatters it, and thirty-one
 patients cannot settle more than that.
+
+### 5. Does a result rest on one teacher? (19 December, 04:41; added after the runs, not in the plan)
+
+The frozen setting again on the primary question of each collection kept aside, with one teaching lab
+taken away at a time (a lab is all of its sets: Rahman's two magnifications, NDB-UFES's two).
+`python tools/portability/teacher_dependence.py`; figures in `evidence/teacher_dependence.json`.
+
+| Teacher taken away | CPTAC-HNSCC | Alexandria 100x | SinaiU-OMP, normal against OSCC | SinaiU-OMP, with benign lesions |
+|---|---|---|---|---|
+| None (the planned run) | 0.995 | 0.975 | 0.971 | 0.867 |
+| Rahman | 0.998 | 0.983 | 0.962 | 0.805 |
+| ORCHID | 0.995 | 0.975 | 0.974 | 0.897 |
+| TCGA | 0.991 | 0.977 | 0.963 | 0.876 |
+| NDB-UFES | 0.988 | 0.963 | 0.971 | 0.856 |
+| Alexandria | 0.999 | (left out anyway) | 0.949 | 0.850 |
+| OCDC | 0.991 | 0.973 | 0.945 | 0.827 |
+| Trained inside | 1.000 | 0.998 | 1.000 | 0.999 |
+
+No result rests on one teacher: taking any one lab away costs at most 0.7 points on CPTAC, 1.2 on
+Alexandria and 2.6 on SinaiU-OMP. SinaiU-OMP does not lean on the other Egyptian lab in particular
+(0.949 without Alexandria, 0.945 without OCDC). But the two narrow passes have no room: Alexandria
+100x falls just under its pass line (0.968) without NDB-UFES, and SinaiU-OMP under its line (0.970)
+without Rahman, TCGA, Alexandria or OCDC. So on microscope-camera pictures the method at this margin
+needs all the teachers it has; more teaching labs is the way to widen it, and taking ORCHID or
+Rahman away sometimes helps, which says not every teacher is good for every lab.
+

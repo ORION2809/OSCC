@@ -137,7 +137,8 @@ error of the scale estimate, which is one reason to expect the two-scale setting
 - Two of the three kept-aside passes are narrow. Alexandria 100x passes by 0.007 and SinaiU-OMP by
   0.001, and in both the interval's lower end (0.95) is below the pass line. CPTAC's pass is clear.
   The inside bars of both camera collections are flattered where class and source coincide
-  (SinaiU-OMP's normal and cancer pictures come from different sources).
+  (SinaiU-OMP's normal and cancer pictures come from different sources). With one teaching lab
+  taken away, either can fall just under its pass line (2.18); CPTAC cannot.
 - No human collection is left untouched. Every public collection of human oral tissue found has
   now been used (OralEpitheliumDB, mouse tongue, was seen and not opened), so a further confirmation
   needs pictures from a lab outside this list, taken for the purpose.
@@ -630,6 +631,13 @@ kinds (gland, bone, tooth, muscle), some with arrows drawn on. 291 pictures coul
 - No SinaiU-OMP picture is a copy of a teacher's: no file has the same bytes, and thumbnails compared
   with every picture of Rahman, NDB-UFES and Alexandria correlate 0.84 at most (`shared_content.py`).
 
+**One teacher taken away at a time** (added after the runs; `teacher_dependence.py`, `CONFIRMATION.md`
+result 5). No result rests on one teaching lab: the largest fall is 0.7 points on CPTAC (0.988 to
+0.999 across the six removals), 1.2 on Alexandria 100x (0.963 to 0.983) and 2.6 on SinaiU-OMP (0.945
+to 0.974), and SinaiU-OMP does not lean on the other Egyptian lab in particular. The two narrow passes
+have no room, though: Alexandria 100x is just under its pass line without NDB-UFES, SinaiU-OMP without
+any of Rahman, TCGA, Alexandria or OCDC.
+
 ### 2.8 What did not help
 
 | Tried | Result |
@@ -833,6 +841,7 @@ python tools/portability/shared_content.py sinai              # is any picture a
 python tools/portability/confirm_kept_aside.py sinai          # 2.18: the frozen method on SinaiU-OMP (sinai_each: the extra)
 ORALPATH_ENCODERS=uni,phikon python tools/portability/stream_features.py alexandria dense  # the whole collection, both encoders
 python tools/portability/confirm_kept_aside.py alexandria     # 2.18: the same on the rest of Alexandria
+python tools/portability/teacher_dependence.py                # 2.18: the kept-aside sets with one teaching lab taken away at a time
 python tools/portability/stream_features.py multioscc grade   # 2.15: Multi-OSCC at 0.57 and 0.80, about 3.5 hours
 python tools/portability/tcga_features.py at um80 0.80 1 10   # TCGA at 0.80 (then draw 2)
 python tools/portability/grading.py                           # 2.15: every scale and pair of scales
