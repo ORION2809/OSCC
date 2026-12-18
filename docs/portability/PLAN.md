@@ -147,8 +147,30 @@ Zhou reported in 2026.
 | UNI-2, external AUC 0.9992 (Transl Cancer Res, 2026) | Test images are in the training set |
 | Rahman → ORCHID 0.50–0.58, "scale is the dominant factor" (Frontiers in Medicine, Sep 2026) | Reproduced as 0.23–0.74 on all of ORCHID, but 0.85 on one camera. The cause is the camera link, not scale |
 | Oral-to-oral leave-one-dataset-out 0.34–0.72, rescued by 50 labels per class (Cancers, 2026) | Same distortion; and where ORCHID is the new collection, a few of its labels can teach the camera |
-| Multi-OSCC baselines, 1,325 patients (2025) | One hospital, never tested elsewhere. The stated magnifications look inconsistent with the image content and need measuring |
+| Multi-OSCC baselines, 1,325 patients (2025) | One hospital, never tested elsewhere. Its stated magnifications (×200, ×400, ×1000) do not fit the pictures (section 2.7) |
 | Our own version 1 | Trained and tested inside ORCHID, so its numbers carry the same camera effect |
+
+### 2.7 Multi-OSCC's magnifications are not what is stated
+
+Each Multi-OSCC tissue section is photographed three times (files `2X`, `4X`, `10X`; the paper says
+×200, ×400 and ×1000). Shrinking a zoomed photo until it matches a region of the wider photo gives
+the true ratio between two magnifications without assuming anything about nuclei
+(`tools/portability/multi_oscc_scale.py`, 12 patients, 24 sections, matches of 0.6 to 0.94):
+
+| Pair | Stated ratio | Measured |
+|---|---|---|
+| middle against lowest | 2 | 2.5 in 21 sections, 2.0 in 2 (one patient), 1 unclear |
+| highest against middle | 2.5 | 2.0 in 15 sections, 2.5 in 2 (the same patient), 7 unclear |
+| highest against lowest | 5 | 5.1 in all 20 sections with a clear match |
+
+So the middle magnification is not the stated one for most patients, and patients differ. The
+absolute level is off too: nuclei in the highest-magnification photos are about 30 pixels across in
+2592-pixel-wide images, against about 137 pixels in ORCHID's ×1000 images of the same width. The
+most likely reading is ×40, ×100 and ×200 (objectives 4, 10 and 20). Anyone who pools ORCHID with
+Multi-OSCC "at ×1000" is mixing pictures four to five times apart in scale.
+
+The same check gave the nucleus ruler its error: it reads 4.0 between lowest and highest where the
+true ratio is 5.1, so it under-reads large, textured nuclei by about a fifth.
 
 ## 3. What exactly we build
 
@@ -280,6 +302,10 @@ python tools/portability/features.py orchid rahman400         # first-day tests:
 python tools/portability/transfer.py rahman400 orchid         # the grid of section 2.1
 python tools/portability/harmonise_test.py features           # section 2.4, input treatments
 python tools/portability/harmonise_test.py report
+
+python tools/portability/fetch_multi_oscc_sample.py 4         # 12 Multi-OSCC patients
+python tools/portability/multi_oscc_scale.py                  # section 2.7, true magnification ratios
+python tools/portability/confirm.py                           # every finding again on the full samples
 ```
 
 `tools/portability/scale_match.py` (finding the scale of a new collection without labels) is written
@@ -293,8 +319,9 @@ but was not needed after 2.1.
   rest on 60 to 160 training images and three normal patients.
 - That Alexandria is independent of the other collections and its files match its description
   (1,778 files listed, 1,714 described).
-- What Multi-OSCC's three magnifications really are; the nucleus ruler is unreliable on those images
-  and needs a better detector.
+- Multi-OSCC's absolute magnification (the ratios are measured, the level is inferred from nucleus
+  size), with its authors or with a stage micrometer image if they have one. The nucleus ruler needs
+  a detector that does not under-read large nuclei.
 - Whether the UNI-2 paper's authors or the dataset authors should be told. The checks are
   reproducible from `evidence/`; when and how to raise it is a decision for the project owner.
 
