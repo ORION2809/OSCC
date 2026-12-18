@@ -46,22 +46,46 @@ there the labels are part of the reason (2.11).
 
 No picture is shared between any two collections (SHA-256 of every file on disk).
 
+**It repeats, and it does not hinge on one encoder.** The method was frozen as above, then run on a
+second, separate draw (another 20 ORCHID pictures per patient, 173 other TCGA tumour slides), and
+with a second open encoder (Phikon-v2). The last column is the fair yardstick: the same recipe trained
+*inside* that lab with whole patients held out.
+
+| Held out | Draw 1, UNI | Draw 2, UNI | Draw 2, Phikon-v2 | Draw 2, both encoders | Trained inside that lab |
+|---|---|---|---|---|---|
+| TCGA | 0.95 | 0.97 [0.94-0.99] | 0.93 | 0.97 [0.95-0.99] | 1.00 |
+| NDB-UFES fine | 0.95 | 0.95 [0.90-0.99] | 0.96 | 0.96 [0.91-0.99] | 0.96 |
+| NDB-UFES coarse | 0.92 | 0.91 [0.84-0.97] | 0.93 | 0.93 [0.87-0.98] | 0.93 |
+| Alexandria 400x (partial) | 0.99 | 1.00 | 1.00 | 1.00 | 1.00 |
+| ORCHID, normal against cancer | 0.85; one camera 0.90 | 0.88; one camera 0.90 | 0.75; one camera 0.79 | 0.88; one camera 0.89 | one camera 0.94 [0.81-1.00] |
+| ORCHID, OSMF against cancer | 0.90; one camera 0.88 | 0.90; one camera 0.88 | 0.72; one camera 0.69 | 0.89; one camera 0.85 | one camera 0.95 [0.90-0.98] |
+| Rahman 100x | 0.86 | 0.86 [0.83-0.90] | 0.84 | 0.87 [0.84-0.91] | 0.99 (no patient numbers) |
+| Rahman 400x | 0.84 | 0.84 [0.80-0.86] | 0.84 | 0.84 [0.81-0.87] | 0.96 (no patient numbers) |
+
+So on TCGA, NDB-UFES and Alexandria a model that has never seen the lab is within 0 to 3 points of
+one trained on that lab. On ORCHID it is 4 to 7 points short, and the second encoder is clearly worse
+there (the combination keeps the better one's level without being told which it is). On Rahman it
+is 12 points short, with the caveats of 2.11 on both sides of that comparison.
+
+A harder question on NDB-UFES, pre-cancer (leukoplakia with dysplasia) against OSCC, lab held out:
+0.90 [0.82-0.96] on the fine pictures and 0.88 [0.80-0.95] on the coarse ones.
+
 **One finding closes a loop.** Trained on all its cameras, where class and camera coincide, ORCHID
 is the worst teacher for other labs (0.46 to 0.79). Trained on its one clean camera alone it is a
 good one (0.79 to 0.92). The camera link of section 2.1 is what was wrong with it.
 
-**Not yet solved.** What separates this from "solved":
+**Solved for three labs, not for all five.** What separates this from "solved":
 
 - Alexandria is one quarter downloaded (all 480 normal pictures from 28 patients, 62 cancer pictures
   from 4 patients). The rest has to come through the browser; the download stalled at 175 of 680 MB.
 - Rahman needs a pathologist to look at the disputed pictures. A blinded sheet is ready:
-  `docs/portability/rahman_review.pdf` (120 pictures, no labels shown) with
-  `rahman_review_answers.csv` to fill in; the key is `rahman_review_key.csv`.
-- ORCHID's clean camera has three normal patients; OSMF against cancer (14 against 79 patients) is
-  the sturdier ORCHID number, and it is at 0.88 to 0.90, not above it.
-- One encoder and one draw of ORCHID pictures and TCGA slides so far. A second draw and a second
-  open encoder (Phikon-v2) are being computed, with the method frozen as it stands here.
-- Small sets: 74 pictures per NDB set, 37 normal TCGA slides, 4 cancer patients from Alexandria.
+  `docs/portability/rahman_review.pdf` (120 pictures, no labels shown; rebuild it with
+  `make_review_sheet.py`, it is too large for git) with `rahman_review_answers.csv` to fill in; the
+  key is `rahman_review_key.csv`.
+- ORCHID stays at 0.88 to 0.90 where its own model reaches 0.94 to 0.95. Treating its clean camera
+  as a microscope of its own did not change that. Its pictures (x1000, soft, one tile each at the
+  standard scale) are unlike every other lab's.
+- Small sets: 74 pictures per NDB set, 38 normal TCGA slides, 4 cancer patients from Alexandria.
 
 ## 1. Verdict
 

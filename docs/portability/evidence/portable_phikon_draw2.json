@@ -1,0 +1,347 @@
+{
+ "rahman100": {
+  "n": [
+   85,
+   436
+  ],
+  "single": {
+   "orchid_teacher": 0.727,
+   "tcga": 0.758,
+   "ndbfine": 0.781,
+   "ndbcoarse": 0.839,
+   "alexandria400": 0.666
+  },
+  "weights": {
+   "orchid_teacher": 0.45,
+   "tcga": 0.67,
+   "ndbfine": 0.93,
+   "ndbcoarse": 0.8,
+   "alexandria400": 0.4
+  },
+  "average": {
+   "auroc": 0.84,
+   "ci": [
+    0.793,
+    0.882
+   ]
+  },
+  "agreement": {
+   "auroc": 0.843,
+   "ci": [
+    0.795,
+    0.883
+   ]
+  },
+  "adapted": {
+   "auroc": 0.841,
+   "ci": [
+    0.799,
+    0.881
+   ]
+  }
+ },
+ "rahman400": {
+  "n": [
+   190,
+   483
+  ],
+  "single": {
+   "orchid_teacher": 0.695,
+   "tcga": 0.808,
+   "ndbfine": 0.827,
+   "ndbcoarse": 0.765,
+   "alexandria400": 0.729
+  },
+  "weights": {
+   "orchid_teacher": 0.41,
+   "tcga": 0.87,
+   "ndbfine": 0.85,
+   "ndbcoarse": 0.8,
+   "alexandria400": 0.65
+  },
+  "average": {
+   "auroc": 0.84,
+   "ci": [
+    0.809,
+    0.871
+   ]
+  },
+  "agreement": {
+   "auroc": 0.841,
+   "ci": [
+    0.809,
+    0.872
+   ]
+  },
+  "adapted": {
+   "auroc": 0.838,
+   "ci": [
+    0.807,
+    0.869
+   ]
+  }
+ },
+ "orchid": {
+  "n": [
+   224,
+   1522
+  ],
+  "single": {
+   "rahman100": 0.806,
+   "rahman400": 0.458,
+   "tcga": 0.734,
+   "ndbfine": 0.62,
+   "ndbcoarse": 0.618,
+   "alexandria400": 0.836
+  },
+  "weights": {
+   "rahman100": 0.39,
+   "rahman400": 0.42,
+   "tcga": 0.56,
+   "ndbfine": 0.87,
+   "ndbcoarse": 0.62,
+   "alexandria400": 0.31
+  },
+  "average": {
+   "auroc": 0.773,
+   "ci": [
+    0.708,
+    0.833
+   ],
+   "same_camera": 0.823
+  },
+  "agreement": {
+   "auroc": 0.731,
+   "ci": [
+    0.658,
+    0.803
+   ],
+   "same_camera": 0.802
+  },
+  "adapted": {
+   "auroc": 0.747,
+   "ci": [
+    0.675,
+    0.823
+   ],
+   "same_camera": 0.794
+  }
+ },
+ "tcga": {
+  "n": [
+   38,
+   173
+  ],
+  "single": {
+   "rahman100": 0.697,
+   "rahman400": 0.702,
+   "orchid_teacher": 0.758,
+   "ndbfine": 0.922,
+   "ndbcoarse": 0.804,
+   "alexandria400": 0.746
+  },
+  "weights": {
+   "rahman100": 0.48,
+   "rahman400": 0.52,
+   "orchid_teacher": 0.31,
+   "ndbfine": 0.92,
+   "ndbcoarse": 0.57,
+   "alexandria400": 0.64
+  },
+  "average": {
+   "auroc": 0.894,
+   "ci": [
+    0.845,
+    0.94
+   ],
+   "same_camera": 0.86
+  },
+  "agreement": {
+   "auroc": 0.904,
+   "ci": [
+    0.858,
+    0.943
+   ],
+   "same_camera": 0.849
+  },
+  "adapted": {
+   "auroc": 0.932,
+   "ci": [
+    0.896,
+    0.961
+   ],
+   "same_camera": 0.918
+  }
+ },
+ "ndbfine": {
+  "n": [
+   28,
+   46
+  ],
+  "single": {
+   "rahman100": 0.901,
+   "rahman400": 0.926,
+   "orchid_teacher": 0.913,
+   "tcga": 0.901,
+   "alexandria400": 0.807
+  },
+  "weights": {
+   "rahman100": 0.86,
+   "rahman400": 0.87,
+   "orchid_teacher": 0.78,
+   "tcga": 0.79,
+   "alexandria400": 0.74
+  },
+  "average": {
+   "auroc": 0.943,
+   "ci": [
+    0.877,
+    0.988
+   ]
+  },
+  "agreement": {
+   "auroc": 0.944,
+   "ci": [
+    0.879,
+    0.989
+   ]
+  },
+  "adapted": {
+   "auroc": 0.961,
+   "ci": [
+    0.914,
+    0.993
+   ]
+  }
+ },
+ "ndbcoarse": {
+  "n": [
+   29,
+   45
+  ],
+  "single": {
+   "rahman100": 0.939,
+   "rahman400": 0.559,
+   "orchid_teacher": 0.781,
+   "tcga": 0.651,
+   "alexandria400": 0.856
+  },
+  "weights": {
+   "rahman100": 0.86,
+   "rahman400": 0.45,
+   "orchid_teacher": 0.62,
+   "tcga": 0.42,
+   "alexandria400": 0.94
+  },
+  "average": {
+   "auroc": 0.852,
+   "ci": [
+    0.759,
+    0.935
+   ]
+  },
+  "agreement": {
+   "auroc": 0.884,
+   "ci": [
+    0.809,
+    0.955
+   ]
+  },
+  "adapted": {
+   "auroc": 0.93,
+   "ci": [
+    0.873,
+    0.98
+   ]
+  }
+ },
+ "alexandria400": {
+  "n": [
+   480,
+   62
+  ],
+  "single": {
+   "rahman100": 0.966,
+   "rahman400": 0.995,
+   "orchid_teacher": 0.961,
+   "tcga": 0.966,
+   "ndbfine": 0.979,
+   "ndbcoarse": 0.971
+  },
+  "weights": {
+   "rahman100": 0.68,
+   "rahman400": 0.46,
+   "orchid_teacher": 0.4,
+   "tcga": 0.6,
+   "ndbfine": 0.76,
+   "ndbcoarse": 0.82
+  },
+  "average": {
+   "auroc": 0.999,
+   "ci": [
+    0.998,
+    1.0
+   ]
+  },
+  "agreement": {
+   "auroc": 0.999,
+   "ci": [
+    0.997,
+    1.0
+   ]
+  },
+  "adapted": {
+   "auroc": 0.998,
+   "ci": [
+    0.992,
+    1.0
+   ]
+  }
+ },
+ "orchid_osmf": {
+  "n": [
+   452,
+   1522
+  ],
+  "single": {
+   "rahman100": 0.739,
+   "rahman400": 0.441,
+   "tcga": 0.676,
+   "ndbfine": 0.61,
+   "ndbcoarse": 0.63,
+   "alexandria400": 0.883
+  },
+  "weights": {
+   "rahman100": 0.35,
+   "rahman400": 0.38,
+   "tcga": 0.59,
+   "ndbfine": 0.86,
+   "ndbcoarse": 0.66,
+   "alexandria400": 0.33
+  },
+  "average": {
+   "auroc": 0.757,
+   "ci": [
+    0.694,
+    0.816
+   ],
+   "same_camera": 0.721
+  },
+  "agreement": {
+   "auroc": 0.715,
+   "ci": [
+    0.651,
+    0.778
+   ],
+   "same_camera": 0.707
+  },
+  "adapted": {
+   "auroc": 0.723,
+   "ci": [
+    0.649,
+    0.793
+   ],
+   "same_camera": 0.691
+  }
+ }
+}
