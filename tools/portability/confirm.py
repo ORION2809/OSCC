@@ -96,9 +96,10 @@ def main() -> int:
     for names in by_sha.values():
         if len(names) > 1:
             drop |= set(names) if len({n.split("_")[0] for n in names}) > 1 else set(sorted(names)[1:])
-    keep = np.array([Path(r["name"]).name not in drop for r in r_rec])
+    keep = np.array([Path(r["name"]).name not in drop for r in r_rec], dtype=bool)
     r_rec = [r for r, k in zip(r_rec, keep) if k]
-    r_x = {s: v[keep] for s, v in r_x.items()}
+    r_x = {s: v[keep] for s, v in r_x.items()} if len(keep) else r_x
+    have_rahman = len(r_rec) > 0
     ry = np.array([1 if r["cls"] == "oscc" else 0 for r in r_rec])
     rmag = np.array([r["split"] for r in r_rec])
     rid = np.array([r["name"] for r in r_rec])
@@ -144,7 +145,7 @@ def main() -> int:
     print("\nC. Between collections (normal vs cancer; no label of the test collection used)")
     out["C"] = {}
     nc = cls != "osmf"
-    for s in SETTINGS:
+    for s in SETTINGS if have_rahman else []:
         out["C"][s] = {}
         for mag in ("400x", "100x"):
             km = rmag == mag
@@ -187,7 +188,7 @@ def main() -> int:
     print("\nE. Camera shift of a Rahman-400x-trained score inside one ORCHID class (difference of means between cameras, in standard deviations)")
     out["E"] = {}
     km = rmag == "400x"
-    for s in SETTINGS:
+    for s in SETTINGS if have_rahman else []:
         z = train_scores(r_x[s][km], ry[km], o_x[s])
         row = {}
         for c in ("normal", "osmf") + CANCER:
