@@ -1,7 +1,9 @@
-> **Current state (17 December 2026): version 1.0 is frozen.** To pick the work up, read [RESUME.md](RESUME.md).
-> What was built and measured is in [releases/v1.0/RESEARCH_GUIDE.md](releases/v1.0/RESEARCH_GUIDE.md); what comes next is in
-> [releases/v1.0/NEXT_STAGE_PLAN.md](releases/v1.0/NEXT_STAGE_PLAN.md). The sections below were written in July 2026 and mix
-> plans with finished work. Where they differ from the research guide, the research guide is right.
+> **Current state (18 December 2026).** Version 1.0 of the app is frozen ([releases/v1.0/RESEARCH_GUIDE.md](releases/v1.0/RESEARCH_GUIDE.md)).
+> Work since then is the portability study: a cancer detector that works on a lab it has never seen, with no labels from it.
+> Results: [docs/portability/SCOREBOARD.md](docs/portability/SCOREBOARD.md). What was found, the method and what is still open:
+> [docs/portability/PLAN.md](docs/portability/PLAN.md). To pick the work up, read [RESUME.md](RESUME.md).
+> The sections below were written in July 2026 and mix plans with finished work. Where they differ from those documents,
+> those documents are right.
 
 <div align="center">
   <h1>🩺 OralPath — OSCC Diagnostic Assistant</h1>
