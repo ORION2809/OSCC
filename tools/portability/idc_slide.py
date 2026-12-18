@@ -112,14 +112,14 @@ class IdcSlide:
             i += 8 + n
         return out
 
-    def random_frames(self, n: int, rng: np.random.Generator, keep, probes: int = 60) -> list[Image.Image]:
+    def random_frames(self, n: int, rng: np.random.Generator, keep, probes: int = 60, skip: int = 5) -> list[Image.Image]:
         """Up to `n` frames for which `keep(frame)` is true, from random places in the file."""
         out: list[Image.Image] = []
         last = self.size - int(self.mean_frame * 12) - 65536
         for _ in range(probes):
             if len(out) >= n or last <= self.data_start:
                 break
-            for f in self.frames_near(int(rng.integers(self.data_start, last))):
+            for f in self.frames_near(int(rng.integers(self.data_start, last)), skip=skip):
                 if f.size == self.tile and keep(f):
                     out.append(f)
         return out

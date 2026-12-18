@@ -9,7 +9,8 @@ Commons. 111 slides are marked as tumour and 70 as normal tissue (of 68 of the s
 carry no such mark and are left out. Hospitals and consortium are different from TCGA's.
 
 No slide is downloaded. From each, 8 tissue tiles are read with a few byte-range requests (idc_slide.py: these
-files have no table of tile positions, so tiles are taken from random places in the file). Each stored tile is
+files have no table of tile positions, so tiles are taken from random places in the file; a slide where 60 tries
+give fewer than 3 tissue tiles gets 300 more, and is left out if it still has fewer than 3). Each stored tile is
 240 pixels; from it:
   std     the central 181 pixels resized to 224: 0.40 um per pixel, the first standard scale
   um57    the whole tile resized to 224: 0.53 um per pixel, the nearest this layout gives to the second (0.57)
@@ -64,7 +65,10 @@ def read(row: dict) -> dict:
     rng = np.random.default_rng(int(row["series"][:8], 16))
     try:
         sl = IdcSlide(row["series"])
-        frames = sl.random_frames(N_TILES, rng, lambda f: tissue_fraction(f) >= 0.5)
+        keep = lambda f: tissue_fraction(f) >= 0.5  # noqa: E731
+        frames = sl.random_frames(N_TILES, rng, keep)
+        if len(frames) < 3:                                        # little tissue on the slide: look longer, right where a probe lands
+            frames += sl.random_frames(N_TILES - len(frames), rng, keep, probes=300, skip=1)
         info = {**row, "mpp": sl.mpp, "frames": sl.frames, "tile_px": sl.tile[0], "fetched_mb": round(sl.fetched / 1e6, 2), "n": len(frames)}
         sl.close()
         side = int(round(224 * STD_UM / sl.mpp))

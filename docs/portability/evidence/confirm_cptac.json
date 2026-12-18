@@ -1,0 +1,261 @@
+{
+ "slides": [
+  69,
+  111
+ ],
+ "patients": 110,
+ "teachers": [
+  "rahman100",
+  "rahman400",
+  "orchid_teacher",
+  "tcga",
+  "ndbfine",
+  "ndbcoarse",
+  "alexandria400",
+  "ocdc"
+ ],
+ "primary: UNI + Phikon-v2, 0.40 and 0.57": {
+  "combined": {
+   "auroc": 0.99,
+   "ci": [
+    0.978,
+    0.998
+   ]
+  },
+  "adapted": {
+   "auroc": 0.995,
+   "ci": [
+    0.988,
+    1.0
+   ]
+  },
+  "experts_alone": {
+   "rahman100": 0.893,
+   "rahman400": 0.702,
+   "orchid_teacher": 0.691,
+   "tcga": 0.971,
+   "ndbfine": 0.949,
+   "ndbcoarse": 0.942,
+   "alexandria400": 0.936,
+   "ocdc": 0.989,
+   "rahman100#2": 0.911,
+   "rahman400#2": 0.756,
+   "orchid_teacher#2": 0.676,
+   "tcga#2": 0.982,
+   "ndbfine#2": 0.95,
+   "ndbcoarse#2": 0.946,
+   "alexandria400#2": 0.933,
+   "ocdc#2": 0.992,
+   "rahman100#3": 0.925,
+   "rahman400#3": 0.809,
+   "orchid_teacher#3": 0.684,
+   "tcga#3": 0.964,
+   "ndbfine#3": 0.968,
+   "ndbcoarse#3": 0.911,
+   "alexandria400#3": 0.782,
+   "ocdc#3": 0.956,
+   "rahman100#4": 0.943,
+   "rahman400#4": 0.886,
+   "orchid_teacher#4": 0.7,
+   "tcga#4": 0.977,
+   "ndbfine#4": 0.977,
+   "ndbcoarse#4": 0.807,
+   "alexandria400#4": 0.83,
+   "ocdc#4": 0.969
+  },
+  "weights": {
+   "rahman100": 0.82,
+   "rahman400": 0.47,
+   "orchid_teacher": 0.57,
+   "tcga": 0.91,
+   "ndbfine": 0.9,
+   "ndbcoarse": 0.67,
+   "alexandria400": 0.94,
+   "ocdc": 0.86,
+   "rahman100#2": 0.82,
+   "rahman400#2": 0.58,
+   "orchid_teacher#2": 0.54,
+   "tcga#2": 0.9,
+   "ndbfine#2": 0.93,
+   "ndbcoarse#2": 0.75,
+   "alexandria400#2": 0.93,
+   "ocdc#2": 0.88,
+   "rahman100#3": 0.79,
+   "rahman400#3": 0.71,
+   "orchid_teacher#3": 0.47,
+   "tcga#3": 0.87,
+   "ndbfine#3": 0.88,
+   "ndbcoarse#3": 0.82,
+   "alexandria400#3": 0.67,
+   "ocdc#3": 0.72,
+   "rahman100#4": 0.83,
+   "rahman400#4": 0.83,
+   "orchid_teacher#4": 0.53,
+   "tcga#4": 0.83,
+   "ndbfine#4": 0.89,
+   "ndbcoarse#4": 0.59,
+   "alexandria400#4": 0.76,
+   "ocdc#4": 0.78
+  },
+  "sensitivity_specificity_ten_slides": [
+   0.982,
+   0.861
+  ]
+ },
+ "UNI, 0.40 and 0.57": {
+  "combined": {
+   "auroc": 0.986,
+   "ci": [
+    0.973,
+    0.996
+   ]
+  },
+  "adapted": {
+   "auroc": 0.996,
+   "ci": [
+    0.99,
+    1.0
+   ]
+  },
+  "experts_alone": {
+   "rahman100": 0.893,
+   "rahman400": 0.702,
+   "orchid_teacher": 0.691,
+   "tcga": 0.971,
+   "ndbfine": 0.949,
+   "ndbcoarse": 0.942,
+   "alexandria400": 0.936,
+   "ocdc": 0.989,
+   "rahman100#2": 0.911,
+   "rahman400#2": 0.756,
+   "orchid_teacher#2": 0.676,
+   "tcga#2": 0.982,
+   "ndbfine#2": 0.95,
+   "ndbcoarse#2": 0.946,
+   "alexandria400#2": 0.933,
+   "ocdc#2": 0.992
+  },
+  "weights": {
+   "rahman100": 0.86,
+   "rahman400": 0.49,
+   "orchid_teacher": 0.64,
+   "tcga": 0.88,
+   "ndbfine": 0.92,
+   "ndbcoarse": 0.6,
+   "alexandria400": 0.94,
+   "ocdc": 0.86,
+   "rahman100#2": 0.85,
+   "rahman400#2": 0.61,
+   "orchid_teacher#2": 0.62,
+   "tcga#2": 0.89,
+   "ndbfine#2": 0.96,
+   "ndbcoarse#2": 0.71,
+   "alexandria400#2": 0.94,
+   "ocdc#2": 0.88
+  },
+  "sensitivity_specificity_ten_slides": [
+   0.984,
+   0.861
+  ]
+ },
+ "UNI, 0.40 (earlier setting)": {
+  "combined": {
+   "auroc": 0.984,
+   "ci": [
+    0.97,
+    0.995
+   ]
+  },
+  "adapted": {
+   "auroc": 0.995,
+   "ci": [
+    0.99,
+    1.0
+   ]
+  },
+  "experts_alone": {
+   "rahman100": 0.893,
+   "rahman400": 0.702,
+   "orchid_teacher": 0.691,
+   "tcga": 0.971,
+   "ndbfine": 0.949,
+   "ndbcoarse": 0.942,
+   "alexandria400": 0.936,
+   "ocdc": 0.989
+  },
+  "weights": {
+   "rahman100": 0.84,
+   "rahman400": 0.45,
+   "orchid_teacher": 0.6,
+   "tcga": 0.89,
+   "ndbfine": 0.92,
+   "ndbcoarse": 0.6,
+   "alexandria400": 0.94,
+   "ocdc": 0.86
+  },
+  "sensitivity_specificity_ten_slides": [
+   0.982,
+   0.858
+  ]
+ },
+ "inside": {
+  "nd16": [
+   1.0,
+   [
+    0.998,
+    1.0
+   ]
+  ],
+  "nd11": [
+   1.0,
+   [
+    1.0,
+    1.0
+   ]
+  ]
+ },
+ "margin": 0.03,
+ "passed": true,
+ "extra_not_in_the_plan": {
+  "without the TCGA teacher": {
+   "combined": {
+    "auroc": 0.985,
+    "ci": [
+     0.971,
+     0.997
+    ]
+   },
+   "adapted": {
+    "auroc": 0.991,
+    "ci": [
+     0.98,
+     0.999
+    ]
+   },
+   "sensitivity_specificity_ten_slides": [
+    0.968,
+    0.866
+   ]
+  },
+  "microscope-camera teachers only (no TCGA, no OCDC)": {
+   "combined": {
+    "auroc": 0.972,
+    "ci": [
+     0.954,
+     0.988
+    ]
+   },
+   "adapted": {
+    "auroc": 0.976,
+    "ci": [
+     0.959,
+     0.992
+    ]
+   },
+   "sensitivity_specificity_ten_slides": [
+    0.937,
+    0.864
+   ]
+  }
+ }
+}

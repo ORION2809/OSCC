@@ -11,6 +11,8 @@ Alexandria 400x, OCDC), second draw of ORCHID and TCGA (the one that has both en
   secondary    UNI at both scales; UNI at 0.40 alone (the setting before the scale comparison)
   yardstick    the same recipe trained inside CPTAC, whole patients held out, at each scale (the higher counts)
   decision     sensitivity and specificity when ten of CPTAC's normal slides set the threshold
+After the planned figures, one analysis added after the run: the same with the TCGA teacher taken away, and with
+only the microscope-camera collections as teachers.
 Writes work/portability/out/confirm_cptac.json.
 """
 from __future__ import annotations
@@ -64,6 +66,16 @@ def main() -> int:
     got = out[next(iter(VARIANTS))]["adapted"]["auroc"]
     out["inside"], out["margin"], out["passed"] = yard, MARGIN, bool(got >= bar - MARGIN)
     print(f"   pass mark: within {MARGIN} of {bar:.3f}; primary {got:.3f}: {'PASSED' if out['passed'] else 'NOT PASSED'}")
+    # Added after the run, not part of the plan: how much rests on TCGA, the one teacher made of scanned slides
+    # of the same kind. The frozen setting again, with teachers taken away.
+    out["extra_not_in_the_plan"] = {}
+    for name, drop in (("without the TCGA teacher", ("tcga",)), ("microscope-camera teachers only (no TCGA, no OCDC)", ("tcga", "ocdc"))):
+        vs = [{k: v for k, v in view.items() if k not in drop} for view in views]
+        r = P.run(vs[0], "cptac", verbose=False, test=tests[0], more=vs[1:], more_tests=tests[1:], keep_scores=True)
+        sens, spec = decision(r["_scores"], r["_y"])
+        out["extra_not_in_the_plan"][name] = {"combined": r["agreement"], "adapted": r["adapted"], "sensitivity_specificity_ten_slides": [round(sens, 3), round(spec, 3)]}
+        print(f"   extra, {name}: combined {r['agreement']['auroc']:.3f}, adapted {r['adapted']['auroc']:.3f} [{r['adapted']['ci'][0]:.2f}-{r['adapted']['ci'][1]:.2f}], "
+              f"sensitivity {sens:.2f} / specificity {spec:.2f}")
     (OUT / "confirm_cptac.json").write_text(json.dumps(out, indent=1))
     return 0
 

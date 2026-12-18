@@ -78,4 +78,44 @@ quarter has been seen.
 
 ## Results
 
-To be filled in after the run; see the commit that follows this one.
+### 1. CPTAC-HNSCC (run on 19 December 2026, after commit e954916 that fixed the plan above)
+
+180 of the 181 marked slides: 69 normal and 111 tumour, 110 patients. One normal slide was left out
+because fewer than three tissue tiles were found on it. `python tools/portability/confirm_cptac.py`;
+figures in `evidence/confirm_cptac.json`.
+
+| Setting | Before adaptation | After adaptation | Sensitivity / specificity, threshold from ten normal slides |
+|---|---|---|---|
+| **Primary: UNI + Phikon-v2, 0.40 and 0.57** | 0.990 [0.98-1.00] | **0.995 [0.99-1.00]** | 0.98 / 0.86 |
+| UNI, 0.40 and 0.57 | 0.986 [0.97-1.00] | 0.996 [0.99-1.00] | 0.98 / 0.86 |
+| UNI, 0.40 (earlier setting) | 0.984 [0.97-1.00] | 0.995 [0.99-1.00] | 0.98 / 0.86 |
+| Trained inside CPTAC, patients held out | | 1.000 [1.00-1.00] | |
+
+**Passed:** 0.995 against a bar of 1.000, margin 0.03. With no label from CPTAC the method is level
+with a model trained on CPTAC's own labels.
+
+What this run does not settle: the three settings come out the same here, so CPTAC confirms the method
+but not the choice between one scale and two. That choice rests on the nine sets in the table above.
+
+Added after the run, not part of the plan. TCGA is the one teacher made of the same kind of material
+(scanned slides, normal tissue against tumour), so the frozen setting was run again with teachers
+taken away:
+
+| Teachers | After adaptation | Sensitivity / specificity |
+|---|---|---|
+| All but TCGA | 0.991 [0.98-1.00] | 0.97 / 0.87 |
+| Microscope-camera collections only (Rahman, ORCHID, NDB-UFES, Alexandria; no TCGA, no OCDC) | 0.976 [0.96-0.99] | 0.94 / 0.86 |
+
+So experts taught only on photographs taken through microscopes in India, Brazil and Egypt reach 0.98
+on scanned slides of a consortium they never saw.
+
+A note on how the tiles were read. The CPTAC files have no table of tile positions, so tiles come from
+random places in the file, which favours dense tissue over fat and empty glass (`idc_slide.py`). This
+is the same for tumour and normal slides and uses no label.
+
+Correction to the first line of this file: it was committed at 00:01 on 19 December, not 00:20.
+
+### 2. The rest of Alexandria
+
+Not run yet: the 1,236 pictures are not on disk. The collection's site refuses scripted downloads, so
+they have to come through a browser.
