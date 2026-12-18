@@ -47,6 +47,8 @@ def ranks(v: np.ndarray) -> np.ndarray:
 
 
 def agreement_weights(s: np.ndarray, iters: int = 50) -> np.ndarray:
+    if s.shape[1] == 1:                                          # a single expert: nothing to weigh
+        return np.ones(1)
     c = np.cov(s, rowvar=False)
     v = np.sqrt(np.abs(np.diag(c))) * 0.5
     for _ in range(iters):

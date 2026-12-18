@@ -64,13 +64,15 @@ documented scale and at the scale the tool misread (2.7).
 
 - Alexandria is one quarter downloaded (all 480 normal pictures from 28 patients, 62 cancer pictures
   from 4 patients). The rest has to come through the browser; the download stalled at 175 of 680 MB.
-- Rahman needs a pathologist to look at the disputed pictures (2.11). A blinded sheet is ready:
-  `docs/portability/rahman_review.pdf` (120 pictures, no labels shown; rebuild it with
-  `make_review_sheet.py`, it is too large for git) with `rahman_review_answers.csv` to fill in; the
-  key is `rahman_review_key.csv`.
-- ORCHID stays at 0.88 to 0.90 where its own model reaches 0.95. Extra experts at a finer scale and
-  treating its clean camera as a microscope of its own did not change that. Its pictures (x1000,
-  soft, one tile each at the standard scale) are unlike every other lab's.
+- Rahman and ORCHID need a pathologist to look at the disputed pictures (2.11). Two blinded sheets
+  are ready, with no labels shown: `docs/portability/rahman_review.pdf` (120 pictures) and
+  `docs/portability/orchid_review.pdf` (60 pictures). Answers go into `rahman_review_answers.csv` and
+  `orchid_review_answers.csv`; the keys are the `*_review_key.csv` files, not for the reviewer.
+- ORCHID stays at 0.88 to 0.90 where its own model reaches 0.95. Extra experts at a finer scale,
+  other settings of the adaptation step, and treating its clean camera as a microscope of its own
+  did not change that. On its clean camera almost no non-cancer picture scores high (11 of 337 above
+  the median); the loss is cancer-labelled pictures that score low, and those show bland,
+  keratinised cells (2.11).
 - Small sets: 74 pictures per NDB set, 38 normal TCGA slides, 15 OCDC patients, 4 cancer patients
   from Alexandria.
 - Grading does not carry over yet (stage 6).
@@ -320,6 +322,13 @@ them (`work/portability/out/rahman_disagreements_rahman400.png`, `..._rahman100.
 - labelled cancer, scored as benign by all: one slide's series of orderly, heavily keratinised
   epithelium in a magenta stain, intact thin epithelium over loose connective tissue, and grey
   out-of-focus pictures.
+
+ORCHID's clean camera shows the same pattern (`work/portability/out/orchid_disagreements.png`): the
+carcinoma-labelled pictures that score lowest are fields of pale, keratinised cells with small dark
+nuclei, indistinguishable to this eye from the non-cancer reference pictures, and the OSMF pictures
+that score highest have large nuclei with coarse chromatin. In both collections the label is the
+slide's diagnosis; whether carcinoma is visible in the photographed field is a different question,
+and it is the one a field-level model answers.
 
 This is a reading by a model and a non-pathologist and needs a pathologist. If it holds, it explains
 three things at once: why outside models stop at 0.82 to 0.87 on Rahman, why a model trained inside

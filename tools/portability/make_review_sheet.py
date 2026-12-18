@@ -1,11 +1,15 @@
 """A blinded review sheet for a pathologist: are Rahman's disputed labels wrong, or is the model?
 
-  python tools/portability/make_review_sheet.py
+  python tools/portability/make_review_sheet.py            # Rahman
+  python tools/portability/make_review_sheet.py orchid     # ORCHID's clean camera (pictures are fetched from the archive)
 
 Five classifiers trained on five other labs are combined (portable.py, without adaptation) and score every
 Rahman picture. The sheet holds, for each magnification, the 20 pictures labelled normal that score most
 cancer-like, the 20 labelled cancer that score least cancer-like, and 20 pictures where label and model agree
 (10 of each label), all shuffled and numbered. Neither the label nor the score is shown.
+
+The ORCHID sheet works the same way on the 1280-pixel camera: 20 pictures labelled normal or OSMF that score most
+cancer-like, 20 labelled carcinoma that score least cancer-like, 20 where label and model agree.
 
 Writes docs/portability/rahman_review.pdf (for the reviewer) and rahman_review_key.csv (not for the reviewer:
 number, file, label, model percentile, why it was included), plus an empty answers file to fill in.
@@ -46,9 +50,45 @@ def combined_scores(cols: dict, tgt: str) -> np.ndarray:
     return s @ P.agreement_weights(s)
 
 
+def orchid_items(cols: dict, rng: random.Random) -> list[dict]:
+    from stream_features import load_store
+    rec, feats = load_store("orchid", pooled=False)
+    idx = [i for i, r in enumerate(rec) if r["width"] == 1280]
+    test = {"bags": [feats["nd16"][i] for i in idx], "y": np.array([1 if rec[i]["cls"] in L.CANCER else 0 for i in idx]),
+            "group": np.array([rec[i]["case"] for i in idx]), "stratum": np.array(["1280"] * len(idx))}
+    L.LAB["orchid_x"] = "orchid"
+    r = P.run(cols, "orchid_x", verbose=False, test=test, keep_scores=True)
+    z, y = r["_scores"], r["_y"]
+    pct = np.array([100.0 * (z < v).mean() for v in z])
+    order = np.argsort(z)
+
+    def spread(cands: list[int], n: int) -> list[int]:           # at most three pictures per patient
+        out, seen = [], {}
+        for i in cands:
+            c = rec[idx[i]]["case"]
+            if seen.get(c, 0) < 3:
+                out.append(i)
+                seen[c] = seen.get(c, 0) + 1
+            if len(out) == n:
+                break
+        return out
+
+    picks = [(i, "labelled not cancer, model says cancer") for i in spread([i for i in order[::-1] if y[i] == 0], 20)]
+    picks += [(i, "labelled cancer, model says not cancer") for i in spread([i for i in order if y[i] == 1], 20)]
+    picks += [(i, "label and model agree") for i in rng.sample([i for i in order if y[i] == 0][:120], 10) + rng.sample([i for i in order[::-1] if y[i] == 1][:300], 10)]
+    return [{"file": rec[idx[i]]["name"], "magnification": "1000x", "label": rec[idx[i]]["cls"], "model_percentile": round(float(pct[i]), 1), "why": why} for i, why in picks]
+
+
 def main() -> int:
     cols = L.load_collections()
     rng = random.Random(18)
+    which = "orchid" if sys.argv[1:] == ["orchid"] else "rahman"
+    if which == "orchid":
+        from fetch_parallel import RemoteArchive, kaggle_url
+        from paths import ORCHID_KAGGLE
+        arc = RemoteArchive(lambda: kaggle_url(ORCHID_KAGGLE))
+        return write_sheet(orchid_items(cols, rng), "orchid", rng, lambda name: Image.open(io.BytesIO(arc.read(name))),
+                           "These are H&E photomicrographs of oral tissue from a public collection (ORCHID, 2024), at x1000 (oil).")
     items = []
     for tgt, mag in (("rahman400", "400x"), ("rahman100", "100x")):
         z = combined_scores(cols, tgt)
@@ -63,24 +103,29 @@ def main() -> int:
         for i, why in [(i, "labelled normal, model says cancer") for i in normal_high] + [(i, "labelled cancer, model says not cancer") for i in cancer_low] + \
                       [(i, "label and model agree") for i in agree]:
             items.append({"file": str(names[i]), "magnification": mag, "label": "cancer" if y[i] == 1 else "normal", "model_percentile": round(float(pct[i]), 1), "why": why})
+    return write_sheet(items, "rahman", rng, lambda name: Image.open(RAHMAN / name),
+                       "These are H&E photomicrographs of oral tissue from a public collection (Rahman et al. 2020), at x100 or x400.")
+
+
+def write_sheet(items: list[dict], which: str, rng: random.Random, open_image, first_line: str) -> int:
     rng.shuffle(items)
     for n, it in enumerate(items, 1):
         it["number"] = n
 
-    pdf = DOCS / "rahman_review.pdf"
+    pdf = DOCS / f"{which}_review.pdf"
     c = canvas.Canvas(str(pdf), pagesize=A4)
     w, h = A4
     c.setFont("Helvetica-Bold", 16)
-    c.drawString(50, h - 70, "Review of 120 oral histology pictures")
+    c.drawString(50, h - 70, f"Review of {len(items)} oral histology pictures")
     c.setFont("Helvetica", 11)
-    text = ["These are H&E photomicrographs of oral tissue from a public collection (Rahman et al. 2020), at x100 or x400.",
+    text = [first_line,
             "For each picture, please judge the picture alone, not what the patient may have had:",
             "",
             "    C  = carcinoma is visible in this field",
             "    N  = no carcinoma visible in this field (normal, reactive or benign tissue)",
             "    ?  = cannot tell from this picture (out of focus, too little tissue, other reason)",
             "",
-            "Write one letter per picture in the answers file (rahman_review_answers.csv) or on the page.",
+            f"Write one letter per picture in the answers file ({which}_review_answers.csv) or on the page.",
             "A short comment is welcome where the choice was hard. The pictures are in random order.",
             "There are no trick pictures and no expected number of each answer."]
     y0 = h - 110
@@ -96,7 +141,7 @@ def main() -> int:
         col, row = slot % 2, slot // 2
         x = 40 + col * (iw + 20)
         y = h - 50 - (row + 1) * (ih + 55) + 40
-        im = Image.open(RAHMAN / it["file"]).convert("RGB")
+        im = open_image(it["file"]).convert("RGB")
         if im.size[0] < im.size[1]:
             im = im.rotate(90, expand=True)
         buf = io.BytesIO()                                       # as JPEG, or the file grows to hundreds of megabytes
@@ -108,11 +153,11 @@ def main() -> int:
         c.setFont("Helvetica", 10)
         c.drawString(x + 30, y - 14, f"x{it['magnification'][:-1]}        C  [  ]      N  [  ]      ?  [  ]")
     c.save()
-    with (DOCS / "rahman_review_key.csv").open("w", newline="") as f:
+    with (DOCS / f"{which}_review_key.csv").open("w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=["number", "file", "magnification", "label", "model_percentile", "why"])
         wr.writeheader()
         wr.writerows(sorted(items, key=lambda r: r["number"]))
-    with (DOCS / "rahman_review_answers.csv").open("w", newline="") as f:
+    with (DOCS / f"{which}_review_answers.csv").open("w", newline="") as f:
         wr = csv.writer(f)
         wr.writerow(["number", "answer (C, N or ?)", "comment"])
         wr.writerows([[it["number"], "", ""] for it in sorted(items, key=lambda r: r["number"])])
