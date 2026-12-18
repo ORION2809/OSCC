@@ -1,0 +1,777 @@
+{
+ "rows": [
+  {
+   "patient": "129913",
+   "section": "01",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.867,
+    "next_best_elsewhere": 0.406,
+    "position": [
+     191,
+     64
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 9.0,
+    "match": 0.222,
+    "next_best_elsewhere": 0.2,
+    "position": [
+     103,
+     269
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.715,
+    "next_best_elsewhere": 0.235,
+    "position": [
+     147,
+     115
+    ]
+   }
+  },
+  {
+   "patient": "129913",
+   "section": "02",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.812,
+    "next_best_elsewhere": 0.322,
+    "position": [
+     85,
+     259
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.0,
+    "match": 0.886,
+    "next_best_elsewhere": 0.245,
+    "position": [
+     80,
+     105
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.836,
+    "next_best_elsewhere": 0.315,
+    "position": [
+     116,
+     301
+    ]
+   }
+  },
+  {
+   "patient": "178763",
+   "section": "01",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.935,
+    "next_best_elsewhere": 0.749,
+    "position": [
+     138,
+     119
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 9.0,
+    "match": 0.574,
+    "next_best_elsewhere": 0.546,
+    "position": [
+     186,
+     195
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 8.42,
+    "match": 0.588,
+    "next_best_elsewhere": 0.557,
+    "position": [
+     160,
+     84
+    ]
+   }
+  },
+  {
+   "patient": "178763",
+   "section": "02",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.597,
+    "next_best_elsewhere": 0.346,
+    "position": [
+     149,
+     22
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.0,
+    "match": 0.914,
+    "next_best_elsewhere": 0.171,
+    "position": [
+     133,
+     109
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.842,
+    "next_best_elsewhere": 0.191,
+    "position": [
+     201,
+     65
+    ]
+   }
+  },
+  {
+   "patient": "291933",
+   "section": "01",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.845,
+    "next_best_elsewhere": 0.467,
+    "position": [
+     180,
+     119
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.0,
+    "match": 0.944,
+    "next_best_elsewhere": 0.392,
+    "position": [
+     153,
+     88
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.862,
+    "next_best_elsewhere": 0.429,
+    "position": [
+     241,
+     154
+    ]
+   }
+  },
+  {
+   "patient": "291933",
+   "section": "02",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.801,
+    "next_best_elsewhere": 0.535,
+    "position": [
+     133,
+     60
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.0,
+    "match": 0.942,
+    "next_best_elsewhere": 0.235,
+    "position": [
+     116,
+     44
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.781,
+    "next_best_elsewhere": 0.227,
+    "position": [
+     179,
+     78
+    ]
+   }
+  },
+  {
+   "patient": "356922",
+   "section": "01",
+   "4X_in_2X": {
+    "ratio": 9.0,
+    "match": 0.6,
+    "next_best_elsewhere": 0.561,
+    "position": [
+     282,
+     251
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.0,
+    "match": 0.837,
+    "next_best_elsewhere": 0.345,
+    "position": [
+     105,
+     20
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 8.14,
+    "match": 0.307,
+    "next_best_elsewhere": 0.283,
+    "position": [
+     256,
+     194
+    ]
+   }
+  },
+  {
+   "patient": "356922",
+   "section": "02",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.649,
+    "next_best_elsewhere": 0.208,
+    "position": [
+     92,
+     127
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.0,
+    "match": 0.849,
+    "next_best_elsewhere": 0.152,
+    "position": [
+     81,
+     105
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.652,
+    "next_best_elsewhere": 0.18,
+    "position": [
+     124,
+     168
+    ]
+   }
+  },
+  {
+   "patient": "393815",
+   "section": "01",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.814,
+    "next_best_elsewhere": 0.517,
+    "position": [
+     118,
+     145
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.0,
+    "match": 0.902,
+    "next_best_elsewhere": 0.324,
+    "position": [
+     80,
+     105
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.748,
+    "next_best_elsewhere": 0.423,
+    "position": [
+     150,
+     187
+    ]
+   }
+  },
+  {
+   "patient": "393815",
+   "section": "02",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.707,
+    "next_best_elsewhere": 0.218,
+    "position": [
+     92,
+     126
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 8.42,
+    "match": 0.16,
+    "next_best_elsewhere": 0.137,
+    "position": [
+     123,
+     366
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.874,
+    "next_best_elsewhere": 0.192,
+    "position": [
+     169,
+     174
+    ]
+   }
+  },
+  {
+   "patient": "466175",
+   "section": "01",
+   "4X_in_2X": {
+    "ratio": 2.0,
+    "match": 0.903,
+    "next_best_elsewhere": 0.309,
+    "position": [
+     85,
+     6
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.52,
+    "match": 0.824,
+    "next_best_elsewhere": 0.324,
+    "position": [
+     64,
+     2
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.882,
+    "next_best_elsewhere": 0.399,
+    "position": [
+     117,
+     8
+    ]
+   }
+  },
+  {
+   "patient": "466175",
+   "section": "02",
+   "4X_in_2X": {
+    "ratio": 2.0,
+    "match": 0.906,
+    "next_best_elsewhere": 0.518,
+    "position": [
+     136,
+     21
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.52,
+    "match": 0.729,
+    "next_best_elsewhere": 0.26,
+    "position": [
+     111,
+     96
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.914,
+    "next_best_elsewhere": 0.329,
+    "position": [
+     192,
+     70
+    ]
+   }
+  },
+  {
+   "patient": "730890",
+   "section": "01",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.82,
+    "next_best_elsewhere": 0.311,
+    "position": [
+     74,
+     179
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.06,
+    "match": 0.226,
+    "next_best_elsewhere": 0.211,
+    "position": [
+     29,
+     0
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.85,
+    "next_best_elsewhere": 0.185,
+    "position": [
+     85,
+     176
+    ]
+   }
+  },
+  {
+   "patient": "730890",
+   "section": "02",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.742,
+    "next_best_elsewhere": 0.171,
+    "position": [
+     91,
+     63
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.0,
+    "match": 0.846,
+    "next_best_elsewhere": 0.141,
+    "position": [
+     80,
+     105
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.726,
+    "next_best_elsewhere": 0.149,
+    "position": [
+     123,
+     105
+    ]
+   }
+  },
+  {
+   "patient": "739426",
+   "section": "01",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.869,
+    "next_best_elsewhere": 0.548,
+    "position": [
+     34,
+     130
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.0,
+    "match": 0.91,
+    "next_best_elsewhere": 0.313,
+    "position": [
+     81,
+     105
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.85,
+    "next_best_elsewhere": 0.425,
+    "position": [
+     66,
+     172
+    ]
+   }
+  },
+  {
+   "patient": "739426",
+   "section": "02",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.741,
+    "next_best_elsewhere": 0.21,
+    "position": [
+     92,
+     127
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.0,
+    "match": 0.863,
+    "next_best_elsewhere": 0.199,
+    "position": [
+     80,
+     105
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.725,
+    "next_best_elsewhere": 0.2,
+    "position": [
+     123,
+     168
+    ]
+   }
+  },
+  {
+   "patient": "814135",
+   "section": "01",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.883,
+    "next_best_elsewhere": 0.448,
+    "position": [
+     92,
+     104
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.0,
+    "match": 0.882,
+    "next_best_elsewhere": 0.383,
+    "position": [
+     80,
+     105
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.837,
+    "next_best_elsewhere": 0.448,
+    "position": [
+     124,
+     146
+    ]
+   }
+  },
+  {
+   "patient": "814135",
+   "section": "02",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.699,
+    "next_best_elsewhere": 0.24,
+    "position": [
+     92,
+     126
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.0,
+    "match": 0.819,
+    "next_best_elsewhere": 0.188,
+    "position": [
+     80,
+     105
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.676,
+    "next_best_elsewhere": 0.218,
+    "position": [
+     124,
+     168
+    ]
+   }
+  },
+  {
+   "patient": "865351",
+   "section": "01",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.864,
+    "next_best_elsewhere": 0.317,
+    "position": [
+     50,
+     60
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 9.0,
+    "match": 0.271,
+    "next_best_elsewhere": 0.24,
+    "position": [
+     113,
+     314
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.902,
+    "next_best_elsewhere": 0.274,
+    "position": [
+     121,
+     102
+    ]
+   }
+  },
+  {
+   "patient": "865351",
+   "section": "02",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.847,
+    "next_best_elsewhere": 0.403,
+    "position": [
+     92,
+     138
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.0,
+    "match": 0.93,
+    "next_best_elsewhere": 0.353,
+    "position": [
+     77,
+     180
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.924,
+    "next_best_elsewhere": 0.467,
+    "position": [
+     122,
+     210
+    ]
+   }
+  },
+  {
+   "patient": "931707",
+   "section": "01",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.867,
+    "next_best_elsewhere": 0.577,
+    "position": [
+     98,
+     178
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.0,
+    "match": 0.883,
+    "next_best_elsewhere": 0.435,
+    "position": [
+     40,
+     180
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.803,
+    "next_best_elsewhere": 0.415,
+    "position": [
+     113,
+     250
+    ]
+   }
+  },
+  {
+   "patient": "931707",
+   "section": "02",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.616,
+    "next_best_elsewhere": 0.224,
+    "position": [
+     92,
+     127
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 2.0,
+    "match": 0.923,
+    "next_best_elsewhere": 0.162,
+    "position": [
+     81,
+     105
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 5.1,
+    "match": 0.682,
+    "next_best_elsewhere": 0.151,
+    "position": [
+     123,
+     168
+    ]
+   }
+  },
+  {
+   "patient": "964666",
+   "section": "01",
+   "4X_in_2X": {
+    "ratio": 2.61,
+    "match": 0.654,
+    "next_best_elsewhere": 0.535,
+    "position": [
+     16,
+     0
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 9.0,
+    "match": 0.307,
+    "next_best_elsewhere": 0.268,
+    "position": [
+     70,
+     24
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 9.0,
+    "match": 0.304,
+    "next_best_elsewhere": 0.266,
+    "position": [
+     29,
+     167
+    ]
+   }
+  },
+  {
+   "patient": "964666",
+   "section": "02",
+   "4X_in_2X": {
+    "ratio": 2.52,
+    "match": 0.844,
+    "next_best_elsewhere": 0.213,
+    "position": [
+     91,
+     136
+    ]
+   },
+   "10X_in_4X": {
+    "ratio": 8.42,
+    "match": 0.29,
+    "next_best_elsewhere": 0.238,
+    "position": [
+     66,
+     292
+    ]
+   },
+   "10X_in_2X": {
+    "ratio": 8.14,
+    "match": 0.285,
+    "next_best_elsewhere": 0.246,
+    "position": [
+     266,
+     363
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "4X_in_2X": {
+   "sections_with_a_clear_match": 23,
+   "of": 24,
+   "median_ratio": 2.52,
+   "range": [
+    2.0,
+    9.0
+   ]
+  },
+  "10X_in_4X": {
+   "sections_with_a_clear_match": 17,
+   "of": 24,
+   "median_ratio": 2.0,
+   "range": [
+    2.0,
+    2.52
+   ]
+  },
+  "10X_in_2X": {
+   "sections_with_a_clear_match": 20,
+   "of": 24,
+   "median_ratio": 5.1,
+   "range": [
+    5.1,
+    5.1
+   ]
+  }
+ }
+}
