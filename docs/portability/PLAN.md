@@ -712,11 +712,13 @@ Every image is brought to one physical scale close to what the encoder was train
 | ORCHID, 1280×960 only | India, five hospitals | Every class on one camera: 3 normal, 14 OSMF, 36 well, 32 moderate, 11 poor patients | 2,948 sampled images processed (20 per patient) |
 | ORCHID, other cameras | India | The same class on a second camera, for camera tests | same |
 | Rahman 2020 | India (Assam) | Normal and OSCC at 100× and 400×, one Leica microscope | All 1,224 images here and verified |
-| Alexandria 2026 (Mendeley `7m9zkcx539`) | Egypt | Normal and OSCC at 100× and 400×, one Olympus microscope, 1,778 files, 115 cases, **file names carry the case number** | 542 of 1,778 files here (browser download stalled at a quarter), all identical to the official checksums |
+| Alexandria 2026 (Mendeley `7m9zkcx539`) | Egypt | Normal and OSCC at 100× and 400×, one Olympus microscope, 1,778 files, 115 cases, **file names carry the case number** | All 1,778 files fetched from a Kaggle copy and matched to the official checksums (19 December); 542 of them are the teacher and scoreboard row, the rest was kept aside (2.18). Features only on disk |
 | Multi-OSCC 2025 | China | 1,325 OSCC patients, three magnifications, grade and outcome labels | 12 patients here; rest to be streamed |
-| TCGA-HNSC frozen tissue slides | USA, 28 hospitals | Tumour and normal tissue from the same hospitals and patients; scale stated in every file | 220 slides read remotely, features only |
+| TCGA-HNSC frozen tissue slides | Mostly USA; also Canada, Poland, Brazil | Tumour and normal tissue from the same hospitals and patients; scale stated in every file | 220 slides read remotely, features only |
 | NDB-UFES 2023 | Brazil | OSCC against leukoplakia with and without dysplasia, 237 pictures, two unlabelled magnifications | All here (Kaggle copy `avijit0001/ndb-ufes`) |
 | OCDC 2023 | Brazil (Uberlandia) | 1,020 patches from 15 patients' scanned slides, with tumour outlines: tumour and tumour-free patches of the same slides | All here (Kaggle copy `baivabmukherjee/ocdc-oral-cancer`) |
+| CPTAC-HNSCC | Patients born mostly in Poland and Ukraine | 180 scanned slides of 110 patients, tumour and normal, with grade and site | Kept aside until 19 December; read remotely, features only (2.17) |
+| SinaiU-OMP 2026 (Mendeley `y9cjhmf8rz`) | Egypt (Sinai) | 300 pictures: normal tissue, OSCC and three benign lesions; no patient numbers, mixed magnifications | Kept aside until 19 December; fetched from a Kaggle copy and matched to the official checksums; features only (2.18) |
 
 Rules:
 
