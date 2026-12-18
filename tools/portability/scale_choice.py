@@ -1,6 +1,6 @@
 """Which physical scale? Every held-out set at about 0.40 and 0.57 um per pixel, and with both together.
 
-  python tools/portability/scale_choice.py [encoder, default uni] [scales, default nd16,nd11]
+  python tools/portability/scale_choice.py [encoder, default uni] [scales, default nd16,nd11] [draws, default 1,2]
 
 The first standard scale, 0.40 um per pixel ("nuclei at 16 px"), was chosen for convenience. The encoders were
 trained at about 0.5. For each draw and each held-out collection:
@@ -47,7 +47,8 @@ def main() -> int:
     L.LAB["orchid_osmf"] = "orchid"
     out: dict = {}
     lines = []
-    for draw in (1, 2):
+    draws = [int(d) for d in sys.argv[3].split(",")] if len(sys.argv) > 3 else [1, 2]
+    for draw in draws:
         views = [L.load_collections(encoder, draw, s) for s in SCALES]
         osmf = [{"orchid_osmf": P.orchid_osmf(encoder, draw, s)} for s in SCALES] if all("orchid" in v for v in views) else None
         views = L.align(views)
@@ -68,7 +69,7 @@ def main() -> int:
             lines.append(f"   {t:14s} " + " | ".join(f"{SCALES[s]}: {row[s]['adapted']['auroc']:.3f} [{row[s]['adapted']['ci'][0]:.2f}-{row[s]['adapted']['ci'][1]:.2f}], inside {row[s]['inside'][0]:.3f}"
                                                  for s in SCALES) + f" | both: {row['both']['adapted']['auroc']:.3f} [{row['both']['adapted']['ci'][0]:.2f}-{row['both']['adapted']['ci'][1]:.2f}]")
             print(lines[-1], flush=True)
-    tag = ("" if encoder == "uni" else f"_{encoder}") + ("" if list(SCALES) == ["nd16", "nd11"] else "_" + "_".join(SCALES))
+    tag = ("" if encoder == "uni" else f"_{encoder}") + ("" if list(SCALES) == ["nd16", "nd11"] else "_" + "_".join(SCALES)) + ("" if draws == [1, 2] else "_draw" + "".join(map(str, draws)))
     (OUT / f"scale_choice{tag}.json").write_text(json.dumps(out, indent=1))
     (OUT / f"scale_choice{tag}.txt").write_text("\n".join(lines) + "\n")
     return 0
