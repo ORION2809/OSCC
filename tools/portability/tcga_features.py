@@ -1,0 +1,179 @@
+"""Encoder features from TCGA head-and-neck slides, read over the network a few tiles at a time.
+
+  python tools/portability/tcga_features.py [tumour slides, default 200] [parallel slides, default 10]
+
+Uses the frozen "tissue slides" of TCGA-HNSC: tumour and normal tissue from the same hospitals and often the
+same patients, 28 hospitals, with the scale (microns per pixel) written in every file. From each slide:
+  std     8 tiles at 0.40 um per pixel (close to "nuclei at 16 px" in the other collections)
+  scale   6 tiles at random scales between the slide's own and 3 um per pixel, half of them blurred,
+          each with its true scale: reference material for the scale tool
+Nothing is stored but the features. Store: work/portability/out/store_tcga/ (index.json and part files).
+The slide list comes from the GDC API and is saved in work/portability/lists/tcga_hnsc_slides.json.
+"""
+from __future__ import annotations
+
+import json
+import random
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+import numpy as np
+import requests
+from PIL import ImageFilter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paths import LISTS, OUT, UNI_WEIGHTS  # noqa: E402
+from remote_slide import RemoteSlide, tissue_points  # noqa: E402
+from tiles import tissue_fraction  # noqa: E402
+
+STORE = OUT / "store_tcga"
+SLIDES = LISTS / "tcga_hnsc_slides.json"
+STD_UM, N_STD, N_SCALE = 0.40, 8, 6
+ORAL = ("tongue, nos", "floor of mouth", "mouth, nos", "cheek mucosa", "lip, nos", "gum", "hard palate", "border of tongue", "ventral surface of tongue",
+        "anterior 2/3 of tongue", "retromolar area", "palate, nos", "overlapping lesion of lip, oral cavity and pharynx")
+
+
+def slide_list() -> list[dict]:
+    if SLIDES.exists():
+        return json.loads(SLIDES.read_text())
+    filters = {"op": "and", "content": [{"op": "in", "content": {"field": "cases.project.project_id", "value": ["TCGA-HNSC"]}},
+                                        {"op": "in", "content": {"field": "data_type", "value": ["Slide Image"]}},
+                                        {"op": "in", "content": {"field": "data_format", "value": ["SVS"]}}]}
+    fields = ["file_id", "file_name", "file_size", "experimental_strategy", "cases.submitter_id", "cases.diagnoses.tissue_or_organ_of_origin",
+              "cases.tissue_source_site.name", "cases.samples.sample_type", "cases.samples.portions.slides.percent_tumor_nuclei"]
+    r = requests.post("https://api.gdc.cancer.gov/files", json={"filters": filters, "fields": ",".join(fields), "size": 3000, "format": "JSON"}, timeout=180)
+    hits = r.json()["data"]["hits"]
+    SLIDES.write_text(json.dumps(hits))
+    return hits
+
+
+def describe(h: dict) -> dict:
+    case = h["cases"][0]
+    sample = case["samples"][0]
+    site = (case.get("diagnoses") or [{}])[0].get("tissue_or_organ_of_origin") or ""
+    slides = (sample.get("portions") or [{}])[0].get("slides") or [{}]
+    return {"file_id": h["file_id"], "name": h["file_name"].split(".")[0], "size": h["file_size"], "patient": case["submitter_id"],
+            "hospital": (case.get("tissue_source_site") or {}).get("name"), "cls": "normal" if sample["sample_type"] == "Solid Tissue Normal" else "tumour",
+            "site": site, "oral": site.lower().startswith(ORAL), "tumour_nuclei": slides[0].get("percent_tumor_nuclei")}
+
+
+def choose(n_tumour: int) -> list[dict]:
+    rows = [describe(h) for h in slide_list() if h.get("experimental_strategy") == "Tissue Slide" and h["file_size"] >= 20e6
+            and h["cases"][0]["samples"][0]["sample_type"] in ("Solid Tissue Normal", "Primary Tumor")]
+    rng = random.Random(4)
+    rng.shuffle(rows)
+    normal = [r for r in rows if r["cls"] == "normal"]
+    tumour = sorted((r for r in rows if r["cls"] == "tumour"), key=lambda r: (not r["oral"], -(r["tumour_nuclei"] or 0)))
+    seen: dict[str, int] = {}
+    picked, patients = [], set()
+    for r in tumour:                                               # one slide per patient, at most 25 per hospital
+        if len(picked) >= n_tumour:
+            break
+        if r["patient"] in patients or seen.get(r["hospital"], 0) >= 25:
+            continue
+        picked.append(r)
+        patients.add(r["patient"])
+        seen[r["hospital"]] = seen.get(r["hospital"], 0) + 1
+    out = normal + picked
+    rng.shuffle(out)
+    return out
+
+
+def read_slide(row: dict, seed: int) -> dict | None:
+    rng = np.random.default_rng(seed)
+    try:
+        sl = RemoteSlide(row["file_id"], row["size"])
+        if not sl.mpp:
+            sl.close()
+            return None
+        pts = tissue_points(sl.thumbnail(), N_STD + N_SCALE + 6, rng)
+        std, scale, scale_um = [], [], []
+        for cx, cy in pts:
+            if len(std) < N_STD:
+                t = sl.region(cx, cy, STD_UM)
+                if t is not None and tissue_fraction(t) >= 0.5:
+                    std.append(t)
+            elif len(scale) < N_SCALE:
+                um = float(np.exp(rng.uniform(np.log(max(sl.mpp, 0.12)), np.log(3.0))))
+                t = sl.region(cx, cy, um)
+                if t is not None and tissue_fraction(t) >= 0.4:
+                    if rng.random() < 0.5:
+                        t = t.filter(ImageFilter.GaussianBlur(radius=float(rng.choice([0.7, 1.4, 2.0]))))
+                    scale.append(t)
+                    scale_um.append(um)
+        info = {**row, "mpp": sl.mpp, "app_mag": sl.app_mag, "scale_um": scale_um, "n_std": len(std), "fetched_mb": round(sl.fh.fetched / 1e6, 2)}
+        sl.close()
+        return {"info": info, "std": std, "scale": scale}
+    except Exception as exc:
+        return {"error": f"{row['name']}: {type(exc).__name__}: {str(exc)[:80]}"}
+
+
+def load_tcga() -> tuple[list[dict], list[np.ndarray], list[np.ndarray]]:
+    """Slide records, and per slide the features of its standard tiles and of its scale tiles."""
+    index = json.loads((STORE / "index.json").read_text()) if (STORE / "index.json").exists() else []
+    parts: dict[int, dict] = {}
+    std, scale = [], []
+    for r in index:
+        if r["part"] not in parts:
+            with np.load(STORE / f"part_{r['part']:04d}.npz") as z:
+                parts[r["part"]] = {k: z[k] for k in z.files}
+        std.append(parts[r["part"]][f"std|{r['file_id']}"].astype(np.float32))
+        scale.append(parts[r["part"]][f"scale|{r['file_id']}"].astype(np.float32))
+    return index, std, scale
+
+
+def main() -> int:
+    n_tumour = int(sys.argv[1]) if len(sys.argv) > 1 else 200
+    workers = int(sys.argv[2]) if len(sys.argv) > 2 else 10
+    STORE.mkdir(parents=True, exist_ok=True)
+    index = json.loads((STORE / "index.json").read_text()) if (STORE / "index.json").exists() else []
+    have = {r["file_id"] for r in index}
+    todo = [r for r in choose(n_tumour) if r["file_id"] not in have]
+    print(f"{len(have)} slides in the store, {len(todo)} to read ({sum(r['cls'] == 'normal' for r in todo)} normal)", flush=True)
+    if not todo:
+        return 0
+    from encoder import embed, load_uni
+    model = load_uni(UNI_WEIGHTS)
+    part = max([r["part"] for r in index], default=-1) + 1
+    buf: dict[str, np.ndarray] = {}
+    new: list[dict] = []
+    t0 = time.time()
+    done = 0
+
+    def flush() -> None:
+        nonlocal part, buf, new, index
+        if not new:
+            return
+        np.savez(STORE / f"part_{part:04d}.tmp.npz", **buf)
+        (STORE / f"part_{part:04d}.tmp.npz").replace(STORE / f"part_{part:04d}.npz")
+        index += [{**r, "part": part} for r in new]
+        (STORE / "index.json.tmp").write_text(json.dumps(index))
+        (STORE / "index.json.tmp").replace(STORE / "index.json")
+        part, buf, new = part + 1, {}, []
+
+    with ThreadPoolExecutor(workers) as pool:
+        futures = [pool.submit(read_slide, r, i) for i, r in enumerate(todo)]
+        for fut in as_completed(futures):
+            res = fut.result()
+            done += 1
+            if res is None or "error" in res:
+                print("  skipped:", (res or {}).get("error", "no scale in the file"), flush=True)
+                continue
+            if len(res["std"]) < 3:
+                continue
+            e = embed(model, res["std"] + res["scale"])
+            buf[f"std|{res['info']['file_id']}"] = e[:len(res["std"])].astype(np.float16)
+            buf[f"scale|{res['info']['file_id']}"] = e[len(res["std"]):].astype(np.float16)
+            new.append(res["info"])
+            if len(new) >= 20:
+                flush()
+                print(f"  {done}/{len(todo)} slides read, {len(index)} in the store, {time.time() - t0:.0f}s", flush=True)
+    flush()
+    print(f"done: {len(index)} slides in the store", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

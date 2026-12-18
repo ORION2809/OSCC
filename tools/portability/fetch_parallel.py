@@ -6,6 +6,7 @@ checked against the checksum stored in the archive, and written only when comple
 and repeated at any time.
 
   python tools/portability/fetch_parallel.py rahman            # all 1,224 Rahman images (3.1 GB)
+  python tools/portability/fetch_parallel.py ndb               # all 237 NDB-UFES images and their metadata (1.7 GB)
   python tools/portability/fetch_parallel.py alexandria        # check a browser download of the Alexandria images (0.7 GB)
 """
 from __future__ import annotations
@@ -23,7 +24,7 @@ import requests
 from remotezip import RemoteZip
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import ALEXANDRIA, ALEXANDRIA_MENDELEY, LISTS, RAHMAN, RAHMAN_KAGGLE  # noqa: E402
+from paths import ALEXANDRIA, ALEXANDRIA_MENDELEY, LISTS, NDB_UFES, NDB_UFES_KAGGLE, RAHMAN, RAHMAN_KAGGLE  # noqa: E402
 
 MULTI_OSCC_URL = "https://zenodo.org/api/records/16842637/files/Multi-OSCCPI-Dataset.zip/content"
 
@@ -167,6 +168,13 @@ def main() -> int:
     what = sys.argv[1] if len(sys.argv) > 1 else "rahman"
     if what == "alexandria":
         return check_mendeley(ALEXANDRIA_MENDELEY, ALEXANDRIA)
+    if what == "ndb":
+        arc = RemoteArchive(lambda: kaggle_url(NDB_UFES_KAGGLE))
+        names = sorted(arc.infos)
+        print(f"NDB-UFES: {len(names)} files, {sum(arc.infos[n].file_size for n in names) / 1e9:.2f} GB", flush=True)
+        failed = arc.fetch_many(names, NDB_UFES, threads=12, label="ndb")
+        print("failed:", len(failed))
+        return 1 if failed else 0
     if what != "rahman":
         print(__doc__)
         return 2

@@ -3,6 +3,7 @@
   python tools/portability/stream_features.py orchid [images per case folder, default 20]
   python tools/portability/stream_features.py rahman        # uses the files on disk, deletes nothing
   python tools/portability/stream_features.py rahman dense  # many tiles per image at two matched scales
+  python tools/portability/stream_features.py ndb dense     # NDB-UFES, each picture at the scale read by scale_tool.py
 
 ORCHID is 57 GB and this disk has little room, so its images are fetched 200 at a time straight out of the
 Kaggle archive, turned into features, and removed again (images that were already on disk are left alone).
@@ -32,12 +33,13 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import LISTS, ORCHID, ORCHID_KAGGLE, OUT, RAHMAN, UNI_WEIGHTS, WORK  # noqa: E402
+from paths import LISTS, NDB_UFES, ORCHID, ORCHID_KAGGLE, OUT, RAHMAN, UNI_WEIGHTS, WORK  # noqa: E402
 from tiles import tiles_at_factor, whole_image  # noqa: E402
 
 SETTINGS = {"whole": None, "nd16": (16.0, 2), "nd32": (32.0, 6)}
 PRESETS = {"standard": SETTINGS, "dense": {"nd11": (11.3, 16), "nd16": (16.0, 16)}}
 CLASSES = ("normal", "osmf", "wdoscc", "mdoscc", "pdoscc")
+STANDARD_UM = 0.40            # "nuclei at 16 px" corresponds to about this many microns per pixel
 CHUNK = 200
 MIN_FREE_GB = 3.0
 
@@ -87,11 +89,13 @@ def embed_images(model, items: list[tuple[dict, Path]], group_d: dict[str, float
             print("  unreadable:", path.name, exc, flush=True)
             continue
         d = group_d.get(rec["group"])
-        if d is None:
+        if d is None and not rec.get("um"):
             continue
         batch, spans = [], []
         for s, spec in settings.items():
-            tiles = [whole_image(img)] if spec is None else tiles_at_factor(img, spec[0] / d, max_tiles=spec[1])[0]
+            # a picture whose own scale is known (um per pixel) is resampled by that; otherwise by its group's nucleus size
+            factor = None if spec is None else (rec["um"] / STANDARD_UM * spec[0] / 16.0 if rec.get("um") else spec[0] / d)
+            tiles = [whole_image(img)] if spec is None else tiles_at_factor(img, factor, max_tiles=spec[1])[0]
             spans.append((s, len(batch), len(batch) + len(tiles)))
             batch += tiles
         emb = embed(model, batch)
@@ -145,6 +149,25 @@ def rahman_plan() -> list[dict]:
     return plan
 
 
+def ndb_plan() -> list[dict]:
+    """NDB-UFES: two magnifications are mixed without labels; each picture gets the median scale of its own cluster."""
+    import csv
+    table = json.loads((OUT / "scale_table_v2.json").read_text())["ndb_2048x1536"]["per_image"]
+    fine = float(np.median([v for v in table.values() if v < 0.4]))
+    coarse = float(np.median([v for v in table.values() if v >= 0.4]))
+    label = {"OSCC": 1, "Leukoplakia without dysplasia": 0, "Leukoplakia with dysplasia": None}
+    plan = []
+    for row in csv.DictReader((NDB_UFES / "NDB-UFES" / "metadata.csv").open(encoding="utf-8-sig")):
+        name = f"NDB-UFES/images/{row['path']}"
+        if name not in table:
+            continue
+        is_fine = table[name] < 0.4
+        plan.append({"name": name, "cls": row["diagnosis"], "label": label[row["diagnosis"]], "case": None, "split": "fine" if is_fine else "coarse",
+                     "width": 2048, "height": 1536, "group": "ndb_2048x1536", "um": fine if is_fine else coarse, "um_read": table[name],
+                     "site": row["localization"]})
+    return plan
+
+
 def main() -> int:
     collection = sys.argv[1]
     preset = "standard"
@@ -160,6 +183,9 @@ def main() -> int:
             same = [v for k, v in group_d.items() if k.split("_")[0] == g.split("_")[0]]
             if same:
                 group_d[g] = float(np.median(same))
+    elif collection == "ndb":
+        preset = sys.argv[2] if len(sys.argv) > 2 else "dense"
+        plan, arc, root = ndb_plan(), None, NDB_UFES
     else:
         print(__doc__)
         return 2
