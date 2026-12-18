@@ -454,6 +454,9 @@ needs more graded labs. Moderately differentiated tumours were left out. Not sol
 | Scale-band training (tiles from 0.25 to 0.6 um per pixel mixed) | Helps Rahman 100x as a teacher (0.89 on ORCHID), does not rescue Rahman 400x |
 | Extra experts at a finer scale (0.2 um per pixel) | No gain on ORCHID (0.87 to 0.90 either way); alone they are worse everywhere and fail across cameras (0.58) |
 | Treating ORCHID's clean camera as a microscope of its own | No gain (0.88) |
+| Grading experts trained on all three grades (two cuts, summed) instead of on the two ends | Worse or equal on every lab (poor against well by patient: 0.78 / 0.75 / 0.75 against 0.79 / 0.76 / 0.79) |
+| A classifier on mean colour and sharpness alone, as a check for a stain link like ORCHID's camera link | Nothing special in Rahman: 0.64 to 0.69 with runs of pictures held out, the same range as the other collections (0.58 to 0.75) |
+| Tiles from the whole field (up to 64 a picture) for the two low-magnification sets, where 16 tiles cover a tenth of the picture (`whole_field_check.py`) | Rahman 100x 0.88 to 0.89, its own model 0.93 to 0.94; NDB coarse unchanged; the other sets within 0.01 either way. Not adopted |
 | Other ways to adapt: cross-fitting by clusters of similar pictures so that near-duplicates stay together; a tile-level classifier with tile selection as the adapted model | No consistent gain on draw 1 (within 0.03 on every held-out set, both directions); Rahman and ORCHID move by less than 0.01 |
 
 ### 2.9 What this says about the groups ahead of us

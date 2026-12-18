@@ -13,6 +13,7 @@ scale of about 0.4 um per pixel, a label (0 not cancer, 1 cancer), a patient or 
   tcga                   normal tissue against tumour slides, 28 hospitals
   ndbfine, ndbcoarse     leukoplakia without dysplasia against OSCC, one lab, its two unlabelled magnifications
   ocdc                   patches with tumour against patches without, cut from the same scanned slides
+ORALPATH_SCALE picks the physical scale of the tiles: nd16 (about 0.40 um per pixel) or nd11 (about 0.57).
 
 Training recipes compared:
   mean     average the tiles of each bag, logistic regression
@@ -25,6 +26,7 @@ Writes work/portability/out/leave_one_out.json.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import warnings
 from pathlib import Path
@@ -43,51 +45,70 @@ LAB = {"rahman100": "rahman", "rahman400": "rahman", "orchid": "orchid", "orchid
        "alexandria100": "alexandria", "alexandria400": "alexandria", "ocdc": "ocdc"}
 
 
-def load_collections(encoder: str = "uni", draw: int = 1) -> dict[str, dict]:
+SCALE = os.environ.get("ORALPATH_SCALE", "nd16")              # "nd16": about 0.40 um per pixel; "nd11": about 0.57
+STORES = {"nd16": ("dense", "standard", "std"), "nd11": ("um57", "dense"), "nd8": ("um80",)}
+TCGA_TAG = {"nd16": "", "nd11": "um57", "nd8": "um80"}
+
+
+def tiles_of(name: str, encoder: str = "uni", scale: str | None = None) -> tuple[list[dict], list[np.ndarray]]:
+    """Records of a collection and, per picture, its tile features at one scale ([] if it was not computed)."""
+    from stream_features import has_store, load_store
+    scale = scale or SCALE
+    for preset in STORES[scale]:
+        if has_store(name, preset, encoder):
+            rec, feats = load_store(name, pooled=False, preset=preset, encoder=encoder)
+            return rec, feats[scale]
+    return [], []
+
+
+def orchid_store(draw: int = 1) -> str:
+    return "orchid" if draw == 1 else f"orchid{draw}"
+
+
+def load_collections(encoder: str = "uni", draw: int = 1, scale: str | None = None) -> dict[str, dict]:
     """name -> {"bags": [array (tiles, features)], "y": labels, "group": ids, "stratum": camera}.
 
-    `draw` picks which sample of ORCHID pictures and TCGA slides is used (the other collections are used whole)."""
+    `draw` picks which sample of ORCHID pictures and TCGA slides is used (the other collections are used whole).
+    `scale` is the physical scale of the tiles (default: ORALPATH_SCALE, else "nd16")."""
     from confirm import rahman_keep
-    from stream_features import load_store as _load_store
-    from stream_features import store_dir as _store_dir
-
-    def store_dir(name, preset):
-        return _store_dir(name, preset, encoder)
-
-    def load_store(name, pooled=False, preset="standard"):
-        if preset == "dense" and not (_store_dir(name, "dense", encoder) / "index.json").exists():
-            preset = "std"                                        # the lighter preset holds the same nd16 tiles
-        return _load_store(name, pooled=pooled, preset=preset, encoder=encoder)
-
+    scale = scale or SCALE
     out: dict[str, dict] = {}
-    rec, dense = load_store("rahman", pooled=False, preset="dense")
+    rec, bags = tiles_of("rahman", encoder, scale)
     if rec:
         keep = rahman_keep(rec)
         for mag in ("100x", "400x"):
             idx = [i for i, r in enumerate(rec) if keep[i] and r["split"] == mag]
-            out[f"rahman{mag[:3]}"] = {"bags": [dense["nd16"][i] for i in idx], "y": np.array([1 if rec[i]["cls"] == "oscc" else 0 for i in idx]),
+            out[f"rahman{mag[:3]}"] = {"bags": [bags[i] for i in idx], "y": np.array([1 if rec[i]["cls"] == "oscc" else 0 for i in idx]),
                                        "group": np.array([rec[i]["name"] for i in idx]), "stratum": np.array(["one"] * len(idx))}
-    orchid_store = "orchid" if draw == 1 else f"orchid{draw}"
-    rec, feats = load_store(orchid_store, pooled=False, preset="standard" if (_store_dir(orchid_store, "standard", encoder) / "index.json").exists() else "std")
+    rec, bags = tiles_of(orchid_store(draw), encoder, scale)
     if rec:
         idx = [i for i, r in enumerate(rec) if r["cls"] != "osmf"]
-        out["orchid"] = {"bags": [feats["nd16"][i] for i in idx], "y": np.array([1 if rec[i]["cls"] in CANCER else 0 for i in idx]),
+        out["orchid"] = {"bags": [bags[i] for i in idx], "y": np.array([1 if rec[i]["cls"] in CANCER else 0 for i in idx]),
                          "group": np.array([rec[i]["case"] for i in idx]), "stratum": np.array([str(rec[i]["width"]) for i in idx])}
         idx = [i for i, r in enumerate(rec) if r["width"] == 1280]
-        out["orchid_teacher"] = {"bags": [feats["nd16"][i] for i in idx], "y": np.array([1 if rec[i]["cls"] in CANCER else 0 for i in idx]),
+        out["orchid_teacher"] = {"bags": [bags[i] for i in idx], "y": np.array([1 if rec[i]["cls"] in CANCER else 0 for i in idx]),
                                  "group": np.array([rec[i]["case"] for i in idx]), "stratum": np.array(["1280"] * len(idx))}
     from tcga_features import load_tcga, store_path
-    if (store_path(draw, encoder) / "index.json").exists():
-        rec, std, _ = load_tcga(draw, encoder)
+    if (store_path(draw, encoder, TCGA_TAG[scale]) / "index.json").exists():
+        rec, std, _ = load_tcga(draw, encoder, TCGA_TAG[scale])
         out["tcga"] = {"bags": std, "y": np.array([1 if r["cls"] == "tumour" else 0 for r in rec]), "group": np.array([r["patient"] for r in rec]),
                        "stratum": np.array([r["hospital"] or "?" for r in rec])}
     for store, parts in (("ndb", {"ndbfine": "fine", "ndbcoarse": "coarse"}), ("alexandria", {"alexandria400": "400x", "alexandria100": "100x"}), ("ocdc", {"ocdc": None})):
-        if (store_dir(store, "dense") / "index.json").exists() or (store_dir(store, "std") / "index.json").exists():
-            rec, dense = load_store(store, pooled=False, preset="dense")
-            for name, split in parts.items():
-                idx = [i for i, r in enumerate(rec) if r.get("label") is not None and (split is None or r["split"] == split)]
-                out[name] = {"bags": [dense["nd16"][i] for i in idx], "y": np.array([rec[i]["label"] for i in idx]),
-                             "group": np.array([str(rec[i].get("case") or rec[i]["name"]) for i in idx]), "stratum": np.array(["one"] * len(idx))}
+        rec, bags = tiles_of(store, encoder, scale)
+        for name, split in parts.items():
+            idx = [i for i, r in enumerate(rec) if r.get("label") is not None and (split is None or r["split"] == split)]
+            out[name] = {"bags": [bags[i] for i in idx], "y": np.array([rec[i]["label"] for i in idx]),
+                         "group": np.array([str(rec[i].get("case") or rec[i]["name"]) for i in idx]), "stratum": np.array(["one"] * len(idx))}
+    if os.environ.get("ORALPATH_WIDE", "0") == "1" and scale == "nd16":
+        # Low-magnification pictures: 16 tiles cover about a tenth of the field. With ORALPATH_WIDE=1, tiles from the
+        # whole field (stream_features.py <collection> wide, up to 64) replace the 16. It changed little (PLAN.md 2.8).
+        from stream_features import has_store, load_store
+        for name, store in (("rahman100", "rahman"), ("ndbcoarse", "ndb")):
+            if name in out and has_store(store, "wide", encoder):
+                rec_w, f_w = load_store(store, pooled=False, preset="wide", encoder=encoder)
+                wide = {r["name"]: f_w["nd16"][i] for i, r in enumerate(rec_w)}
+                if all(g in wide for g in out[name]["group"]):
+                    out[name]["bags"] = [wide[g] for g in out[name]["group"]]
     return {k: v for k, v in out.items() if (v["y"] == 0).sum() >= 5 and (v["y"] == 1).sum() >= 5}       # both classes present
 
 

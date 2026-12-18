@@ -179,6 +179,11 @@ def main() -> int:
     if what == "ndb":
         arc = RemoteArchive(lambda: kaggle_url(NDB_UFES_KAGGLE))
         names = sorted(arc.infos)
+        if len(sys.argv) > 2 and sys.argv[2] == "coarse":       # only the low-magnification pictures (and the metadata)
+            import json
+            from paths import OUT
+            table = json.loads((OUT / "scale_table_v2.json").read_text())["ndb_2048x1536"]["per_image"]
+            names = [n for n in names if not n.lower().endswith(".png") or table.get(n, 0) >= 0.4]
         print(f"NDB-UFES: {len(names)} files, {sum(arc.infos[n].file_size for n in names) / 1e9:.2f} GB", flush=True)
         failed = arc.fetch_many(names, NDB_UFES, threads=12, label="ndb")
         print("failed:", len(failed))
@@ -187,7 +192,7 @@ def main() -> int:
         print(__doc__)
         return 2
     arc = RemoteArchive(lambda: kaggle_url(RAHMAN_KAGGLE))
-    names = sorted(n for n in arc.infos if n.lower().endswith(".jpg"))
+    names = sorted(n for n in arc.infos if n.lower().endswith(".jpg") and (len(sys.argv) < 3 or sys.argv[2] in n))
     print(f"Rahman: {len(names)} images, {sum(arc.infos[n].file_size for n in names) / 1e9:.2f} GB", flush=True)
     failed = arc.fetch_many(names, RAHMAN, threads=16, label="rahman")
     print("failed:", len(failed))

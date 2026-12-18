@@ -32,12 +32,9 @@ warnings.filterwarnings("ignore")
 
 
 def orchid_test(draw: int, negatives: tuple[str, ...]) -> dict:
-    from stream_features import load_store, store_dir
-    name = "orchid" if draw == 1 else f"orchid{draw}"
-    preset = "standard" if (store_dir(name, "standard") / "index.json").exists() else "std"
-    rec, feats = load_store(name, pooled=False, preset=preset)
+    rec, bags = L.tiles_of(L.orchid_store(draw))
     idx = [i for i, r in enumerate(rec) if r["cls"] in L.CANCER or r["cls"] in negatives]
-    return {"bags": [feats["nd16"][i] for i in idx], "y": np.array([1 if rec[i]["cls"] in L.CANCER else 0 for i in idx]),
+    return {"bags": [bags[i] for i in idx], "y": np.array([1 if rec[i]["cls"] in L.CANCER else 0 for i in idx]),
             "group": np.array([rec[i]["case"] for i in idx]), "stratum": np.array([str(rec[i]["width"]) for i in idx])}
 
 

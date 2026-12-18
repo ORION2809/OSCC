@@ -22,23 +22,19 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import leave_one_out as L  # noqa: E402
-from confirm import rahman_keep  # noqa: E402
 from paths import OUT  # noqa: E402
 from scoreboard import inside_scores  # noqa: E402
-from stream_features import load_store  # noqa: E402
 
 warnings.filterwarnings("ignore")
 
 
 def main() -> int:
-    rec, dense = load_store("rahman", pooled=False, preset="dense")
-    keep = rahman_keep(rec)
+    cols = L.load_collections("uni")                              # the same pictures and tiles as the scoreboard
     out: dict = {}
     for mag in ("100x", "400x"):
-        idx = [i for i, r in enumerate(rec) if keep[i] and r["split"] == mag]
-        num = np.array([int(re.search(r"_(\d+)\.jpg$", rec[i]["name"]).group(1)) for i in idx])
-        y = np.array([1 if rec[i]["cls"] == "oscc" else 0 for i in idx])
-        bags = [dense["nd16"][i] for i in idx]
+        c = cols[f"rahman{mag[:3]}"]
+        names, y, bags = c["group"], c["y"], c["bags"]
+        num = np.array([int(re.search(r"_(\d+)\.jpg$", n).group(1)) for n in names])
         x = np.stack([b.mean(0) for b in bags])
         x = x - x.mean(0)
         x /= np.linalg.norm(x, axis=1, keepdims=True)
@@ -65,7 +61,7 @@ def main() -> int:
             for j, i in enumerate(order):
                 small[i] = f"{cls}-{j // 10}"
         res = {}
-        for tag, g in (("single pictures held out", np.array([rec[i]["name"] for i in idx])), ("runs of 10 numbers held out", small.astype(str)),
+        for tag, g in (("single pictures held out", names), ("runs of 10 numbers held out", small.astype(str)),
                        ("a fifth of the numbering held out", blocks.astype(str))):
             z = inside_scores({"y": y, "group": g, "bags": bags})
             a, ci = L.auc_ci(y, z, g, n=300)

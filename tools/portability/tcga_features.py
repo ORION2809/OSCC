@@ -3,6 +3,10 @@
   python tools/portability/tcga_features.py [tumour slides, default 200] [parallel slides, default 10] [draw, default 1]
 
   python tools/portability/tcga_features.py dx [slides, default 100] [parallel slides, default 10]
+  python tools/portability/tcga_features.py at um57 0.566 [draw, default 1] [parallel slides, default 10]
+
+"at" reads tiles of the slides a draw already holds at another scale (here 0.566 um per pixel) into the store
+"tcga_um57" (or "tcga2_um57").
 
 "dx" reads the diagnostic (paraffin) slides instead and keeps only reference tiles at known random scales, for
 the scale tool (store "tcgadx"): the frozen slides alone left the tool without routine scanner material.
@@ -40,8 +44,8 @@ from tiles import tissue_fraction  # noqa: E402
 ENCODERS = [e for e in os.environ.get("ORALPATH_ENCODERS", "uni").split(",") if e]
 
 
-def store_path(draw: int = 1, encoder: str = "uni") -> Path:
-    name = "store_tcga" if draw == 1 else f"store_tcga{draw}"
+def store_path(draw: int = 1, encoder: str = "uni", tag: str = "") -> Path:
+    name = ("store_tcga" if draw == 1 else f"store_tcga{draw}") + (f"_{tag}" if tag else "")
     return OUT / (name if encoder == "uni" else f"{name}__{encoder}")
 
 
@@ -127,9 +131,79 @@ def read_slide(row: dict, seed: int) -> dict | None:
         return {"error": f"{row['name']}: {type(exc).__name__}: {str(exc)[:80]}"}
 
 
-def load_tcga(draw: int = 1, encoder: str = "uni") -> tuple[list[dict], list[np.ndarray], list[np.ndarray]]:
+def read_at(row: dict, um: float, n: int = 8) -> dict:
+    """`n` tissue tiles of one slide at `um` microns per pixel."""
+    rng = np.random.default_rng(int(row["file_id"][:8], 16))
+    try:
+        sl = RemoteSlide(row["file_id"], row["size"])
+        tiles = []
+        for cx, cy in tissue_points(sl.thumbnail(), n + 8, rng):
+            if len(tiles) >= n:
+                break
+            t = sl.region(cx, cy, um)
+            if t is not None and tissue_fraction(t) >= 0.5:
+                tiles.append(t)
+        sl.close()
+        return {"row": row, "tiles": tiles}
+    except Exception as exc:
+        return {"error": f"{row['name']}: {type(exc).__name__}: {str(exc)[:80]}"}
+
+
+def at_scale(tag: str, um: float, draw: int, workers: int) -> int:
+    base = json.loads((store_path(draw) / "index.json").read_text())
+    stores = {e: store_path(draw, e, tag) for e in ENCODERS}
+    for s in stores.values():
+        s.mkdir(parents=True, exist_ok=True)
+    first = stores[ENCODERS[0]]
+    index = json.loads((first / "index.json").read_text()) if (first / "index.json").exists() else []
+    have = {r["file_id"] for r in index}
+    todo = [{k: v for k, v in r.items() if k != "part"} for r in base if r["file_id"] not in have]
+    print(f"draw {draw} at {um} um per pixel ({', '.join(ENCODERS)}): {len(have)} slides in the store, {len(todo)} to read", flush=True)
+    if not todo:
+        return 0
+    import encoder as enc
+    from encoder import embed
+    models = {e: enc.load(e) for e in ENCODERS}
+    part = max([r["part"] for r in index], default=-1) + 1
+    buf: dict[str, dict[str, np.ndarray]] = {e: {} for e in ENCODERS}
+    new, done, t0 = [], 0, time.time()
+
+    def flush() -> None:
+        nonlocal part, buf, new, index
+        if not new:
+            return
+        index += [{**r, "part": part} for r in new]
+        for e, store in stores.items():
+            np.savez(store / f"part_{part:04d}.tmp.npz", **buf[e])
+            (store / f"part_{part:04d}.tmp.npz").replace(store / f"part_{part:04d}.npz")
+            (store / "index.json.tmp").write_text(json.dumps(index))
+            (store / "index.json.tmp").replace(store / "index.json")
+        part, buf, new = part + 1, {e: {} for e in ENCODERS}, []
+
+    with ThreadPoolExecutor(workers) as pool:
+        for fut in as_completed([pool.submit(read_at, r, um) for r in todo]):
+            res = fut.result()
+            done += 1
+            if "error" in res:
+                print("  skipped:", res["error"], flush=True)
+                continue
+            if len(res["tiles"]) < 3:
+                continue
+            for name, model in models.items():
+                buf[name][f"std|{res['row']['file_id']}"] = embed(model, res["tiles"]).astype(np.float16)
+                buf[name][f"scale|{res['row']['file_id']}"] = np.zeros((0, 8), np.float16)
+            new.append({**res["row"], "um": um})
+            if len(new) >= 20:
+                flush()
+                print(f"  {done}/{len(todo)} slides read, {len(index)} in the store, {time.time() - t0:.0f}s", flush=True)
+    flush()
+    print(f"done: {len(index)} slides in the store", flush=True)
+    return 0
+
+
+def load_tcga(draw: int = 1, encoder: str = "uni", tag: str = "") -> tuple[list[dict], list[np.ndarray], list[np.ndarray]]:
     """Slide records, and per slide the features of its standard tiles and of its scale tiles."""
-    store = store_path(draw, encoder)
+    store = store_path(draw, encoder, tag)
     index = json.loads((store / "index.json").read_text()) if (store / "index.json").exists() else []
     parts: dict[int, dict] = {}
     std, scale = [], []
@@ -190,6 +264,8 @@ def diagnostic(n: int, workers: int) -> int:
 
 
 def main() -> int:
+    if len(sys.argv) > 1 and sys.argv[1] == "at":
+        return at_scale(sys.argv[2], float(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 1, int(sys.argv[5]) if len(sys.argv) > 5 else 10)
     if len(sys.argv) > 1 and sys.argv[1] == "dx":
         return diagnostic(int(sys.argv[2]) if len(sys.argv) > 2 else 100, int(sys.argv[3]) if len(sys.argv) > 3 else 10)
     n_tumour = int(sys.argv[1]) if len(sys.argv) > 1 else 200

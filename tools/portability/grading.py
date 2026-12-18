@@ -41,13 +41,13 @@ def tcga_grades() -> dict[str, str]:
 
 def collections() -> dict[str, dict]:
     """name -> bags, grade (0 well, 1 moderate, 2 poor), patient."""
-    from stream_features import load_store, store_dir
+    from stream_features import has_store, load_store
     from tcga_features import load_tcga
     out: dict[str, dict] = {}
     bags, grade, group = [], [], []
     for store in ("orchid", "orchid2"):
-        preset = "standard" if (store_dir(store, "standard") / "index.json").exists() else "std"
-        if not (store_dir(store, preset) / "index.json").exists():
+        preset = "standard" if has_store(store, "standard") else "std"
+        if not has_store(store, preset):
             continue
         rec, f = load_store(store, pooled=False, preset=preset)
         for i, r in enumerate(rec):
@@ -66,7 +66,7 @@ def collections() -> dict[str, dict]:
                 grade.append({"G1": 0, "G2": 1, "G3": 2}[g[r["patient"]]])
                 group.append(r["patient"])
     out["tcga"] = {"bags": bags, "grade": np.array(grade), "group": np.array(group)}
-    if (store_dir("multioscc", "std") / "index.json").exists():
+    if has_store("multioscc", "std"):
         rec, f = load_store("multioscc", pooled=False, preset="std")
         out["multioscc"] = {"bags": [f["nd16"][i] for i in range(len(rec))], "grade": np.array([r["TD"] for r in rec]), "group": np.array([r["case"] for r in rec])}
     return out

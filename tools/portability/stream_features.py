@@ -45,7 +45,10 @@ from tiles import tiles_at_factor, whole_image  # noqa: E402
 
 SETTINGS = {"whole": None, "nd16": (16.0, 2), "nd32": (32.0, 6)}
 PRESETS = {"standard": SETTINGS, "dense": {"nd11": (11.3, 16), "nd16": (16.0, 16)}, "std": {"nd16": (16.0, 16)},
-           "fine": {"nd32": (32.0, 16)}}                        # about 0.2 um per pixel, for collections photographed finely enough
+           "fine": {"nd32": (32.0, 16)},                        # about 0.2 um per pixel, for collections photographed finely enough
+           "wide": {"nd16": (16.0, 64)},                        # for low-magnification pictures, where 16 tiles cover a tenth of the field
+           "um57": {"nd11": (11.3, 16)},                        # about 0.57 um per pixel, close to the 0.5 the encoders were trained at
+           "um80": {"nd8": (8.0, 16)}}                          # about 0.80 um per pixel
 ENCODERS = [e for e in os.environ.get("ORALPATH_ENCODERS", "uni").split(",") if e]
 CLASSES = ("normal", "osmf", "wdoscc", "mdoscc", "pdoscc")
 STANDARD_UM = 0.40            # "nuclei at 16 px" corresponds to about this many microns per pixel
@@ -53,9 +56,17 @@ CHUNK = 200
 MIN_FREE_GB = 3.0
 
 
-def store_dir(collection: str, preset: str = "standard", encoder: str = "uni") -> Path:
+def store_name(collection: str, preset: str = "standard", encoder: str = "uni") -> Path:
     name = f"store_{collection}" if preset == "standard" else f"store_{collection}_{preset}"
-    d = OUT / (name if encoder == "uni" else f"{name}__{encoder}")
+    return OUT / (name if encoder == "uni" else f"{name}__{encoder}")
+
+
+def has_store(collection: str, preset: str = "standard", encoder: str = "uni") -> bool:
+    return (store_name(collection, preset, encoder) / "index.json").exists()
+
+
+def store_dir(collection: str, preset: str = "standard", encoder: str = "uni") -> Path:
+    d = store_name(collection, preset, encoder)
     d.mkdir(parents=True, exist_ok=True)
     return d
 
@@ -273,6 +284,8 @@ def main() -> int:
     else:
         print(__doc__)
         return 2
+    if arc is None:                                             # local collections: only what is on disk (a partial re-download is fine)
+        plan = [r for r in plan if (root / r["name"]).exists()]
     indexes = {e: load_index(collection, preset, e) for e in ENCODERS}
     have = {e: {r["name"] for r in indexes[e]} for e in ENCODERS}
     todo = [r for r in plan if any(r["name"] not in have[e] for e in ENCODERS)]
