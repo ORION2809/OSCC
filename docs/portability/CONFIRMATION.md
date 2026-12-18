@@ -261,9 +261,10 @@ pictures do not change it. A score this clean on both sides says the two classes
 easy to tell apart, and part of that may be how the two folders were photographed; nothing in this
 collection can separate the two readings.
 
-What this adds: a second microscope-camera lab outside the teachers, 845 pictures at a magnification
-no teacher was tiled at, and the frozen setting holds within the margin where the earlier single-scale
-setting does not.
+What this adds: a second microscope-camera lab outside the teachers, 845 pictures coarser than any
+teacher's (about 1.0 um per pixel; the coarsest teacher, NDB-UFES coarse, is 0.82), and the frozen
+setting holds within the margin where the earlier single-scale setting does not. (Wording corrected
+at 04:51: this first read "at a magnification no teacher was tiled at", which overstated it.)
 
 Added after the run (19 December, 04:47): are the pictures new to the teachers? Thumbnails of all
 1,778 Alexandria pictures were compared with every picture of Rahman and NDB-UFES; the closest pairs

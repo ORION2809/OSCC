@@ -29,7 +29,8 @@ unlabelled pictures there are. Ten known non-cancer pictures set the decision th
 
 **Confirmed on a collection kept aside** (`CONFIRMATION.md`, 2.17). The settings above and a pass
 mark were committed to git first. Then the method was run once on CPTAC-HNSCC, 180 scanned slides of
-110 patients from a consortium and hospitals that had no part in building it:
+110 patients from a consortium that had no part in building it (nearly all of them born in Poland,
+Ukraine, Bulgaria, China or Russia; one Polish hospital is also among TCGA's, see 2.17):
 
 | CPTAC-HNSCC, 69 normal / 111 tumour slides | AUROC | Sensitivity / specificity, ten normal slides |
 |---|---|---|
@@ -53,9 +54,10 @@ Egypt, both were fetched only after their plan was committed, and each was run o
 | SinaiU-OMP, normal against OSCC (primary) | 71 / 96 | 0.971 [0.95-0.99] | 1.000 | 0.92 / 0.85 | yes, by 0.001 |
 | SinaiU-OMP, normal and three benign lesions against OSCC | 195 / 96 | 0.867 [0.82-0.91] | 0.999 | 0.62 / 0.86 | **no** |
 
-Three things these two add. The 100x set is tiled at a magnification no teacher was tiled at, and the
-setting used before 19 December (one encoder, one scale) scores 0.926 there and would have failed; so
-this is the first kept-aside evidence for two scales and two encoders over one of each. SinaiU-OMP's
+Three things these two add. The 100x set is the coarsest material so far (about 1.0 um per pixel;
+the coarsest teacher, NDB-UFES coarse, is 0.82), and the setting used before 19 December (one
+encoder, one scale) scores 0.926 there and would have failed; so this is the first kept-aside
+evidence for two scales and two encoders over one of each. SinaiU-OMP's
 narrow pass is a scale matter: with a scale read for each picture instead of one per image size
 (added after the run) it scores 0.990. And the method tells carcinoma from normal tissue, not from
 other tumours: about three in ten pictures of ameloblastoma and pleomorphic adenoma are called
