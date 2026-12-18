@@ -2,3 +2,7 @@
 scipy
 requests
 remotezip
+tifffile        # remote_slide.py: TCGA slides read over the network
+imagecodecs     # JPEG tiles inside slide files
+pydicom         # idc_slide.py: CPTAC slides held as DICOM
+# idc-index     # only to rebuild the CPTAC slide list (cptac_features.py list)

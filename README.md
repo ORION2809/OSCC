@@ -1,7 +1,8 @@
-> **Current state (18 December 2026).** Version 1.0 of the app is frozen ([releases/v1.0/RESEARCH_GUIDE.md](releases/v1.0/RESEARCH_GUIDE.md)).
+> **Current state (19 December 2026).** Version 1.0 of the app is frozen ([releases/v1.0/RESEARCH_GUIDE.md](releases/v1.0/RESEARCH_GUIDE.md)).
 > Work since then is the portability study: a cancer detector that works on a lab it has never seen, with no labels from it.
-> Results: [docs/portability/SCOREBOARD.md](docs/portability/SCOREBOARD.md). What was found, the method and what is still open:
-> [docs/portability/PLAN.md](docs/portability/PLAN.md). To pick the work up, read [RESUME.md](RESUME.md).
+> Results: [docs/portability/SCOREBOARD.md](docs/portability/SCOREBOARD.md). The settings were then frozen and confirmed on a
+> collection kept aside (0.995 against 1.000 for a model trained on that collection): [docs/portability/CONFIRMATION.md](docs/portability/CONFIRMATION.md).
+> What was found, the method and what is still open: [docs/portability/PLAN.md](docs/portability/PLAN.md). To pick the work up, read [RESUME.md](RESUME.md).
 > The sections below were written in July 2026 and mix plans with finished work. Where they differ from those documents,
 > those documents are right.
 

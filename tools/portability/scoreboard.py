@@ -3,12 +3,16 @@
   python tools/portability/scoreboard.py
 
 For every collection held out completely (cancer against non-cancer, no label of it used):
-  - the method (portable.py) on the first draw of ORCHID pictures and TCGA slides, UNI encoder
-  - the same on the second, separate draw, with UNI and with UNI and Phikon-v2 together
-  - the yardstick: the same recipe trained inside that collection, whole patients held out
+  - the method (portable.py) with experts at two scales (about 0.40 and 0.57 um per pixel): UNI on the first
+    draw of ORCHID pictures and TCGA slides, UNI on the second, separate draw, and UNI with Phikon-v2 on the
+    second draw (the frozen setting, docs/portability/CONFIRMATION.md)
+  - the setting used until 18 December: UNI at 0.40 alone
+  - the yardstick: the same recipe trained inside that collection, whole patients held out (Rahman: a fifth of
+    its numbering at a time; ORCHID: its clean camera), at each scale; the higher of the two is shown
   - the decision: sensitivity and specificity when ten of the new lab's known non-cancer pictures set the threshold
-Results of three other scripts are added when their files exist (work folder, else the repo's evidence copies):
-  - rahman_yardstick.py  Rahman's yardstick with runs of consecutive pictures held out (it has no patient numbers)
+Results of other scripts are added when their files exist (work folder, else the repo's evidence copies):
+  - confirm_cptac.py     the frozen setting on a collection kept aside
+  - rahman_yardstick.py  why Rahman's yardstick holds out runs of consecutive pictures
   - patient_level.py     ORCHID scored by patient, the way its labels are defined
   - grading.py           tumour grade between labs (the next problem, not solved)
 """
@@ -34,16 +38,29 @@ NAMES = {"tcga": ("TCGA frozen slides, 25+ hospitals", "USA"), "ocdc": ("OCDC, t
          "orchid": ("ORCHID, normal against cancer", "India"), "rahman100": ("Rahman 100x", "India (Assam)"), "rahman400": ("Rahman 400x", "India (Assam)")}
 
 
-def all_runs(encoders: list[str], draw: int, keep_scores: bool = False) -> dict:
-    views = [L.load_collections(e, draw) for e in encoders]
-    common = [k for k in views[0] if all(k in v for v in views)]
-    views = [{k: v[k] for k in common} for v in views]
-    cols, more = views[0], views[1:]
-    out = {t: P.run(cols, t, verbose=False, more=more, keep_scores=keep_scores) for t in cols if t not in L.TRAIN_ONLY}
+UNI2, BOTH2 = [("uni", "nd16"), ("uni", "nd11")], [("uni", "nd16"), ("uni", "nd11"), ("phikon", "nd16"), ("phikon", "nd11")]
+
+
+def all_runs(keys: list[tuple[str, str]], draw: int, keep_scores: bool = False) -> tuple[dict, dict]:
+    """The method on every held-out set, with experts from each (encoder, scale) of `keys` side by side.
+    Returns the results and the test sets as the first of `keys` sees them."""
     L.LAB["orchid_osmf"] = "orchid"
-    tests = [P.orchid_osmf(e, draw) for e in encoders]
-    out["orchid_osmf"] = P.run(cols, "orchid_osmf", verbose=False, test=tests[0], more=more, more_tests=tests[1:], keep_scores=keep_scores)
-    return out
+    views = L.align([L.load_collections(e, draw, s) for e, s in keys])
+    osmf = L.align([{"orchid_osmf": P.orchid_osmf(e, draw, s)} for e, s in keys])
+    tests = [{**{t: v[t] for t in v if t not in L.TRAIN_ONLY}, "orchid_osmf": o["orchid_osmf"]} for v, o in zip(views, osmf)]
+    out = {t: P.run(views[0], t, verbose=False, test=tests[0][t], more=views[1:], more_tests=[x[t] for x in tests[1:]], keep_scores=keep_scores) for t in tests[0]}
+    return out, tests[0]
+
+
+def yardstick(t: str, c: dict) -> tuple[float, list[float]]:
+    """The same recipe trained inside the collection: Rahman with a fifth of its numbering held out at a time
+    (it has no patient numbers and its pictures are numbered in the order taken), ORCHID on its clean camera."""
+    from rahman_yardstick import numbering_blocks
+    if t.startswith("rahman"):
+        c = dict(c, group=numbering_blocks(c["id"], c["y"]))
+    elif t.startswith("orchid"):
+        c = L.subset(c, list(np.flatnonzero(c["stratum"] == "1280")))
+    return inside(c)
 
 
 def inside_scores(c: dict) -> np.ndarray:
@@ -102,51 +119,64 @@ def cell(r: dict, key: str = "adapted") -> str:
 
 
 def main() -> int:
-    d1 = all_runs(["uni"], 1)
-    d2 = all_runs(["uni"], 2, keep_scores=True)
-    d2b = all_runs(["uni", "phikon"], 2)
-    cols2 = L.load_collections("uni", 2)
-    tests = {t: cols2[t] for t in cols2 if t not in L.TRAIN_ONLY}
-    tests["orchid_osmf"] = P.orchid_osmf("uni", 2)
+    d1, _ = all_runs(UNI2, 1)
+    d2, _ = all_runs(UNI2, 2)
+    d2b, _ = all_runs(BOTH2, 2, keep_scores=True)
+    old, _ = all_runs(UNI2[:1], 2)
+    scales = [all_runs([k], 2)[1] for k in UNI2]                  # the test sets at each scale, for the yardstick
     rows, record = [], {}
-    yard, patients, grades = saved("rahman_yardstick.json"), saved("patient_level.json"), saved("grading.json")
+    yard, patients, grades, cptac = saved("rahman_yardstick.json"), saved("patient_level.json"), saved("grading.json"), saved("confirm_cptac.json")
     for t in ("tcga", "ocdc", "ndbfine", "ndbcoarse", "alexandria400", "orchid_osmf", "orchid", "rahman100", "rahman400"):
-        if t not in d2:
+        if t not in d2b:
             continue
-        for d in (d1, d2, d2b):
+        for d in (d1, d2, d2b, old):
             if t in d:
                 d[t]["_name"] = t
-        c = tests[t]
-        if t.startswith("orchid"):                               # ORCHID's yardstick is its one clean camera
-            k = c["stratum"] == "1280"
-            c_in = {"y": c["y"][k], "group": c["group"][k], "bags": [b for b, kk in zip(c["bags"], k) if kk]}
-        else:
-            c_in = c
-        a_in, ci_in = inside(c_in)
-        sens, spec = decision(d2[t]["_scores"], d2[t]["_y"])
-        note = " (one camera)" if t.startswith("orchid") else " (no patient numbers)" if t.startswith(("rahman", "ndb")) else ""
-        blocked = yard[t[6:] + "x"]["inside"]["a fifth of the numbering held out"] if yard and t.startswith("rahman") else None
-        if blocked:                                              # single pictures held out lets a model meet the test slide in training
-            note = f" with single pictures held out; {span(blocked)} with runs of consecutive pictures held out"
-        rows.append(f"| {NAMES[t][0]} | {NAMES[t][1]} | {d2[t]['n'][0]} / {d2[t]['n'][1]} | {cell(d1[t]) if t in d1 else 'n/a'} | {cell(d2[t])} | {cell(d2b[t]) if t in d2b else 'n/a'} | "
+        a_in, ci_in = max((yardstick(t, sc[t]) for sc in scales if t in sc), key=lambda v: v[0])
+        sens, spec = decision(d2b[t]["_scores"], d2b[t]["_y"])
+        note = " (one camera)" if t.startswith("orchid") else " (runs of consecutive pictures held out)" if t.startswith("rahman") else " (no patient numbers)" if t.startswith("ndb") else ""
+        rows.append(f"| {NAMES[t][0]} | {NAMES[t][1]} | {d2b[t]['n'][0]} / {d2b[t]['n'][1]} | {cell(d1[t]) if t in d1 else 'n/a'} | {cell(d2[t])} | **{cell(d2b[t])}** | {cell(old[t])} | "
                     f"{a_in:.2f} [{ci_in[0]:.2f}-{ci_in[1]:.2f}]{note} | {sens:.2f} / {spec:.2f} |")
-        record[t] = {"draw1_uni": d1.get(t, {}).get("adapted"), "draw2_uni": d2[t]["adapted"], "draw2_both": d2b.get(t, {}).get("adapted"),
-                     "combined_only_draw2_uni": d2[t]["agreement"], "experts_alone_draw2_uni": d2[t]["single"], "weights_draw2_uni": d2[t]["weights"],
-                     "inside": [round(a_in, 3), [round(v, 3) for v in ci_in]], "inside_runs_held_out": blocked, "sensitivity_specificity_ten_pictures": [round(sens, 3), round(spec, 3)], "n": d2[t]["n"]}
+        record[t] = {"draw1_uni_two_scales": d1.get(t, {}).get("adapted"), "draw2_uni_two_scales": d2[t]["adapted"], "draw2_both_encoders_two_scales": d2b[t]["adapted"],
+                     "draw2_uni_040_only": old[t]["adapted"], "combined_only_draw2_frozen": d2b[t]["agreement"], "experts_alone_draw2_frozen": d2b[t]["single"],
+                     "weights_draw2_frozen": d2b[t]["weights"], "inside": [round(a_in, 3), [round(v, 3) for v in ci_in]],
+                     "sensitivity_specificity_ten_pictures": [round(sens, 3), round(spec, 3)], "n": d2b[t]["n"]}
     text = ["# Scoreboard", "",
             "Generated by `tools/portability/scoreboard.py` from the feature stores. Every row is a collection held out",
-            "completely: no label of it is used. Cancer against non-cancer, AUROC with 95% intervals (patients resampled).", "",
-            "| Held out | Where | Not cancer / cancer | Draw 1, UNI | Draw 2, UNI | Draw 2, UNI + Phikon-v2 | Trained inside that collection | Sensitivity / specificity, threshold from ten of its non-cancer pictures |",
-            "|---|---|---|---|---|---|---|---|"] + rows + ["",
+            "completely: no label of it is used. Cancer against non-cancer, AUROC with 95% intervals (patients resampled).",
+            "Experts work at two scales side by side, about 0.40 and 0.57 um per pixel. The column in bold is the frozen",
+            "setting (`CONFIRMATION.md`); the column after it is the setting used until 18 December.", "",
+            "| Held out | Where | Not cancer / cancer | Draw 1, UNI | Draw 2, UNI | Draw 2, UNI + Phikon-v2 | Draw 2, UNI at 0.40 only | Trained inside that collection | Sensitivity / specificity, threshold from ten of its non-cancer pictures |",
+            "|---|---|---|---|---|---|---|---|---|"] + rows + ["",
             "Draw 1 and draw 2 are separate samples of ORCHID pictures (20 per patient each) and of TCGA tumour slides; the other",
-            "collections are used whole. \"Trained inside\" is the same recipe with whole patients held out; it is the level a lab",
-            "could reach with its own labelled data. Sensitivity and specificity are for draw 2 with UNI."]
+            "collections are used whole. \"Trained inside\" is the same recipe with whole patients held out, at the better of the",
+            "two scales; it is the level a lab could reach with its own labelled data. Sensitivity and specificity are for the",
+            "frozen setting."]
     if yard:
-        text += ["", "Rahman's pictures are numbered in the order they were taken: two pictures with neighbouring numbers are far more alike",
-                 f"than two taken apart (similarity {yard['100x']['similarity_by_distance_in_numbering']['1']:.2f} against {yard['100x']['similarity_by_distance_in_numbering']['any']:.2f} at 100x, "
+        text += ["", "Rahman has no patient numbers. Its pictures are numbered in the order they were taken: two pictures with neighbouring",
+                 f"numbers are far more alike than two taken apart (similarity {yard['100x']['similarity_by_distance_in_numbering']['1']:.2f} against {yard['100x']['similarity_by_distance_in_numbering']['any']:.2f} at 100x, "
                  f"{yard['400x']['similarity_by_distance_in_numbering']['1']:.2f} against {yard['400x']['similarity_by_distance_in_numbering']['any']:.2f} at 400x), so they are fields of the same slides.",
-                 "Holding out single pictures therefore lets a model meet the test slide in training; with a fifth of the numbering",
-                 "held out at a time, the closest thing to holding out patients, the level a model reaches inside Rahman drops to the second figure."]
+                 "Its yardstick therefore holds out a fifth of the numbering at a time, the closest thing to holding out patients. Holding",
+                 f"out single pictures instead lets a model meet the test slide in training and gives {span(yard['100x']['inside']['single pictures held out'])} at 100x "
+                 f"and {span(yard['400x']['inside']['single pictures held out'])} at 400x."]
+    if cptac:
+        name = next(k for k in cptac if k.startswith("primary"))
+        bar = max(cptac["inside"].values(), key=lambda v: v[0])
+        text += ["", "## Confirmation on a collection kept aside", "",
+                 f"CPTAC-HNSCC: {cptac['slides'][0]} normal and {cptac['slides'][1]} tumour slides of {cptac['patients']} patients, another consortium and other hospitals than TCGA.",
+                 "The settings and the pass mark were committed before these slides were scored (`CONFIRMATION.md`).", "",
+                 "| Setting | Before adaptation | After adaptation | Sensitivity / specificity, ten normal slides |", "|---|---|---|---|"]
+        for k, r in cptac.items():
+            if isinstance(r, dict) and "adapted" in r:
+                text.append(f"| {k[0].upper() + k[1:]} | {r['combined']['auroc']:.3f} [{r['combined']['ci'][0]:.2f}-{r['combined']['ci'][1]:.2f}] | {r['adapted']['auroc']:.3f} [{r['adapted']['ci'][0]:.2f}-{r['adapted']['ci'][1]:.2f}] | "
+                            f"{r['sensitivity_specificity_ten_slides'][0]:.2f} / {r['sensitivity_specificity_ten_slides'][1]:.2f} |")
+        text += ["", f"Trained inside CPTAC, patients held out: {span(bar)}. Pass mark: within {cptac['margin']} of that. "
+                 f"Result: {cptac[name]['adapted']['auroc']:.3f}, {'passed' if cptac['passed'] else 'not passed'}."]
+        extra = cptac.get("extra_not_in_the_plan") or {}
+        if extra:
+            text += ["", "Added after the run, not part of the plan: the frozen setting " + "; ".join(
+                f"{k} {r['adapted']['auroc']:.3f} [{r['adapted']['ci'][0]:.2f}-{r['adapted']['ci'][1]:.2f}]" for k, r in extra.items()) + "."]
+        record["cptac_confirmation"] = cptac
     if patients:
         text += ["", "## ORCHID by patient", "",
                  "ORCHID's label is the patient's diagnosis, whatever the single picture shows. The same scores read by patient",

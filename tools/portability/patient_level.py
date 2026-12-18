@@ -5,8 +5,10 @@
 In ORCHID every picture carries its patient's diagnosis, whatever the field shows (PLAN.md 2.11), so a picture of
 bland epithelium from a cancer patient counts as "cancer". The fair question for such a collection is whether the
 patient is recognised from all of their pictures. For each ORCHID question (normal, OSMF or both against cancer):
-  - the method of portable.py with ORCHID held out, scored by picture and by patient (mean of the patient's pictures)
-  - the yardstick: the same recipe trained inside ORCHID's clean camera with whole patients held out, both ways
+  - the method of portable.py with ORCHID held out (UNI experts at about 0.40 and 0.57 um per pixel side by
+    side), scored by picture and by patient (mean of the patient's pictures)
+  - the yardstick: the same recipe trained inside ORCHID's clean camera with whole patients held out, both ways,
+    at whichever of the two scales does better by picture
 on all cameras and on the clean camera alone, for each draw and for both draws together (40 pictures a patient).
 Also how many pictures of a patient it takes: the by-patient figure with 1, 2, 5, 10, 20 or 40 pictures drawn at
 random per patient (clean camera, mean of 200 drawings).
@@ -31,11 +33,15 @@ from scoreboard import inside_scores  # noqa: E402
 warnings.filterwarnings("ignore")
 
 
-def orchid_test(draw: int, negatives: tuple[str, ...]) -> dict:
-    rec, bags = L.tiles_of(L.orchid_store(draw))
+SCALES = ("nd16", "nd11")
+
+
+def orchid_test(draw: int, negatives: tuple[str, ...], scale: str | None = None) -> dict:
+    rec, bags = L.tiles_of(L.orchid_store(draw), "uni", scale)
     idx = [i for i, r in enumerate(rec) if r["cls"] in L.CANCER or r["cls"] in negatives]
     return {"bags": [bags[i] for i in idx], "y": np.array([1 if rec[i]["cls"] in L.CANCER else 0 for i in idx]),
-            "group": np.array([rec[i]["case"] for i in idx]), "stratum": np.array([str(rec[i]["width"]) for i in idx])}
+            "group": np.array([rec[i]["case"] for i in idx]), "stratum": np.array([str(rec[i]["width"]) for i in idx]),
+            "id": np.array([rec[i]["name"] for i in idx])}
 
 
 def by_patient(z: np.ndarray, y: np.ndarray, g: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -90,14 +96,24 @@ def main() -> int:
         out[q] = {}
         kept = []
         for draw in (1, 2):
-            cols = L.load_collections("uni", draw)
-            test = orchid_test(draw, negatives)
-            r = P.run(cols, "orchid_q", verbose=False, test=test, keep_scores=True)
-            z, y, g, st = r["_scores"], r["_y"], r["_groups"], test["stratum"]
+            views = L.align([L.load_collections("uni", draw, sc) for sc in SCALES])
+            tests = [v["q"] for v in L.align([{"q": orchid_test(draw, negatives, sc)} for sc in SCALES])]
+            r = P.run(views[0], "orchid_q", verbose=False, test=tests[0], more=views[1:], more_tests=tests[1:], keep_scores=True)
+            z, y, g, st = r["_scores"], r["_y"], r["_groups"], tests[0]["stratum"]
             clean = st == "1280"
-            zin = np.full(len(y), np.nan)
-            zin[clean] = inside_scores({"y": y[clean], "group": g[clean], "bags": [b for b, k in zip(test["bags"], clean) if k]})
-            kept.append((z, y, g, clean, zin))
+            zins = []
+            for t in tests:                                        # the yardstick at each scale
+                zin = np.full(len(y), np.nan)
+                zin[clean] = inside_scores({"y": y[clean], "group": g[clean], "bags": [b for b, k in zip(t["bags"], clean) if k]})
+                zins.append(zin)
+            kept.append((z, y, g, clean, *zins))
+        ok = np.concatenate([k[3] for k in kept])
+        y_all = np.concatenate([k[1] for k in kept])
+        level = [roc_auc_score(y_all[ok], np.nan_to_num(np.concatenate([k[4 + j] for k in kept]))[ok]) for j in range(len(SCALES))]
+        best = int(np.argmax(level))
+        out[q]["yardstick_scale"] = SCALES[best]
+        kept = [(k[0], k[1], k[2], k[3], k[4 + best]) for k in kept]
+        for draw, (z, y, g, clean, zin) in zip((1, 2), kept):
             out[q][f"draw{draw}"] = {"held_out_all_cameras": report(z, y, g), "held_out_clean_camera": report(z[clean], y[clean], g[clean]),
                                      "inside_clean_camera": report(zin[clean], y[clean], g[clean])}
             for tag, key in (("held out, all cameras", "held_out_all_cameras"), ("held out, clean camera", "held_out_clean_camera"), ("trained inside, clean camera", "inside_clean_camera")):

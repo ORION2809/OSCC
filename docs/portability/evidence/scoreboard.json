@@ -1,14 +1,30 @@
 {
  "tcga": {
-  "draw1_uni": {
-   "auroc": 0.963,
+  "draw1_uni_two_scales": {
+   "auroc": 0.939,
    "ci": [
-    0.929,
-    0.989
+    0.894,
+    0.973
    ],
-   "same_camera": 0.942
+   "same_camera": 0.88
   },
-  "draw2_uni": {
+  "draw2_uni_two_scales": {
+   "auroc": 0.968,
+   "ci": [
+    0.94,
+    0.987
+   ],
+   "same_camera": 0.927
+  },
+  "draw2_both_encoders_two_scales": {
+   "auroc": 0.977,
+   "ci": [
+    0.952,
+    0.994
+   ],
+   "same_camera": 0.958
+  },
+  "draw2_uni_040_only": {
    "auroc": 0.986,
    "ci": [
     0.969,
@@ -16,39 +32,73 @@
    ],
    "same_camera": 0.961
   },
-  "draw2_both": {
-   "auroc": 0.995,
+  "combined_only_draw2_frozen": {
+   "auroc": 0.978,
    "ci": [
-    0.986,
-    1.0
+    0.953,
+    0.995
    ],
-   "same_camera": 0.983
+   "same_camera": 0.956
   },
-  "combined_only_draw2_uni": {
-   "auroc": 0.98,
-   "ci": [
-    0.96,
-    0.998
-   ],
-   "same_camera": 0.961
+  "experts_alone_draw2_frozen": {
+   "rahman100": 0.875,
+   "rahman400": 0.623,
+   "orchid_teacher": 0.909,
+   "ndbfine": 0.97,
+   "ndbcoarse": 0.878,
+   "alexandria400": 0.921,
+   "ocdc": 0.982,
+   "rahman100#2": 0.856,
+   "rahman400#2": 0.735,
+   "orchid_teacher#2": 0.906,
+   "ndbfine#2": 0.985,
+   "ndbcoarse#2": 0.867,
+   "alexandria400#2": 0.908,
+   "ocdc#2": 0.974,
+   "rahman100#3": 0.683,
+   "rahman400#3": 0.697,
+   "orchid_teacher#3": 0.745,
+   "ndbfine#3": 0.924,
+   "ndbcoarse#3": 0.793,
+   "alexandria400#3": 0.738,
+   "ocdc#3": 0.94,
+   "rahman100#4": 0.677,
+   "rahman400#4": 0.797,
+   "orchid_teacher#4": 0.799,
+   "ndbfine#4": 0.951,
+   "ndbcoarse#4": 0.691,
+   "alexandria400#4": 0.79,
+   "ocdc#4": 0.948
   },
-  "experts_alone_draw2_uni": {
-   "rahman100": 0.881,
-   "rahman400": 0.628,
-   "orchid_teacher": 0.913,
-   "ndbfine": 0.972,
-   "ndbcoarse": 0.888,
-   "alexandria400": 0.918,
-   "ocdc": 0.983
-  },
-  "weights_draw2_uni": {
-   "rahman100": 0.69,
-   "rahman400": 0.37,
-   "orchid_teacher": 0.66,
+  "weights_draw2_frozen": {
+   "rahman100": 0.65,
+   "rahman400": 0.42,
+   "orchid_teacher": 0.67,
    "ndbfine": 0.8,
-   "ndbcoarse": 0.8,
-   "alexandria400": 0.77,
-   "ocdc": 0.74
+   "ndbcoarse": 0.75,
+   "alexandria400": 0.71,
+   "ocdc": 0.69,
+   "rahman100#2": 0.71,
+   "rahman400#2": 0.53,
+   "orchid_teacher#2": 0.71,
+   "ndbfine#2": 0.82,
+   "ndbcoarse#2": 0.71,
+   "alexandria400#2": 0.76,
+   "ocdc#2": 0.69,
+   "rahman100#3": 0.31,
+   "rahman400#3": 0.39,
+   "orchid_teacher#3": 0.33,
+   "ndbfine#3": 0.75,
+   "ndbcoarse#3": 0.57,
+   "alexandria400#3": 0.56,
+   "ocdc#3": 0.57,
+   "rahman100#4": 0.43,
+   "rahman400#4": 0.59,
+   "orchid_teacher#4": 0.56,
+   "ndbfine#4": 0.83,
+   "ndbcoarse#4": 0.52,
+   "alexandria400#4": 0.6,
+   "ocdc#4": 0.64
   },
   "inside": [
    0.999,
@@ -57,62 +107,110 @@
     1.0
    ]
   ],
-  "inside_runs_held_out": null,
   "sensitivity_specificity_ten_pictures": [
-   0.968,
-   0.859
+   0.935,
+   0.865
   ],
   "n": [
-   38,
-   173
+   35,
+   170
   ]
  },
  "ocdc": {
-  "draw1_uni": {
-   "auroc": 0.975,
+  "draw1_uni_two_scales": {
+   "auroc": 0.973,
    "ci": [
-    0.941,
+    0.933,
+    0.993
+   ]
+  },
+  "draw2_uni_two_scales": {
+   "auroc": 0.971,
+   "ci": [
+    0.931,
     0.992
    ]
   },
-  "draw2_uni": {
+  "draw2_both_encoders_two_scales": {
+   "auroc": 0.972,
+   "ci": [
+    0.933,
+    0.992
+   ]
+  },
+  "draw2_uni_040_only": {
    "auroc": 0.972,
    "ci": [
     0.935,
     0.992
    ]
   },
-  "draw2_both": {
-   "auroc": 0.971,
+  "combined_only_draw2_frozen": {
+   "auroc": 0.942,
    "ci": [
-    0.937,
-    0.991
+    0.897,
+    0.979
    ]
   },
-  "combined_only_draw2_uni": {
-   "auroc": 0.938,
-   "ci": [
-    0.904,
-    0.972
-   ]
-  },
-  "experts_alone_draw2_uni": {
+  "experts_alone_draw2_frozen": {
    "rahman100": 0.834,
    "rahman400": 0.535,
    "orchid_teacher": 0.718,
-   "tcga": 0.965,
+   "tcga": 0.961,
    "ndbfine": 0.944,
    "ndbcoarse": 0.878,
-   "alexandria400": 0.96
+   "alexandria400": 0.96,
+   "rahman100#2": 0.872,
+   "rahman400#2": 0.644,
+   "orchid_teacher#2": 0.684,
+   "tcga#2": 0.966,
+   "ndbfine#2": 0.943,
+   "ndbcoarse#2": 0.844,
+   "alexandria400#2": 0.963,
+   "rahman100#3": 0.842,
+   "rahman400#3": 0.723,
+   "orchid_teacher#3": 0.707,
+   "tcga#3": 0.901,
+   "ndbfine#3": 0.878,
+   "ndbcoarse#3": 0.846,
+   "alexandria400#3": 0.865,
+   "rahman100#4": 0.864,
+   "rahman400#4": 0.665,
+   "orchid_teacher#4": 0.774,
+   "tcga#4": 0.916,
+   "ndbfine#4": 0.91,
+   "ndbcoarse#4": 0.76,
+   "alexandria400#4": 0.905
   },
-  "weights_draw2_uni": {
-   "rahman100": 0.81,
+  "weights_draw2_frozen": {
+   "rahman100": 0.79,
    "rahman400": 0.33,
-   "orchid_teacher": 0.66,
-   "tcga": 0.82,
-   "ndbfine": 0.88,
-   "ndbcoarse": 0.77,
-   "alexandria400": 0.91
+   "orchid_teacher": 0.65,
+   "tcga": 0.79,
+   "ndbfine": 0.87,
+   "ndbcoarse": 0.81,
+   "alexandria400": 0.9,
+   "rahman100#2": 0.77,
+   "rahman400#2": 0.51,
+   "orchid_teacher#2": 0.56,
+   "tcga#2": 0.82,
+   "ndbfine#2": 0.9,
+   "ndbcoarse#2": 0.81,
+   "alexandria400#2": 0.91,
+   "rahman100#3": 0.65,
+   "rahman400#3": 0.67,
+   "orchid_teacher#3": 0.55,
+   "tcga#3": 0.84,
+   "ndbfine#3": 0.79,
+   "ndbcoarse#3": 0.79,
+   "alexandria400#3": 0.81,
+   "rahman100#4": 0.69,
+   "rahman400#4": 0.57,
+   "orchid_teacher#4": 0.71,
+   "tcga#4": 0.83,
+   "ndbfine#4": 0.8,
+   "ndbcoarse#4": 0.67,
+   "alexandria400#4": 0.83
   },
   "inside": [
    0.986,
@@ -121,10 +219,9 @@
     1.0
    ]
   ],
-  "inside_runs_held_out": null,
   "sensitivity_specificity_ten_pictures": [
-   0.928,
-   0.857
+   0.931,
+   0.856
   ],
   "n": [
    569,
@@ -132,49 +229,92 @@
   ]
  },
  "ndbfine": {
-  "draw1_uni": {
-   "auroc": 0.952,
+  "draw1_uni_two_scales": {
+   "auroc": 0.954,
    "ci": [
-    0.898,
-    0.989
+    0.903,
+    0.99
    ]
   },
-  "draw2_uni": {
+  "draw2_uni_two_scales": {
+   "auroc": 0.955,
+   "ci": [
+    0.901,
+    0.994
+   ]
+  },
+  "draw2_both_encoders_two_scales": {
+   "auroc": 0.959,
+   "ci": [
+    0.915,
+    0.99
+   ]
+  },
+  "draw2_uni_040_only": {
    "auroc": 0.95,
    "ci": [
     0.898,
     0.988
    ]
   },
-  "draw2_both": {
-   "auroc": 0.953,
+  "combined_only_draw2_frozen": {
+   "auroc": 0.95,
    "ci": [
-    0.902,
-    0.988
+    0.895,
+    0.986
    ]
   },
-  "combined_only_draw2_uni": {
-   "auroc": 0.939,
-   "ci": [
-    0.874,
-    0.982
-   ]
-  },
-  "experts_alone_draw2_uni": {
+  "experts_alone_draw2_frozen": {
    "rahman100": 0.925,
    "rahman400": 0.921,
    "orchid_teacher": 0.927,
-   "tcga": 0.918,
+   "tcga": 0.92,
    "alexandria400": 0.924,
-   "ocdc": 0.905
+   "ocdc": 0.905,
+   "rahman100#2": 0.951,
+   "rahman400#2": 0.956,
+   "orchid_teacher#2": 0.931,
+   "tcga#2": 0.925,
+   "alexandria400#2": 0.929,
+   "ocdc#2": 0.936,
+   "rahman100#3": 0.901,
+   "rahman400#3": 0.926,
+   "orchid_teacher#3": 0.914,
+   "tcga#3": 0.905,
+   "alexandria400#3": 0.807,
+   "ocdc#3": 0.884,
+   "rahman100#4": 0.887,
+   "rahman400#4": 0.953,
+   "orchid_teacher#4": 0.925,
+   "tcga#4": 0.842,
+   "alexandria400#4": 0.871,
+   "ocdc#4": 0.918
   },
-  "weights_draw2_uni": {
-   "rahman100": 0.86,
-   "rahman400": 0.82,
+  "weights_draw2_frozen": {
+   "rahman100": 0.88,
+   "rahman400": 0.85,
    "orchid_teacher": 0.92,
    "tcga": 0.9,
-   "alexandria400": 0.93,
-   "ocdc": 0.89
+   "alexandria400": 0.95,
+   "ocdc": 0.89,
+   "rahman100#2": 0.92,
+   "rahman400#2": 0.88,
+   "orchid_teacher#2": 0.91,
+   "tcga#2": 0.91,
+   "alexandria400#2": 0.94,
+   "ocdc#2": 0.91,
+   "rahman100#3": 0.83,
+   "rahman400#3": 0.84,
+   "orchid_teacher#3": 0.84,
+   "tcga#3": 0.87,
+   "alexandria400#3": 0.74,
+   "ocdc#3": 0.77,
+   "rahman100#4": 0.83,
+   "rahman400#4": 0.87,
+   "orchid_teacher#4": 0.89,
+   "tcga#4": 0.77,
+   "alexandria400#4": 0.82,
+   "ocdc#4": 0.86
   },
   "inside": [
    0.958,
@@ -183,10 +323,9 @@
     0.995
    ]
   ],
-  "inside_runs_held_out": null,
   "sensitivity_specificity_ten_pictures": [
-   0.89,
-   0.854
+   0.897,
+   0.872
   ],
   "n": [
    28,
@@ -194,61 +333,103 @@
   ]
  },
  "ndbcoarse": {
-  "draw1_uni": {
-   "auroc": 0.91,
+  "draw1_uni_two_scales": {
+   "auroc": 0.927,
    "ci": [
-    0.843,
-    0.977
+    0.869,
+    0.984
    ]
   },
-  "draw2_uni": {
+  "draw2_uni_two_scales": {
+   "auroc": 0.926,
+   "ci": [
+    0.866,
+    0.983
+   ]
+  },
+  "draw2_both_encoders_two_scales": {
+   "auroc": 0.939,
+   "ci": [
+    0.891,
+    0.987
+   ]
+  },
+  "draw2_uni_040_only": {
    "auroc": 0.908,
    "ci": [
     0.835,
     0.974
    ]
   },
-  "draw2_both": {
-   "auroc": 0.922,
+  "combined_only_draw2_frozen": {
+   "auroc": 0.912,
    "ci": [
-    0.861,
-    0.98
+    0.842,
+    0.975
    ]
   },
-  "combined_only_draw2_uni": {
-   "auroc": 0.875,
-   "ci": [
-    0.801,
-    0.948
-   ]
-  },
-  "experts_alone_draw2_uni": {
+  "experts_alone_draw2_frozen": {
    "rahman100": 0.896,
    "rahman400": 0.428,
    "orchid_teacher": 0.861,
-   "tcga": 0.751,
+   "tcga": 0.762,
    "alexandria400": 0.867,
-   "ocdc": 0.842
+   "ocdc": 0.842,
+   "rahman100#2": 0.901,
+   "rahman400#2": 0.775,
+   "orchid_teacher#2": 0.872,
+   "tcga#2": 0.825,
+   "alexandria400#2": 0.891,
+   "ocdc#2": 0.897,
+   "rahman100#3": 0.939,
+   "rahman400#3": 0.559,
+   "orchid_teacher#3": 0.805,
+   "tcga#3": 0.665,
+   "alexandria400#3": 0.856,
+   "ocdc#3": 0.851,
+   "rahman100#4": 0.938,
+   "rahman400#4": 0.895,
+   "orchid_teacher#4": 0.903,
+   "tcga#4": 0.696,
+   "alexandria400#4": 0.908,
+   "ocdc#4": 0.877
   },
-  "weights_draw2_uni": {
-   "rahman100": 0.84,
-   "rahman400": 0.1,
+  "weights_draw2_frozen": {
+   "rahman100": 0.89,
+   "rahman400": 0.17,
    "orchid_teacher": 0.88,
-   "tcga": 0.77,
-   "alexandria400": 0.9,
-   "ocdc": 0.81
+   "tcga": 0.75,
+   "alexandria400": 0.91,
+   "ocdc": 0.76,
+   "rahman100#2": 0.9,
+   "rahman400#2": 0.67,
+   "orchid_teacher#2": 0.83,
+   "tcga#2": 0.83,
+   "alexandria400#2": 0.94,
+   "ocdc#2": 0.84,
+   "rahman100#3": 0.89,
+   "rahman400#3": 0.35,
+   "orchid_teacher#3": 0.66,
+   "tcga#3": 0.53,
+   "alexandria400#3": 0.91,
+   "ocdc#3": 0.84,
+   "rahman100#4": 0.95,
+   "rahman400#4": 0.9,
+   "orchid_teacher#4": 0.9,
+   "tcga#4": 0.6,
+   "alexandria400#4": 0.93,
+   "ocdc#4": 0.81
   },
   "inside": [
-   0.926,
+   0.971,
    [
-    0.865,
-    0.985
+    0.93,
+    0.999
    ]
   ],
-  "inside_runs_held_out": null,
   "sensitivity_specificity_ten_pictures": [
-   0.841,
-   0.862
+   0.876,
+   0.875
   ],
   "n": [
    29,
@@ -256,51 +437,100 @@
   ]
  },
  "alexandria400": {
-  "draw1_uni": {
-   "auroc": 0.998,
+  "draw1_uni_two_scales": {
+   "auroc": 1.0,
    "ci": [
-    0.993,
+    0.998,
     1.0
    ]
   },
-  "draw2_uni": {
+  "draw2_uni_two_scales": {
+   "auroc": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ]
+  },
+  "draw2_both_encoders_two_scales": {
+   "auroc": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ]
+  },
+  "draw2_uni_040_only": {
    "auroc": 1.0,
    "ci": [
     0.999,
     1.0
    ]
   },
-  "draw2_both": {
+  "combined_only_draw2_frozen": {
    "auroc": 1.0,
    "ci": [
     1.0,
     1.0
    ]
   },
-  "combined_only_draw2_uni": {
-   "auroc": 1.0,
-   "ci": [
-    1.0,
-    1.0
-   ]
-  },
-  "experts_alone_draw2_uni": {
+  "experts_alone_draw2_frozen": {
    "rahman100": 0.991,
    "rahman400": 0.94,
    "orchid_teacher": 0.942,
    "tcga": 0.997,
    "ndbfine": 0.993,
    "ndbcoarse": 1.0,
-   "ocdc": 0.992
+   "ocdc": 0.992,
+   "rahman100#2": 0.994,
+   "rahman400#2": 0.994,
+   "orchid_teacher#2": 0.9,
+   "tcga#2": 0.999,
+   "ndbfine#2": 0.998,
+   "ndbcoarse#2": 1.0,
+   "ocdc#2": 0.991,
+   "rahman100#3": 0.966,
+   "rahman400#3": 0.995,
+   "orchid_teacher#3": 0.973,
+   "tcga#3": 0.977,
+   "ndbfine#3": 0.979,
+   "ndbcoarse#3": 0.971,
+   "ocdc#3": 0.998,
+   "rahman100#4": 0.879,
+   "rahman400#4": 0.997,
+   "orchid_teacher#4": 0.978,
+   "tcga#4": 0.968,
+   "ndbfine#4": 0.993,
+   "ndbcoarse#4": 0.993,
+   "ocdc#4": 0.999
   },
-  "weights_draw2_uni": {
-   "rahman100": 0.71,
-   "rahman400": 0.42,
-   "orchid_teacher": 0.62,
-   "tcga": 0.77,
-   "ndbfine": 0.63,
-   "ndbcoarse": 0.62,
-   "ocdc": 0.5
+  "weights_draw2_frozen": {
+   "rahman100": 0.68,
+   "rahman400": 0.47,
+   "orchid_teacher": 0.54,
+   "tcga": 0.72,
+   "ndbfine": 0.75,
+   "ndbcoarse": 0.74,
+   "ocdc": 0.48,
+   "rahman100#2": 0.7,
+   "rahman400#2": 0.57,
+   "orchid_teacher#2": 0.53,
+   "tcga#2": 0.72,
+   "ndbfine#2": 0.76,
+   "ndbcoarse#2": 0.74,
+   "ocdc#2": 0.59,
+   "rahman100#3": 0.74,
+   "rahman400#3": 0.56,
+   "orchid_teacher#3": 0.59,
+   "tcga#3": 0.62,
+   "ndbfine#3": 0.64,
+   "ndbcoarse#3": 0.58,
+   "ocdc#3": 0.68,
+   "rahman100#4": 0.65,
+   "rahman400#4": 0.55,
+   "orchid_teacher#4": 0.61,
+   "tcga#4": 0.56,
+   "ndbfine#4": 0.7,
+   "ndbcoarse#4": 0.56,
+   "ocdc#4": 0.68
   },
   "inside": [
    1.0,
@@ -309,10 +539,9 @@
     1.0
    ]
   ],
-  "inside_runs_held_out": null,
   "sensitivity_specificity_ten_pictures": [
-   0.984,
-   0.853
+   0.989,
+   0.861
   ],
   "n": [
    480,
@@ -320,15 +549,31 @@
   ]
  },
  "orchid_osmf": {
-  "draw1_uni": {
-   "auroc": 0.902,
+  "draw1_uni_two_scales": {
+   "auroc": 0.922,
    "ci": [
-    0.862,
-    0.931
+    0.887,
+    0.946
    ],
-   "same_camera": 0.877
+   "same_camera": 0.906
   },
-  "draw2_uni": {
+  "draw2_uni_two_scales": {
+   "auroc": 0.922,
+   "ci": [
+    0.89,
+    0.953
+   ],
+   "same_camera": 0.906
+  },
+  "draw2_both_encoders_two_scales": {
+   "auroc": 0.924,
+   "ci": [
+    0.892,
+    0.956
+   ],
+   "same_camera": 0.904
+  },
+  "draw2_uni_040_only": {
    "auroc": 0.902,
    "ci": [
     0.87,
@@ -336,51 +581,84 @@
    ],
    "same_camera": 0.876
   },
-  "draw2_both": {
-   "auroc": 0.899,
+  "combined_only_draw2_frozen": {
+   "auroc": 0.901,
    "ci": [
     0.865,
-    0.936
+    0.939
    ],
-   "same_camera": 0.859
+   "same_camera": 0.88
   },
-  "combined_only_draw2_uni": {
-   "auroc": 0.874,
-   "ci": [
-    0.836,
-    0.916
-   ],
-   "same_camera": 0.849
-  },
-  "experts_alone_draw2_uni": {
+  "experts_alone_draw2_frozen": {
    "rahman100": 0.775,
    "rahman400": 0.645,
-   "tcga": 0.73,
+   "tcga": 0.733,
    "ndbfine": 0.717,
    "ndbcoarse": 0.892,
    "alexandria400": 0.91,
-   "ocdc": 0.789
+   "ocdc": 0.789,
+   "rahman100#2": 0.853,
+   "rahman400#2": 0.763,
+   "tcga#2": 0.773,
+   "ndbfine#2": 0.813,
+   "ndbcoarse#2": 0.9,
+   "alexandria400#2": 0.912,
+   "ocdc#2": 0.857,
+   "rahman100#3": 0.749,
+   "rahman400#3": 0.449,
+   "tcga#3": 0.683,
+   "ndbfine#3": 0.611,
+   "ndbcoarse#3": 0.635,
+   "alexandria400#3": 0.882,
+   "ocdc#3": 0.813,
+   "rahman100#4": 0.79,
+   "rahman400#4": 0.513,
+   "tcga#4": 0.65,
+   "ndbfine#4": 0.749,
+   "ndbcoarse#4": 0.82,
+   "alexandria400#4": 0.885,
+   "ocdc#4": 0.839
   },
-  "weights_draw2_uni": {
+  "weights_draw2_frozen": {
    "rahman100": 0.69,
    "rahman400": 0.52,
-   "tcga": 0.71,
-   "ndbfine": 0.67,
+   "tcga": 0.73,
+   "ndbfine": 0.71,
    "ndbcoarse": 0.73,
-   "alexandria400": 0.97,
-   "ocdc": 0.72
+   "alexandria400": 0.93,
+   "ocdc": 0.72,
+   "rahman100#2": 0.79,
+   "rahman400#2": 0.64,
+   "tcga#2": 0.74,
+   "ndbfine#2": 0.83,
+   "ndbcoarse#2": 0.75,
+   "alexandria400#2": 0.91,
+   "ocdc#2": 0.83,
+   "rahman100#3": 0.48,
+   "rahman400#3": 0.18,
+   "tcga#3": 0.6,
+   "ndbfine#3": 0.5,
+   "ndbcoarse#3": 0.46,
+   "alexandria400#3": 0.73,
+   "ocdc#3": 0.65,
+   "rahman100#4": 0.54,
+   "rahman400#4": 0.32,
+   "tcga#4": 0.5,
+   "ndbfine#4": 0.71,
+   "ndbcoarse#4": 0.72,
+   "alexandria400#4": 0.83,
+   "ocdc#4": 0.79
   },
   "inside": [
-   0.965,
+   0.968,
    [
-    0.935,
+    0.943,
     0.987
    ]
   ],
-  "inside_runs_held_out": null,
   "sensitivity_specificity_ten_pictures": [
-   0.757,
-   0.862
+   0.798,
+   0.865
   ],
   "n": [
    579,
@@ -388,15 +666,31 @@
   ]
  },
  "orchid": {
-  "draw1_uni": {
-   "auroc": 0.846,
+  "draw1_uni_two_scales": {
+   "auroc": 0.863,
    "ci": [
-    0.807,
-    0.882
+    0.824,
+    0.895
    ],
    "same_camera": 0.892
   },
-  "draw2_uni": {
+  "draw2_uni_two_scales": {
+   "auroc": 0.897,
+   "ci": [
+    0.858,
+    0.928
+   ],
+   "same_camera": 0.903
+  },
+  "draw2_both_encoders_two_scales": {
+   "auroc": 0.899,
+   "ci": [
+    0.858,
+    0.931
+   ],
+   "same_camera": 0.904
+  },
+  "draw2_uni_040_only": {
    "auroc": 0.877,
    "ci": [
     0.839,
@@ -404,51 +698,84 @@
    ],
    "same_camera": 0.902
   },
-  "draw2_both": {
+  "combined_only_draw2_frozen": {
    "auroc": 0.878,
    "ci": [
-    0.835,
-    0.915
+    0.834,
+    0.916
    ],
-   "same_camera": 0.9
+   "same_camera": 0.914
   },
-  "combined_only_draw2_uni": {
-   "auroc": 0.851,
-   "ci": [
-    0.81,
-    0.896
-   ],
-   "same_camera": 0.919
-  },
-  "experts_alone_draw2_uni": {
+  "experts_alone_draw2_frozen": {
    "rahman100": 0.866,
    "rahman400": 0.556,
    "tcga": 0.694,
    "ndbfine": 0.629,
    "ndbcoarse": 0.862,
    "alexandria400": 0.882,
-   "ocdc": 0.765
+   "ocdc": 0.765,
+   "rahman100#2": 0.909,
+   "rahman400#2": 0.689,
+   "tcga#2": 0.792,
+   "ndbfine#2": 0.736,
+   "ndbcoarse#2": 0.833,
+   "alexandria400#2": 0.884,
+   "ocdc#2": 0.807,
+   "rahman100#3": 0.811,
+   "rahman400#3": 0.447,
+   "tcga#3": 0.728,
+   "ndbfine#3": 0.608,
+   "ndbcoarse#3": 0.62,
+   "alexandria400#3": 0.849,
+   "ocdc#3": 0.646,
+   "rahman100#4": 0.862,
+   "rahman400#4": 0.564,
+   "tcga#4": 0.712,
+   "ndbfine#4": 0.658,
+   "ndbcoarse#4": 0.735,
+   "alexandria400#4": 0.867,
+   "ocdc#4": 0.778
   },
-  "weights_draw2_uni": {
-   "rahman100": 0.67,
+  "weights_draw2_frozen": {
+   "rahman100": 0.69,
    "rahman400": 0.49,
    "tcga": 0.7,
-   "ndbfine": 0.61,
+   "ndbfine": 0.66,
    "ndbcoarse": 0.66,
-   "alexandria400": 0.96,
-   "ocdc": 0.72
+   "alexandria400": 0.91,
+   "ocdc": 0.71,
+   "rahman100#2": 0.76,
+   "rahman400#2": 0.6,
+   "tcga#2": 0.71,
+   "ndbfine#2": 0.77,
+   "ndbcoarse#2": 0.66,
+   "alexandria400#2": 0.89,
+   "ocdc#2": 0.8,
+   "rahman100#3": 0.46,
+   "rahman400#3": 0.23,
+   "tcga#3": 0.59,
+   "ndbfine#3": 0.52,
+   "ndbcoarse#3": 0.45,
+   "alexandria400#3": 0.67,
+   "ocdc#3": 0.56,
+   "rahman100#4": 0.5,
+   "rahman400#4": 0.38,
+   "tcga#4": 0.51,
+   "ndbfine#4": 0.67,
+   "ndbcoarse#4": 0.66,
+   "alexandria400#4": 0.78,
+   "ocdc#4": 0.75
   },
   "inside": [
-   0.954,
+   0.955,
    [
-    0.858,
+    0.86,
     0.999
    ]
   ],
-  "inside_runs_held_out": null,
   "sensitivity_specificity_ten_pictures": [
-   0.74,
-   0.85
+   0.782,
+   0.849
   ],
   "n": [
    280,
@@ -456,66 +783,102 @@
   ]
  },
  "rahman100": {
-  "draw1_uni": {
-   "auroc": 0.88,
+  "draw1_uni_two_scales": {
+   "auroc": 0.896,
    "ci": [
-    0.848,
-    0.911
+    0.865,
+    0.923
    ]
   },
-  "draw2_uni": {
+  "draw2_uni_two_scales": {
+   "auroc": 0.895,
+   "ci": [
+    0.863,
+    0.924
+   ]
+  },
+  "draw2_both_encoders_two_scales": {
+   "auroc": 0.893,
+   "ci": [
+    0.863,
+    0.924
+   ]
+  },
+  "draw2_uni_040_only": {
    "auroc": 0.877,
    "ci": [
     0.844,
     0.908
    ]
   },
-  "draw2_both": {
-   "auroc": 0.876,
+  "combined_only_draw2_frozen": {
+   "auroc": 0.883,
    "ci": [
-    0.845,
-    0.907
+    0.85,
+    0.912
    ]
   },
-  "combined_only_draw2_uni": {
-   "auroc": 0.875,
-   "ci": [
-    0.843,
-    0.905
-   ]
-  },
-  "experts_alone_draw2_uni": {
+  "experts_alone_draw2_frozen": {
    "orchid_teacher": 0.824,
    "tcga": 0.778,
    "ndbfine": 0.839,
    "ndbcoarse": 0.828,
    "alexandria400": 0.824,
-   "ocdc": 0.726
+   "ocdc": 0.726,
+   "orchid_teacher#2": 0.805,
+   "tcga#2": 0.802,
+   "ndbfine#2": 0.895,
+   "ndbcoarse#2": 0.94,
+   "alexandria400#2": 0.827,
+   "ocdc#2": 0.778,
+   "orchid_teacher#3": 0.736,
+   "tcga#3": 0.757,
+   "ndbfine#3": 0.781,
+   "ndbcoarse#3": 0.839,
+   "alexandria400#3": 0.666,
+   "ocdc#3": 0.76,
+   "orchid_teacher#4": 0.806,
+   "tcga#4": 0.777,
+   "ndbfine#4": 0.831,
+   "ndbcoarse#4": 0.801,
+   "alexandria400#4": 0.678,
+   "ocdc#4": 0.803
   },
-  "weights_draw2_uni": {
-   "orchid_teacher": 0.74,
-   "tcga": 0.8,
-   "ndbfine": 0.8,
-   "ndbcoarse": 0.75,
-   "alexandria400": 0.9,
-   "ocdc": 0.56
+  "weights_draw2_frozen": {
+   "orchid_teacher": 0.79,
+   "tcga": 0.77,
+   "ndbfine": 0.78,
+   "ndbcoarse": 0.74,
+   "alexandria400": 0.85,
+   "ocdc": 0.64,
+   "orchid_teacher#2": 0.78,
+   "tcga#2": 0.83,
+   "ndbfine#2": 0.87,
+   "ndbcoarse#2": 0.78,
+   "alexandria400#2": 0.89,
+   "ocdc#2": 0.74,
+   "orchid_teacher#3": 0.56,
+   "tcga#3": 0.71,
+   "ndbfine#3": 0.81,
+   "ndbcoarse#3": 0.73,
+   "alexandria400#3": 0.53,
+   "ocdc#3": 0.7,
+   "orchid_teacher#4": 0.75,
+   "tcga#4": 0.73,
+   "ndbfine#4": 0.87,
+   "ndbcoarse#4": 0.64,
+   "alexandria400#4": 0.59,
+   "ocdc#4": 0.83
   },
   "inside": [
-   0.987,
+   0.928,
    [
-    0.979,
-    0.994
-   ]
-  ],
-  "inside_runs_held_out": [
-   0.925,
-   [
-    0.888,
-    0.961
+    0.896,
+    0.959
    ]
   ],
   "sensitivity_specificity_ten_pictures": [
-   0.745,
+   0.773,
    0.848
   ],
   "n": [
@@ -524,72 +887,369 @@
   ]
  },
  "rahman400": {
-  "draw1_uni": {
-   "auroc": 0.816,
+  "draw1_uni_two_scales": {
+   "auroc": 0.831,
    "ci": [
-    0.784,
-    0.847
+    0.799,
+    0.86
    ]
   },
-  "draw2_uni": {
+  "draw2_uni_two_scales": {
+   "auroc": 0.833,
+   "ci": [
+    0.801,
+    0.861
+   ]
+  },
+  "draw2_both_encoders_two_scales": {
+   "auroc": 0.841,
+   "ci": [
+    0.81,
+    0.868
+   ]
+  },
+  "draw2_uni_040_only": {
    "auroc": 0.819,
    "ci": [
     0.788,
     0.849
    ]
   },
-  "draw2_both": {
-   "auroc": 0.825,
+  "combined_only_draw2_frozen": {
+   "auroc": 0.841,
    "ci": [
-    0.793,
-    0.855
+    0.808,
+    0.871
    ]
   },
-  "combined_only_draw2_uni": {
-   "auroc": 0.807,
-   "ci": [
-    0.773,
-    0.837
-   ]
-  },
-  "experts_alone_draw2_uni": {
+  "experts_alone_draw2_frozen": {
    "orchid_teacher": 0.782,
-   "tcga": 0.782,
+   "tcga": 0.779,
    "ndbfine": 0.821,
    "ndbcoarse": 0.774,
    "alexandria400": 0.772,
-   "ocdc": 0.53
+   "ocdc": 0.53,
+   "orchid_teacher#2": 0.778,
+   "tcga#2": 0.764,
+   "ndbfine#2": 0.864,
+   "ndbcoarse#2": 0.877,
+   "alexandria400#2": 0.773,
+   "ocdc#2": 0.619,
+   "orchid_teacher#3": 0.713,
+   "tcga#3": 0.812,
+   "ndbfine#3": 0.827,
+   "ndbcoarse#3": 0.765,
+   "alexandria400#3": 0.729,
+   "ocdc#3": 0.54,
+   "orchid_teacher#4": 0.79,
+   "tcga#4": 0.762,
+   "ndbfine#4": 0.861,
+   "ndbcoarse#4": 0.814,
+   "alexandria400#4": 0.772,
+   "ocdc#4": 0.694
   },
-  "weights_draw2_uni": {
+  "weights_draw2_frozen": {
    "orchid_teacher": 0.78,
-   "tcga": 0.91,
-   "ndbfine": 0.78,
-   "ndbcoarse": 0.7,
-   "alexandria400": 0.93,
-   "ocdc": 0.56
+   "tcga": 0.9,
+   "ndbfine": 0.82,
+   "ndbcoarse": 0.74,
+   "alexandria400": 0.91,
+   "ocdc": 0.55,
+   "orchid_teacher#2": 0.77,
+   "tcga#2": 0.85,
+   "ndbfine#2": 0.86,
+   "ndbcoarse#2": 0.84,
+   "alexandria400#2": 0.91,
+   "ocdc#2": 0.7,
+   "orchid_teacher#3": 0.52,
+   "tcga#3": 0.88,
+   "ndbfine#3": 0.84,
+   "ndbcoarse#3": 0.76,
+   "alexandria400#3": 0.71,
+   "ocdc#3": 0.45,
+   "orchid_teacher#4": 0.73,
+   "tcga#4": 0.78,
+   "ndbfine#4": 0.87,
+   "ndbcoarse#4": 0.66,
+   "alexandria400#4": 0.81,
+   "ocdc#4": 0.7
   },
   "inside": [
-   0.961,
+   0.832,
    [
-    0.942,
-    0.979
-   ]
-  ],
-  "inside_runs_held_out": [
-   0.815,
-   [
-    0.726,
-    0.881
+    0.76,
+    0.894
    ]
   ],
   "sensitivity_specificity_ten_pictures": [
-   0.644,
-   0.841
+   0.658,
+   0.837
   ],
   "n": [
    190,
    483
   ]
+ },
+ "cptac_confirmation": {
+  "slides": [
+   69,
+   111
+  ],
+  "patients": 110,
+  "teachers": [
+   "rahman100",
+   "rahman400",
+   "orchid_teacher",
+   "tcga",
+   "ndbfine",
+   "ndbcoarse",
+   "alexandria400",
+   "ocdc"
+  ],
+  "primary: UNI + Phikon-v2, 0.40 and 0.57": {
+   "combined": {
+    "auroc": 0.99,
+    "ci": [
+     0.978,
+     0.998
+    ]
+   },
+   "adapted": {
+    "auroc": 0.995,
+    "ci": [
+     0.988,
+     1.0
+    ]
+   },
+   "experts_alone": {
+    "rahman100": 0.893,
+    "rahman400": 0.702,
+    "orchid_teacher": 0.691,
+    "tcga": 0.971,
+    "ndbfine": 0.949,
+    "ndbcoarse": 0.942,
+    "alexandria400": 0.936,
+    "ocdc": 0.989,
+    "rahman100#2": 0.911,
+    "rahman400#2": 0.756,
+    "orchid_teacher#2": 0.676,
+    "tcga#2": 0.982,
+    "ndbfine#2": 0.95,
+    "ndbcoarse#2": 0.946,
+    "alexandria400#2": 0.933,
+    "ocdc#2": 0.992,
+    "rahman100#3": 0.925,
+    "rahman400#3": 0.809,
+    "orchid_teacher#3": 0.684,
+    "tcga#3": 0.964,
+    "ndbfine#3": 0.968,
+    "ndbcoarse#3": 0.911,
+    "alexandria400#3": 0.782,
+    "ocdc#3": 0.956,
+    "rahman100#4": 0.943,
+    "rahman400#4": 0.886,
+    "orchid_teacher#4": 0.7,
+    "tcga#4": 0.977,
+    "ndbfine#4": 0.977,
+    "ndbcoarse#4": 0.807,
+    "alexandria400#4": 0.83,
+    "ocdc#4": 0.969
+   },
+   "weights": {
+    "rahman100": 0.82,
+    "rahman400": 0.47,
+    "orchid_teacher": 0.57,
+    "tcga": 0.91,
+    "ndbfine": 0.9,
+    "ndbcoarse": 0.67,
+    "alexandria400": 0.94,
+    "ocdc": 0.86,
+    "rahman100#2": 0.82,
+    "rahman400#2": 0.58,
+    "orchid_teacher#2": 0.54,
+    "tcga#2": 0.9,
+    "ndbfine#2": 0.93,
+    "ndbcoarse#2": 0.75,
+    "alexandria400#2": 0.93,
+    "ocdc#2": 0.88,
+    "rahman100#3": 0.79,
+    "rahman400#3": 0.71,
+    "orchid_teacher#3": 0.47,
+    "tcga#3": 0.87,
+    "ndbfine#3": 0.88,
+    "ndbcoarse#3": 0.82,
+    "alexandria400#3": 0.67,
+    "ocdc#3": 0.72,
+    "rahman100#4": 0.83,
+    "rahman400#4": 0.83,
+    "orchid_teacher#4": 0.53,
+    "tcga#4": 0.83,
+    "ndbfine#4": 0.89,
+    "ndbcoarse#4": 0.59,
+    "alexandria400#4": 0.76,
+    "ocdc#4": 0.78
+   },
+   "sensitivity_specificity_ten_slides": [
+    0.982,
+    0.861
+   ]
+  },
+  "UNI, 0.40 and 0.57": {
+   "combined": {
+    "auroc": 0.986,
+    "ci": [
+     0.973,
+     0.996
+    ]
+   },
+   "adapted": {
+    "auroc": 0.996,
+    "ci": [
+     0.99,
+     1.0
+    ]
+   },
+   "experts_alone": {
+    "rahman100": 0.893,
+    "rahman400": 0.702,
+    "orchid_teacher": 0.691,
+    "tcga": 0.971,
+    "ndbfine": 0.949,
+    "ndbcoarse": 0.942,
+    "alexandria400": 0.936,
+    "ocdc": 0.989,
+    "rahman100#2": 0.911,
+    "rahman400#2": 0.756,
+    "orchid_teacher#2": 0.676,
+    "tcga#2": 0.982,
+    "ndbfine#2": 0.95,
+    "ndbcoarse#2": 0.946,
+    "alexandria400#2": 0.933,
+    "ocdc#2": 0.992
+   },
+   "weights": {
+    "rahman100": 0.86,
+    "rahman400": 0.49,
+    "orchid_teacher": 0.64,
+    "tcga": 0.88,
+    "ndbfine": 0.92,
+    "ndbcoarse": 0.6,
+    "alexandria400": 0.94,
+    "ocdc": 0.86,
+    "rahman100#2": 0.85,
+    "rahman400#2": 0.61,
+    "orchid_teacher#2": 0.62,
+    "tcga#2": 0.89,
+    "ndbfine#2": 0.96,
+    "ndbcoarse#2": 0.71,
+    "alexandria400#2": 0.94,
+    "ocdc#2": 0.88
+   },
+   "sensitivity_specificity_ten_slides": [
+    0.984,
+    0.861
+   ]
+  },
+  "UNI, 0.40 (earlier setting)": {
+   "combined": {
+    "auroc": 0.984,
+    "ci": [
+     0.97,
+     0.995
+    ]
+   },
+   "adapted": {
+    "auroc": 0.995,
+    "ci": [
+     0.99,
+     1.0
+    ]
+   },
+   "experts_alone": {
+    "rahman100": 0.893,
+    "rahman400": 0.702,
+    "orchid_teacher": 0.691,
+    "tcga": 0.971,
+    "ndbfine": 0.949,
+    "ndbcoarse": 0.942,
+    "alexandria400": 0.936,
+    "ocdc": 0.989
+   },
+   "weights": {
+    "rahman100": 0.84,
+    "rahman400": 0.45,
+    "orchid_teacher": 0.6,
+    "tcga": 0.89,
+    "ndbfine": 0.92,
+    "ndbcoarse": 0.6,
+    "alexandria400": 0.94,
+    "ocdc": 0.86
+   },
+   "sensitivity_specificity_ten_slides": [
+    0.982,
+    0.858
+   ]
+  },
+  "inside": {
+   "nd16": [
+    1.0,
+    [
+     0.998,
+     1.0
+    ]
+   ],
+   "nd11": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ]
+   ]
+  },
+  "margin": 0.03,
+  "passed": true,
+  "extra_not_in_the_plan": {
+   "without the TCGA teacher": {
+    "combined": {
+     "auroc": 0.985,
+     "ci": [
+      0.971,
+      0.997
+     ]
+    },
+    "adapted": {
+     "auroc": 0.991,
+     "ci": [
+      0.98,
+      0.999
+     ]
+    },
+    "sensitivity_specificity_ten_slides": [
+     0.968,
+     0.866
+    ]
+   },
+   "microscope-camera teachers only (no TCGA, no OCDC)": {
+    "combined": {
+     "auroc": 0.972,
+     "ci": [
+      0.954,
+      0.988
+     ]
+    },
+    "adapted": {
+     "auroc": 0.976,
+     "ci": [
+      0.959,
+      0.992
+     ]
+    },
+    "sensitivity_specificity_ten_slides": [
+     0.937,
+     0.864
+    ]
+   }
+  }
  },
  "orchid_by_patient": {
   "normal against cancer": {
@@ -599,10 +1259,10 @@
      4015
     ],
     "by_picture": [
-     0.862,
+     0.88,
      [
-      0.825,
-      0.895
+      0.843,
+      0.909
      ]
     ],
     "patients": [
@@ -610,10 +1270,10 @@
      105
     ],
     "by_patient": [
-     0.97,
+     0.975,
      [
-      0.938,
-      0.992
+      0.946,
+      0.995
      ]
     ]
    },
@@ -625,8 +1285,8 @@
     "by_picture": [
      0.897,
      [
-      0.842,
-      0.961
+      0.844,
+      0.956
      ]
     ],
     "patients": [
@@ -634,9 +1294,9 @@
      79
     ],
     "by_patient": [
-     0.996,
+     0.983,
      [
-      0.975,
+      0.949,
       1.0
      ]
     ]
@@ -667,12 +1327,12 @@
    },
    "pictures_per_patient": {
     "held_out_clean_camera": {
-     "1": 0.895,
-     "2": 0.944,
-     "5": 0.972,
-     "10": 0.982,
-     "20": 0.987,
-     "40": 0.996
+     "1": 0.897,
+     "2": 0.943,
+     "5": 0.968,
+     "10": 0.977,
+     "20": 0.98,
+     "40": 0.983
     },
     "inside_clean_camera": {
      "1": 0.966,
@@ -691,10 +1351,10 @@
      4015
     ],
     "by_picture": [
-     0.902,
+     0.922,
      [
-      0.864,
-      0.932
+      0.886,
+      0.947
      ]
     ],
     "patients": [
@@ -702,10 +1362,10 @@
      105
     ],
     "by_patient": [
-     0.976,
+     0.981,
      [
-      0.952,
-      0.993
+      0.96,
+      0.995
      ]
     ]
    },
@@ -715,10 +1375,10 @@
      2974
     ],
     "by_picture": [
-     0.877,
+     0.906,
      [
-      0.818,
-      0.925
+      0.853,
+      0.949
      ]
     ],
     "patients": [
@@ -726,10 +1386,10 @@
      79
     ],
     "by_patient": [
-     0.966,
+     0.976,
      [
-      0.92,
-      0.996
+      0.944,
+      0.998
      ]
     ]
    },
@@ -739,10 +1399,10 @@
      2974
     ],
     "by_picture": [
-     0.969,
+     0.973,
      [
-      0.948,
-      0.989
+      0.954,
+      0.991
      ]
     ],
     "patients": [
@@ -750,29 +1410,29 @@
      79
     ],
     "by_patient": [
-     0.99,
+     0.993,
      [
-      0.973,
+      0.978,
       1.0
      ]
     ]
    },
    "pictures_per_patient": {
     "held_out_clean_camera": {
-     "1": 0.884,
-     "2": 0.921,
-     "5": 0.947,
-     "10": 0.956,
-     "20": 0.961,
-     "40": 0.966
+     "1": 0.913,
+     "2": 0.943,
+     "5": 0.964,
+     "10": 0.97,
+     "20": 0.974,
+     "40": 0.976
     },
     "inside_clean_camera": {
-     "1": 0.972,
-     "2": 0.983,
-     "5": 0.988,
-     "10": 0.989,
-     "20": 0.99,
-     "40": 0.99
+     "1": 0.975,
+     "2": 0.985,
+     "5": 0.99,
+     "10": 0.991,
+     "20": 0.992,
+     "40": 0.993
     }
    }
   },
@@ -783,10 +1443,10 @@
      4015
     ],
     "by_picture": [
-     0.891,
+     0.914,
      [
-      0.859,
-      0.919
+      0.886,
+      0.939
      ]
     ],
     "patients": [
@@ -794,10 +1454,10 @@
      105
     ],
     "by_patient": [
-     0.971,
+     0.981,
      [
-      0.945,
-      0.989
+      0.958,
+      0.994
      ]
     ]
    },
@@ -807,10 +1467,10 @@
      2974
     ],
     "by_picture": [
-     0.88,
+     0.905,
      [
-      0.841,
-      0.924
+      0.868,
+      0.942
      ]
     ],
     "patients": [
@@ -818,10 +1478,10 @@
      79
     ],
     "by_patient": [
-     0.964,
+     0.976,
      [
-      0.919,
-      0.995
+      0.945,
+      0.997
      ]
     ]
    },
@@ -831,10 +1491,10 @@
      2974
     ],
     "by_picture": [
-     0.929,
+     0.931,
      [
       0.88,
-      0.973
+      0.976
      ]
     ],
     "patients": [
@@ -842,29 +1502,29 @@
      79
     ],
     "by_patient": [
-     0.965,
+     0.966,
      [
-      0.925,
-      0.994
+      0.928,
+      0.995
      ]
     ]
    },
    "pictures_per_patient": {
     "held_out_clean_camera": {
-     "1": 0.884,
-     "2": 0.92,
-     "5": 0.946,
-     "10": 0.955,
-     "20": 0.96,
-     "40": 0.964
+     "1": 0.909,
+     "2": 0.94,
+     "5": 0.96,
+     "10": 0.968,
+     "20": 0.973,
+     "40": 0.976
     },
     "inside_clean_camera": {
-     "1": 0.931,
-     "2": 0.947,
+     "1": 0.933,
+     "2": 0.949,
      "5": 0.957,
-     "10": 0.96,
-     "20": 0.962,
-     "40": 0.965
+     "10": 0.961,
+     "20": 0.963,
+     "40": 0.966
     }
    }
   }
