@@ -5,6 +5,7 @@
   python tools/portability/stream_features.py rahman dense  # many tiles per image at two matched scales
   python tools/portability/stream_features.py ndb dense     # NDB-UFES, each picture at the scale read by scale_tool.py
   python tools/portability/stream_features.py alexandria dense
+  python tools/portability/stream_features.py ocdc std
   python tools/portability/stream_features.py orchid 20 2   # a second, separate draw of ORCHID pictures (store "orchid2")
 
 Set ORALPATH_ENCODERS=uni,phikon to compute a second encoder in the same pass; its stores end in "__phikon".
@@ -38,7 +39,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import ALEXANDRIA, LISTS, NDB_UFES, ORCHID, ORCHID_KAGGLE, OUT, RAHMAN, UNI_WEIGHTS, WORK  # noqa: E402
+from paths import ALEXANDRIA, LISTS, NDB_UFES, OCDC, ORCHID, ORCHID_KAGGLE, OUT, RAHMAN, UNI_WEIGHTS, WORK  # noqa: E402
 from tiles import tiles_at_factor, whole_image  # noqa: E402
 
 SETTINGS = {"whole": None, "nd16": (16.0, 2), "nd32": (32.0, 6)}
@@ -199,6 +200,26 @@ def alexandria_plan() -> list[dict]:
     return plan
 
 
+def ocdc_plan() -> list[dict]:
+    """OCDC: 640-pixel patches cut from scanned OSCC slides, some holding tumour (with a mask), some holding none.
+    Cancer = a patch at least a quarter tumour by its mask; not cancer = a patch from the tumour-free set of the same slides."""
+    um = 0.5025        # stated by the dataset (Aperio AT2 scanner at 20x). The scale tool read 0.741 here, its worst miss.
+    plan = []
+    for p in sorted(OCDC.rglob("01-original/*.png")):
+        parts = p.relative_to(OCDC).parts
+        slide, region = parts[parts.index("640x640") + 1], parts[parts.index("640x640") + 2]
+        frac = 0.0
+        if region == "01-roi":
+            mask = p.parent.parent / "02-mask" / p.name
+            if not mask.exists():
+                continue
+            frac = float((np.asarray(Image.open(mask).convert("L")) > 0).mean())
+        label = 0 if region == "02-non_roi" else (1 if frac >= 0.25 else None)
+        plan.append({"name": str(p.relative_to(OCDC)), "cls": "tumour" if region == "01-roi" else "no tumour", "label": label, "case": slide, "split": parts[1],
+                     "width": 640, "height": 640, "group": "ocdc_640x640", "um": um, "tumour_fraction": round(frac, 3)})
+    return plan
+
+
 def main() -> int:
     collection = sys.argv[1]
     preset = "standard"
@@ -223,6 +244,9 @@ def main() -> int:
     elif collection == "alexandria":
         preset = sys.argv[2] if len(sys.argv) > 2 else "dense"
         plan, arc, root = alexandria_plan(), None, ALEXANDRIA
+    elif collection == "ocdc":
+        preset = sys.argv[2] if len(sys.argv) > 2 else "std"
+        plan, arc, root = ocdc_plan(), None, OCDC
     else:
         print(__doc__)
         return 2

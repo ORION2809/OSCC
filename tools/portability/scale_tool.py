@@ -6,7 +6,8 @@
 
 A bank of reference tiles with known scale is kept as encoder features:
   - Rahman tiles resampled by known factors (0.04 to 4.3 um per pixel), from scale_regressor.py
-  - TCGA slide tiles at known scales (0.12 to 3 um per pixel) from 28 hospitals, from tcga_features.py
+  - TCGA slide tiles at known scales (0.12 to 3 um per pixel) from 28 hospitals, from tcga_features.py:
+    frozen tissue slides and, since OCDC was misread by 47% without them, diagnostic paraffin slides
 A new tile takes the median scale of its 15 most similar reference tiles (cosine similarity). A picture is
 read at three resamplings (1x, 0.5x, 0.25x), three tiles each, and the median is taken; a collection takes
 the median over its pictures. Unlike a fitted regression this does not shrink towards the middle of the
@@ -25,7 +26,7 @@ from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import normalize
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import ALEXANDRIA, NDB_UFES, OUT  # noqa: E402
+from paths import ALEXANDRIA, NDB_UFES, OCDC, OUT  # noqa: E402
 
 warnings.filterwarnings("ignore")
 RAHMAN_UM = {"rahman400": 0.16, "rahman100": 0.64}
@@ -42,7 +43,8 @@ def rahman_bank() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return x, y, np.array([k.split("|")[1] for k in keys])
 
 
-def tcga_bank() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def tcga_bank(diagnostic: bool = True) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Reference tiles from TCGA: frozen tissue slides, and (if read) diagnostic paraffin slides."""
     from tcga_features import load_tcga
     rec, std, scale = load_tcga()
     xs, ys, gs = [], [], []
@@ -50,6 +52,17 @@ def tcga_bank() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         xs += [s_std, s_scale]
         ys += [np.full(len(s_std), np.log2(0.40)), np.log2(np.array(r["scale_um"]))[:len(s_scale)]]
         gs += [np.full(len(s_std) + len(s_scale), r["hospital"] or "?", dtype=object)]
+    dx = OUT / "store_tcgadx" / "index.json"
+    if diagnostic and dx.exists():
+        parts: dict[int, dict] = {}
+        for r in json.loads(dx.read_text()):
+            if r["part"] not in parts:
+                with np.load(dx.parent / f"part_{r['part']:04d}.npz") as z:
+                    parts[r["part"]] = {k: z[k] for k in z.files}
+            f = parts[r["part"]][f"scale|{r['file_id']}"].astype(np.float32)
+            xs.append(f)
+            ys.append(np.log2(np.array(r["scale_um"]))[:len(f)])
+            gs.append(np.full(len(f), "dx:" + (r["hospital"] or "?"), dtype=object))
     return np.concatenate(xs), np.concatenate(ys), np.concatenate(gs)
 
 
@@ -143,8 +156,8 @@ def measure(name: str, every: bool = False) -> int:
     from encoder import embed, load_uni
     from paths import UNI_WEIGHTS
     from scale_regressor import crop_at
-    root = {"ndb": NDB_UFES, "alexandria": ALEXANDRIA}[name]
-    files = sorted(p for p in root.rglob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg"))
+    root = {"ndb": NDB_UFES, "alexandria": ALEXANDRIA, "ocdc": OCDC}[name]
+    files = sorted(p for p in root.rglob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg") and "02-mask" not in p.parts)
     groups: dict[str, list[Path]] = {}
     for p in files:
         with Image.open(p) as im:

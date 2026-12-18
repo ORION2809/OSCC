@@ -12,6 +12,7 @@ scale of about 0.4 um per pixel, a label (0 not cancer, 1 cancer), a patient or 
                          other labs); from the clean camera alone it teaches well (0.79 to 0.92)
   tcga                   normal tissue against tumour slides, 28 hospitals
   ndbfine, ndbcoarse     leukoplakia without dysplasia against OSCC, one lab, its two unlabelled magnifications
+  ocdc                   patches with tumour against patches without, cut from the same scanned slides
 
 Training recipes compared:
   mean     average the tiles of each bag, logistic regression
@@ -39,7 +40,7 @@ warnings.filterwarnings("ignore")
 CANCER = ("wdoscc", "mdoscc", "pdoscc")
 TEST_ONLY, TRAIN_ONLY = ("orchid",), ("orchid_teacher",)
 LAB = {"rahman100": "rahman", "rahman400": "rahman", "orchid": "orchid", "orchid_teacher": "orchid", "tcga": "tcga", "ndbfine": "ndb", "ndbcoarse": "ndb",
-       "alexandria100": "alexandria", "alexandria400": "alexandria"}
+       "alexandria100": "alexandria", "alexandria400": "alexandria", "ocdc": "ocdc"}
 
 
 def load_collections(encoder: str = "uni", draw: int = 1) -> dict[str, dict]:
@@ -80,11 +81,11 @@ def load_collections(encoder: str = "uni", draw: int = 1) -> dict[str, dict]:
         rec, std, _ = load_tcga(draw, encoder)
         out["tcga"] = {"bags": std, "y": np.array([1 if r["cls"] == "tumour" else 0 for r in rec]), "group": np.array([r["patient"] for r in rec]),
                        "stratum": np.array([r["hospital"] or "?" for r in rec])}
-    for store, parts in (("ndb", {"ndbfine": "fine", "ndbcoarse": "coarse"}), ("alexandria", {"alexandria400": "400x", "alexandria100": "100x"})):
+    for store, parts in (("ndb", {"ndbfine": "fine", "ndbcoarse": "coarse"}), ("alexandria", {"alexandria400": "400x", "alexandria100": "100x"}), ("ocdc", {"ocdc": None})):
         if (store_dir(store, "dense") / "index.json").exists() or (store_dir(store, "std") / "index.json").exists():
             rec, dense = load_store(store, pooled=False, preset="dense")
             for name, split in parts.items():
-                idx = [i for i, r in enumerate(rec) if r.get("label") is not None and r["split"] == split]
+                idx = [i for i, r in enumerate(rec) if r.get("label") is not None and (split is None or r["split"] == split)]
                 out[name] = {"bags": [dense["nd16"][i] for i in idx], "y": np.array([rec[i]["label"] for i in idx]),
                              "group": np.array([str(rec[i].get("case") or rec[i]["name"]) for i in idx]), "stratum": np.array(["one"] * len(idx))}
     return {k: v for k, v in out.items() if (v["y"] == 0).sum() >= 5 and (v["y"] == 1).sum() >= 5}       # both classes present

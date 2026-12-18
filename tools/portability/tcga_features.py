@@ -2,6 +2,11 @@
 
   python tools/portability/tcga_features.py [tumour slides, default 200] [parallel slides, default 10] [draw, default 1]
 
+  python tools/portability/tcga_features.py dx [slides, default 100] [parallel slides, default 10]
+
+"dx" reads the diagnostic (paraffin) slides instead and keeps only reference tiles at known random scales, for
+the scale tool (store "tcgadx"): the frozen slides alone left the tool without routine scanner material.
+
 Draw 2 takes tumour slides that draw 1 did not take (other patients where possible) and other tiles of the
 normal slides, into store "tcga2". ORALPATH_ENCODERS=uni,phikon computes a second encoder in the same pass.
 
@@ -137,7 +142,56 @@ def load_tcga(draw: int = 1, encoder: str = "uni") -> tuple[list[dict], list[np.
     return index, std, scale
 
 
+def diagnostic(n: int, workers: int) -> int:
+    """Reference tiles of known scale from diagnostic (paraffin) slides: one slide per patient, spread over hospitals."""
+    global N_STD, N_SCALE
+    N_STD, N_SCALE = 0, 10
+    store = OUT / "store_tcgadx"
+    store.mkdir(parents=True, exist_ok=True)
+    index = json.loads((store / "index.json").read_text()) if (store / "index.json").exists() else []
+    have = {r["file_id"] for r in index}
+    rows = [describe(h) for h in slide_list() if h.get("experimental_strategy") == "Diagnostic Slide"]
+    random.Random(9).shuffle(rows)
+    seen: dict[str, int] = {}
+    picked, patients = [], set()
+    for r in rows:
+        if len(picked) >= n:
+            break
+        if r["patient"] in patients or seen.get(r["hospital"], 0) >= 12:
+            continue
+        picked.append(r)
+        patients.add(r["patient"])
+        seen[r["hospital"]] = seen.get(r["hospital"], 0) + 1
+    todo = [r for r in picked if r["file_id"] not in have]
+    print(f"diagnostic slides: {len(have)} in the store, {len(todo)} to read", flush=True)
+    if not todo:
+        return 0
+    import encoder as enc
+    from encoder import embed
+    model = enc.load("uni")
+    part = max([r["part"] for r in index], default=-1) + 1
+    buf, new, done, t0 = {}, [], 0, time.time()
+    with ThreadPoolExecutor(workers) as pool:
+        for fut in as_completed([pool.submit(read_slide, r, 500000 + i) for i, r in enumerate(todo)]):
+            res = fut.result()
+            done += 1
+            if res is None or "error" in res or len(res["scale"]) < 3:
+                continue
+            buf[f"scale|{res['info']['file_id']}"] = embed(model, res["scale"]).astype(np.float16)
+            buf[f"std|{res['info']['file_id']}"] = np.zeros((0, 1024), np.float16)
+            new.append(res["info"])
+            if len(new) >= 20 or done == len(todo):
+                np.savez(store / f"part_{part:04d}.npz", **buf)
+                index += [{**r, "part": part} for r in new]
+                (store / "index.json").write_text(json.dumps(index))
+                part, buf, new = part + 1, {}, []
+                print(f"  {done}/{len(todo)} slides read, {len(index)} in the store, {time.time() - t0:.0f}s", flush=True)
+    return 0
+
+
 def main() -> int:
+    if len(sys.argv) > 1 and sys.argv[1] == "dx":
+        return diagnostic(int(sys.argv[2]) if len(sys.argv) > 2 else 100, int(sys.argv[3]) if len(sys.argv) > 3 else 10)
     n_tumour = int(sys.argv[1]) if len(sys.argv) > 1 else 200
     workers = int(sys.argv[2]) if len(sys.argv) > 2 else 10
     draw = int(sys.argv[3]) if len(sys.argv) > 3 else 1

@@ -98,7 +98,8 @@ def orchid_osmf(encoder: str = "uni", draw: int = 1) -> dict:
             "group": np.array([rec[i]["case"] for i in idx]), "stratum": np.array([str(rec[i]["width"]) for i in idx])}
 
 
-def run(cols: dict, tgt: str, verbose: bool = True, test: dict | None = None, more: list[dict] | None = None, more_tests: list[dict] | None = None) -> dict:
+def run(cols: dict, tgt: str, verbose: bool = True, test: dict | None = None, more: list[dict] | None = None, more_tests: list[dict] | None = None,
+        keep_scores: bool = False) -> dict:
     """`more` holds the same collections under other encoders (with `more_tests` when the test set is passed in):
     every encoder contributes its own experts, and the adaptation step sees the encoders' features side by side."""
     views = [(cols, test or cols[tgt])] + [(m, (more_tests[i] if more_tests else m[tgt])) for i, m in enumerate(more or [])]
@@ -123,6 +124,8 @@ def run(cols: dict, tgt: str, verbose: bool = True, test: dict | None = None, mo
     own = [np.concatenate(parts, axis=1) for parts in zip(*[[b.mean(0, keepdims=True) for b in L.standardise([next(iter(c.values()))], t, own=True)[1]] for c, t in views])]
     final = adapt(own, ens, g)
     out = {"n": [int((y == 0).sum()), int((y == 1).sum())], "single": single, "weights": {s: round(float(v), 2) for s, v in zip(sources, w)}}
+    if keep_scores:
+        out["_scores"], out["_y"], out["_groups"] = final, y, g
     for name, sc in (("average", s_mat.mean(1)), ("agreement", ens), ("adapted", final)):
         a, interval = L.auc_ci(y, sc, g)
         out[name] = {"auroc": round(a, 3), "ci": [round(v, 3) for v in interval]}
