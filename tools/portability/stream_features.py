@@ -2,6 +2,7 @@
 
   python tools/portability/stream_features.py orchid [images per case folder, default 20]
   python tools/portability/stream_features.py rahman        # uses the files on disk, deletes nothing
+  python tools/portability/stream_features.py rahman dense  # many tiles per image at two matched scales
 
 ORCHID is 57 GB and this disk has little room, so its images are fetched 200 at a time straight out of the
 Kaggle archive, turned into features, and removed again (images that were already on disk are left alone).
@@ -11,9 +12,10 @@ Per image, features are kept for three settings (one row per tile, half precisio
   whole   the whole image squashed to 224 x 224
   nd16    resampled so the group's nuclei are 16 px across, up to 2 tiles
   nd32    resampled so the group's nuclei are 32 px across, up to 6 tiles
-plus two cheap acquisition measurements (mean colour and sharpness).
+plus two cheap acquisition measurements (mean colour and sharpness). The "dense" preset instead keeps up to
+16 tiles per image at nd11 and nd16, for collections whose images cover far more tissue than one tile.
 
-Store: work/portability/out/store_<collection>/part_NNNN.npz and index.json. Read it with load_store().
+Store: work/portability/out/store_<collection>[_<preset>]/part_NNNN.npz and index.json. Read it with load_store().
 """
 from __future__ import annotations
 
@@ -34,32 +36,34 @@ from paths import LISTS, ORCHID, ORCHID_KAGGLE, OUT, RAHMAN, UNI_WEIGHTS, WORK  
 from tiles import tiles_at_factor, whole_image  # noqa: E402
 
 SETTINGS = {"whole": None, "nd16": (16.0, 2), "nd32": (32.0, 6)}
+PRESETS = {"standard": SETTINGS, "dense": {"nd11": (11.3, 16), "nd16": (16.0, 16)}}
 CLASSES = ("normal", "osmf", "wdoscc", "mdoscc", "pdoscc")
 CHUNK = 200
 MIN_FREE_GB = 3.0
 
 
-def store_dir(collection: str) -> Path:
-    d = OUT / f"store_{collection}"
+def store_dir(collection: str, preset: str = "standard") -> Path:
+    d = OUT / (f"store_{collection}" if preset == "standard" else f"store_{collection}_{preset}")
     d.mkdir(parents=True, exist_ok=True)
     return d
 
 
-def load_index(collection: str) -> list[dict]:
-    p = store_dir(collection) / "index.json"
+def load_index(collection: str, preset: str = "standard") -> list[dict]:
+    p = store_dir(collection, preset) / "index.json"
     return json.loads(p.read_text()) if p.exists() else []
 
 
-def load_store(collection: str, pooled: bool = True) -> tuple[list[dict], dict[str, np.ndarray] | dict[str, list[np.ndarray]]]:
+def load_store(collection: str, pooled: bool = True, preset: str = "standard") -> tuple[list[dict], dict]:
     """Records and features of a collection. pooled=True gives one vector per image (the mean over its tiles)."""
-    index = load_index(collection)
+    index = load_index(collection, preset)
+    settings = PRESETS[preset]
     parts: dict[int, dict] = {}
-    feats: dict[str, list] = {s: [] for s in SETTINGS}
+    feats: dict[str, list] = {s: [] for s in settings}
     for rec in index:
         if rec["part"] not in parts:
-            with np.load(store_dir(collection) / f"part_{rec['part']:04d}.npz") as z:
+            with np.load(store_dir(collection, preset) / f"part_{rec['part']:04d}.npz") as z:
                 parts[rec["part"]] = {k: z[k] for k in z.files}
-        for s in SETTINGS:
+        for s in settings:
             a = parts[rec["part"]][f"{s}|{rec['name']}"].astype(np.float32)
             feats[s].append(a.mean(axis=0) if pooled else a)
     return index, ({s: np.stack(v) for s, v in feats.items()} if pooled and index else feats)
@@ -72,7 +76,7 @@ def acquisition_stats(img: Image.Image) -> dict:
             "sharp": round(float(ndi.laplace(grey).var()), 1)}
 
 
-def embed_images(model, items: list[tuple[dict, Path]], group_d: dict[str, float]) -> tuple[dict, list[dict]]:
+def embed_images(model, items: list[tuple[dict, Path]], group_d: dict[str, float], settings: dict = SETTINGS) -> tuple[dict, list[dict]]:
     from encoder import embed
     out, recs = {}, []
     for rec, path in items:
@@ -86,7 +90,7 @@ def embed_images(model, items: list[tuple[dict, Path]], group_d: dict[str, float
         if d is None:
             continue
         batch, spans = [], []
-        for s, spec in SETTINGS.items():
+        for s, spec in settings.items():
             tiles = [whole_image(img)] if spec is None else tiles_at_factor(img, spec[0] / d, max_tiles=spec[1])[0]
             spans.append((s, len(batch), len(batch) + len(tiles)))
             batch += tiles
@@ -143,12 +147,14 @@ def rahman_plan() -> list[dict]:
 
 def main() -> int:
     collection = sys.argv[1]
+    preset = "standard"
     table = json.loads((OUT / "scale_table.json").read_text())
     group_d = {g: v["median_px"] for g, v in table["groups"].items()}
     if collection == "orchid":
         plan, arc = orchid_plan(int(sys.argv[2]) if len(sys.argv) > 2 else 20)
         root = ORCHID
     elif collection == "rahman":
+        preset = sys.argv[2] if len(sys.argv) > 2 else "standard"
         plan, arc, root = rahman_plan(), None, RAHMAN
         for g in {r["group"] for r in plan} - set(group_d):     # an image size not measured yet: use the same magnification's value
             same = [v for k, v in group_d.items() if k.split("_")[0] == g.split("_")[0]]
@@ -157,7 +163,7 @@ def main() -> int:
     else:
         print(__doc__)
         return 2
-    index = load_index(collection)
+    index = load_index(collection, preset)
     have = {r["name"] for r in index}
     todo = [r for r in plan if r["name"] not in have]
     print(f"{collection}: {len(plan)} images planned, {len(have)} already in the store, {len(todo)} to do", flush=True)
@@ -165,7 +171,7 @@ def main() -> int:
         return 0
     from encoder import load_uni
     model = load_uni(UNI_WEIGHTS)
-    sd = store_dir(collection)
+    sd = store_dir(collection, preset)
     part = max([r["part"] for r in index], default=-1) + 1
     t0 = time.time()
     for i in range(0, len(todo), CHUNK):
@@ -179,7 +185,7 @@ def main() -> int:
             failed = set(arc.fetch_many(missing, root, threads=16, label=f"part {part}"))
             fetched = [root / n for n in missing if n not in failed]
             chunk = [r for r in chunk if r["name"] not in failed]
-        feats, recs = embed_images(model, [(r, root / r["name"]) for r in chunk], group_d)
+        feats, recs = embed_images(model, [(r, root / r["name"]) for r in chunk], group_d, PRESETS[preset])
         tmp = sd / f"part_{part:04d}.tmp.npz"
         np.savez(tmp, **feats)
         tmp.replace(sd / f"part_{part:04d}.npz")
@@ -189,7 +195,7 @@ def main() -> int:
         for p in fetched:                                        # only what this run downloaded
             p.unlink(missing_ok=True)
         part += 1
-        print(f"{collection}: {len(index)} images in the store, {time.time() - t0:.0f}s", flush=True)
+        print(f"{collection} ({preset}): {len(index)} images in the store, {time.time() - t0:.0f}s", flush=True)
     return 0
 
 

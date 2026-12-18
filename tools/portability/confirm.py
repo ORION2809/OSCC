@@ -75,6 +75,20 @@ def ci(y, s, groups, n=600, seed=0):
     return [round(float(np.percentile(vals, 2.5)), 3), round(float(np.percentile(vals, 97.5)), 3)] if vals else [float("nan")] * 2
 
 
+def rahman_keep(records: list[dict]) -> np.ndarray:
+    """Rahman images to use: byte-identical copies are dropped, and so is every image whose copy carries the other label."""
+    f = LISTS / "rahman_local_hashes.json"
+    hashes = json.loads(f.read_text()) if f.exists() else {}
+    by_sha: dict[str, list[str]] = {}
+    for name, (sha, _, _) in hashes.items():
+        by_sha.setdefault(sha, []).append(name)
+    drop: set[str] = set()
+    for names in by_sha.values():
+        if len(names) > 1:
+            drop |= set(names) if len({n.split("_")[0] for n in names}) > 1 else set(sorted(names)[1:])
+    return np.array([Path(r["name"]).name not in drop for r in records], dtype=bool)
+
+
 def fmt(a, interval=None):
     return f"{a:.2f}" + (f" [{interval[0]:.2f}-{interval[1]:.2f}]" if interval else "")
 
@@ -87,16 +101,7 @@ def main() -> int:
     case = np.array([r["case"] for r in o_rec])
     cancer = np.isin(cls, CANCER).astype(int)
     one = cam == 1280
-    # Rahman: drop byte-identical copies, and every image whose copy carries the other label
-    hashes = json.loads((LISTS / "rahman_local_hashes.json").read_text()) if (LISTS / "rahman_local_hashes.json").exists() else {}
-    by_sha: dict[str, list[str]] = {}
-    for name, (sha, _, _) in hashes.items():
-        by_sha.setdefault(sha, []).append(name)
-    drop = set()
-    for names in by_sha.values():
-        if len(names) > 1:
-            drop |= set(names) if len({n.split("_")[0] for n in names}) > 1 else set(sorted(names)[1:])
-    keep = np.array([Path(r["name"]).name not in drop for r in r_rec], dtype=bool)
+    keep = rahman_keep(r_rec)
     r_rec = [r for r, k in zip(r_rec, keep) if k]
     r_x = {s: v[keep] for s, v in r_x.items()} if len(keep) else r_x
     have_rahman = len(r_rec) > 0
@@ -198,6 +203,16 @@ def main() -> int:
         gap = float(z[(cancer == 1) & one].mean() - z[(cls == "normal") & one].mean()) / float(np.sqrt((z[(cancer == 1) & one].var() + z[(cls == "normal") & one].var()) / 2))
         out["E"][s] = {"shift_by_class": row, "cancer_minus_normal_on_1280": round(gap, 2)}
         print(f"   {s:6s} " + "  ".join(f"{c}: {v:+.2f}" for c, v in row.items()) + f"   | for scale: cancer minus normal on the 1280 camera = {gap:+.2f}")
+
+    print("\nF. Rahman 100x and 400x pooled -> ORCHID 1280 camera (normal vs cancer, and with OSMF counted as non-cancer)")
+    out["F"] = {}
+    for s in SETTINGS if have_rahman else []:
+        z = train_scores(r_x[s], ry, o_x[s])
+        k = nc & one
+        a, i = auc(cancer[k], z[k]), ci(cancer[k], z[k], case[k])
+        a2, i2 = auc(cancer[one], z[one]), ci(cancer[one], z[one], case[one])
+        out["F"][s] = {"normal_vs_cancer": round(a, 3), "ci": i, "noncancer_vs_cancer": round(a2, 3), "ci_noncancer": i2}
+        print(f"   {s:6s} normal vs cancer {fmt(a, i)} | non-cancer vs cancer {fmt(a2, i2)}")
 
     (OUT / "confirm.json").write_text(json.dumps(out, indent=1))
     return 0
