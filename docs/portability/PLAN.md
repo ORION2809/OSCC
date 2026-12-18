@@ -59,7 +59,9 @@ the next finding.
 ### 2.2 In ORCHID the camera gives away the class
 
 Image size of all 14,705 ORCHID images, read from the first bytes of each file in the Kaggle mirror
-(`tools/portability/orchid_image_sizes.py`, list saved in `evidence/orchid_image_sizes.json`):
+(`tools/portability/orchid_image_sizes.py`, list saved in `evidence/orchid_image_sizes.json`). The
+mirror is exact: every one of its 14,705 files has the same name, split, size and CRC-32 as the file
+in the authors' Zenodo records (12636426 and 12646943), so the table describes ORCHID as published.
 
 | Class | 1280×960 | 2048×1536 | 2592×1944 | 2880×2048 | Total |
 |---|---|---|---|---|---|
@@ -221,7 +223,7 @@ next one fails.
 | Stage | Work | Pass when |
 |---|---|---|
 | 0. First tests | Done on 18 December (section 2) | — |
-| 1. Lock the evidence (1 week) | Repeat the image-size scan on ORCHID's Zenodo originals. Acquisition card for every image of every collection (size, file type, capture data, sharpness, colour, nucleus size). Camera recognition per class with patients held out, on the full per-patient sample and four encoders. Lineage table across the public collections and their Kaggle copies | Both findings of section 1 hold on the original files |
+| 1. Lock the evidence (1 week) | Acquisition card for every image of every collection (size, file type, capture data, sharpness, colour, nucleus size). Camera recognition per class with patients held out, on the full per-patient sample and four encoders. Lineage table across the public collections and their Kaggle copies | Both findings of section 1 hold on the original files |
 | 2. The clean benchmark and the honest baseline (1–2 weeks) | Build the test of 3.1. Run the plain recipe (frozen encoder, linear classifier) for every pair of collections and every encoder, with whole images and matched scale | A table of same-camera AUROC with intervals for every pair; the three no-tissue baselines beside it |
 | 3. The camera-blind model (3–4 weeks) | Ingredients 1 to 5, one at a time | On every held-out collection: same-camera AUROC ≥ 0.90 with the interval's lower end ≥ 0.85, camera shift ≤ 0.3 standard deviations, and a gain over stage 2 whose interval excludes zero on at least two collections |
 | 4. New microscope (1 week) | Normal-anchoring as in 3.3 | Balanced accuracy ≥ 0.85 at the fixed threshold on each held-out collection with ten normal images |
@@ -285,7 +287,6 @@ but was not needed after 2.1.
 
 ## 8. To verify before anything is said in public
 
-- The image-size table on ORCHID's Zenodo originals, not only the Kaggle mirror.
 - Which hospital and microscope each ORCHID image size belongs to (file metadata, or ask the
   authors).
 - All honest transfer numbers on the full samples, with patients held out. The first-day figures
