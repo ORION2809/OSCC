@@ -79,26 +79,30 @@ def load_collections(encoder: str = "uni", draw: int = 1, scale: str | None = No
         for mag in ("100x", "400x"):
             idx = [i for i, r in enumerate(rec) if keep[i] and r["split"] == mag]
             out[f"rahman{mag[:3]}"] = {"bags": [bags[i] for i in idx], "y": np.array([1 if rec[i]["cls"] == "oscc" else 0 for i in idx]),
-                                       "group": np.array([rec[i]["name"] for i in idx]), "stratum": np.array(["one"] * len(idx))}
+                                       "group": np.array([rec[i]["name"] for i in idx]), "stratum": np.array(["one"] * len(idx)),
+                                       "id": np.array([rec[i]["name"] for i in idx])}
     rec, bags = tiles_of(orchid_store(draw), encoder, scale)
     if rec:
         idx = [i for i, r in enumerate(rec) if r["cls"] != "osmf"]
         out["orchid"] = {"bags": [bags[i] for i in idx], "y": np.array([1 if rec[i]["cls"] in CANCER else 0 for i in idx]),
-                         "group": np.array([rec[i]["case"] for i in idx]), "stratum": np.array([str(rec[i]["width"]) for i in idx])}
+                         "group": np.array([rec[i]["case"] for i in idx]), "stratum": np.array([str(rec[i]["width"]) for i in idx]),
+                         "id": np.array([rec[i]["name"] for i in idx])}
         idx = [i for i, r in enumerate(rec) if r["width"] == 1280]
         out["orchid_teacher"] = {"bags": [bags[i] for i in idx], "y": np.array([1 if rec[i]["cls"] in CANCER else 0 for i in idx]),
-                                 "group": np.array([rec[i]["case"] for i in idx]), "stratum": np.array(["1280"] * len(idx))}
+                                 "group": np.array([rec[i]["case"] for i in idx]), "stratum": np.array(["1280"] * len(idx)),
+                                 "id": np.array([rec[i]["name"] for i in idx])}
     from tcga_features import load_tcga, store_path
     if (store_path(draw, encoder, TCGA_TAG[scale]) / "index.json").exists():
         rec, std, _ = load_tcga(draw, encoder, TCGA_TAG[scale])
         out["tcga"] = {"bags": std, "y": np.array([1 if r["cls"] == "tumour" else 0 for r in rec]), "group": np.array([r["patient"] for r in rec]),
-                       "stratum": np.array([r["hospital"] or "?" for r in rec])}
+                       "stratum": np.array([r["hospital"] or "?" for r in rec]), "id": np.array([r["file_id"] for r in rec])}
     for store, parts in (("ndb", {"ndbfine": "fine", "ndbcoarse": "coarse"}), ("alexandria", {"alexandria400": "400x", "alexandria100": "100x"}), ("ocdc", {"ocdc": None})):
         rec, bags = tiles_of(store, encoder, scale)
         for name, split in parts.items():
             idx = [i for i, r in enumerate(rec) if r.get("label") is not None and (split is None or r["split"] == split)]
             out[name] = {"bags": [bags[i] for i in idx], "y": np.array([rec[i]["label"] for i in idx]),
-                         "group": np.array([str(rec[i].get("case") or rec[i]["name"]) for i in idx]), "stratum": np.array(["one"] * len(idx))}
+                         "group": np.array([str(rec[i].get("case") or rec[i]["name"]) for i in idx]), "stratum": np.array(["one"] * len(idx)),
+                         "id": np.array([rec[i]["name"] for i in idx])}
     if os.environ.get("ORALPATH_WIDE", "0") == "1" and scale == "nd16":
         # Low-magnification pictures: 16 tiles cover about a tenth of the field. With ORALPATH_WIDE=1, tiles from the
         # whole field (stream_features.py <collection> wide, up to 64) replace the 16. It changed little (PLAN.md 2.8).
@@ -110,6 +114,23 @@ def load_collections(encoder: str = "uni", draw: int = 1, scale: str | None = No
                 if all(g in wide for g in out[name]["group"]):
                     out[name]["bags"] = [wide[g] for g in out[name]["group"]]
     return {k: v for k, v in out.items() if (v["y"] == 0).sum() >= 5 and (v["y"] == 1).sum() >= 5}       # both classes present
+
+
+def subset(c: dict, idx: list[int]) -> dict:
+    return {k: ([v[i] for i in idx] if isinstance(v, list) else v[idx]) for k, v in c.items()}
+
+
+def align(views: list[dict]) -> list[dict]:
+    """The same collections with the same pictures in the same order in every view (encoders or scales)."""
+    keys = [k for k in views[0] if all(k in v for v in views)]
+    out: list[dict] = [{} for _ in views]
+    for k in keys:
+        common = set.intersection(*[set(v[k]["id"].tolist()) for v in views])
+        for j, v in enumerate(views):
+            pos = {i: n for n, i in enumerate(v[k]["id"].tolist())}
+            out[j][k] = subset(v[k], [pos[i] for i in views[0][k]["id"].tolist() if i in common])
+    ok = [k for k in keys if (out[0][k]["y"] == 0).sum() >= 5 and (out[0][k]["y"] == 1).sum() >= 5]
+    return [{k: v[k] for k in ok} for v in out]
 
 
 def standardise(train: list[dict], test: dict, own: bool) -> tuple[list[list[np.ndarray]], list[np.ndarray]]:

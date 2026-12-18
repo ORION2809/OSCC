@@ -89,12 +89,13 @@ def adapt(bags: list[np.ndarray], score: np.ndarray, groups: np.ndarray, rounds:
     return cur
 
 
-def orchid_osmf(encoder: str = "uni", draw: int = 1) -> dict:
+def orchid_osmf(encoder: str = "uni", draw: int = 1, scale: str | None = None) -> dict:
     """ORCHID with OSMF, not normal tissue, as the non-cancer class."""
-    rec, bags = L.tiles_of(L.orchid_store(draw), encoder)
+    rec, bags = L.tiles_of(L.orchid_store(draw), encoder, scale)
     idx = [i for i, r in enumerate(rec) if r["cls"] != "normal"]
     return {"bags": [bags[i] for i in idx], "y": np.array([1 if rec[i]["cls"] in L.CANCER else 0 for i in idx]),
-            "group": np.array([rec[i]["case"] for i in idx]), "stratum": np.array([str(rec[i]["width"]) for i in idx])}
+            "group": np.array([rec[i]["case"] for i in idx]), "stratum": np.array([str(rec[i]["width"]) for i in idx]),
+            "id": np.array([rec[i]["name"] for i in idx])}
 
 
 def run(cols: dict, tgt: str, verbose: bool = True, test: dict | None = None, more: list[dict] | None = None, more_tests: list[dict] | None = None,

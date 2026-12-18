@@ -28,6 +28,17 @@ from scoreboard import inside_scores  # noqa: E402
 warnings.filterwarnings("ignore")
 
 
+def numbering_blocks(names: np.ndarray, y: np.ndarray, parts: int = 5) -> np.ndarray:
+    """Runs of consecutive file numbers within each class: `parts` runs per class, paired across the classes."""
+    num = np.array([int(re.search(r"_(\d+)\.jpg$", n).group(1)) for n in names])
+    blocks = np.zeros(len(y), int)
+    for cls in (0, 1):
+        k = np.flatnonzero(y == cls)
+        for b, part in enumerate(np.array_split(k[np.argsort(num[k])], parts)):
+            blocks[part] = b
+    return blocks.astype(str)
+
+
 def main() -> int:
     cols = L.load_collections("uni")                              # the same pictures and tiles as the scoreboard
     out: dict = {}
