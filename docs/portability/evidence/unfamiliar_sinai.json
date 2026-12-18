@@ -1,0 +1,52 @@
+{
+ "scale": "nd11",
+ "neighbour": 5,
+ "auroc_of_novelty_kind_against_oscc": {
+  "ameloblastoma (plexiform)": 0.504,
+  "normal": 0.614,
+  "odontogenic keratocyst": 0.299,
+  "pleomorphic adenoma": 0.634,
+  "all benign lesions together": 0.471
+ },
+ "novelty_median_by_kind": {
+  "ameloblastoma (plexiform)": 0.726,
+  "normal": 0.744,
+  "odontogenic keratocyst": 0.687,
+  "oral squamous cell carcinoma": 0.71,
+  "pleomorphic adenoma": 0.746
+ },
+ "control_teacher_lab_held_out_median_not_cancer_cancer": {
+  "rahman100": [
+   0.67,
+   0.712
+  ],
+  "rahman400": [
+   0.667,
+   0.706
+  ],
+  "orchid_teacher": [
+   0.638,
+   0.717
+  ],
+  "tcga": [
+   0.731,
+   0.759
+  ],
+  "ndbfine": [
+   0.636,
+   0.676
+  ],
+  "ndbcoarse": [
+   0.672,
+   0.713
+  ],
+  "alexandria400": [
+   0.612,
+   0.675
+  ],
+  "ocdc": [
+   0.718,
+   0.736
+  ]
+ }
+}

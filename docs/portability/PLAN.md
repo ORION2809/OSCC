@@ -133,7 +133,9 @@ error of the scale estimate, which is one reason to expect the two-scale setting
 - **Carcinoma against other tumours.** On SinaiU-OMP the frozen method scores 0.867 once benign
   lesions stand beside normal tissue, against 0.999 for a model trained inside (2.18). Every teacher
   holds normal tissue, pre-cancer or carcinoma; none holds a benign tumour, and no label-free step
-  can supply that. It needs collections with such lesions as teachers. This is the largest open gap.
+  can supply that: a flag for unfamiliar tissue, tried once, does not pick the benign tumours out
+  (2.8). It needs collections with such lesions as teachers, and no other public collection with
+  them was found (Kaggle and the web, searched 19 December). This is the largest open gap.
 - Two of the three kept-aside passes are narrow. Alexandria 100x passes by 0.007 and SinaiU-OMP by
   0.001, and in both the interval's lower end (0.95) is below the pass line. CPTAC's pass is clear.
   The inside bars of both camera collections are flattered where class and source coincide
@@ -656,6 +658,7 @@ any of Rahman, TCGA, Alexandria or OCDC.
 | Tiles from the whole field (up to 64 a picture) for the two low-magnification sets, where 16 tiles cover a tenth of the picture (`whole_field_check.py`) | Rahman 100x 0.88 to 0.89, its own model 0.93 to 0.94; NDB coarse unchanged; the other sets within 0.01 either way. Not adopted |
 | One scale of 0.57 um per pixel for every lab, or a label-free rule to pick one scale per lab (the scale at which the experts agree most) | 0.57 alone costs TCGA 5 points; the agreement rule picks the wrong scale for TCGA (2.16). Experts at both scales side by side are used instead |
 | Other ways to adapt: cross-fitting by clusters of similar pictures so that near-duplicates stay together; a tile-level classifier with tile selection as the adapted model | No consistent gain on draw 1 (within 0.03 on every held-out set, both directions); Rahman and ORCHID move by less than 0.01 |
+| A label-free flag for tissue the teachers have not seen: distance of a picture's tiles to the nearest teacher tiles in UNI's features (`unfamiliar.py`; tried once on SinaiU-OMP after its confirmation, design fixed first) | Does not single out the benign tumours: against the OSCC pictures 0.50 (ameloblastoma), 0.63 (pleomorphic adenoma), 0.30 (odontogenic keratocyst), 0.47 together. In every lab held out the cancer pictures are the less familiar ones, and SinaiU-OMP as a whole is no less familiar than any other new lab |
 
 ### 2.9 What this says about the groups ahead of us
 
@@ -842,6 +845,7 @@ python tools/portability/confirm_kept_aside.py sinai          # 2.18: the frozen
 ORALPATH_ENCODERS=uni,phikon python tools/portability/stream_features.py alexandria dense  # the whole collection, both encoders
 python tools/portability/confirm_kept_aside.py alexandria     # 2.18: the same on the rest of Alexandria
 python tools/portability/teacher_dependence.py                # 2.18: the kept-aside sets with one teaching lab taken away at a time
+python tools/portability/unfamiliar.py                        # 2.8: a flag for tissue no teacher has seen (does not work)
 python tools/portability/stream_features.py multioscc grade   # 2.15: Multi-OSCC at 0.57 and 0.80, about 3.5 hours
 python tools/portability/tcga_features.py at um80 0.80 1 10   # TCGA at 0.80 (then draw 2)
 python tools/portability/grading.py                           # 2.15: every scale and pair of scales
