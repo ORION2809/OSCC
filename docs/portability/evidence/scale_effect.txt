@@ -1,0 +1,22 @@
+Rahman: 1194 images; 400x: 190 normal, 483 OSCC; 100x: 85 normal, 436 OSCC
+
+1. Inside one magnification (5-fold, images not patients)
+   whole  inside 400x 0.968 | inside 100x 0.986
+   nd16   inside 400x 0.949 | inside 100x 0.929
+   nd32   inside 400x 0.940 | inside 100x 0.938
+   nd11d  inside 400x 0.976 | inside 100x 0.984
+   nd16d  inside 400x 0.977 | inside 100x 0.990
+
+2. Across magnifications (same microscope, same preparation on both sides)
+   whole  400x -> 100x 0.70 [0.64-0.77] | 100x -> 400x 0.72 [0.67-0.76]
+   nd16   400x -> 100x 0.73 [0.69-0.78] | 100x -> 400x 0.85 [0.82-0.88]
+   nd32   400x -> 100x 0.67 [0.61-0.72] | 100x -> 400x 0.78 [0.74-0.82]
+   nd11d  400x -> 100x 0.86 [0.82-0.89] | 100x -> 400x 0.88 [0.84-0.91]
+   nd16d  400x -> 100x 0.81 [0.75-0.86] | 100x -> 400x 0.88 [0.85-0.90]
+
+3. Rahman -> ORCHID (normal vs cancer); ORCHID 1280 camera: 57 normal images from 3 patients, 1340 cancer images from 79 patients
+   whole -> whole           Rahman 400x: clean camera 0.49 [0.37-0.70], all cameras 0.63 | Rahman 100x: clean camera 0.51 [0.42-0.60], all cameras 0.59 | Rahman both: clean camera 0.33 [0.16-0.51], all cameras 0.56
+   nd16 (2 tiles) -> nd16   Rahman 400x: clean camera 0.68 [0.53-0.83], all cameras 0.65 | Rahman 100x: clean camera 0.87 [0.74-0.95], all cameras 0.85 | Rahman both: clean camera 0.78 [0.63-0.91], all cameras 0.77
+   nd16 dense -> nd16       Rahman 400x: clean camera 0.48 [0.23-0.72], all cameras 0.53 | Rahman 100x: clean camera 0.85 [0.77-0.91], all cameras 0.81 | Rahman both: clean camera 0.67 [0.51-0.82], all cameras 0.60
+   nd11 dense -> whole      Rahman 400x: clean camera 0.56 [0.43-0.70], all cameras 0.60 | Rahman 100x: clean camera 0.84 [0.71-0.92], all cameras 0.87 | Rahman both: clean camera 0.73 [0.60-0.82], all cameras 0.73
+   nd32 (6 tiles) -> nd32   Rahman 400x: clean camera 0.91 [0.86-0.97], all cameras 0.43 | Rahman 100x: clean camera 0.58 [0.46-0.76], all cameras 0.53 | Rahman both: clean camera 0.81 [0.59-0.95], all cameras 0.44

@@ -1,67 +1,50 @@
-# Plan: an oral cancer model that does not read the microscope
+# Plan: an oral cancer model that works on another lab's microscope
 
-Written 18 December 2026, after one day of tests on real images. It replaces the "magnification"
-idea of 17 December, which the first test did not support.
+Written 18 December 2026 after a day of tests on real images; second version of the same day. The
+first version said that magnification does not matter. That came from 60 training images and a test
+set that mixed cameras, and the full samples overturned it (section 2.3).
 
-Numbers below are AUROC unless stated: 0.5 is a coin flip, 1.0 is perfect, below 0.5 means the model
-is systematically the wrong way round. "Patient" means a case folder in ORCHID.
+Numbers are AUROC unless stated: 0.5 is a coin flip, 1.0 is perfect, below 0.5 means the model is
+systematically the wrong way round. Square brackets are 95% intervals. "Patient" means a case folder
+in ORCHID. "Nuclei at 16 px" means the image was resampled until its nuclei are about 16 pixels
+across, then cut into 224-pixel tiles.
 
 ## 1. Verdict
 
-1. **The magnification idea was wrong.** Resampling two collections to the same physical scale did
-   not improve transfer between them (section 2.1).
-2. **The benchmark everyone uses is broken, in two ways nobody has reported.**
-   - In ORCHID, *which camera took the picture gives away the diagnosis*. One camera (2048×1536
-     images) was used only for normal and pre-cancer tissue, two others (2592×1944, 2880×2048) only
-     for cancer. A rule that looks at nothing but the image size separates normal from cancer with
-     97.1% accuracy (section 2.2).
+1. **Three things that are not disease decide whether an oral cancer model works on another
+   collection: the physical scale of the picture, the camera, and what was photographed.** Published
+   work controls none of them. Each one is measured below.
+2. **The public benchmarks are faulty in ways nobody has reported.**
+   - In ORCHID the camera gives away the class. One camera photographed only normal and pre-cancer
+     tissue, two others only cancer. Image size alone separates normal from cancer with 97.1%
+     accuracy (2.1).
    - The best published result with a modern encoder (UNI-2, "independent external validation",
-     AUC 0.9992, 2026) was tested on 528 images that are all inside its own training set, byte for
-     byte (section 2.5).
-3. **So today nobody, including the groups ahead of us, can show that their oral cancer model
-   recognises cancer and not the microscope.** The published successes (0.94 to 0.99 inside one
-   collection) and the published failures (0.50 to 0.58 between collections) are both distorted by
-   this.
-4. **Measured fairly, the problem is half open.** On the one ORCHID camera that photographed every
-   class, a plain classifier trained on a different collection reaches about 0.85 (interval 0.73 to
-   0.96, small sample). Good, not good enough, and not yet proven on a third collection.
-5. **The unique thing to build** is therefore three pieces that belong together:
-   - a test that a model cannot pass by reading the camera,
-   - the first model shown to pass it across collections from three countries,
-   - a way to put that model on a new microscope with about ten normal images and no cancer labels.
+     AUC 0.9992) tested on 528 images that are all inside its own training set (2.5).
+   - Multi-OSCC's stated magnifications do not fit its pictures (2.6).
+3. **Measured fairly, the usual pipeline carries no information to another lab.** Trained on one
+   collection with whole images and tested on ORCHID's one clean camera it scores 0.49 to 0.51.
+4. **Bringing both collections to the same physical scale recovers most of it**: 0.87 [0.74–0.95]
+   and 0.91 [0.86–0.97] in the two best settings, and about 0.71 → 0.87 between Rahman's two
+   magnifications on one microscope. But it is fragile: the setting that gives 0.91 on one camera
+   gives 0.43 when ORCHID's cameras are mixed, and the tool that measures scale is not yet accurate.
+5. **The unique thing to build**: a pipeline that measures the scale of any collection from the
+   images themselves, brings every image to one scale, and is proven on a test where neither the
+   camera nor the choice of field can give the answer. Then a set-up step for a new microscope that
+   needs about ten normal images and no cancer labels.
 
-## 2. What was tested on 18 December, and what came out
+## 2. What was measured
 
-Encoder throughout: UNI (ViT-L/16), frozen, loaded correctly with its LayerScale weights. Classifier:
-logistic regression on the averaged tile features, strength chosen by cross-validation inside the
-training collection only. No label of the test collection is ever used. Samples were small on the
-first day; where that matters it is said. Section 7 has the commands.
+Encoder: UNI (ViT-L/16), frozen, loaded correctly with its LayerScale weights. Classifier: logistic
+regression on averaged tile features, its strength chosen inside the training collection only. No
+label of the test collection is used. Samples: all 1,224 Rahman images (1,194 after removing
+duplicates), ORCHID at 20 images per patient (2,600 images from all 150 patients). Patients are
+always kept together. Commands are in section 7, result files in `evidence/`.
 
-### 2.1 Matching physical scale does not fix transfer
+### 2.1 In ORCHID the camera gives away the class
 
-Nuclei were used as a ruler: about 64 pixels across in ORCHID (1000×), 32 in Rahman 400×, 10 in
-Rahman 100×. With the pixel size from Rahman's camera data sheet (0.16 and 0.64 µm per pixel,
-assuming the usual 0.5× adapter) both Rahman values give nuclei of 5 to 6 µm, which is plausible.
-Images were then resampled so nuclei have the same size in both collections ("nd16" = nuclei 16
-pixels across) and cut into 224-pixel tiles.
-
-Trained on Rahman 400× (60 images), tested on ORCHID (167 images, 61 patients):
-
-| Same setting on both sides | whole image | nd8 | nd11 | nd16 | nd23 | nd32 | nd45 | nd64 |
-|---|---|---|---|---|---|---|---|---|
-| All ORCHID images | 0.74 | 0.70 | 0.65 | 0.56 | 0.40 | 0.39 | 0.33 | 0.23 |
-| ORCHID, one camera only | 0.77 | 0.67 | 0.71 | 0.67 | 0.57 | 0.74 | 0.70 | 0.60 |
-
-No pairing of settings did better than the usual whole-image pipeline. At fine scales the result on
-all of ORCHID falls far below 0.5: the model's idea of "cancer" is reversed. That reversal led to
-the next finding.
-
-### 2.2 In ORCHID the camera gives away the class
-
-Image size of all 14,705 ORCHID images, read from the first bytes of each file in the Kaggle mirror
-(`tools/portability/orchid_image_sizes.py`, list saved in `evidence/orchid_image_sizes.json`). The
-mirror is exact: every one of its 14,705 files has the same name, split, size and CRC-32 as the file
-in the authors' Zenodo records (12636426 and 12646943), so the table describes ORCHID as published.
+Image size of all 14,705 ORCHID images, read from the first bytes of each file. The Kaggle mirror
+used for this is exact: every file has the same name, split, size and CRC-32 as in the authors'
+Zenodo records, so the table describes ORCHID as published.
 
 | Class | 1280×960 | 2048×1536 | 2592×1944 | 2880×2048 | Total |
 |---|---|---|---|---|---|
@@ -75,87 +58,122 @@ Patients per class and image size: normal 3 / 11 / 0 / 0, OSMF 14 / 17 / 0 / 0, 
 moderate 32 / 0 / 10 / 0, poor 11 / 0 / 9 / 0. One of the 150 case folders holds two image sizes.
 
 A rule that never looks at the tissue ("2048 wide means not cancer, 2592 or 2880 wide means cancer,
-1280 wide means the commoner answer"):
+1280 wide means the commoner answer") reaches 97.1% accuracy (88.6% balanced) for normal against
+cancer and 90.4% (84.4% balanced) for normal or OSMF against cancer. Grade is tied to the camera
+too: 2880×2048 images are all well differentiated, and 43% of poorly differentiated images are
+2592×1944 against 9% of well differentiated ones.
 
-| Task | Accuracy | Balanced accuracy |
+The ORCHID paper names five hospitals but does not say that classes were photographed on different
+set-ups, and a literature search found nobody reporting it. The 2026 papers on leakage in ORCHID
+are about patients shared between train and test; a patient-level split does not remove this fault.
+The image files carry no metadata, so image size is the only marker of the set-up.
+
+### 2.2 What the camera link does
+
+**The encoder recognises the camera.** One class at a time, so the answer cannot come from the
+diagnosis, and with every image of the tested patient held out:
+
+| Class (cameras compared) | Whole image | Nuclei at 16 px | Nuclei at 32 px |
+|---|---|---|---|
+| Normal (2048 against 1280) | 0.92 | 0.94 | 1.00 |
+| OSMF (2048 against 1280) | 0.99 | 1.00 | 1.00 |
+| Well differentiated (2592/2880 against 1280) | 0.90 | 0.92 | 0.97 |
+| Moderately differentiated (2592 against 1280) | 0.88 | 0.90 | 0.98 |
+| Poorly differentiated (2592 against 1280) | 0.69 | 0.64 | 0.88 |
+
+**Inside ORCHID** (patients held out), all cameras mixed against the 1280 camera alone:
+
+| Task | All cameras | Trained and tested on one camera |
 |---|---|---|
-| Normal against cancer | 97.1% | 88.6% |
-| Normal or OSMF against cancer | 90.4% | 84.4% |
+| Normal or OSMF against cancer | 0.97–0.98 | 0.93–0.94 [0.87–0.98] |
+| Well against poorly differentiated | 0.80–0.86 | 0.69–0.81 |
+| Well against moderately differentiated | 0.70–0.74 | 0.62–0.65 |
+| Moderately against poorly differentiated | 0.69–0.74 | 0.54–0.65 [0.35–0.81] |
 
-Grade is affected too: 2880×2048 images are all well differentiated, and 43% of poorly
-differentiated images are 2592×1944 against 9% of well differentiated ones.
+So cancer detection inside ORCHID is inflated only a little (0.98 against 0.94), grading more. The
+honest grading numbers are low: moderate against poor is close to chance on one camera.
 
-The ORCHID paper names five hospitals and two microscope set-ups but does not say that classes were
-photographed on different ones, and a literature search found nobody reporting it. The 2026 papers
-on leakage in ORCHID are about patients shared between train and test, which is a different fault:
-a patient-level split does not remove this one.
+**Where it does real damage:**
 
-### 2.3 The encoder sees the camera, and models use it
+- Training where class and camera coincide (non-cancer at 2048, cancer at 2592/2880) and testing on
+  the 1280 camera: 0.72–0.78 [0.64–0.85], against 0.93–0.94 for honest training.
+- A model from another collection tested on all of ORCHID. With nuclei at 32 px a Rahman-trained
+  score for normal tissue is 2.7 standard deviations higher on the 2048 camera than on the 1280
+  camera, more than the gap between cancer and normal on one camera (1.9). Result: 0.91 on the 1280
+  camera, 0.43 on all cameras. With nuclei at 16 px the shift is 0.15 standard deviations.
+- Training on ORCHID and testing elsewhere: removing the camera link from the training set (one
+  camera only, or each class's cameras moved to a common average) raises ORCHID → Rahman 400× from
+  0.54 [0.50–0.59] to 0.66–0.67 [0.62–0.71] at 32 px.
 
-On the ORCHID images downloaded during the day (333 images from about 120 patients, tiles at nd32,
-unless a smaller first sample is named).
+### 2.3 Physical scale matters
 
-- **Camera recognition, with whole patients held out and one class at a time** (so the answer cannot
-  come from the diagnosis): for normal tissue the encoder tells the 2048 camera from the 1280 camera
-  with AUROC 1.000 (126 against 37 images, 11 against 3 patients); for cancer it tells the 2592/2880
-  cameras from the 1280 camera with 0.946 (38 against 116 images, 26 against 64 patients).
-- **Inside ORCHID** (first sample, 167 images, patients kept together), normal against cancer scores
-  0.96 to 0.99 when all cameras are mixed, and between 0.38 and 0.88 on the 1280 camera alone. The
-  second figure is unstable because only three normal patients were photographed with that camera;
-  that scarcity is itself part of the problem.
-- **Trained where class and camera coincide** (non-cancer at 2048, cancer at 2592/2880), tested on
-  the 1280 camera: 0.67 (interval 0.44 to 0.80).
-- **Trained on Rahman 400× (160 images), tested on ORCHID:** 0.42 on all images, 0.85 (0.73 to 0.96)
-  on the 1280 camera alone. The apparent collapse between collections is mostly ORCHID's camera
-  effect, not a failure to recognise cancer.
+Rahman photographed the same lab's slides at 100× and 400× on one microscope, so moving a classifier
+from one magnification to the other changes scale and nothing else (1,194 images):
 
-### 2.4 What helped and what did not (first, small tests)
+| Preparation | Inside one magnification | 400× → 100× | 100× → 400× |
+|---|---|---|---|
+| Whole image squashed to 224 px | 0.97–0.99 | 0.70 [0.64–0.77] | 0.72 [0.67–0.76] |
+| Nuclei at 11 px, up to 16 tiles | 0.98 | 0.86 [0.82–0.89] | 0.88 [0.84–0.91] |
+| Nuclei at 16 px, up to 16 tiles | 0.98–0.99 | 0.81 [0.75–0.86] | 0.88 [0.85–0.90] |
 
-| Tried | Result |
-|---|---|
-| Matching physical scale | No gain (2.1). At fine scales the camera effect is strongest; whole images suffer least |
-| More training images from the other collection (60 → 160) | 0.74 → 0.85 on the clean camera |
-| Training on ORCHID without the camera link (one camera only, or each class's cameras moved to a common average) and testing on Rahman | 0.44–0.50 → 0.57–0.71 at nd16 to nd32; no change for whole images (0.72–0.73) |
-| Removing colour, equalising sharpness and compression before the encoder | Camera recognition falls from 1.00 to 0.89 (normal) and from 0.95 to 0.52 (cancer); training where class = camera improves from 0.67 to 0.82 on the clean camera; Rahman → all ORCHID from 0.42 to 0.60 |
-| Colour normalisation (Reinhard, per image) | Harmful: Rahman → clean camera falls from 0.85 to 0.64, and to 0.32 combined with blur and JPEG |
-| Subtracting the camera directions from the features (up to 30) | Does not repair the reversal |
-| Centring the new collection's features on their own average | Cannot change a ranking, so no effect on AUROC; it matters for the decision threshold (stage 4) |
+Rahman → ORCHID, normal against cancer:
+
+| Preparation on both sides | Trained on | ORCHID 1280 camera | All ORCHID cameras |
+|---|---|---|---|
+| Whole image | Rahman 400× | 0.49 [0.37–0.70] | 0.63 |
+| Whole image | Rahman 100× | 0.51 [0.42–0.60] | 0.59 |
+| Nuclei at 16 px | Rahman 100× | 0.87 [0.74–0.95] | 0.86 |
+| Nuclei at 16 px | Rahman 400× | 0.68 [0.53–0.83] | 0.65 |
+| Nuclei at 32 px | Rahman 400× | 0.91 [0.86–0.97] | 0.43 |
+| Nuclei at 32 px | Rahman 100× | 0.58 [0.46–0.76] | 0.53 |
+
+At 16 px a Rahman-100× model scores each of the 14 normal ORCHID patients, on both cameras, below
+at least 82% of the cancer patients (median 99%). With whole images the typical normal patient
+scores below only about 70% of them, and the worst below 17%.
+
+Two limits. ORCHID's clean camera has three normal patients, so its intervals understate the
+uncertainty. And the settings are only roughly matched, because the tool that measures scale is
+not accurate yet (2.7).
+
+Why the usual pipeline fails: squashing whole images to 224 pixels leaves ORCHID at about 0.6 µm per
+pixel, Rahman 400× at about 1.5 and Rahman 100× at about 5.9 (estimates from camera data). The same
+nucleus is 11 pixels, 3.5 pixels or 1 pixel wide.
+
+### 2.4 What was photographed differs between collections
+
+Not measured yet; two observations point to it.
+
+- At the same scale, a model trained on Rahman's 100× photos transfers to ORCHID (0.85–0.87) and one
+  trained on its 400× photos does not (0.48–0.68), although both come from the same slides. Tile
+  sharpness does not explain it (ORCHID's tiles are as sharp as Rahman's 400× tiles), and neither
+  does training on single tiles or on the tiles most similar to ORCHID's.
+- Side by side (`work/portability/out/tiles_nd16.png`), ORCHID's "normal" fields are largely
+  connective tissue and surface cells, Rahman's 400× "normal" fields are epithelium, and both
+  collections' cancer fields are tumour cells. "Normal against cancer" is a different question in
+  each collection.
 
 ### 2.5 The best published "external validation" is a leak
 
 Yan, Sun and Wang (Translational Cancer Research, July 2026) trained a multiple-instance model on
-UNI-2 features with the Kaggle set `mangalmanan/oscc-normal` (5,192 images) and report AUC 0.9992 on an "independent
-external validation cohort": the 100× part of Rahman's Mendeley repository (528 images).
-
-Checked here without downloading the Kaggle set, from the checksums stored in the archives:
+UNI-2 features with the Kaggle set `mangalmanan/oscc-normal` (5,192 images) and report AUC 0.9992 on
+an "independent external validation cohort": the 100× part of Rahman's Mendeley repository (528
+images). Checked from the checksums stored in the archives, without downloading the Kaggle set:
 
 - All 1,224 images of Rahman's repository are inside `oscc-normal` under the same file names, with
   identical size and CRC-32. The other 3,968 files are named `aug_*`.
 - All 1,224 local Rahman files have the same SHA-256 as the original Mendeley listing (versions 1
   and 2), so the mirror used for the comparison is exact.
 
-The external set is therefore a subset of the training data. Evidence files are in `evidence/`.
-Independently confirmed on the way: Rahman's repository contains 16 pairs of byte-identical images,
-14 of them filed once as normal and once as OSCC (28 images with contradictory labels), as Hua and
-Zhou reported in 2026.
+The external set is a subset of the training data. Confirmed on the way: Rahman's repository holds
+16 pairs of byte-identical images, 14 of them filed once as normal and once as OSCC (28 images with
+contradictory labels), as Hua and Zhou reported in 2026.
 
-### 2.6 What this says about the groups ahead of us
-
-| Published result | What our checks say |
-|---|---|
-| ORCHID three classes, patient-level split, macro-F1 0.94 (Frontiers in Oncology, Nov 2026) | A patient-level split leaves the camera link in place. How much of the 0.94 survives on one camera is unknown and is ours to measure |
-| UNI-2, external AUC 0.9992 (Transl Cancer Res, 2026) | Test images are in the training set |
-| Rahman → ORCHID 0.50–0.58, "scale is the dominant factor" (Frontiers in Medicine, Sep 2026) | Reproduced as 0.23–0.74 on all of ORCHID, but 0.85 on one camera. The cause is the camera link, not scale |
-| Oral-to-oral leave-one-dataset-out 0.34–0.72, rescued by 50 labels per class (Cancers, 2026) | Same distortion; and where ORCHID is the new collection, a few of its labels can teach the camera |
-| Multi-OSCC baselines, 1,325 patients (2025) | One hospital, never tested elsewhere. Its stated magnifications (×200, ×400, ×1000) do not fit the pictures (section 2.7) |
-| Our own version 1 | Trained and tested inside ORCHID, so its numbers carry the same camera effect |
-
-### 2.7 Multi-OSCC's magnifications are not what is stated
+### 2.6 Multi-OSCC's magnifications are not what is stated
 
 Each Multi-OSCC tissue section is photographed three times (files `2X`, `4X`, `10X`; the paper says
 ×200, ×400 and ×1000). Shrinking a zoomed photo until it matches a region of the wider photo gives
-the true ratio between two magnifications without assuming anything about nuclei
-(`tools/portability/multi_oscc_scale.py`, 12 patients, 24 sections, matches of 0.6 to 0.94):
+the true ratio between two magnifications with no assumption about nuclei (12 patients, 24
+sections, matches of 0.6 to 0.94):
 
 | Pair | Stated ratio | Measured |
 |---|---|---|
@@ -163,124 +181,156 @@ the true ratio between two magnifications without assuming anything about nuclei
 | highest against middle | 2.5 | 2.0 in 15 sections, 2.5 in 2 (the same patient), 7 unclear |
 | highest against lowest | 5 | 5.1 in all 20 sections with a clear match |
 
-So the middle magnification is not the stated one for most patients, and patients differ. The
-absolute level looks off too: nuclei in the highest-magnification photos are about 25 to 30 pixels
-across in 2592-pixel-wide images, against about 137 pixels in ORCHID's ×1000 images of the same
-width. The most likely reading is ×40, ×100 and ×200 (objectives 4, 10 and 20). Anyone who pools
-ORCHID with Multi-OSCC "at ×1000" is mixing pictures four to six times apart in scale.
+The absolute level looks off too: nuclei in the highest-magnification photos are about 25 to 30
+pixels across in 2592-pixel-wide images, against about 137 pixels in ORCHID's ×1000 images of the
+same width. The most likely reading is ×40, ×100 and ×200. Anyone who pools ORCHID with Multi-OSCC
+"at ×1000" is mixing pictures four to six times apart in scale.
 
-The same check gave the nucleus ruler its error: it reads 4.0 between lowest and highest where the
-true ratio is 5.1, so it under-reads large, textured nuclei by about a fifth.
+### 2.7 The scale tool is not accurate enough yet
+
+The nucleus ruler (`scale.py`) finds the blob size at which the haematoxylin channel responds most.
+Against known answers it under-reads large, textured nuclei:
+
+| Known ratio | Ruler |
+|---|---|
+| Rahman 400× to 100×: 4.0 | 3.4 |
+| Multi-OSCC highest to lowest: 5.1 | 4.0 |
+| Multi-OSCC middle to lowest: 2.5 | 1.8 |
+
+Mixing Rahman's two magnifications in one training set, which needs them truly matched, made things
+worse than either alone (0.33 with whole images, 0.78 at 16 px). These known ratios are the test
+any better scale tool has to pass.
+
+### 2.8 What did not help
+
+| Tried | Result |
+|---|---|
+| Colour normalisation per image (Reinhard) | Harmful on the first sample: Rahman → clean camera fell from 0.85 to 0.64 |
+| Removing colour and equalising sharpness and compression | Camera recognition on cancer images fell from 0.95 to 0.52 and class = camera training improved from 0.67 to 0.82 (first sample, 333 images), with some loss of accuracy. Worth repeating on the full sample |
+| Subtracting up to 30 camera directions from the features | Did not repair the reversal |
+| Training on tiles, or only on tiles similar to the target's | No gain |
+| Pooling Rahman's two magnifications | Worse than the better one alone |
+
+### 2.9 What this says about the groups ahead of us
+
+| Published result | What our checks say |
+|---|---|
+| ORCHID three classes, patient-level split, macro-F1 0.94 (Frontiers in Oncology, Nov 2026) | A patient-level split leaves the camera link in place. For cancer detection the inflation we measure is small; for anything trained mostly on one-class cameras, and for grading, it is not |
+| UNI-2, external AUC 0.9992 (Transl Cancer Res, 2026) | Test images are in the training set |
+| Rahman → ORCHID 0.50–0.58, "the dominant factor is scale" (Frontiers in Medicine, Sep 2026) | Reproduced with whole images (0.49–0.63). They named scale but did not test it; matched scale gives 0.87–0.91 on a clean camera |
+| Oral-to-oral leave-one-dataset-out 0.34–0.72, rescued by 50 labels per class (Cancers, 2026) | Whole images at unmatched scales, tested on mixed cameras |
+| Multi-OSCC baselines, 1,325 patients (2025) | One hospital, never tested elsewhere; magnification labels unreliable; images resized to 512 px |
+| Our own version 1 | Whole images inside ORCHID: carries the camera effect and no scale control |
 
 ## 3. What exactly we build
 
-### 3.1 The test: a benchmark the camera cannot answer
+### 3.1 A scale measurement that is right
 
-Collections (all public):
+Every collection gets its microns per pixel measured from its images, per camera set-up. Candidates,
+tested against the known ratios of 2.7 and against Rahman's camera data sheet:
+
+1. Matching zoomed photos inside wider ones, where a collection has both (exact; Multi-OSCC has
+   1,325 patients of them).
+2. A regressor on encoder features trained on copies of images rescaled by known factors, anchored
+   on collections whose scale is known.
+3. Nucleus outlines from a detector that does not depend on size, replacing the blob ruler.
+
+Pass mark: within 10% on every known ratio.
+
+### 3.2 One standard picture
+
+Every image is brought to one physical scale close to what the encoder was trained on (about 0.4 to
+0.5 µm per pixel) and tiled. Shrinking is preferred to enlarging: at 16 px the camera shift was
+0.15 standard deviations, at 32 px it was 2.7.
+
+### 3.3 A test that neither the camera nor the choice of field can answer
 
 | Collection | Country | What it gives | State |
 |---|---|---|---|
-| ORCHID, 1280×960 images only | India, five hospitals | Every class on one camera: 3 normal, 14 OSMF, 36 well, 32 moderate, 11 poor patients | 3,000 images being processed (20 per patient) |
-| ORCHID, other cameras | India | Same class on a second camera: the material for camera tests | same |
-| Rahman et al. 2020 | India (Assam) | Normal and OSCC at 100× and 400×, one Leica microscope, 1,224 images | Downloaded, all files verified |
-| Alexandria 2026 (Mendeley `7m9zkcx539`) | Egypt | Normal and OSCC at 100× and 400×, one Olympus microscope, 1,778 files, 115 cases, **file names carry the case number** | Needs a browser download (0.7 GB); scripted download is refused |
-| Multi-OSCC 2025 | China | 1,325 OSCC patients, three magnifications, grade and five outcome labels | 34.6 GB on Zenodo, to be streamed |
+| ORCHID, 1280×960 only | India, five hospitals | Every class on one camera: 3 normal, 14 OSMF, 36 well, 32 moderate, 11 poor patients | 2,600 of 2,948 sampled images processed |
+| ORCHID, other cameras | India | The same class on a second camera, for camera tests | same |
+| Rahman 2020 | India (Assam) | Normal and OSCC at 100× and 400×, one Leica microscope | All 1,224 images here and verified |
+| Alexandria 2026 (Mendeley `7m9zkcx539`) | Egypt | Normal and OSCC at 100× and 400×, one Olympus microscope, 1,778 files, 115 cases, **file names carry the case number** | Needs a browser download (0.7 GB) |
+| Multi-OSCC 2025 | China | 1,325 OSCC patients, three magnifications, grade and outcome labels | 12 patients here; rest to be streamed |
 | OCDC 2023, NDB-UFES 2023 | Brazil | Tumour outlines inside single images; OSCC against leukoplakia | To be examined |
 
-Rules of the test:
+Rules:
 
-1. **A collection counts as external only after a lineage check**: no byte-identical or
-   near-identical images shared with the training data (archive checksums first, then image
-   fingerprints). Kaggle re-uploads are traced to their source and not counted twice.
-2. **Positive and negative images are compared only within one camera.** The headline number is
-   AUROC over same-camera pairs, with patients resampled for the interval.
-3. **Three baselines that never see tissue must be reported next to every result**: the image-size
-   rule; camera recognition from the encoder's features with patients held out; a classifier fed
-   only tissue-free corners of the images. A result means something only by its distance from these.
-4. **Camera shift**: for every class photographed on two cameras, how far the model's score moves
-   between them, in standard deviations. A camera-blind model scores near zero.
-5. **Leave one collection out**, and inside ORCHID leave one camera out.
-6. Decisions, not only rankings: balanced accuracy at a threshold fixed before the test collection
-   is seen.
+1. A collection counts as external only after a lineage check (archive checksums, then image
+   fingerprints). Kaggle re-uploads are traced to their source.
+2. Positive and negative images are compared only within one camera set-up; patients are resampled
+   for intervals.
+3. Three baselines that never see tissue are reported next to every result: the image-size rule,
+   camera recognition from the features with patients held out, and a classifier fed only
+   tissue-free corners.
+4. Camera shift: for every class photographed on two cameras, how far the score moves between them.
+5. The tissue compartment of every tile is known (epithelium, tumour, connective tissue, keratin,
+   inflammation, other), so results can be reported for like against like. This needs about 1,500
+   tiles labelled once by a pathologist; a small labelling page will be built for it.
+6. Leave one collection out. Decisions as well as rankings: balanced accuracy at a threshold fixed
+   before the test collection is seen.
 
-### 3.2 The model: trained so that the camera cannot help it
+### 3.4 The model
 
-Five ingredients, ordered by how much evidence each already has. Each is switched on and off in an
-ablation so the final paper can say what mattered.
+Frozen encoder, standard picture, and then, each switched on and off so the paper can say what
+mattered:
 
-1. **Training sets where the camera does not predict the class.** Class evidence comes only from
-   cameras that photographed at least two classes; images from one-class cameras are used after
-   their class average has been moved onto the shared camera's, or not at all. (First test: +0.2 at
-   fine scales.)
-2. **Several collections pooled.** Rahman, Alexandria and ORCHID's shared camera together, classes
-   balanced inside each. (First test: more and more varied training images raised the clean result
-   from 0.74 to 0.85.)
-3. **Input stripped of what cameras differ in**: brightness-only image, sharpness and compression
-   equalised, at one physical scale. (First test: camera recognition on cancer images fell from
-   0.95 to 0.52, with some loss of accuracy that has to be weighed.) Per-image colour normalisation
-   is excluded; it made things worse.
-4. **A penalty on camera dependence in the classifier**: within one class the score may not differ
-   between cameras. Untested so far.
-5. **An adapter that makes the encoder device-blind**, learned from public images of the same
-   tissue taken with different scanners and phones (PLISM), then frozen. Untested; needed only if
-   1 to 4 fall short.
+1. Training sets where the camera does not predict the class (measured: nothing at 16 px, up to +0.13 at 32 px).
+2. Several labs pooled at the standard scale.
+3. Like compared with like: classify within the epithelial compartment.
+4. Input stripped of colour, with sharpness and compression equalised (first sample: promising).
+5. A penalty on camera dependence in the classifier. Untested.
 
 Encoders are compared on the same footing (UNI, UNI2-h, Virchow2, H-optimus, CONCH, Phikon-v2, an
-ImageNet network as the floor), chosen by camera shift and clean transfer, not by accuracy inside
-one collection.
+ImageNet network as the floor) and chosen by clean transfer and camera shift.
 
-### 3.3 Putting it on a new microscope
+### 3.5 Putting it on a new microscope
 
-A new lab photographs about ten fields of normal mucosa. Those set the zero point of the score for
-that microscope (the model reports distance from that lab's normal tissue), and their acquisition
-measurements (image size, sharpness, colour, nucleus size) are compared with the range the model was
-proven on. Outside that range the app says so instead of answering. No cancer labels are needed.
-Tested by pretending each held-out collection is the new lab, with 5, 10 and 20 normal images.
+A new lab photographs about ten fields of normal mucosa. The scale tool measures that microscope,
+the normal fields set the zero point of the score, and the app refuses to answer if the
+measurements fall outside the range the model was proven on. No cancer labels are needed. Tested by
+treating each held-out collection as the new lab.
 
-## 4. Stages and gates
+## 4. Stages and pass marks
 
-Effort is in weeks of part-time work on this Mac. Each stage ends in something usable even if the
-next one fails.
+Effort is in weeks of part-time work on this Mac. Each stage leaves something usable.
 
 | Stage | Work | Pass when |
 |---|---|---|
 | 0. First tests | Done on 18 December (section 2) | — |
-| 1. Lock the evidence (1 week) | Acquisition card for every image of every collection (size, file type, capture data, sharpness, colour, nucleus size). Camera recognition per class with patients held out, on the full per-patient sample and four encoders. Lineage table across the public collections and their Kaggle copies | Both findings of section 1 hold on the original files |
-| 2. The clean benchmark and the honest baseline (1–2 weeks) | Build the test of 3.1. Run the plain recipe (frozen encoder, linear classifier) for every pair of collections and every encoder, with whole images and matched scale | A table of same-camera AUROC with intervals for every pair; the three no-tissue baselines beside it |
-| 3. The camera-blind model (3–4 weeks) | Ingredients 1 to 5, one at a time | On every held-out collection: same-camera AUROC ≥ 0.90 with the interval's lower end ≥ 0.85, camera shift ≤ 0.3 standard deviations, and a gain over stage 2 whose interval excludes zero on at least two collections |
-| 4. New microscope (1 week) | Normal-anchoring as in 3.3 | Balanced accuracy ≥ 0.85 at the fixed threshold on each held-out collection with ten normal images |
-| 5. Grading and the Multi-OSCC labels (2–3 weeks) | Same protocol for well/moderate/poor between ORCHID's shared camera, Multi-OSCC and Alexandria | Reported honestly whatever it is; grading has never been tested between collections |
-| 6. Version 2 of the app, and the paper | The stage 3 model in the Android app with the stage 4 set-up screen. Preprint after stage 2, full paper after stage 4 | — |
+| 1. Finish the evidence (a few days) | Alexandria in. Lineage table for the public collections and their Kaggle copies. Ask ORCHID's authors which hospital and microscope each image size is. Repeat the input-stripping test on the full sample | Section 8 is empty |
+| 2. Scale tool (1–2 weeks) | 3.1 | Within 10% on every known ratio |
+| 3. Clean benchmark and honest baseline (1–2 weeks) | 3.2 and 3.3. Plain recipe for every pair of collections and every encoder. Compartment labels from the pathologist | A table of same-camera AUROC with intervals and the three no-tissue baselines |
+| 4. Close the gap (3–4 weeks) | 3.4, one ingredient at a time | On every held-out collection: same-camera AUROC ≥ 0.90 with the interval's lower end ≥ 0.85, and camera shift ≤ 0.3 standard deviations |
+| 5. New microscope (1 week) | 3.5 | Balanced accuracy ≥ 0.85 at the fixed threshold with ten normal images |
+| 6. Grading (2–3 weeks) | Same protocol for well/moderate/poor between ORCHID's clean camera, Multi-OSCC and Alexandria | Reported whatever it is; inside ORCHID it is 0.54–0.81 on one camera |
+| 7. App version 2 and the paper | The stage 4 model and the stage 5 set-up screen in the Android app. Preprint after stage 3, full paper after stage 5 | — |
 
-If stage 3 stops at 0.85–0.90, the result is still new: the first valid measurement, what does and
-does not help, and a corrected benchmark others must use. That is a smaller paper, not a failed
-project.
+If stage 4 stops short, stages 1 to 3 are still new: the faults in the benchmarks, the first fair
+measurement, and the size of the scale effect.
 
 ## 5. Risks
 
-- **Three normal patients on ORCHID's shared camera.** Normal-against-cancer cannot rest on ORCHID.
-  Rahman and Alexandria carry that task; ORCHID's shared camera carries OSMF against cancer and
-  grading.
+- **Three normal patients on ORCHID's clean camera.** Normal against cancer has to rest on Rahman
+  and Alexandria; ORCHID's clean camera carries OSMF against cancer and grading.
 - **"Camera" may be "hospital".** Image size marks a set-up; stain and tissue handling may differ
-  with it. For the test this changes nothing (the class is still given away). For the model it means
-  input stripping (ingredient 3) will not remove everything, which is why 1, 2 and 4 come first.
-- **Rahman has no patient numbers** and 28 images with contradictory labels. Remove the duplicates;
-  treat its intervals as too narrow.
-- **Someone publishes the ORCHID finding first.** It takes one afternoon to find once you look.
-  Stages 1 and 2 are the part to finish and post quickly.
-- **Our earlier numbers are affected too.** Version 1 was trained and tested inside ORCHID. Version 2
-  has to be measured on the new test.
+  with it. For the test that changes nothing. For the model it means input stripping will not remove
+  everything.
+- **Rahman has no patient numbers.** Its intervals are too narrow and its inside-collection numbers
+  optimistic.
+- **Results moved with sample size once already.** Nothing here should be quoted outside before
+  Alexandria confirms it on a third lab.
+- **Someone publishes the ORCHID finding first.** It takes an afternoon to find once you look.
+  Stages 1 to 3 are the part to finish and post quickly.
 
 ## 6. Data and compute on this Mac
 
-- Network: one connection gives about 1 MB/s, 24 connections about 6 MB/s. All downloads use
-  parallel range requests (`fetch_parallel.py`).
-- Disk: about 9 GB free. ORCHID (57 GB) and Multi-OSCC (34.6 GB) are streamed: fetch 200 images,
-  compute features, delete (`stream_features.py`). Features for everything fit in a few GB. Freeing
-  20 GB would allow keeping one full collection for visual checks.
-- Encoder speed on the Mac's GPU: about 11 tiles per second. ORCHID sampled at 20 images per patient
-  takes about an hour; all 14,705 images about six.
-- Jobs are restartable: a power cut loses at most the current batch of 200 images.
+- Network: one connection gives about 1 MB/s, 24 connections about 6 MB/s at good times. All
+  downloads use parallel range requests (`fetch_parallel.py`).
+- Disk: ORCHID (57 GB) and Multi-OSCC (34.6 GB) are streamed: fetch 200 images, compute features,
+  delete (`stream_features.py`). Features for everything fit in a few GB.
+- Encoder speed on the Mac's GPU: about 11 tiles per second.
+- Jobs are restartable: a power cut or a closed session loses at most the current batch.
 - Other encoders are gated on Hugging Face like UNI; each needs its terms accepted once.
 
 ## 7. Repeat the checks
@@ -291,37 +341,34 @@ python tools/phone/fetch_uni.py                               # stock UNI into w
 # a Kaggle access token in ~/.kaggle/access_token
 
 python tools/portability/orchid_image_sizes.py                # image size of all 14,705 ORCHID files, no download
-python tools/portability/orchid_confound.py                   # class by camera, and the image-size rule
+python tools/portability/orchid_confound.py                   # 2.1: class by camera, and the image-size rule
 
 python tools/portability/fetch_parallel.py rahman             # all Rahman images, 3.1 GB
 python tools/portability/measure_scale.py                     # nucleus size per image and per group
 python tools/portability/stream_features.py orchid 20         # 20 images per patient: fetch, embed, delete
 python tools/portability/stream_features.py rahman
+python tools/portability/stream_features.py rahman dense      # up to 16 tiles per image
 
-python tools/portability/features.py orchid rahman400         # first-day tests: eight scale settings
-python tools/portability/transfer.py rahman400 orchid         # the grid of section 2.1
-python tools/portability/harmonise_test.py features           # section 2.4, input treatments
-python tools/portability/harmonise_test.py report
+python tools/portability/confirm.py                           # 2.2 and the ORCHID rows of 2.3
+python tools/portability/scale_effect.py                      # 2.3
 
 python tools/portability/fetch_multi_oscc_sample.py 4         # 12 Multi-OSCC patients
-python tools/portability/multi_oscc_scale.py                  # section 2.7, true magnification ratios
-python tools/portability/confirm.py                           # every finding again on the full samples
-```
+python tools/portability/multi_oscc_scale.py                  # 2.6
 
-`tools/portability/scale_match.py` (finding the scale of a new collection without labels) is written
-but was not needed after 2.1.
+python tools/portability/features.py orchid rahman400         # first-day tests on small samples
+python tools/portability/transfer.py rahman400 orchid
+python tools/portability/harmonise_test.py features           # input treatments of 2.8
+python tools/portability/harmonise_test.py report
+```
 
 ## 8. To verify before anything is said in public
 
-- Which hospital and microscope each ORCHID image size belongs to (file metadata, or ask the
-  authors).
-- All honest transfer numbers on the full samples, with patients held out. The first-day figures
-  rest on 60 to 160 training images and three normal patients.
-- That Alexandria is independent of the other collections and its files match its description
-  (1,778 files listed, 1,714 described).
-- Multi-OSCC's absolute magnification (the ratios are measured, the level is inferred from nucleus
-  size), with its authors or with a stage micrometer image if they have one. The nucleus ruler needs
-  a detector that does not under-read large nuclei.
+- Everything in 2.3 on a third lab (Alexandria), and that Alexandria is independent of the other
+  collections (1,778 files listed, 1,714 described).
+- Which hospital and microscope each ORCHID image size belongs to.
+- Section 2.4 with compartment labels.
+- Multi-OSCC's absolute magnification (the ratios are measured, the level is inferred), with its
+  authors if possible.
 - Whether the UNI-2 paper's authors or the dataset authors should be told. The checks are
   reproducible from `evidence/`; when and how to raise it is a decision for the project owner.
 

@@ -1,0 +1,466 @@
+{
+ "n_orchid": 2600,
+ "n_rahman": 1194,
+ "A": {
+  "whole": {
+   "normal 2048 vs 1280": 0.923,
+   "osmf 2048 vs 1280": 0.994,
+   "well 2592/2880 vs 1280": 0.9,
+   "moderate 2592 vs 1280": 0.884,
+   "poor 2592 vs 1280": 0.692
+  },
+  "nd16": {
+   "normal 2048 vs 1280": 0.942,
+   "osmf 2048 vs 1280": 0.996,
+   "well 2592/2880 vs 1280": 0.917,
+   "moderate 2592 vs 1280": 0.899,
+   "poor 2592 vs 1280": 0.64
+  },
+  "nd32": {
+   "normal 2048 vs 1280": 0.999,
+   "osmf 2048 vs 1280": 1.0,
+   "well 2592/2880 vs 1280": 0.974,
+   "moderate 2592 vs 1280": 0.983,
+   "poor 2592 vs 1280": 0.876
+  }
+ },
+ "B": {
+  "whole": {
+   "non-cancer vs cancer": {
+    "all_cameras": 0.975,
+    "all_cameras_scored_on_1280": 0.941,
+    "trained_on_1280_only": 0.942,
+    "ci_trained_on_1280_only": [
+     0.891,
+     0.979
+    ]
+   },
+   "normal vs cancer": {
+    "all_cameras": 0.993,
+    "all_cameras_scored_on_1280": 0.972,
+    "trained_on_1280_only": 0.972,
+    "ci_trained_on_1280_only": [
+     0.918,
+     0.998
+    ]
+   },
+   "well vs poor": {
+    "all_cameras": 0.804,
+    "all_cameras_scored_on_1280": 0.77,
+    "trained_on_1280_only": 0.807,
+    "ci_trained_on_1280_only": [
+     0.668,
+     0.919
+    ]
+   },
+   "well vs moderate": {
+    "all_cameras": 0.704,
+    "all_cameras_scored_on_1280": 0.659,
+    "trained_on_1280_only": 0.645,
+    "ci_trained_on_1280_only": [
+     0.547,
+     0.725
+    ]
+   },
+   "moderate vs poor": {
+    "all_cameras": 0.74,
+    "all_cameras_scored_on_1280": 0.696,
+    "trained_on_1280_only": 0.645,
+    "ci_trained_on_1280_only": [
+     0.488,
+     0.815
+    ]
+   }
+  },
+  "nd16": {
+   "non-cancer vs cancer": {
+    "all_cameras": 0.974,
+    "all_cameras_scored_on_1280": 0.935,
+    "trained_on_1280_only": 0.927,
+    "ci_trained_on_1280_only": [
+     0.874,
+     0.969
+    ]
+   },
+   "normal vs cancer": {
+    "all_cameras": 0.991,
+    "all_cameras_scored_on_1280": 0.967,
+    "trained_on_1280_only": 0.975,
+    "ci_trained_on_1280_only": [
+     0.932,
+     0.998
+    ]
+   },
+   "well vs poor": {
+    "all_cameras": 0.86,
+    "all_cameras_scored_on_1280": 0.809,
+    "trained_on_1280_only": 0.787,
+    "ci_trained_on_1280_only": [
+     0.652,
+     0.908
+    ]
+   },
+   "well vs moderate": {
+    "all_cameras": 0.719,
+    "all_cameras_scored_on_1280": 0.659,
+    "trained_on_1280_only": 0.622,
+    "ci_trained_on_1280_only": [
+     0.524,
+     0.709
+    ]
+   },
+   "moderate vs poor": {
+    "all_cameras": 0.722,
+    "all_cameras_scored_on_1280": 0.662,
+    "trained_on_1280_only": 0.598,
+    "ci_trained_on_1280_only": [
+     0.435,
+     0.789
+    ]
+   }
+  },
+  "nd32": {
+   "non-cancer vs cancer": {
+    "all_cameras": 0.98,
+    "all_cameras_scored_on_1280": 0.949,
+    "trained_on_1280_only": 0.939,
+    "ci_trained_on_1280_only": [
+     0.895,
+     0.978
+    ]
+   },
+   "normal vs cancer": {
+    "all_cameras": 0.99,
+    "all_cameras_scored_on_1280": 0.964,
+    "trained_on_1280_only": 0.978,
+    "ci_trained_on_1280_only": [
+     0.934,
+     0.999
+    ]
+   },
+   "well vs poor": {
+    "all_cameras": 0.81,
+    "all_cameras_scored_on_1280": 0.723,
+    "trained_on_1280_only": 0.693,
+    "ci_trained_on_1280_only": [
+     0.518,
+     0.866
+    ]
+   },
+   "well vs moderate": {
+    "all_cameras": 0.741,
+    "all_cameras_scored_on_1280": 0.681,
+    "trained_on_1280_only": 0.64,
+    "ci_trained_on_1280_only": [
+     0.533,
+     0.731
+    ]
+   },
+   "moderate vs poor": {
+    "all_cameras": 0.691,
+    "all_cameras_scored_on_1280": 0.631,
+    "trained_on_1280_only": 0.538,
+    "ci_trained_on_1280_only": [
+     0.346,
+     0.759
+    ]
+   }
+  }
+ },
+ "C": {
+  "whole": {
+   "400x": {
+    "rahman_to_orchid_all": 0.626,
+    "rahman_to_orchid_1280": 0.495,
+    "ci_1280": [
+     0.367,
+     0.697
+    ],
+    "orchid_to_rahman": {
+     "naive": [
+      0.625,
+      [
+       0.577,
+       0.674
+      ]
+     ],
+     "one": [
+      0.647,
+      [
+       0.607,
+       0.693
+      ]
+     ],
+     "aligned": [
+      0.645,
+      [
+       0.603,
+       0.691
+      ]
+     ]
+    }
+   },
+   "100x": {
+    "rahman_to_orchid_all": 0.59,
+    "rahman_to_orchid_1280": 0.506,
+    "ci_1280": [
+     0.417,
+     0.603
+    ],
+    "orchid_to_rahman": {
+     "naive": [
+      0.666,
+      [
+       0.617,
+       0.721
+      ]
+     ],
+     "one": [
+      0.715,
+      [
+       0.664,
+       0.772
+      ]
+     ],
+     "aligned": [
+      0.738,
+      [
+       0.684,
+       0.793
+      ]
+     ]
+    }
+   },
+   "rahman_400_to_100": 0.702,
+   "rahman_100_to_400": 0.717
+  },
+  "nd16": {
+   "400x": {
+    "rahman_to_orchid_all": 0.647,
+    "rahman_to_orchid_1280": 0.676,
+    "ci_1280": [
+     0.532,
+     0.833
+    ],
+    "orchid_to_rahman": {
+     "naive": [
+      0.476,
+      [
+       0.43,
+       0.524
+      ]
+     ],
+     "one": [
+      0.513,
+      [
+       0.465,
+       0.563
+      ]
+     ],
+     "aligned": [
+      0.574,
+      [
+       0.527,
+       0.623
+      ]
+     ]
+    }
+   },
+   "100x": {
+    "rahman_to_orchid_all": 0.855,
+    "rahman_to_orchid_1280": 0.867,
+    "ci_1280": [
+     0.737,
+     0.953
+    ],
+    "orchid_to_rahman": {
+     "naive": [
+      0.548,
+      [
+       0.483,
+       0.614
+      ]
+     ],
+     "one": [
+      0.52,
+      [
+       0.448,
+       0.595
+      ]
+     ],
+     "aligned": [
+      0.561,
+      [
+       0.496,
+       0.632
+      ]
+     ]
+    }
+   },
+   "rahman_400_to_100": 0.733,
+   "rahman_100_to_400": 0.849
+  },
+  "nd32": {
+   "400x": {
+    "rahman_to_orchid_all": 0.428,
+    "rahman_to_orchid_1280": 0.905,
+    "ci_1280": [
+     0.857,
+     0.974
+    ],
+    "orchid_to_rahman": {
+     "naive": [
+      0.544,
+      [
+       0.499,
+       0.594
+      ]
+     ],
+     "one": [
+      0.663,
+      [
+       0.616,
+       0.707
+      ]
+     ],
+     "aligned": [
+      0.668,
+      [
+       0.622,
+       0.715
+      ]
+     ]
+    }
+   },
+   "100x": {
+    "rahman_to_orchid_all": 0.533,
+    "rahman_to_orchid_1280": 0.58,
+    "ci_1280": [
+     0.459,
+     0.757
+    ],
+    "orchid_to_rahman": {
+     "naive": [
+      0.592,
+      [
+       0.528,
+       0.658
+      ]
+     ],
+     "one": [
+      0.635,
+      [
+       0.581,
+       0.695
+      ]
+     ],
+     "aligned": [
+      0.65,
+      [
+       0.596,
+       0.708
+      ]
+     ]
+    }
+   },
+   "rahman_400_to_100": 0.668,
+   "rahman_100_to_400": 0.778
+  }
+ },
+ "D": {
+  "whole": {
+   "noncancer_vs_cancer": 0.777,
+   "ci": [
+    0.7,
+    0.852
+   ],
+   "normal_vs_cancer": 0.938
+  },
+  "nd16": {
+   "noncancer_vs_cancer": 0.761,
+   "ci": [
+    0.68,
+    0.835
+   ],
+   "normal_vs_cancer": 0.914
+  },
+  "nd32": {
+   "noncancer_vs_cancer": 0.719,
+   "ci": [
+    0.635,
+    0.796
+   ],
+   "normal_vs_cancer": 0.819
+  }
+ },
+ "E": {
+  "whole": {
+   "shift_by_class": {
+    "normal": -0.56,
+    "osmf": -0.58,
+    "wdoscc": 0.04,
+    "mdoscc": 0.35,
+    "pdoscc": 0.1
+   },
+   "cancer_minus_normal_on_1280": 0.02
+  },
+  "nd16": {
+   "shift_by_class": {
+    "normal": 0.15,
+    "osmf": -0.43,
+    "wdoscc": -0.02,
+    "mdoscc": 0.01,
+    "pdoscc": 0.03
+   },
+   "cancer_minus_normal_on_1280": 0.66
+  },
+  "nd32": {
+   "shift_by_class": {
+    "normal": 2.73,
+    "osmf": 0.19,
+    "wdoscc": 0.46,
+    "mdoscc": -0.23,
+    "pdoscc": -0.44
+   },
+   "cancer_minus_normal_on_1280": 1.86
+  }
+ },
+ "F": {
+  "whole": {
+   "normal_vs_cancer": 0.326,
+   "ci": [
+    0.164,
+    0.507
+   ],
+   "noncancer_vs_cancer": 0.559,
+   "ci_noncancer": [
+    0.477,
+    0.65
+   ]
+  },
+  "nd16": {
+   "normal_vs_cancer": 0.782,
+   "ci": [
+    0.627,
+    0.911
+   ],
+   "noncancer_vs_cancer": 0.753,
+   "ci_noncancer": [
+    0.693,
+    0.811
+   ]
+  },
+  "nd32": {
+   "normal_vs_cancer": 0.81,
+   "ci": [
+    0.59,
+    0.948
+   ],
+   "noncancer_vs_cancer": 0.688,
+   "ci_noncancer": [
+    0.578,
+    0.793
+   ]
+  }
+ }
+}

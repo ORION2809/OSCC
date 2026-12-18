@@ -1,0 +1,55 @@
+ORCHID store: 2600 images, 150 patients.  Rahman store: 1194 images after removing 30 duplicates
+ORCHID images (patients) by class and camera:
+   normal    1280:   57 ( 3)  2048:  197 (11)  2592:    0 ( 0)  2880:    0 ( 0)
+   osmf      1280:  244 (14)  2048:  315 (17)  2592:    0 ( 0)  2880:    0 ( 0)
+   wdoscc    1280:  611 (36)  2048:    0 ( 0)  2592:   48 ( 3)  2880:   81 ( 5)
+   mdoscc    1280:  537 (32)  2048:    0 ( 0)  2592:  176 (10)  2880:    0 ( 0)
+   pdoscc    1280:  192 (11)  2048:    0 ( 0)  2592:  142 ( 8)  2880:    0 ( 0)
+
+A. Camera recognition inside one class, patients held out (0.5 = cannot tell, 1.0 = always can)
+   whole  normal 2048 vs 1280: 0.923   osmf 2048 vs 1280: 0.994   well 2592/2880 vs 1280: 0.900   moderate 2592 vs 1280: 0.884   poor 2592 vs 1280: 0.692
+   nd16   normal 2048 vs 1280: 0.942   osmf 2048 vs 1280: 0.996   well 2592/2880 vs 1280: 0.917   moderate 2592 vs 1280: 0.899   poor 2592 vs 1280: 0.640
+   nd32   normal 2048 vs 1280: 0.999   osmf 2048 vs 1280: 1.000   well 2592/2880 vs 1280: 0.974   moderate 2592 vs 1280: 0.983   poor 2592 vs 1280: 0.876
+
+B. Inside ORCHID, patients held out: all cameras mixed, and the same model's ranking on the 1280 camera alone
+   whole  non-cancer vs cancer   all cameras 0.98 | same model, 1280 images only 0.94 | trained and tested on 1280 only 0.94 [0.89-0.98]
+   whole  normal vs cancer       all cameras 0.99 | same model, 1280 images only 0.97 | trained and tested on 1280 only 0.97 [0.92-1.00]
+   whole  well vs poor           all cameras 0.80 | same model, 1280 images only 0.77 | trained and tested on 1280 only 0.81 [0.67-0.92]
+   whole  well vs moderate       all cameras 0.70 | same model, 1280 images only 0.66 | trained and tested on 1280 only 0.65 [0.55-0.72]
+   whole  moderate vs poor       all cameras 0.74 | same model, 1280 images only 0.70 | trained and tested on 1280 only 0.65 [0.49-0.81]
+   nd16   non-cancer vs cancer   all cameras 0.97 | same model, 1280 images only 0.93 | trained and tested on 1280 only 0.93 [0.87-0.97]
+   nd16   normal vs cancer       all cameras 0.99 | same model, 1280 images only 0.97 | trained and tested on 1280 only 0.97 [0.93-1.00]
+   nd16   well vs poor           all cameras 0.86 | same model, 1280 images only 0.81 | trained and tested on 1280 only 0.79 [0.65-0.91]
+   nd16   well vs moderate       all cameras 0.72 | same model, 1280 images only 0.66 | trained and tested on 1280 only 0.62 [0.52-0.71]
+   nd16   moderate vs poor       all cameras 0.72 | same model, 1280 images only 0.66 | trained and tested on 1280 only 0.60 [0.43-0.79]
+   nd32   non-cancer vs cancer   all cameras 0.98 | same model, 1280 images only 0.95 | trained and tested on 1280 only 0.94 [0.90-0.98]
+   nd32   normal vs cancer       all cameras 0.99 | same model, 1280 images only 0.96 | trained and tested on 1280 only 0.98 [0.93-1.00]
+   nd32   well vs poor           all cameras 0.81 | same model, 1280 images only 0.72 | trained and tested on 1280 only 0.69 [0.52-0.87]
+   nd32   well vs moderate       all cameras 0.74 | same model, 1280 images only 0.68 | trained and tested on 1280 only 0.64 [0.53-0.73]
+   nd32   moderate vs poor       all cameras 0.69 | same model, 1280 images only 0.63 | trained and tested on 1280 only 0.54 [0.35-0.76]
+
+C. Between collections (normal vs cancer; no label of the test collection used)
+   whole  Rahman 400x -> ORCHID: all images 0.63 | 1280 camera only 0.49 [0.37-0.70]   ||   ORCHID -> Rahman 400x: naive 0.62 [0.58-0.67] | one camera 0.65 [0.61-0.69] | cameras aligned 0.65 [0.60-0.69]
+   whole  Rahman 100x -> ORCHID: all images 0.59 | 1280 camera only 0.51 [0.42-0.60]   ||   ORCHID -> Rahman 100x: naive 0.67 [0.62-0.72] | one camera 0.71 [0.66-0.77] | cameras aligned 0.74 [0.68-0.79]
+   whole  Rahman 400x -> 100x 0.70 | Rahman 100x -> 400x 0.72
+   nd16   Rahman 400x -> ORCHID: all images 0.65 | 1280 camera only 0.68 [0.53-0.83]   ||   ORCHID -> Rahman 400x: naive 0.48 [0.43-0.52] | one camera 0.51 [0.47-0.56] | cameras aligned 0.57 [0.53-0.62]
+   nd16   Rahman 100x -> ORCHID: all images 0.86 | 1280 camera only 0.87 [0.74-0.95]   ||   ORCHID -> Rahman 100x: naive 0.55 [0.48-0.61] | one camera 0.52 [0.45-0.59] | cameras aligned 0.56 [0.50-0.63]
+   nd16   Rahman 400x -> 100x 0.73 | Rahman 100x -> 400x 0.85
+   nd32   Rahman 400x -> ORCHID: all images 0.43 | 1280 camera only 0.91 [0.86-0.97]   ||   ORCHID -> Rahman 400x: naive 0.54 [0.50-0.59] | one camera 0.66 [0.62-0.71] | cameras aligned 0.67 [0.62-0.71]
+   nd32   Rahman 100x -> ORCHID: all images 0.53 | 1280 camera only 0.58 [0.46-0.76]   ||   ORCHID -> Rahman 100x: naive 0.59 [0.53-0.66] | one camera 0.64 [0.58-0.69] | cameras aligned 0.65 [0.60-0.71]
+   nd32   Rahman 400x -> 100x 0.67 | Rahman 100x -> 400x 0.78
+
+D. Trained where class = camera (non-cancer at 2048, cancer at 2592/2880), tested on the 1280 camera
+   whole  non-cancer vs cancer 0.78 [0.70-0.85] | normal vs cancer 0.94   (trained on 959 images, tested on 1641)
+   nd16   non-cancer vs cancer 0.76 [0.68-0.83] | normal vs cancer 0.91   (trained on 959 images, tested on 1641)
+   nd32   non-cancer vs cancer 0.72 [0.64-0.80] | normal vs cancer 0.82   (trained on 959 images, tested on 1641)
+
+E. Camera shift of a Rahman-400x-trained score inside one ORCHID class (difference of means between cameras, in standard deviations)
+   whole  normal: -0.56  osmf: -0.58  wdoscc: +0.04  mdoscc: +0.35  pdoscc: +0.10   | for scale: cancer minus normal on the 1280 camera = +0.02
+   nd16   normal: +0.15  osmf: -0.43  wdoscc: -0.02  mdoscc: +0.01  pdoscc: +0.03   | for scale: cancer minus normal on the 1280 camera = +0.66
+   nd32   normal: +2.73  osmf: +0.19  wdoscc: +0.46  mdoscc: -0.23  pdoscc: -0.44   | for scale: cancer minus normal on the 1280 camera = +1.86
+
+F. Rahman 100x and 400x pooled -> ORCHID 1280 camera (normal vs cancer, and with OSMF counted as non-cancer)
+   whole  normal vs cancer 0.33 [0.16-0.51] | non-cancer vs cancer 0.56 [0.48-0.65]
+   nd16   normal vs cancer 0.78 [0.63-0.91] | non-cancer vs cancer 0.75 [0.69-0.81]
+   nd32   normal vs cancer 0.81 [0.59-0.95] | non-cancer vs cancer 0.69 [0.58-0.79]
