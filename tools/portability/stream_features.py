@@ -42,7 +42,8 @@ from paths import ALEXANDRIA, LISTS, NDB_UFES, ORCHID, ORCHID_KAGGLE, OUT, RAHMA
 from tiles import tiles_at_factor, whole_image  # noqa: E402
 
 SETTINGS = {"whole": None, "nd16": (16.0, 2), "nd32": (32.0, 6)}
-PRESETS = {"standard": SETTINGS, "dense": {"nd11": (11.3, 16), "nd16": (16.0, 16)}, "std": {"nd16": (16.0, 16)}}
+PRESETS = {"standard": SETTINGS, "dense": {"nd11": (11.3, 16), "nd16": (16.0, 16)}, "std": {"nd16": (16.0, 16)},
+           "fine": {"nd32": (32.0, 16)}}                        # about 0.2 um per pixel, for collections photographed finely enough
 ENCODERS = [e for e in os.environ.get("ORALPATH_ENCODERS", "uni").split(",") if e]
 CLASSES = ("normal", "osmf", "wdoscc", "mdoscc", "pdoscc")
 STANDARD_UM = 0.40            # "nuclei at 16 px" corresponds to about this many microns per pixel

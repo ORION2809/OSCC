@@ -53,12 +53,12 @@ with a second open encoder (Phikon-v2). The last column is the fair yardstick: t
 
 | Held out | Draw 1, UNI | Draw 2, UNI | Draw 2, Phikon-v2 | Draw 2, both encoders | Trained inside that lab |
 |---|---|---|---|---|---|
-| TCGA | 0.95 | 0.97 [0.94-0.99] | 0.93 | 0.97 [0.95-0.99] | 1.00 |
-| NDB-UFES fine | 0.95 | 0.95 [0.90-0.99] | 0.96 | 0.96 [0.91-0.99] | 0.96 |
-| NDB-UFES coarse | 0.92 | 0.91 [0.84-0.97] | 0.93 | 0.93 [0.87-0.98] | 0.93 |
+| TCGA | 0.95 | 0.97 [0.95-0.99] | 0.93 | 0.97 [0.95-0.99] | 1.00 |
+| NDB-UFES fine | 0.95 | 0.96 [0.90-0.99] | 0.96 | 0.96 [0.91-0.99] | 0.96 |
+| NDB-UFES coarse | 0.92 | 0.91 [0.84-0.97] | 0.93 | 0.93 [0.88-0.98] | 0.93 |
 | Alexandria 400x (partial) | 0.99 | 1.00 | 1.00 | 1.00 | 1.00 |
-| ORCHID, normal against cancer | 0.85; one camera 0.90 | 0.88; one camera 0.90 | 0.75; one camera 0.79 | 0.88; one camera 0.89 | one camera 0.94 [0.81-1.00] |
-| ORCHID, OSMF against cancer | 0.90; one camera 0.88 | 0.90; one camera 0.88 | 0.72; one camera 0.69 | 0.89; one camera 0.85 | one camera 0.95 [0.90-0.98] |
+| ORCHID, normal against cancer | 0.85; one camera 0.90 | 0.88 [0.84-0.91]; one camera 0.90 | 0.75; one camera 0.79 | 0.89 [0.84-0.92]; one camera 0.90 | one camera 0.94 [0.81-1.00] |
+| ORCHID, OSMF against cancer | 0.90; one camera 0.88 | 0.90 [0.86-0.93]; one camera 0.89 | 0.72; one camera 0.69 | 0.89 [0.85-0.93]; one camera 0.86 | one camera 0.95 [0.90-0.98] |
 | Rahman 100x | 0.86 | 0.86 [0.83-0.90] | 0.84 | 0.87 [0.84-0.91] | 0.99 (no patient numbers) |
 | Rahman 400x | 0.84 | 0.84 [0.80-0.86] | 0.84 | 0.84 [0.81-0.87] | 0.96 (no patient numbers) |
 
@@ -350,6 +350,8 @@ to beat.
 | Pooling Rahman's two magnifications | Worse than the better one alone |
 | Pooling all training labs into one classifier | Worse than the best single lab on most held-out sets (for example 0.70 against 0.86 on ORCHID); what works is one classifier per lab, combined afterwards (section 0) |
 | Scale-band training (tiles from 0.25 to 0.6 um per pixel mixed) | Helps Rahman 100x as a teacher (0.89 on ORCHID), does not rescue Rahman 400x |
+| Extra experts at a finer scale (0.2 um per pixel) | No gain on ORCHID (0.87 to 0.90 either way); alone they are worse everywhere and fail across cameras (0.58) |
+| Treating ORCHID's clean camera as a microscope of its own | No gain (0.88) |
 
 ### 2.9 What this says about the groups ahead of us
 
@@ -447,7 +449,7 @@ Effort is in weeks of part-time work on this Mac. Each stage leaves something us
 | 3. Clean benchmark and honest baseline (1–2 weeks) | 3.2 and 3.3. Plain recipe for every pair of collections and every encoder. Compartment labels from the pathologist | A table of same-camera AUROC with intervals and the three no-tissue baselines |
 | 4. Close the gap (3–4 weeks) | 3.4, one ingredient at a time | On every held-out collection: same-camera AUROC ≥ 0.90 with the interval's lower end ≥ 0.85, and camera shift ≤ 0.3 standard deviations |
 | 5. New microscope (1 week) | 3.5 | Balanced accuracy ≥ 0.85 at the fixed threshold with ten normal images |
-| 6. Grading (2–3 weeks) | Same protocol for well/moderate/poor between ORCHID's clean camera, Multi-OSCC and Alexandria | Reported whatever it is; inside ORCHID it is 0.54–0.81 on one camera |
+| 6. Grading (2–3 weeks) | Same protocol for well/moderate/poor between ORCHID's clean camera, Multi-OSCC, TCGA and Alexandria | Reported whatever it is. First look, well against poorly differentiated: 0.81 inside ORCHID, 0.83 inside TCGA, 0.62 from ORCHID to TCGA and 0.73 from TCGA to ORCHID: grading does not carry over yet |
 | 7. App version 2 and the paper | The stage 4 model and the stage 5 set-up screen in the Android app. Preprint after stage 3, full paper after stage 5 | — |
 
 If stage 4 stops short, stages 1 to 3 are still new: the faults in the benchmarks, the first fair
