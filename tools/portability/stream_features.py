@@ -6,6 +6,7 @@
   python tools/portability/stream_features.py ndb dense     # NDB-UFES, each picture at the scale read by scale_tool.py
   python tools/portability/stream_features.py alexandria dense
   python tools/portability/stream_features.py ocdc std
+  python tools/portability/stream_features.py multioscc std # Multi-OSCC, the middle magnification of every patient, streamed from Zenodo
   python tools/portability/stream_features.py orchid 20 2   # a second, separate draw of ORCHID pictures (store "orchid2")
 
 Set ORALPATH_ENCODERS=uni,phikon to compute a second encoder in the same pass; its stores end in "__phikon".
@@ -39,7 +40,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import ALEXANDRIA, LISTS, NDB_UFES, OCDC, ORCHID, ORCHID_KAGGLE, OUT, RAHMAN, UNI_WEIGHTS, WORK  # noqa: E402
+from paths import ALEXANDRIA, LISTS, MULTI_OSCC, NDB_UFES, OCDC, ORCHID, ORCHID_KAGGLE, OUT, RAHMAN, UNI_WEIGHTS, WORK  # noqa: E402
 from tiles import tiles_at_factor, whole_image  # noqa: E402
 
 SETTINGS = {"whole": None, "nd16": (16.0, 2), "nd32": (32.0, 6)}
@@ -220,6 +221,24 @@ def ocdc_plan() -> list[dict]:
     return plan
 
 
+def multioscc_plan() -> tuple[list[dict], object]:
+    """Multi-OSCC: the two middle-magnification photos ("4X" files) of each of the 1,325 patients, with all six labels.
+    Their scale was read by the scale tool as about 0.47 um per pixel, close to the standard, so they need little resampling."""
+    from fetch_parallel import MULTI_OSCC_URL, RemoteArchive
+    meta = json.loads((MULTI_OSCC / "all_metadata.json").read_text())["datainfo"]
+    split = {str(pid): k for k, v in json.loads((MULTI_OSCC / "split_seed=2024.json").read_text()).items() for pid in v}
+    arc = RemoteArchive(lambda: MULTI_OSCC_URL)
+    plan = []
+    for it in meta:
+        for sec in ("01", "02"):
+            name = f"Multi-OSCCPI-Dataset/Multi-OSCCPI-Images/{it['pid']}/{sec}_4X.jpg"
+            if name in arc.infos:
+                plan.append({"name": name, "cls": f"td{it['TD']}", "case": str(it["pid"]), "split": split.get(str(it["pid"]), "?"), "width": 2592, "height": 1944,
+                             "group": "multioscc4X_2592x1944", "um": 0.47, **{k: int(it[k]) for k in ("TD", "REC", "LNM", "TI", "CE", "PI")}})
+    random.Random(3).shuffle(plan)
+    return plan, arc
+
+
 def main() -> int:
     collection = sys.argv[1]
     preset = "standard"
@@ -247,6 +266,10 @@ def main() -> int:
     elif collection == "ocdc":
         preset = sys.argv[2] if len(sys.argv) > 2 else "std"
         plan, arc, root = ocdc_plan(), None, OCDC
+    elif collection == "multioscc":
+        preset = sys.argv[2] if len(sys.argv) > 2 else "std"
+        plan, arc = multioscc_plan()
+        root = MULTI_OSCC / "_stream"
     else:
         print(__doc__)
         return 2
@@ -269,7 +292,7 @@ def main() -> int:
         fetched: list[Path] = []
         if arc is not None:
             missing = [r["name"] for r in chunk if not (root / r["name"]).exists()]
-            failed = set(arc.fetch_many(missing, root, threads=16, label=f"part {part}"))
+            failed = set(arc.fetch_many(missing, root, threads=14 if collection == "multioscc" else 16, label=f"part {part}"))
             fetched = [root / n for n in missing if n not in failed]
             chunk = [r for r in chunk if r["name"] not in failed]
         feats, recs = embed_images(models, [(r, root / r["name"]) for r in chunk], group_d, PRESETS[preset])

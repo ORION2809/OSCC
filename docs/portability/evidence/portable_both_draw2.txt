@@ -1,59 +1,66 @@
-encoder uni+phikon, draw 2; collections: rahman100 (85/436), rahman400 (190/483), orchid (280/1964), orchid_teacher (307/1443), tcga (38/173), ndbfine (28/46), ndbcoarse (29/45), alexandria400 (480/62)
+encoder uni+phikon, draw 2; collections: rahman100 (85/436), rahman400 (190/483), orchid (280/1964), orchid_teacher (307/1443), tcga (38/173), ndbfine (28/46), ndbcoarse (29/45), alexandria400 (480/62), ocdc (569/314)
 
 === rahman100: 85 not cancer, 436 cancer ===
-   experts alone:  orchid_teacher 0.82, tcga 0.78, ndbfine 0.84, ndbcoarse 0.83, alexandria400 0.82, orchid_teacher#2 0.74, tcga#2 0.76, ndbfine#2 0.78, ndbcoarse#2 0.84, alexandria400#2 0.67
-   weights:        orchid_teacher +0.79, tcga +0.75, ndbfine +0.81, ndbcoarse +0.78, alexandria400 +0.87, orchid_teacher#2 +0.58, tcga#2 +0.69, ndbfine#2 +0.79, ndbcoarse#2 +0.69, alexandria400#2 +0.56
-   average    0.87 [0.83-0.90]
+   experts alone:  orchid_teacher 0.82, tcga 0.78, ndbfine 0.84, ndbcoarse 0.83, alexandria400 0.82, ocdc 0.73, orchid_teacher#2 0.74, tcga#2 0.76, ndbfine#2 0.78, ndbcoarse#2 0.84, alexandria400#2 0.67, ocdc#2 0.76
+   weights:        orchid_teacher +0.79, tcga +0.77, ndbfine +0.78, ndbcoarse +0.74, alexandria400 +0.86, ocdc +0.63, orchid_teacher#2 +0.56, tcga#2 +0.70, ndbfine#2 +0.81, ndbcoarse#2 +0.72, alexandria400#2 +0.52, ocdc#2 +0.70
+   average    0.87 [0.84-0.90]
    agreement  0.87 [0.84-0.90]
-   adapted    0.87 [0.84-0.91]
+   adapted    0.88 [0.84-0.91]
 
 === rahman400: 190 not cancer, 483 cancer ===
-   experts alone:  orchid_teacher 0.78, tcga 0.78, ndbfine 0.82, ndbcoarse 0.77, alexandria400 0.77, orchid_teacher#2 0.71, tcga#2 0.81, ndbfine#2 0.83, ndbcoarse#2 0.77, alexandria400#2 0.73
-   weights:        orchid_teacher +0.79, tcga +0.89, ndbfine +0.82, ndbcoarse +0.74, alexandria400 +0.91, orchid_teacher#2 +0.53, tcga#2 +0.87, ndbfine#2 +0.83, ndbcoarse#2 +0.75, alexandria400#2 +0.69
-   average    0.84 [0.81-0.87]
-   agreement  0.84 [0.81-0.87]
-   adapted    0.84 [0.81-0.87]
+   experts alone:  orchid_teacher 0.78, tcga 0.78, ndbfine 0.82, ndbcoarse 0.77, alexandria400 0.77, ocdc 0.53, orchid_teacher#2 0.71, tcga#2 0.81, ndbfine#2 0.83, ndbcoarse#2 0.77, alexandria400#2 0.73, ocdc#2 0.54
+   weights:        orchid_teacher +0.77, tcga +0.90, ndbfine +0.81, ndbcoarse +0.74, alexandria400 +0.92, ocdc +0.56, orchid_teacher#2 +0.49, tcga#2 +0.85, ndbfine#2 +0.84, ndbcoarse#2 +0.76, alexandria400#2 +0.69, ocdc#2 +0.45
+   average    0.81 [0.78-0.85]
+   agreement  0.82 [0.79-0.85]
+   adapted    0.82 [0.79-0.85]
 
 === orchid: 280 not cancer, 1964 cancer ===
-   experts alone:  rahman100 0.87, rahman400 0.56, tcga 0.69, ndbfine 0.63, ndbcoarse 0.86, alexandria400 0.88, rahman100#2 0.81, rahman400#2 0.45, tcga#2 0.72, ndbfine#2 0.61, ndbcoarse#2 0.62, alexandria400#2 0.85
-   weights:        rahman100 +0.72, rahman400 +0.52, tcga +0.62, ndbfine +0.69, ndbcoarse +0.64, alexandria400 +0.90, rahman100#2 +0.50, rahman400#2 +0.27, tcga#2 +0.57, ndbfine#2 +0.55, ndbcoarse#2 +0.49, alexandria400#2 +0.64
-   average    0.83 [0.78-0.88]   within one camera or hospital 0.90
+   experts alone:  rahman100 0.87, rahman400 0.56, tcga 0.69, ndbfine 0.63, ndbcoarse 0.86, alexandria400 0.88, ocdc 0.77, rahman100#2 0.81, rahman400#2 0.45, tcga#2 0.72, ndbfine#2 0.61, ndbcoarse#2 0.62, alexandria400#2 0.85, ocdc#2 0.65
+   weights:        rahman100 +0.70, rahman400 +0.49, tcga +0.66, ndbfine +0.66, ndbcoarse +0.64, alexandria400 +0.91, ocdc +0.74, rahman100#2 +0.51, rahman400#2 +0.23, tcga#2 +0.57, ndbfine#2 +0.53, ndbcoarse#2 +0.45, alexandria400#2 +0.67, ocdc#2 +0.58
+   average    0.83 [0.77-0.88]   within one camera or hospital 0.90
    agreement  0.85 [0.80-0.90]   within one camera or hospital 0.91
-   adapted    0.89 [0.84-0.92]   within one camera or hospital 0.90
+   adapted    0.88 [0.83-0.92]   within one camera or hospital 0.90
 
 === tcga: 38 not cancer, 173 cancer ===
-   experts alone:  rahman100 0.88, rahman400 0.63, orchid_teacher 0.91, ndbfine 0.97, ndbcoarse 0.89, alexandria400 0.92, rahman100#2 0.70, rahman400#2 0.70, orchid_teacher#2 0.76, ndbfine#2 0.92, ndbcoarse#2 0.80, alexandria400#2 0.75
-   weights:        rahman100 +0.66, rahman400 +0.41, orchid_teacher +0.61, ndbfine +0.81, ndbcoarse +0.73, alexandria400 +0.75, rahman100#2 +0.38, rahman400#2 +0.44, orchid_teacher#2 +0.33, ndbfine#2 +0.83, ndbcoarse#2 +0.58, alexandria400#2 +0.58
-   average    0.97 [0.94-0.99]   within one camera or hospital 0.94
-   agreement  0.97 [0.95-0.99]   within one camera or hospital 0.95
-   adapted    0.97 [0.95-0.99]   within one camera or hospital 0.95
+   experts alone:  rahman100 0.88, rahman400 0.63, orchid_teacher 0.91, ndbfine 0.97, ndbcoarse 0.89, alexandria400 0.92, ocdc 0.98, rahman100#2 0.70, rahman400#2 0.70, orchid_teacher#2 0.76, ndbfine#2 0.92, ndbcoarse#2 0.80, alexandria400#2 0.75, ocdc#2 0.94
+   weights:        rahman100 +0.64, rahman400 +0.36, orchid_teacher +0.60, ndbfine +0.85, ndbcoarse +0.72, alexandria400 +0.79, ocdc +0.75, rahman100#2 +0.35, rahman400#2 +0.38, orchid_teacher#2 +0.36, ndbfine#2 +0.83, ndbcoarse#2 +0.58, alexandria400#2 +0.55, ocdc#2 +0.64
+   average    0.98 [0.96-1.00]   within one camera or hospital 0.95
+   agreement  0.99 [0.97-1.00]   within one camera or hospital 0.96
+   adapted    0.99 [0.99-1.00]   within one camera or hospital 0.98
 
 === ndbfine: 28 not cancer, 46 cancer ===
-   experts alone:  rahman100 0.93, rahman400 0.92, orchid_teacher 0.93, tcga 0.92, alexandria400 0.92, rahman100#2 0.90, rahman400#2 0.93, orchid_teacher#2 0.91, tcga#2 0.90, alexandria400#2 0.81
-   weights:        rahman100 +0.90, rahman400 +0.85, orchid_teacher +0.90, tcga +0.86, alexandria400 +0.95, rahman100#2 +0.84, rahman400#2 +0.86, orchid_teacher#2 +0.84, tcga#2 +0.85, alexandria400#2 +0.73
-   average    0.95 [0.89-0.99]
-   agreement  0.95 [0.90-0.99]
-   adapted    0.96 [0.91-0.99]
+   experts alone:  rahman100 0.93, rahman400 0.92, orchid_teacher 0.93, tcga 0.92, alexandria400 0.92, ocdc 0.91, rahman100#2 0.90, rahman400#2 0.93, orchid_teacher#2 0.91, tcga#2 0.90, alexandria400#2 0.81, ocdc#2 0.88
+   weights:        rahman100 +0.88, rahman400 +0.83, orchid_teacher +0.91, tcga +0.89, alexandria400 +0.95, ocdc +0.89, rahman100#2 +0.83, rahman400#2 +0.85, orchid_teacher#2 +0.83, tcga#2 +0.86, alexandria400#2 +0.73, ocdc#2 +0.78
+   average    0.94 [0.88-0.99]
+   agreement  0.94 [0.88-0.99]
+   adapted    0.95 [0.90-0.99]
 
 === ndbcoarse: 29 not cancer, 45 cancer ===
-   experts alone:  rahman100 0.90, rahman400 0.43, orchid_teacher 0.86, tcga 0.75, alexandria400 0.87, rahman100#2 0.94, rahman400#2 0.56, orchid_teacher#2 0.81, tcga#2 0.65, alexandria400#2 0.86
-   weights:        rahman100 +0.89, rahman400 +0.20, orchid_teacher +0.87, tcga +0.70, alexandria400 +0.92, rahman100#2 +0.88, rahman400#2 +0.38, orchid_teacher#2 +0.65, tcga#2 +0.50, alexandria400#2 +0.93
-   average    0.87 [0.78-0.95]
+   experts alone:  rahman100 0.90, rahman400 0.43, orchid_teacher 0.86, tcga 0.75, alexandria400 0.87, ocdc 0.84, rahman100#2 0.94, rahman400#2 0.56, orchid_teacher#2 0.81, tcga#2 0.65, alexandria400#2 0.86, ocdc#2 0.85
+   weights:        rahman100 +0.86, rahman400 +0.14, orchid_teacher +0.87, tcga +0.76, alexandria400 +0.93, ocdc +0.79, rahman100#2 +0.88, rahman400#2 +0.33, orchid_teacher#2 +0.63, tcga#2 +0.52, alexandria400#2 +0.90, ocdc#2 +0.87
+   average    0.88 [0.80-0.95]
    agreement  0.89 [0.82-0.96]
-   adapted    0.93 [0.88-0.98]
+   adapted    0.92 [0.86-0.98]
 
 === alexandria400: 480 not cancer, 62 cancer ===
-   experts alone:  rahman100 0.99, rahman400 0.94, orchid_teacher 0.94, tcga 1.00, ndbfine 0.99, ndbcoarse 1.00, rahman100#2 0.97, rahman400#2 0.99, orchid_teacher#2 0.97, tcga#2 0.97, ndbfine#2 0.98, ndbcoarse#2 0.97
-   weights:        rahman100 +0.67, rahman400 +0.49, orchid_teacher +0.50, tcga +0.64, ndbfine +0.77, ndbcoarse +0.73, rahman100#2 +0.80, rahman400#2 +0.54, orchid_teacher#2 +0.54, tcga#2 +0.67, ndbfine#2 +0.62, ndbcoarse#2 +0.61
+   experts alone:  rahman100 0.99, rahman400 0.94, orchid_teacher 0.94, tcga 1.00, ndbfine 0.99, ndbcoarse 1.00, ocdc 0.99, rahman100#2 0.97, rahman400#2 0.99, orchid_teacher#2 0.97, tcga#2 0.97, ndbfine#2 0.98, ndbcoarse#2 0.97, ocdc#2 1.00
+   weights:        rahman100 +0.67, rahman400 +0.48, orchid_teacher +0.53, tcga +0.71, ndbfine +0.72, ndbcoarse +0.71, ocdc +0.47, rahman100#2 +0.76, rahman400#2 +0.55, orchid_teacher#2 +0.56, tcga#2 +0.65, ndbfine#2 +0.62, ndbcoarse#2 +0.58, ocdc#2 +0.68
    average    1.00 [1.00-1.00]
    agreement  1.00 [1.00-1.00]
    adapted    1.00 [1.00-1.00]
 
-=== orchid_osmf: 579 not cancer, 1964 cancer ===
-   experts alone:  rahman100 0.78, rahman400 0.65, tcga 0.73, ndbfine 0.72, ndbcoarse 0.89, alexandria400 0.91, rahman100#2 0.75, rahman400#2 0.45, tcga#2 0.68, ndbfine#2 0.61, ndbcoarse#2 0.64, alexandria400#2 0.88
-   weights:        rahman100 +0.73, rahman400 +0.54, tcga +0.67, ndbfine +0.75, ndbcoarse +0.70, alexandria400 +0.91, rahman100#2 +0.50, rahman400#2 +0.22, tcga#2 +0.60, ndbfine#2 +0.54, ndbcoarse#2 +0.50, alexandria400#2 +0.69
-   average    0.84 [0.79-0.89]   within one camera or hospital 0.82
-   agreement  0.86 [0.81-0.91]   within one camera or hospital 0.84
-   adapted    0.89 [0.85-0.93]   within one camera or hospital 0.86
+=== ocdc: 569 not cancer, 314 cancer ===
+   experts alone:  rahman100 0.83, rahman400 0.54, orchid_teacher 0.72, tcga 0.96, ndbfine 0.94, ndbcoarse 0.88, alexandria400 0.96, rahman100#2 0.84, rahman400#2 0.72, orchid_teacher#2 0.71, tcga#2 0.91, ndbfine#2 0.88, ndbcoarse#2 0.85, alexandria400#2 0.86
+   weights:        rahman100 +0.79, rahman400 +0.33, orchid_teacher +0.63, tcga +0.77, ndbfine +0.88, ndbcoarse +0.81, alexandria400 +0.90, rahman100#2 +0.65, rahman400#2 +0.67, orchid_teacher#2 +0.53, tcga#2 +0.84, ndbfine#2 +0.78, ndbcoarse#2 +0.80, alexandria400#2 +0.81
+   average    0.93 [0.89-0.97]
+   agreement  0.94 [0.90-0.97]
+   adapted    0.97 [0.94-0.99]
 
-summary (adapted):  rahman100 0.87  rahman400 0.84  orchid 0.89  tcga 0.97  ndbfine 0.96  ndbcoarse 0.93  alexandria400 1.00  orchid_osmf 0.89
+=== orchid_osmf: 579 not cancer, 1964 cancer ===
+   experts alone:  rahman100 0.78, rahman400 0.65, tcga 0.73, ndbfine 0.72, ndbcoarse 0.89, alexandria400 0.91, ocdc 0.79, rahman100#2 0.75, rahman400#2 0.45, tcga#2 0.68, ndbfine#2 0.61, ndbcoarse#2 0.64, alexandria400#2 0.88, ocdc#2 0.81
+   weights:        rahman100 +0.71, rahman400 +0.52, tcga +0.69, ndbfine +0.71, ndbcoarse +0.72, alexandria400 +0.93, ocdc +0.74, rahman100#2 +0.51, rahman400#2 +0.18, tcga#2 +0.59, ndbfine#2 +0.51, ndbcoarse#2 +0.46, alexandria400#2 +0.72, ocdc#2 +0.66
+   average    0.85 [0.81-0.91]   within one camera or hospital 0.82
+   agreement  0.88 [0.84-0.92]   within one camera or hospital 0.84
+   adapted    0.90 [0.86-0.94]   within one camera or hospital 0.86
+
+summary (adapted):  rahman100 0.88  rahman400 0.82  orchid 0.88  tcga 0.99  ndbfine 0.95  ndbcoarse 0.92  alexandria400 1.00  ocdc 0.97  orchid_osmf 0.90
