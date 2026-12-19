@@ -1,0 +1,87 @@
+# Fourth plan: what each part of the method buys, how it behaves when cancer is rare, and whether it can tell when it is failing
+
+Written 19 December 2026, **before any of its results**, and committed before `tools/portability/robustness.py` is
+first run. Nothing in the frozen method changes. These analyses take the frozen method and the collections it has
+already been scored on, and ask three questions that a reviewer will ask and that the literature check
+(`LITERATURE_CHECK.md`, closing section) said the write-up needs.
+
+All collections below have been scored before, so none of this is a confirmation. It is a fixed list of analyses,
+written down first so that none can be chosen after seeing how it came out. Every figure is reported, whatever it shows.
+
+## Test sets
+
+The frozen setting (UNI and Phikon-v2 experts at 0.40 and 0.57 um per pixel, `confirm_cptac.py` `KEYS`), second draw.
+
+| Set | Non-cancer / cancer | Where it comes from |
+|---|---|---|
+| The nine scoreboard rows (TCGA, OCDC, NDB fine, NDB coarse, Alexandria 400x quarter, ORCHID normal, ORCHID OSMF, Rahman 100x, Rahman 400x) | as in `SCOREBOARD.md` | leave one lab out |
+| CPTAC-HNSCC | 69 / 111 slides | kept aside, `confirm_cptac.py` |
+| Alexandria 100x; Alexandria 400x unseen cancer against normal | 424 / 421; 480 / 391 | kept aside, `confirm_kept_aside.py alexandria` |
+| SinaiU-OMP normal against OSCC; normal and benign lesions against OSCC | 71 / 96; 195 / 96 | kept aside, `confirm_kept_aside.py sinai` |
+| Gdańsk: non-tumour; benign tumours; all non-cancer, each against squamous cell carcinoma | 126 / 151; 168 / 151; 294 / 151 | kept aside, `confirm_gumed.py` |
+
+Sixteen sets. "Primary sets" below are the twelve that ask cancer against normal or non-tumour tissue (all except ORCHID OSMF, SinaiU-OMP with benign lesions,
+and Gdańsk's benign and all-non-cancer questions). The other four are where the method is known to be weak.
+
+## A. What each part buys (ablation)
+
+On every set, AUROC with a 95% interval (groups resampled), for:
+
+1. each expert alone: the best one (picked with the test labels, so an unreachable upper reference), the median one, the worst one;
+2. a plain average of the experts' rank scores;
+3. one pooled classifier: the same tile recipe trained once on all teaching collections together (each collection and each class
+   weighted equally, as in `leave_one_out.py`), one per encoder and scale, averaged over the four;
+4. the agreement-weighted combination (step 2 of the method);
+5. the plain average, then adaptation (step 3 applied to 2);
+6. the pooled classifier, then adaptation (step 3 applied to 3);
+7. the frozen method: agreement, then adaptation. It must reproduce the figures already recorded; if it does not, that is reported first.
+
+Reported: the table, and for each component the median and range over the twelve primary sets of the difference it makes
+(agreement against plain average; adaptation against none; the method against the pooled classifier; the method against the median expert).
+No pass mark. The question is which steps matter, and whether a simpler recipe would do as well.
+
+## B. When cancer is rare or common among the new lab's unlabelled pictures
+
+The combination weights and the adaptation both read the new lab's unlabelled pictures, so they can depend on how many of them are cancer.
+A published normals-only method fell from 0.91 to 0.57 when cancer was rare in that pool (Sumon et al. 2026). In a screening clinic most
+biopsies are not cancer; in a cancer centre most are.
+
+For each primary set, and for Gdańsk's benign question, the unlabelled pool is redrawn so that cancer makes up
+**2, 5, 10, 20, 35, 50, 65, 80 and 95 %** of it: as many pictures as the set allows at that share, drawn without replacement, 20 drawings per share
+(groups are not resampled). A share is skipped where fewer than 5 pictures of either class would be drawn. On each drawing the experts' scores
+(trained on the teachers alone, so not changed by the drawing) are combined and adapted afresh, and scored on that drawing. Reported per set and share:
+mean AUROC of the combination and of the adapted score, the 10th percentile over drawings, and sensitivity and specificity with ten known non-cancer
+pictures of the drawing setting the threshold (as in `scoreboard.decision`).
+
+**Mark, fixed now:** the method counts as robust to the share of cancer on a set if its mean adapted AUROC at every share from 5 % to 95 % is
+within 0.03 of its value at the set's own share. Reported: on how many of the twelve primary sets that holds, and the lowest share at which it holds on all
+of them. At 2 %, too few cancers are drawn on most sets for a stable AUROC; that share is reported and not marked.
+
+## C. Can the method tell, without labels, when it is failing?
+
+A lab adopting the method has no labels. It would be worth more if it said itself when its result should not be trusted. An earlier flag for
+unfamiliar tissue did not work (`unfamiliar.py`, PLAN 2.8). This tries three label-free estimates of the method's own AUROC, all from the
+unlabelled pictures of the set:
+
+1. **(primary) mixture estimate**: a two-group Gaussian mixture is fitted to the combined score (step 2, before adaptation; the same fit the
+   adaptation step uses), and AUROC is computed with each picture's posterior as a soft label: the sum over pairs of p_i (1 - p_j) [s_i > s_j], divided by the sum of p_i (1 - p_j);
+2. **spectral estimate**: from the leading eigenvalue of the experts' off-diagonal score covariance (the quantity the weights come from), the mean
+   expert's separation between the classes, turned into an AUROC as for two normal groups, with the share of cancer taken from the mixture;
+3. **agreement**: the mean rank correlation between pairs of experts.
+
+Each is compared with the true AUROC of the frozen method over all sixteen sets and over every drawing of part B:
+Spearman correlation, and mean absolute error for 1 and 2. Also reported: the mixture's estimate of the share of cancer against the true share.
+
+**Mark, fixed now:** the primary estimate is useful if (a) its Spearman correlation with the true AUROC over the sixteen sets is 0.6 or more, and
+(b) a warning at an estimated AUROC below 0.93 would catch at least two of the three Gdańsk questions and SinaiU-OMP with benign lesions (the four sets where
+the frozen method fell short), while raising it on no more than three of the eight sets where the frozen method came within 0.03 of a model trained inside the lab
+(TCGA, OCDC, NDB fine, Alexandria 400x quarter, CPTAC, Alexandria 100x, Alexandria 400x unseen, SinaiU-OMP normal).
+If it fails either, it is recorded under what did not help.
+
+## What this does and does not show
+
+A shows which parts carry the result on sets that were used while the method was built (the nine scoreboard rows) and on sets kept aside; it changes no
+setting. B tests one assumption of the method, and it simulates the share of cancer by subsampling public collections, which is not a real clinic. C is a
+first look on sixteen sets, too few to set a clinical warning level; its threshold 0.93 is fixed here without having seen any estimate.
+
+Writes `work/portability/out/robustness.json`; the evidence copy goes to `docs/portability/evidence/`.
