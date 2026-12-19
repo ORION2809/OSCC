@@ -1,6 +1,7 @@
 """Teaching the method benign tumours (docs/portability/CONFIRMATION.md, third plan, part B).
 
-  python tools/portability/benign_aware.py develop     # the candidates on SinaiU-OMP; the guard on the nine scoreboard sets
+  python tools/portability/benign_aware.py develop     # round 1: the three planned candidates on SinaiU-OMP; the guard on the nine scoreboard sets
+  python tools/portability/benign_aware.py develop2    # round 2: a second judge beside the frozen ensemble (designed after round 1 failed)
   python tools/portability/benign_aware.py confirm     # the chosen recipe on the Gdańsk slides, once
 
 The frozen method (portable.py) has one expert per teaching collection, and no teaching collection holds a benign
@@ -8,22 +9,32 @@ tumour: every expert learned cancer against normal tissue. Three collections wit
   SinaiU-OMP (Egypt, camera pictures)     normal mucosa, OSCC, keratocyst, ameloblastoma, pleomorphic adenoma
   Gdańsk (Poland, scanned slides)         squamous cell carcinoma, benign tumours, cysts and inflammation
   DOLCHID (Wuhan, camera pictures)        ameloblastoma, keratocyst, radicular and dentigerous cyst; no cancer
-A collection is never its own teacher. On SinaiU-OMP the benign teachers are Gdańsk and DOLCHID; on Gdańsk they are
-SinaiU-OMP and DOLCHID. In a benign teacher, every non-cancer picture (normal, cyst, inflammation, benign tumour)
-is "not cancer" and every squamous cell carcinoma is "cancer".
+A collection is never its own teacher. In a benign teacher, every non-cancer picture (normal, cyst, inflammation,
+benign tumour) is "not cancer" and every squamous cell carcinoma is "cancer".
 
-Candidates (everything after the experts is the frozen method: agreement weights, then adaptation):
+Round 1, the candidates of the plan (everything after the experts is the frozen method: agreement weights, adaptation):
   one more expert        the frozen experts as they are, plus one expert per benign teacher that has both classes
   benign-aware experts   every expert is trained on its own collection and on the benign teachers together (each
                          collection and, inside it, each class carrying the same weight); a benign teacher that has
                          both classes is an expert too, trained with the other benign teachers
   the same, each lab standardised by itself
                          as above, but every collection's features (the new lab's too) are standardised by that
-                         collection's own mean and spread before training and scoring, so that an expert cannot tell
-                         its own pictures from the borrowed ones by the lab they come from
-"develop" writes work/portability/out/benign_aware_develop.json; "confirm" reads the choice from
-lists/benign_aware_choice.json (written by hand after "develop", committed before "confirm" is run) and writes
-work/portability/out/confirm_gumed_benign_aware.json.
+                         collection's own mean and spread before training and scoring
+None helped (the first changes nothing, the other two lose 3 to 8 points): with the same benign pictures in every
+expert the experts stop being independent, and the method lives on their independence.
+
+Round 2, "two judges teach". The frozen ensemble is left exactly as it is and becomes the first judge, T: tumour or
+normal tissue. A second judge, M, answers carcinoma or not: one expert per benign teacher that has both classes,
+trained on that teacher alone, UNI at 0.40 and at 0.57 um per pixel, their ranked scores averaged. Then, in the new
+lab, with no label:
+  - a picture both judges are sure is cancer teaches "cancer"; a picture either judge is sure is not cancer teaches
+    "not cancer"; a picture T is sure is normal and M is sure is cancer teaches nothing ("sure" as in the frozen
+    adaptation: 0.9 in a two-group mixture of that judge's scores)
+  - a classifier on the new lab's own features learns from those pictures, every picture scored by a model that did
+    not see its case, and is mixed half and half by rank with min(T, M): cancer only if both judges say so
+  - a second round as in the frozen adaptation
+"develop2" also records what else was tried in round 2. "confirm" reads the choice from lists/benign_aware_choice.json
+(committed before "confirm" is run) and writes work/portability/out/confirm_gumed_benign_aware.json.
 """
 from __future__ import annotations
 
@@ -170,6 +181,156 @@ def report(r: dict, t: dict) -> dict:
     return {"combined": r["agreement"], "adapted": r["adapted"], "experts_alone": r["single"], "weights": r["weights"], "sensitivity_specificity_ten_pictures": [round(sens, 3), round(spec, 3)]}
 
 
+UNI_VIEWS = [i for i, (e, _) in enumerate(KEYS) if e == "uni"]      # the second judge uses UNI at both scales (Phikon-v2 judges were poor in development)
+_judges: dict = {}
+
+
+def judge_scores(name: str, lab: list[dict], tests: list[dict], which: str = "all") -> dict[int, np.ndarray]:
+    """Per view, the ranked scores of an expert trained on one benign teacher alone. which: "all" = every non-cancer picture
+    against its carcinomas; "tumours" = its benign tumours against its carcinomas (Gdańsk only, tried in round 2)."""
+    out = {}
+    for v in range(len(KEYS)):
+        if (name, v, which) not in _judges:
+            c = lab[v] if which == "all" else pick(lab[v], (lab[v]["cls"] == "benign_tumour") | (lab[v]["y"] == 1))
+            x = np.concatenate(c["bags"])
+            m, sd = x.mean(0), x.std(0) + 1e-6
+            _judges[(name, v, which)] = (L.fit_select([(b - m) / sd for b in c["bags"]], c["y"], L.bag_weights([c])[0]), m, sd)
+        model, m, sd = _judges[(name, v, which)]
+        out[v] = P.ranks(L.score_bags(model, [(b - m) / sd for b in tests[v]["bags"]], "top"))
+    return out
+
+
+def second_judge(teachers: dict[str, list[dict]], tests: list[dict], view_ids: list[int] | None = None) -> np.ndarray:
+    """M: the mean of the ranked scores of the benign-aware experts (one per teacher and per view in `view_ids`, default UNI's two)."""
+    ids = UNI_VIEWS if view_ids is None else view_ids
+    return P.ranks(np.mean([judge_scores(n, lab, tests)[v] for n, lab in teachers.items() for v in ids], axis=0))
+
+
+def own_features(tests: list[dict]) -> list[np.ndarray]:
+    """The new lab's own features, as the frozen adaptation uses them: every view standardised by itself, side by side."""
+    return [np.concatenate(parts, axis=1) for parts in zip(*[[bag.mean(0, keepdims=True) for bag in L.standardise([t], t, own=True)[1]] for t in tests])]
+
+
+def crossfit(x: np.ndarray, pseudo: np.ndarray, groups: np.ndarray, prev: np.ndarray, c: float = 0.01) -> np.ndarray:
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import GroupKFold
+    new = np.zeros(len(prev))
+    for tr, te in GroupKFold(n_splits=min(5, len(np.unique(groups)))).split(x, pseudo, groups):
+        k = tr[pseudo[tr] >= 0]
+        if len(np.unique(pseudo[k])) < 2:
+            new[te] = prev[te]
+            continue
+        new[te] = LogisticRegression(C=c, max_iter=2000, class_weight="balanced").fit(x[k], pseudo[k]).decision_function(x[te])
+    return new
+
+
+def judges_pseudo(t_score: np.ndarray, m_score: np.ndarray, conf: float = 0.9, strict: bool = False) -> np.ndarray:
+    """1 = teaches "cancer", 0 = teaches "not cancer", -1 = teaches nothing."""
+    s_t, s_m = P.sure_ones(t_score, conf), P.sure_ones(m_score, conf)
+    pseudo = np.full(len(t_score), -1)
+    pseudo[(s_t == 0) | ((s_m == 0) & ((s_t == 1) | (not strict)))] = 0
+    pseudo[(s_t == 1) & (s_m == 1)] = 1
+    pseudo[(s_t == 0) & (s_m == 1)] = -1
+    return pseudo
+
+
+def two_judges(tests: list[dict], t_score: np.ndarray, m_score: np.ndarray, conf: float = 0.9, c: float = 0.01, start: str = "min", strict: bool = False) -> np.ndarray:
+    """The recipe of round 2. t_score, m_score: ranked scores of the two judges on the new lab's pictures."""
+    g = tests[0]["group"]
+    x = np.stack([b.mean(0) for b in own_features(tests)])
+    x = (x - x.mean(0)) / (x.std(0) + 1e-6)
+    first = P.ranks({"min": np.minimum(t_score, m_score), "mean": (t_score + m_score) / 2, "M": m_score}[start])
+    cur = 0.5 * P.ranks(crossfit(x, judges_pseudo(t_score, m_score, conf, strict), g, first, c)) + 0.5 * first
+    return 0.5 * P.ranks(crossfit(x, P.sure_ones(cur, conf), g, cur, c)) + 0.5 * P.ranks(cur)
+
+
+def auc_of(t: dict, z: np.ndarray) -> dict:
+    a, ci = L.auc_ci(t["y"], z, t["group"])
+    return {"auroc": round(a, 3), "ci": [round(v, 3) for v in ci]}
+
+
+def develop2() -> int:
+    """Round 2 on SinaiU-OMP (benign teacher: Gdańsk), and the guard on the nine scoreboard sets (benign teachers: SinaiU-OMP and Gdańsk)."""
+    from scoreboard import BOTH2
+    L.LAB["kept_aside"] = "sinai"
+    views = L.align([L.load_collections(e, 2, s) for e, s in KEYS])
+    labs = {n: [LOADERS[n](e, s) for e, s in KEYS] for n in LOADERS}
+    out: dict = {"second_judge": "one expert per benign teacher with both classes, trained on it alone, UNI at 0.40 and 0.57, ranked scores averaged"}
+    full = labs["sinai"]
+    questions = {"normal against OSCC": (full[0]["kind"] == "normal") | (full[0]["y"] == 1), "normal and benign lesions against OSCC": np.ones(len(full[0]["y"]), bool)}
+
+    def joins(tests: list[dict], t1: np.ndarray, m: np.ndarray) -> dict[str, np.ndarray]:
+        own, g = own_features(tests), tests[0]["group"]
+        ad = lambda z: P.ranks(P.adapt(own, z, g))  # noqa: E731
+        return {"frozen ensemble (T)": t1, "second judge alone (M)": m, "M, then the frozen adaptation": ad(m),
+                "min(T, M), then the frozen adaptation": ad(P.ranks(np.minimum(t1, m))), "mean(T, M), then the frozen adaptation": ad(P.ranks((t1 + m) / 2)),
+                "two judges teach, mixed with min(T, M)": P.ranks(two_judges(tests, t1, m)),
+                "two judges teach, mixed with mean(T, M)": P.ranks(two_judges(tests, t1, m, start="mean")),
+                "two judges teach, mixed with M": P.ranks(two_judges(tests, t1, m, start="M"))}
+
+    for q, keep in questions.items():
+        tests = [pick(t, keep) for t in full]
+        y = tests[0]["y"]
+        t1 = P.ranks(run_aware(views, tests, [{}] * len(KEYS), "frozen")["_scores"])
+        res: dict = {"pictures": [int((y == 0).sum()), int((y == 1).sum())], "joins": {}, "judges_tried": {}, "settings_moved": {}}
+        print(f"\nSinaiU-OMP, {q}: {res['pictures'][0]} not cancer, {res['pictures'][1]} cancer")
+        m = second_judge({"gumed": labs["gumed"]}, tests)
+        for name, z in joins(tests, t1, m).items():
+            sens, spec = decision(z, y)
+            res["joins"][name] = {**auc_of(tests[0], z), "sensitivity_specificity_ten_pictures": [round(sens, 3), round(spec, 3)], "by_kind": by_kind(z, tests[0])}
+            print(f"   {name:44s} {res['joins'][name]['auroc']:.3f} [{res['joins'][name]['ci'][0]:.2f}-{res['joins'][name]['ci'][1]:.2f}]  sens/spec {sens:.2f}/{spec:.2f}   " +
+                  "  ".join(f"{k[:6]} {v['auroc_against_cancer'][0]:.2f}/{v['share_called_cancer']:.2f}" for k, v in res["joins"][name]["by_kind"].items()))
+        chosen = two_judges(tests, t1, m)
+        res["gain_over_frozen"] = difference(y, tests[0]["group"], chosen, t1)
+        pseudo = judges_pseudo(t1, m)
+        res["teaching_pictures"] = {"cancer": [int((pseudo == 1).sum()), int(((pseudo == 1) & (y == 1)).sum())], "not_cancer": [int((pseudo == 0).sum()), int(((pseudo == 0) & (y == 0)).sum())],
+                                    "none": int((pseudo == -1).sum())}
+        # Other second judges that were tried: Phikon-v2 views, Gdańsk's tumours only, DOLCHID added as non-cancer pictures.
+        g_all, g_tum = judge_scores("gumed", labs["gumed"], tests), judge_scores("gumed", labs["gumed"], tests, "tumours")
+        with_d = {}
+        for own_std in (False, True):
+            zs = {}
+            for v in range(len(KEYS)):
+                model, stats = expert(v, "gumed", {"gumed": labs["gumed"][v], "dolchid": labs["dolchid"][v]}, RECIPES[2] if own_std else RECIPES[1])
+                mm, sd = (np.concatenate(tests[v]["bags"]).mean(0), np.concatenate(tests[v]["bags"]).std(0) + 1e-6) if stats is None else stats
+                zs[v] = P.ranks(L.score_bags(model, [(b - mm) / sd for b in tests[v]["bags"]], "top"))
+            with_d[own_std] = zs
+        tried = {"Gdańsk alone, UNI at both scales (chosen)": [g_all[v] for v in UNI_VIEWS], "Gdańsk alone, UNI and Phikon-v2": [g_all[v] for v in range(len(KEYS))],
+                 "Gdańsk alone, Phikon-v2 at both scales": [g_all[v] for v in range(len(KEYS)) if v not in UNI_VIEWS],
+                 "Gdańsk's benign tumours against its carcinomas, UNI": [g_tum[v] for v in UNI_VIEWS],
+                 "Gdańsk with DOLCHID as non-cancer pictures, UNI": [with_d[False][v] for v in UNI_VIEWS],
+                 "the same, each lab standardised by itself, UNI": [with_d[True][v] for v in UNI_VIEWS]}
+        for name, zs in tried.items():
+            mj = P.ranks(np.mean(zs, axis=0))
+            res["judges_tried"][name] = {"alone": auc_of(tests[0], mj), "two_judges_teach": auc_of(tests[0], two_judges(tests, t1, mj))}
+            print(f"      judge: {name:52s} alone {res['judges_tried'][name]['alone']['auroc']:.3f}, two judges teach {res['judges_tried'][name]['two_judges_teach']['auroc']:.3f}")
+        for name, kw in {"sure at 0.8": {"conf": 0.8}, "sure at 0.95": {"conf": 0.95}, "C 0.003": {"c": 0.003}, "C 0.03": {"c": 0.03}, "stricter rule for not cancer": {"strict": True}}.items():
+            res["settings_moved"][name] = auc_of(tests[0], two_judges(tests, t1, m, **kw))["auroc"]
+        print("      settings moved: " + ", ".join(f"{k} {v:.3f}" for k, v in res["settings_moved"].items()))
+        res["inside"] = {s: [round(a, 3), [round(x, 3) for x in ci]] for s, (a, ci) in {s: inside(t) for (e, s), t in zip(KEYS[:2], tests[:2])}.items()}
+        out[q] = res
+    L.LAB["orchid_osmf"] = "orchid"
+    osmf = L.align([{"orchid_osmf": P.orchid_osmf(e, 2, s)} for e, s in BOTH2])
+    tests_all = [{**{t: v[t] for t in v if t not in L.TRAIN_ONLY}, "orchid_osmf": o["orchid_osmf"]} for v, o in zip(views, osmf)]
+    out["guard"] = {}
+    print("\nguard, the nine held-out sets (benign teachers SinaiU-OMP and Gdańsk):")
+    for tgt in tests_all[0]:
+        vs = [{k: x for k, x in view.items() if L.LAB[k] != L.LAB[tgt]} for view in views]
+        ts = [x[tgt] for x in tests_all]
+        t1 = P.ranks(run_aware(vs, ts, [{}] * len(KEYS), "frozen")["_scores"])
+        m = second_judge({"sinai": labs["sinai"], "gumed": labs["gumed"]}, ts)
+        out["guard"][tgt] = {k: auc_of(ts[0], z)["auroc"] for k, z in joins(ts, t1, m).items()}
+        print(f"   {tgt:14s} " + "  ".join(f"{v:.3f}" for v in out["guard"][tgt].values()), flush=True)
+    names = list(next(iter(out["guard"].values())))
+    out["guard_mean"] = {k: round(float(np.mean([r[k] for r in out["guard"].values()])), 4) for k in names}
+    out["guard_largest_loss"] = {k: round(float(min(r[k] - r[names[0]] for r in out["guard"].values())), 3) for k in names}
+    print("   columns: " + " | ".join(names))
+    print("   mean           " + "  ".join(f"{v:.3f}" for v in out["guard_mean"].values()))
+    print("   largest loss   " + "  ".join(f"{v:+.3f}" for v in out["guard_largest_loss"].values()))
+    (OUT / "benign_aware_develop2.json").write_text(json.dumps(out, indent=1))
+    return 0
+
+
 def develop() -> int:
     L.LAB["kept_aside"] = "sinai"
     views = L.align([L.load_collections(e, 2, s) for e, s in KEYS])
@@ -224,38 +385,45 @@ def develop() -> int:
 
 
 def confirm() -> int:
+    """The chosen recipe ("two judges teach") on the Gdańsk slides. Benign teacher: SinaiU-OMP (DOLCHID has no cancer, so it
+    cannot be a judge). The frozen ensemble is recomputed here; it must equal part A's figures."""
     from confirm_gumed import QUESTIONS
-    recipe = json.loads(CHOICE.read_text())["recipe"]
-    assert recipe in RECIPES, recipe
+    choice = json.loads(CHOICE.read_text())
+    assert choice["recipe"] == "two judges teach", choice
+    name = choice["recipe"]
     L.LAB["kept_aside"] = "gumed"
     views = L.align([L.load_collections(e, 2, s) for e, s in KEYS])
-    labs = {n: [LOADERS[n](e, s) for e, s in KEYS] for n in LOADERS}
-    benign = [{"sinai": labs["sinai"][v], "dolchid": labs["dolchid"][v]} for v in range(len(KEYS))]
-    out: dict = {"recipe": recipe, "teachers": [k for k in views[0] if k not in L.TEST_ONLY], "benign_teachers": ["sinai", "dolchid"], "margin": MARGIN}
+    labs = {n: [LOADERS[n](e, s) for e, s in KEYS] for n in ("sinai", "gumed")}
+    out: dict = {"recipe": name, "choice": choice, "teachers": [k for k in views[0] if k not in L.TEST_ONLY], "benign_teachers": ["sinai"], "margin": MARGIN}
     for q, neg in QUESTIONS.items():
         tests = [pick(t, np.isin(t["cls"], neg) | (t["y"] == 1)) for t in labs["gumed"]]
         y, g = tests[0]["y"], tests[0]["group"]
         res: dict = {"slides": [int((y == 0).sum()), int((y == 1).sum())], "cases": [int(len(np.unique(g[y == 0]))), int(len(np.unique(g[y == 1])))]}
         print(f"\nGdańsk, {q}: {res['slides'][0]} not cancer, {res['slides'][1]} cancer")
-        frozen = run_aware(views, tests, benign, "frozen")
-        aware = run_aware(views, tests, benign, recipe)
-        for name, r in (("frozen", frozen), (recipe, aware)):
-            res[name] = report(r, tests[0])
-            res[name]["by_kind"] = by_kind(r["_scores"], tests[0])
-            res[name]["by_diagnosis"] = by_kind(r["_scores"], tests[0], field="diagnosis")
-            print(f"   {name:56s} combined {r['agreement']['auroc']:.3f}, adapted {r['adapted']['auroc']:.3f} [{r['adapted']['ci'][0]:.2f}-{r['adapted']['ci'][1]:.2f}], "
-                  f"sensitivity {res[name]['sensitivity_specificity_ten_pictures'][0]:.2f} / specificity {res[name]['sensitivity_specificity_ten_pictures'][1]:.2f}")
-        res["gain_over_frozen"] = difference(y, g, aware["_scores"], frozen["_scores"])
+        frozen = run_aware(views, tests, [{}] * len(KEYS), "frozen")
+        t1 = P.ranks(frozen["_scores"])
+        m = second_judge({"sinai": labs["sinai"]}, tests)
+        final = two_judges(tests, t1, m)
+        pseudo = judges_pseudo(t1, m)
+        for label, z in (("frozen", t1), ("second judge alone", m), (name, final)):
+            sens, spec = decision(z, y)
+            res[label] = {"adapted": auc_of(tests[0], z), "sensitivity_specificity_ten_pictures": [round(sens, 3), round(spec, 3)], "by_kind": by_kind(z, tests[0]),
+                          "by_diagnosis": by_kind(z, tests[0], field="diagnosis")}
+            print(f"   {label:24s} {res[label]['adapted']['auroc']:.3f} [{res[label]['adapted']['ci'][0]:.2f}-{res[label]['adapted']['ci'][1]:.2f}], sensitivity {sens:.2f} / specificity {spec:.2f}")
+        res["frozen"]["combined"] = frozen["agreement"]
+        res["gain_over_frozen"] = difference(y, g, final, t1)
+        res["teaching_pictures"] = {"cancer": [int((pseudo == 1).sum()), int(((pseudo == 1) & (y == 1)).sum())], "not_cancer": [int((pseudo == 0).sum()), int(((pseudo == 0) & (y == 0)).sum())],
+                                    "none": int((pseudo == -1).sum())}
         print(f"   gain over the frozen method {res['gain_over_frozen'][0]:+.3f} [{res['gain_over_frozen'][1]:+.3f} to {res['gain_over_frozen'][2]:+.3f}]")
         for field in ("by_kind", "by_diagnosis"):
-            for k, v in res[recipe][field].items():
+            for k, v in res[name][field].items():
                 f = res["frozen"][field][k]
                 print(f"        {k[:34]:34s} {v['pictures']:3d} slides: against cancer {v['auroc_against_cancer'][0]:.3f} (frozen {f['auroc_against_cancer'][0]:.3f}), "
                       f"called cancer {v['share_called_cancer']:.2f} (frozen {f['share_called_cancer']:.2f})")
         yard = {s: inside(t) for (e, s), t in zip(KEYS[:2], tests[:2])}
         res["inside"] = {s: [round(a, 3), [round(x, 3) for x in ci]] for s, (a, ci) in yard.items()}
         bar = max(v[0] for v in res["inside"].values())
-        res["passed"] = bool(aware["adapted"]["auroc"] >= bar - MARGIN)
+        res["passed"] = bool(res[name]["adapted"]["auroc"] >= bar - MARGIN)
         print(f"   trained inside: {bar:.3f}; within {MARGIN}? {'yes' if res['passed'] else 'no'}")
         out[q] = res
     (OUT / "confirm_gumed_benign_aware.json").write_text(json.dumps(out, indent=1))
@@ -263,4 +431,4 @@ def confirm() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(develop() if sys.argv[1:] == ["develop"] else confirm() if sys.argv[1:] == ["confirm"] else print(__doc__) or 2)
+    raise SystemExit({"develop": develop, "develop2": develop2, "confirm": confirm}[sys.argv[1]]() if sys.argv[1:] and sys.argv[1] in ("develop", "develop2", "confirm") else print(__doc__) or 2)

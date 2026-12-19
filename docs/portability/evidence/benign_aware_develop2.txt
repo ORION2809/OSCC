@@ -1,0 +1,48 @@
+
+SinaiU-OMP, normal against OSCC: 71 not cancer, 96 cancer
+   frozen ensemble (T)                          0.990 [0.98-1.00]  sens/spec 0.96/0.87   normal 0.99/0.13
+   second judge alone (M)                       0.890 [0.83-0.94]  sens/spec 0.66/0.86   normal 0.89/0.14
+   M, then the frozen adaptation                0.956 [0.93-0.98]  sens/spec 0.87/0.87   normal 0.96/0.13
+   min(T, M), then the frozen adaptation        0.986 [0.97-1.00]  sens/spec 0.95/0.86   normal 0.99/0.14
+   mean(T, M), then the frozen adaptation       0.986 [0.97-1.00]  sens/spec 0.95/0.87   normal 0.99/0.13
+   two judges teach, mixed with min(T, M)       0.983 [0.97-0.99]  sens/spec 0.94/0.86   normal 0.98/0.14
+   two judges teach, mixed with mean(T, M)      0.983 [0.97-0.99]  sens/spec 0.94/0.86   normal 0.98/0.14
+   two judges teach, mixed with M               0.971 [0.95-0.99]  sens/spec 0.90/0.86   normal 0.97/0.14
+      judge: Gdańsk alone, UNI at both scales (chosen)            alone 0.890, two judges teach 0.983
+      judge: Gdańsk alone, UNI and Phikon-v2                      alone 0.844, two judges teach 0.977
+      judge: Gdańsk alone, Phikon-v2 at both scales               alone 0.747, two judges teach 0.943
+      judge: Gdańsk's benign tumours against its carcinomas, UNI  alone 0.870, two judges teach 0.979
+      judge: Gdańsk with DOLCHID as non-cancer pictures, UNI      alone 0.879, two judges teach 0.985
+      judge: the same, each lab standardised by itself, UNI       alone 0.883, two judges teach 0.989
+      settings moved: sure at 0.8 0.982, sure at 0.95 0.985, C 0.003 0.984, C 0.03 0.983, stricter rule for not cancer 0.982
+
+SinaiU-OMP, normal and benign lesions against OSCC: 195 not cancer, 96 cancer
+   frozen ensemble (T)                          0.881 [0.84-0.92]  sens/spec 0.63/0.86   amelob 0.77/0.29  normal 0.99/0.00  odonto 0.88/0.13  pleomo 0.77/0.28
+   second judge alone (M)                       0.914 [0.88-0.94]  sens/spec 0.75/0.87   amelob 0.90/0.15  normal 0.89/0.17  odonto 0.93/0.09  pleomo 0.93/0.10
+   M, then the frozen adaptation                0.959 [0.94-0.98]  sens/spec 0.86/0.88   amelob 0.95/0.19  normal 0.95/0.19  odonto 0.99/0.03  pleomo 0.95/0.10
+   min(T, M), then the frozen adaptation        0.944 [0.92-0.97]  sens/spec 0.81/0.87   amelob 0.86/0.35  normal 0.99/0.02  odonto 0.93/0.17  pleomo 0.93/0.15
+   mean(T, M), then the frozen adaptation       0.960 [0.94-0.98]  sens/spec 0.85/0.87   amelob 0.92/0.29  normal 0.99/0.03  odonto 0.97/0.12  pleomo 0.92/0.21
+   two judges teach, mixed with min(T, M)       0.974 [0.96-0.99]  sens/spec 0.90/0.87   amelob 0.94/0.36  normal 0.99/0.06  odonto 0.99/0.07  pleomo 0.94/0.18
+   two judges teach, mixed with mean(T, M)      0.971 [0.95-0.99]  sens/spec 0.89/0.87   amelob 0.93/0.34  normal 0.99/0.06  odonto 0.99/0.05  pleomo 0.93/0.20
+   two judges teach, mixed with M               0.976 [0.96-0.99]  sens/spec 0.91/0.88   amelob 0.98/0.19  normal 0.98/0.15  odonto 1.00/0.05  pleomo 0.95/0.12
+      judge: Gdańsk alone, UNI at both scales (chosen)            alone 0.914, two judges teach 0.974
+      judge: Gdańsk alone, UNI and Phikon-v2                      alone 0.828, two judges teach 0.921
+      judge: Gdańsk alone, Phikon-v2 at both scales               alone 0.687, two judges teach 0.808
+      judge: Gdańsk's benign tumours against its carcinomas, UNI  alone 0.853, two judges teach 0.936
+      judge: Gdańsk with DOLCHID as non-cancer pictures, UNI      alone 0.885, two judges teach 0.953
+      judge: the same, each lab standardised by itself, UNI       alone 0.866, two judges teach 0.925
+      settings moved: sure at 0.8 0.964, sure at 0.95 0.982, C 0.003 0.978, C 0.03 0.974, stricter rule for not cancer 0.974
+
+guard, the nine held-out sets (benign teachers SinaiU-OMP and Gdańsk):
+   rahman100      0.893  0.780  0.784  0.899  0.893  0.889  0.887  0.841
+   rahman400      0.841  0.655  0.684  0.797  0.785  0.794  0.784  0.741
+   orchid         0.899  0.919  0.940  0.937  0.937  0.937  0.938  0.942
+   tcga           0.977  0.920  0.970  0.966  0.956  0.969  0.970  0.980
+   ndbfine        0.959  0.923  0.961  0.952  0.953  0.952  0.952  0.959
+   ndbcoarse      0.939  0.939  0.946  0.949  0.939  0.952  0.946  0.951
+   alexandria400  1.000  1.000  0.980  0.994  0.999  0.993  0.994  0.989
+   ocdc           0.972  0.950  0.958  0.965  0.971  0.972  0.973  0.969
+   orchid_osmf    0.924  0.785  0.816  0.899  0.900  0.897  0.896  0.860
+   columns: frozen ensemble (T) | second judge alone (M) | M, then the frozen adaptation | min(T, M), then the frozen adaptation | mean(T, M), then the frozen adaptation | two judges teach, mixed with min(T, M) | two judges teach, mixed with mean(T, M) | two judges teach, mixed with M
+   mean           0.934  0.875  0.893  0.929  0.926  0.928  0.927  0.915
+   largest loss   +0.000  -0.186  -0.157  -0.044  -0.056  -0.047  -0.057  -0.100

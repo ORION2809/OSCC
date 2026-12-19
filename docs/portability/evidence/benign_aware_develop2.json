@@ -1,0 +1,1053 @@
+{
+ "second_judge": "one expert per benign teacher with both classes, trained on it alone, UNI at 0.40 and 0.57, ranked scores averaged",
+ "normal against OSCC": {
+  "pictures": [
+   71,
+   96
+  ],
+  "joins": {
+   "frozen ensemble (T)": {
+    "auroc": 0.99,
+    "ci": [
+     0.978,
+     0.998
+    ],
+    "sensitivity_specificity_ten_pictures": [
+     0.964,
+     0.869
+    ],
+    "by_kind": {
+     "normal": {
+      "pictures": 71,
+      "auroc_against_cancer": [
+       0.99,
+       [
+        0.978,
+        0.998
+       ]
+      ],
+      "share_called_cancer": 0.131
+     }
+    }
+   },
+   "second judge alone (M)": {
+    "auroc": 0.89,
+    "ci": [
+     0.827,
+     0.939
+    ],
+    "sensitivity_specificity_ten_pictures": [
+     0.662,
+     0.856
+    ],
+    "by_kind": {
+     "normal": {
+      "pictures": 71,
+      "auroc_against_cancer": [
+       0.89,
+       [
+        0.827,
+        0.939
+       ]
+      ],
+      "share_called_cancer": 0.144
+     }
+    }
+   },
+   "M, then the frozen adaptation": {
+    "auroc": 0.956,
+    "ci": [
+     0.928,
+     0.983
+    ],
+    "sensitivity_specificity_ten_pictures": [
+     0.871,
+     0.87
+    ],
+    "by_kind": {
+     "normal": {
+      "pictures": 71,
+      "auroc_against_cancer": [
+       0.956,
+       [
+        0.928,
+        0.983
+       ]
+      ],
+      "share_called_cancer": 0.13
+     }
+    }
+   },
+   "min(T, M), then the frozen adaptation": {
+    "auroc": 0.986,
+    "ci": [
+     0.974,
+     0.996
+    ],
+    "sensitivity_specificity_ten_pictures": [
+     0.948,
+     0.859
+    ],
+    "by_kind": {
+     "normal": {
+      "pictures": 71,
+      "auroc_against_cancer": [
+       0.986,
+       [
+        0.974,
+        0.996
+       ]
+      ],
+      "share_called_cancer": 0.141
+     }
+    }
+   },
+   "mean(T, M), then the frozen adaptation": {
+    "auroc": 0.986,
+    "ci": [
+     0.972,
+     0.996
+    ],
+    "sensitivity_specificity_ten_pictures": [
+     0.95,
+     0.869
+    ],
+    "by_kind": {
+     "normal": {
+      "pictures": 71,
+      "auroc_against_cancer": [
+       0.986,
+       [
+        0.972,
+        0.996
+       ]
+      ],
+      "share_called_cancer": 0.131
+     }
+    }
+   },
+   "two judges teach, mixed with min(T, M)": {
+    "auroc": 0.983,
+    "ci": [
+     0.97,
+     0.994
+    ],
+    "sensitivity_specificity_ten_pictures": [
+     0.939,
+     0.858
+    ],
+    "by_kind": {
+     "normal": {
+      "pictures": 71,
+      "auroc_against_cancer": [
+       0.983,
+       [
+        0.97,
+        0.994
+       ]
+      ],
+      "share_called_cancer": 0.142
+     }
+    }
+   },
+   "two judges teach, mixed with mean(T, M)": {
+    "auroc": 0.983,
+    "ci": [
+     0.968,
+     0.994
+    ],
+    "sensitivity_specificity_ten_pictures": [
+     0.938,
+     0.86
+    ],
+    "by_kind": {
+     "normal": {
+      "pictures": 71,
+      "auroc_against_cancer": [
+       0.983,
+       [
+        0.968,
+        0.994
+       ]
+      ],
+      "share_called_cancer": 0.14
+     }
+    }
+   },
+   "two judges teach, mixed with M": {
+    "auroc": 0.971,
+    "ci": [
+     0.949,
+     0.989
+    ],
+    "sensitivity_specificity_ten_pictures": [
+     0.905,
+     0.861
+    ],
+    "by_kind": {
+     "normal": {
+      "pictures": 71,
+      "auroc_against_cancer": [
+       0.971,
+       [
+        0.949,
+        0.989
+       ]
+      ],
+      "share_called_cancer": 0.139
+     }
+    }
+   }
+  },
+  "judges_tried": {
+   "Gda\u0144sk alone, UNI at both scales (chosen)": {
+    "alone": {
+     "auroc": 0.89,
+     "ci": [
+      0.827,
+      0.939
+     ]
+    },
+    "two_judges_teach": {
+     "auroc": 0.983,
+     "ci": [
+      0.97,
+      0.994
+     ]
+    }
+   },
+   "Gda\u0144sk alone, UNI and Phikon-v2": {
+    "alone": {
+     "auroc": 0.844,
+     "ci": [
+      0.784,
+      0.903
+     ]
+    },
+    "two_judges_teach": {
+     "auroc": 0.977,
+     "ci": [
+      0.963,
+      0.992
+     ]
+    }
+   },
+   "Gda\u0144sk alone, Phikon-v2 at both scales": {
+    "alone": {
+     "auroc": 0.747,
+     "ci": [
+      0.673,
+      0.816
+     ]
+    },
+    "two_judges_teach": {
+     "auroc": 0.943,
+     "ci": [
+      0.909,
+      0.97
+     ]
+    }
+   },
+   "Gda\u0144sk's benign tumours against its carcinomas, UNI": {
+    "alone": {
+     "auroc": 0.87,
+     "ci": [
+      0.81,
+      0.922
+     ]
+    },
+    "two_judges_teach": {
+     "auroc": 0.979,
+     "ci": [
+      0.962,
+      0.992
+     ]
+    }
+   },
+   "Gda\u0144sk with DOLCHID as non-cancer pictures, UNI": {
+    "alone": {
+     "auroc": 0.879,
+     "ci": [
+      0.825,
+      0.931
+     ]
+    },
+    "two_judges_teach": {
+     "auroc": 0.985,
+     "ci": [
+      0.97,
+      0.995
+     ]
+    }
+   },
+   "the same, each lab standardised by itself, UNI": {
+    "alone": {
+     "auroc": 0.883,
+     "ci": [
+      0.826,
+      0.933
+     ]
+    },
+    "two_judges_teach": {
+     "auroc": 0.989,
+     "ci": [
+      0.979,
+      0.997
+     ]
+    }
+   }
+  },
+  "settings_moved": {
+   "sure at 0.8": 0.982,
+   "sure at 0.95": 0.985,
+   "C 0.003": 0.984,
+   "C 0.03": 0.983,
+   "stricter rule for not cancer": 0.982
+  },
+  "gain_over_frozen": [
+   -0.007,
+   -0.018,
+   0.003
+  ],
+  "teaching_pictures": {
+   "cancer": [
+    45,
+    45
+   ],
+   "not_cancer": [
+    74,
+    60
+   ],
+   "none": 48
+  },
+  "inside": {
+   "nd16": [
+    0.999,
+    [
+     0.998,
+     1.0
+    ]
+   ],
+   "nd11": [
+    0.999,
+    [
+     0.997,
+     1.0
+    ]
+   ]
+  }
+ },
+ "normal and benign lesions against OSCC": {
+  "pictures": [
+   195,
+   96
+  ],
+  "joins": {
+   "frozen ensemble (T)": {
+    "auroc": 0.881,
+    "ci": [
+     0.839,
+     0.917
+    ],
+    "sensitivity_specificity_ten_pictures": [
+     0.633,
+     0.86
+    ],
+    "by_kind": {
+     "ameloblastoma (plexiform)": {
+      "pictures": 22,
+      "auroc_against_cancer": [
+       0.765,
+       [
+        0.663,
+        0.858
+       ]
+      ],
+      "share_called_cancer": 0.294
+     },
+     "normal": {
+      "pictures": 71,
+      "auroc_against_cancer": [
+       0.99,
+       [
+        0.979,
+        0.998
+       ]
+      ],
+      "share_called_cancer": 0.002
+     },
+     "odontogenic keratocyst": {
+      "pictures": 52,
+      "auroc_against_cancer": [
+       0.884,
+       [
+        0.823,
+        0.93
+       ]
+      ],
+      "share_called_cancer": 0.128
+     },
+     "pleomorphic adenoma": {
+      "pictures": 50,
+      "auroc_against_cancer": [
+       0.773,
+       [
+        0.693,
+        0.85
+       ]
+      ],
+      "share_called_cancer": 0.28
+     }
+    }
+   },
+   "second judge alone (M)": {
+    "auroc": 0.914,
+    "ci": [
+     0.878,
+     0.944
+    ],
+    "sensitivity_specificity_ten_pictures": [
+     0.746,
+     0.869
+    ],
+    "by_kind": {
+     "ameloblastoma (plexiform)": {
+      "pictures": 22,
+      "auroc_against_cancer": [
+       0.902,
+       [
+        0.844,
+        0.96
+       ]
+      ],
+      "share_called_cancer": 0.151
+     },
+     "normal": {
+      "pictures": 71,
+      "auroc_against_cancer": [
+       0.89,
+       [
+        0.828,
+        0.938
+       ]
+      ],
+      "share_called_cancer": 0.174
+     },
+     "odontogenic keratocyst": {
+      "pictures": 52,
+      "auroc_against_cancer": [
+       0.931,
+       [
+        0.893,
+        0.964
+       ]
+      ],
+      "share_called_cancer": 0.091
+     },
+     "pleomorphic adenoma": {
+      "pictures": 50,
+      "auroc_against_cancer": [
+       0.934,
+       [
+        0.886,
+        0.972
+       ]
+      ],
+      "share_called_cancer": 0.102
+     }
+    }
+   },
+   "M, then the frozen adaptation": {
+    "auroc": 0.959,
+    "ci": [
+     0.938,
+     0.977
+    ],
+    "sensitivity_specificity_ten_pictures": [
+     0.857,
+     0.877
+    ],
+    "by_kind": {
+     "ameloblastoma (plexiform)": {
+      "pictures": 22,
+      "auroc_against_cancer": [
+       0.951,
+       [
+        0.913,
+        0.983
+       ]
+      ],
+      "share_called_cancer": 0.188
+     },
+     "normal": {
+      "pictures": 71,
+      "auroc_against_cancer": [
+       0.95,
+       [
+        0.918,
+        0.978
+       ]
+      ],
+      "share_called_cancer": 0.186
+     },
+     "odontogenic keratocyst": {
+      "pictures": 52,
+      "auroc_against_cancer": [
+       0.987,
+       [
+        0.972,
+        0.997
+       ]
+      ],
+      "share_called_cancer": 0.032
+     },
+     "pleomorphic adenoma": {
+      "pictures": 50,
+      "auroc_against_cancer": [
+       0.946,
+       [
+        0.897,
+        0.99
+       ]
+      ],
+      "share_called_cancer": 0.096
+     }
+    }
+   },
+   "min(T, M), then the frozen adaptation": {
+    "auroc": 0.944,
+    "ci": [
+     0.922,
+     0.968
+    ],
+    "sensitivity_specificity_ten_pictures": [
+     0.806,
+     0.869
+    ],
+    "by_kind": {
+     "ameloblastoma (plexiform)": {
+      "pictures": 22,
+      "auroc_against_cancer": [
+       0.857,
+       [
+        0.772,
+        0.929
+       ]
+      ],
+      "share_called_cancer": 0.354
+     },
+     "normal": {
+      "pictures": 71,
+      "auroc_against_cancer": [
+       0.992,
+       [
+        0.984,
+        0.999
+       ]
+      ],
+      "share_called_cancer": 0.019
+     },
+     "odontogenic keratocyst": {
+      "pictures": 52,
+      "auroc_against_cancer": [
+       0.933,
+       [
+        0.897,
+        0.966
+       ]
+      ],
+      "share_called_cancer": 0.17
+     },
+     "pleomorphic adenoma": {
+      "pictures": 50,
+      "auroc_against_cancer": [
+       0.926,
+       [
+        0.874,
+        0.97
+       ]
+      ],
+      "share_called_cancer": 0.149
+     }
+    }
+   },
+   "mean(T, M), then the frozen adaptation": {
+    "auroc": 0.96,
+    "ci": [
+     0.94,
+     0.979
+    ],
+    "sensitivity_specificity_ten_pictures": [
+     0.852,
+     0.87
+    ],
+    "by_kind": {
+     "ameloblastoma (plexiform)": {
+      "pictures": 22,
+      "auroc_against_cancer": [
+       0.916,
+       [
+        0.858,
+        0.965
+       ]
+      ],
+      "share_called_cancer": 0.291
+     },
+     "normal": {
+      "pictures": 71,
+      "auroc_against_cancer": [
+       0.993,
+       [
+        0.986,
+        0.999
+       ]
+      ],
+      "share_called_cancer": 0.03
+     },
+     "odontogenic keratocyst": {
+      "pictures": 52,
+      "auroc_against_cancer": [
+       0.971,
+       [
+        0.943,
+        0.99
+       ]
+      ],
+      "share_called_cancer": 0.122
+     },
+     "pleomorphic adenoma": {
+      "pictures": 50,
+      "auroc_against_cancer": [
+       0.919,
+       [
+        0.86,
+        0.97
+       ]
+      ],
+      "share_called_cancer": 0.208
+     }
+    }
+   },
+   "two judges teach, mixed with min(T, M)": {
+    "auroc": 0.974,
+    "ci": [
+     0.958,
+     0.989
+    ],
+    "sensitivity_specificity_ten_pictures": [
+     0.9,
+     0.874
+    ],
+    "by_kind": {
+     "ameloblastoma (plexiform)": {
+      "pictures": 22,
+      "auroc_against_cancer": [
+       0.94,
+       [
+        0.898,
+        0.979
+       ]
+      ],
+      "share_called_cancer": 0.361
+     },
+     "normal": {
+      "pictures": 71,
+      "auroc_against_cancer": [
+       0.993,
+       [
+        0.985,
+        0.999
+       ]
+      ],
+      "share_called_cancer": 0.06
+     },
+     "odontogenic keratocyst": {
+      "pictures": 52,
+      "auroc_against_cancer": [
+       0.993,
+       [
+        0.985,
+        0.999
+       ]
+      ],
+      "share_called_cancer": 0.066
+     },
+     "pleomorphic adenoma": {
+      "pictures": 50,
+      "auroc_against_cancer": [
+       0.943,
+       [
+        0.89,
+        0.983
+       ]
+      ],
+      "share_called_cancer": 0.177
+     }
+    }
+   },
+   "two judges teach, mixed with mean(T, M)": {
+    "auroc": 0.971,
+    "ci": [
+     0.954,
+     0.986
+    ],
+    "sensitivity_specificity_ten_pictures": [
+     0.888,
+     0.873
+    ],
+    "by_kind": {
+     "ameloblastoma (plexiform)": {
+      "pictures": 22,
+      "auroc_against_cancer": [
+       0.931,
+       [
+        0.887,
+        0.971
+       ]
+      ],
+      "share_called_cancer": 0.344
+     },
+     "normal": {
+      "pictures": 71,
+      "auroc_against_cancer": [
+       0.993,
+       [
+        0.983,
+        0.998
+       ]
+      ],
+      "share_called_cancer": 0.059
+     },
+     "odontogenic keratocyst": {
+      "pictures": 52,
+      "auroc_against_cancer": [
+       0.993,
+       [
+        0.984,
+        0.999
+       ]
+      ],
+      "share_called_cancer": 0.054
+     },
+     "pleomorphic adenoma": {
+      "pictures": 50,
+      "auroc_against_cancer": [
+       0.934,
+       [
+        0.876,
+        0.978
+       ]
+      ],
+      "share_called_cancer": 0.204
+     }
+    }
+   },
+   "two judges teach, mixed with M": {
+    "auroc": 0.976,
+    "ci": [
+     0.961,
+     0.99
+    ],
+    "sensitivity_specificity_ten_pictures": [
+     0.907,
+     0.878
+    ],
+    "by_kind": {
+     "ameloblastoma (plexiform)": {
+      "pictures": 22,
+      "auroc_against_cancer": [
+       0.976,
+       [
+        0.952,
+        0.995
+       ]
+      ],
+      "share_called_cancer": 0.19
+     },
+     "normal": {
+      "pictures": 71,
+      "auroc_against_cancer": [
+       0.977,
+       [
+        0.957,
+        0.992
+       ]
+      ],
+      "share_called_cancer": 0.153
+     },
+     "odontogenic keratocyst": {
+      "pictures": 52,
+      "auroc_against_cancer": [
+       0.996,
+       [
+        0.989,
+        1.0
+       ]
+      ],
+      "share_called_cancer": 0.048
+     },
+     "pleomorphic adenoma": {
+      "pictures": 50,
+      "auroc_against_cancer": [
+       0.955,
+       [
+        0.91,
+        0.994
+       ]
+      ],
+      "share_called_cancer": 0.122
+     }
+    }
+   }
+  },
+  "judges_tried": {
+   "Gda\u0144sk alone, UNI at both scales (chosen)": {
+    "alone": {
+     "auroc": 0.914,
+     "ci": [
+      0.878,
+      0.944
+     ]
+    },
+    "two_judges_teach": {
+     "auroc": 0.974,
+     "ci": [
+      0.958,
+      0.989
+     ]
+    }
+   },
+   "Gda\u0144sk alone, UNI and Phikon-v2": {
+    "alone": {
+     "auroc": 0.828,
+     "ci": [
+      0.778,
+      0.873
+     ]
+    },
+    "two_judges_teach": {
+     "auroc": 0.921,
+     "ci": [
+      0.89,
+      0.949
+     ]
+    }
+   },
+   "Gda\u0144sk alone, Phikon-v2 at both scales": {
+    "alone": {
+     "auroc": 0.687,
+     "ci": [
+      0.622,
+      0.749
+     ]
+    },
+    "two_judges_teach": {
+     "auroc": 0.808,
+     "ci": [
+      0.757,
+      0.855
+     ]
+    }
+   },
+   "Gda\u0144sk's benign tumours against its carcinomas, UNI": {
+    "alone": {
+     "auroc": 0.853,
+     "ci": [
+      0.805,
+      0.897
+     ]
+    },
+    "two_judges_teach": {
+     "auroc": 0.936,
+     "ci": [
+      0.909,
+      0.961
+     ]
+    }
+   },
+   "Gda\u0144sk with DOLCHID as non-cancer pictures, UNI": {
+    "alone": {
+     "auroc": 0.885,
+     "ci": [
+      0.844,
+      0.922
+     ]
+    },
+    "two_judges_teach": {
+     "auroc": 0.953,
+     "ci": [
+      0.931,
+      0.974
+     ]
+    }
+   },
+   "the same, each lab standardised by itself, UNI": {
+    "alone": {
+     "auroc": 0.866,
+     "ci": [
+      0.822,
+      0.905
+     ]
+    },
+    "two_judges_teach": {
+     "auroc": 0.925,
+     "ci": [
+      0.895,
+      0.952
+     ]
+    }
+   }
+  },
+  "settings_moved": {
+   "sure at 0.8": 0.964,
+   "sure at 0.95": 0.982,
+   "C 0.003": 0.978,
+   "C 0.03": 0.974,
+   "stricter rule for not cancer": 0.974
+  },
+  "gain_over_frozen": [
+   0.094,
+   0.062,
+   0.128
+  ],
+  "teaching_pictures": {
+   "cancer": [
+    76,
+    68
+   ],
+   "not_cancer": [
+    139,
+    133
+   ],
+   "none": 76
+  },
+  "inside": {
+   "nd16": [
+    0.998,
+    [
+     0.994,
+     1.0
+    ]
+   ],
+   "nd11": [
+    0.997,
+    [
+     0.993,
+     1.0
+    ]
+   ]
+  }
+ },
+ "guard": {
+  "rahman100": {
+   "frozen ensemble (T)": 0.893,
+   "second judge alone (M)": 0.78,
+   "M, then the frozen adaptation": 0.784,
+   "min(T, M), then the frozen adaptation": 0.899,
+   "mean(T, M), then the frozen adaptation": 0.893,
+   "two judges teach, mixed with min(T, M)": 0.889,
+   "two judges teach, mixed with mean(T, M)": 0.887,
+   "two judges teach, mixed with M": 0.841
+  },
+  "rahman400": {
+   "frozen ensemble (T)": 0.841,
+   "second judge alone (M)": 0.655,
+   "M, then the frozen adaptation": 0.684,
+   "min(T, M), then the frozen adaptation": 0.797,
+   "mean(T, M), then the frozen adaptation": 0.785,
+   "two judges teach, mixed with min(T, M)": 0.794,
+   "two judges teach, mixed with mean(T, M)": 0.784,
+   "two judges teach, mixed with M": 0.741
+  },
+  "orchid": {
+   "frozen ensemble (T)": 0.899,
+   "second judge alone (M)": 0.919,
+   "M, then the frozen adaptation": 0.94,
+   "min(T, M), then the frozen adaptation": 0.937,
+   "mean(T, M), then the frozen adaptation": 0.937,
+   "two judges teach, mixed with min(T, M)": 0.937,
+   "two judges teach, mixed with mean(T, M)": 0.938,
+   "two judges teach, mixed with M": 0.942
+  },
+  "tcga": {
+   "frozen ensemble (T)": 0.977,
+   "second judge alone (M)": 0.92,
+   "M, then the frozen adaptation": 0.97,
+   "min(T, M), then the frozen adaptation": 0.966,
+   "mean(T, M), then the frozen adaptation": 0.956,
+   "two judges teach, mixed with min(T, M)": 0.969,
+   "two judges teach, mixed with mean(T, M)": 0.97,
+   "two judges teach, mixed with M": 0.98
+  },
+  "ndbfine": {
+   "frozen ensemble (T)": 0.959,
+   "second judge alone (M)": 0.923,
+   "M, then the frozen adaptation": 0.961,
+   "min(T, M), then the frozen adaptation": 0.952,
+   "mean(T, M), then the frozen adaptation": 0.953,
+   "two judges teach, mixed with min(T, M)": 0.952,
+   "two judges teach, mixed with mean(T, M)": 0.952,
+   "two judges teach, mixed with M": 0.959
+  },
+  "ndbcoarse": {
+   "frozen ensemble (T)": 0.939,
+   "second judge alone (M)": 0.939,
+   "M, then the frozen adaptation": 0.946,
+   "min(T, M), then the frozen adaptation": 0.949,
+   "mean(T, M), then the frozen adaptation": 0.939,
+   "two judges teach, mixed with min(T, M)": 0.952,
+   "two judges teach, mixed with mean(T, M)": 0.946,
+   "two judges teach, mixed with M": 0.951
+  },
+  "alexandria400": {
+   "frozen ensemble (T)": 1.0,
+   "second judge alone (M)": 1.0,
+   "M, then the frozen adaptation": 0.98,
+   "min(T, M), then the frozen adaptation": 0.994,
+   "mean(T, M), then the frozen adaptation": 0.999,
+   "two judges teach, mixed with min(T, M)": 0.993,
+   "two judges teach, mixed with mean(T, M)": 0.994,
+   "two judges teach, mixed with M": 0.989
+  },
+  "ocdc": {
+   "frozen ensemble (T)": 0.972,
+   "second judge alone (M)": 0.95,
+   "M, then the frozen adaptation": 0.958,
+   "min(T, M), then the frozen adaptation": 0.965,
+   "mean(T, M), then the frozen adaptation": 0.971,
+   "two judges teach, mixed with min(T, M)": 0.972,
+   "two judges teach, mixed with mean(T, M)": 0.973,
+   "two judges teach, mixed with M": 0.969
+  },
+  "orchid_osmf": {
+   "frozen ensemble (T)": 0.924,
+   "second judge alone (M)": 0.785,
+   "M, then the frozen adaptation": 0.816,
+   "min(T, M), then the frozen adaptation": 0.899,
+   "mean(T, M), then the frozen adaptation": 0.9,
+   "two judges teach, mixed with min(T, M)": 0.897,
+   "two judges teach, mixed with mean(T, M)": 0.896,
+   "two judges teach, mixed with M": 0.86
+  }
+ },
+ "guard_mean": {
+  "frozen ensemble (T)": 0.9338,
+  "second judge alone (M)": 0.8746,
+  "M, then the frozen adaptation": 0.8932,
+  "min(T, M), then the frozen adaptation": 0.9287,
+  "mean(T, M), then the frozen adaptation": 0.9259,
+  "two judges teach, mixed with min(T, M)": 0.9283,
+  "two judges teach, mixed with mean(T, M)": 0.9267,
+  "two judges teach, mixed with M": 0.9147
+ },
+ "guard_largest_loss": {
+  "frozen ensemble (T)": 0.0,
+  "second judge alone (M)": -0.186,
+  "M, then the frozen adaptation": -0.157,
+  "min(T, M), then the frozen adaptation": -0.044,
+  "mean(T, M), then the frozen adaptation": -0.056,
+  "two judges teach, mixed with min(T, M)": -0.047,
+  "two judges teach, mixed with mean(T, M)": -0.057,
+  "two judges teach, mixed with M": -0.1
+ }
+}

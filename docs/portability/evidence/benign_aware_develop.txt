@@ -1,0 +1,39 @@
+
+SinaiU-OMP, normal against OSCC: 71 not cancer, 96 cancer
+   frozen                                                   combined 0.954, adapted 0.990 [0.98-1.00]
+   one more expert                                          combined 0.952, adapted 0.990 [0.98-1.00], gain -0.000 [-0.003 to +0.002]
+        normal                       against cancer 0.990 (frozen 0.990), called cancer 0.13 (frozen 0.13)
+   benign-aware experts                                     combined 0.868, adapted 0.917 [0.87-0.95], gain -0.073 [-0.110 to -0.041]
+        normal                       against cancer 0.917 (frozen 0.990), called cancer 0.14 (frozen 0.13)
+   benign-aware experts, each lab standardised by itself    combined 0.897, adapted 0.960 [0.94-0.98], gain -0.030 [-0.052 to -0.012]
+        normal                       against cancer 0.960 (frozen 0.990), called cancer 0.13 (frozen 0.13)
+
+SinaiU-OMP, normal and benign lesions against OSCC: 195 not cancer, 96 cancer
+   frozen                                                   combined 0.860, adapted 0.881 [0.84-0.92]
+   one more expert                                          combined 0.875, adapted 0.881 [0.84-0.92], gain -0.000 [-0.007 to +0.006]
+        ameloblastoma (plexiform)    against cancer 0.783 (frozen 0.765), called cancer 0.27 (frozen 0.30)
+        normal                       against cancer 0.988 (frozen 0.990), called cancer 0.00 (frozen 0.00)
+        odontogenic keratocyst       against cancer 0.854 (frozen 0.884), called cancer 0.18 (frozen 0.13)
+        pleomorphic adenoma          against cancer 0.800 (frozen 0.773), called cancer 0.25 (frozen 0.28)
+   benign-aware experts                                     combined 0.792, adapted 0.804 [0.75-0.85], gain -0.077 [-0.115 to -0.043]
+        ameloblastoma (plexiform)    against cancer 0.622 (frozen 0.765), called cancer 0.35 (frozen 0.30)
+        normal                       against cancer 0.937 (frozen 0.990), called cancer 0.01 (frozen 0.00)
+        odontogenic keratocyst       against cancer 0.676 (frozen 0.884), called cancer 0.26 (frozen 0.13)
+        pleomorphic adenoma          against cancer 0.829 (frozen 0.773), called cancer 0.13 (frozen 0.28)
+   benign-aware experts, each lab standardised by itself    combined 0.848, adapted 0.855 [0.81-0.90], gain -0.026 [-0.060 to +0.007]
+        ameloblastoma (plexiform)    against cancer 0.843 (frozen 0.765), called cancer 0.15 (frozen 0.30)
+        normal                       against cancer 0.952 (frozen 0.990), called cancer 0.03 (frozen 0.00)
+        odontogenic keratocyst       against cancer 0.669 (frozen 0.884), called cancer 0.38 (frozen 0.13)
+        pleomorphic adenoma          against cancer 0.915 (frozen 0.773), called cancer 0.06 (frozen 0.28)
+
+guard, the nine held-out sets (adapted AUROC):
+   rahman100      frozen 0.893  one more expert 0.901  benign-aware experts 0.835  benign-aware experts,  0.786
+   rahman400      frozen 0.841  one more expert 0.828  benign-aware experts 0.753  benign-aware experts,  0.742
+   orchid         frozen 0.899  one more expert 0.923  benign-aware experts 0.948  benign-aware experts,  0.930
+   tcga           frozen 0.977  one more expert 0.982  benign-aware experts 0.992  benign-aware experts,  0.987
+   ndbfine        frozen 0.959  one more expert 0.957  benign-aware experts 0.962  benign-aware experts,  0.967
+   ndbcoarse      frozen 0.939  one more expert 0.943  benign-aware experts 0.956  benign-aware experts,  0.949
+   alexandria400  frozen 1.000  one more expert 1.000  benign-aware experts 0.989  benign-aware experts,  0.994
+   ocdc           frozen 0.972  one more expert 0.969  benign-aware experts 0.945  benign-aware experts,  0.934
+   orchid_osmf    frozen 0.924  one more expert 0.912  benign-aware experts 0.858  benign-aware experts,  0.770
+   mean           frozen 0.934  one more expert 0.935  benign-aware experts 0.915  benign-aware experts,  0.895

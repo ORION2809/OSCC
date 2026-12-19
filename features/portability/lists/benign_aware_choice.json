@@ -1,0 +1,17 @@
+{
+ "recipe": "two judges teach",
+ "written": "19 December 2026, 12:39, before benign_aware.py confirm was run",
+ "first_judge": "the frozen method of portable.py, after adaptation (UNI and Phikon-v2 experts at 0.40 and 0.57 um per pixel, agreement weights)",
+ "second_judge": "one expert per benign teacher that has both classes, trained on that teacher alone (all its non-cancer pictures against its carcinomas), UNI at 0.40 and at 0.57 um per pixel, ranked scores averaged",
+ "benign_teachers_for_gumed": [
+  "sinai"
+ ],
+ "teaching": "both judges sure of cancer: cancer; either judge sure of not cancer: not cancer; first judge sure of normal and second sure of cancer: nothing",
+ "mixing": "half and half by rank with min(T, M); then one more round as in the frozen adaptation",
+ "settings": {
+  "sure": 0.9,
+  "C": 0.01,
+  "start": "min",
+  "strict": false
+ }
+}

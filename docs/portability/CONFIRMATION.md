@@ -580,3 +580,91 @@ What this shows.
 - The yardstick is flattered here too. Class and organ go together (benign salivary tumours are parotid, the carcinomas
   are larynx, tonsil and mouth), so a model trained inside can learn the organ. The true bar is somewhere below 0.97 to
   0.99; how far is not known from this run.
+
+### 8. Teaching the method benign tumours: development on SinaiU-OMP (part B; 19 December, 12:24 to 12:39)
+
+SinaiU-OMP had been scored before, so every figure in this section is a development figure. The scale is read for each
+picture (the `sinai_each` store, 291 pictures: 71 normal, 124 benign, 96 OSCC). `benign_aware.py develop` and `develop2`;
+`evidence/benign_aware_develop.json`, `benign_aware_develop2.json`.
+
+**Round 1: the three candidates of the plan. None is adopted.** Benign teachers: Gdańsk and DOLCHID. AUROC after adaptation:
+
+| | Normal against OSCC (71 / 96) | Normal and benign lesions against OSCC (195 / 96) | Gain on the second question [95% interval] | Mean over the nine held-out sets |
+|---|---|---|---|---|
+| Frozen | 0.990 [0.98-1.00] | 0.881 [0.84-0.92] |  | 0.934 |
+| One more expert | 0.990 [0.98-1.00] | 0.881 [0.84-0.92] | -0.000 [-0.007 to +0.006] | 0.935 |
+| Benign-aware experts | 0.917 [0.87-0.95] | 0.804 [0.75-0.85] | -0.077 [-0.115 to -0.043] | 0.915 |
+| Benign-aware experts, each lab standardised by itself | 0.960 [0.94-0.98] | 0.855 [0.81-0.90] | -0.026 [-0.060 to +0.007] | 0.895 |
+
+The rule asked for a gain of at least 0.02 on the second question. One more expert gains nothing: the four experts that
+know benign tumours (Gdańsk, at each encoder and scale) are outvoted by thirty-two that do not. The other two lose 3 to 8 points, and the reason is in the
+experts themselves. With the same Gdańsk and DOLCHID pictures in every expert the experts become alike: their agreement
+weights rise (mean 0.62 for the frozen experts, 0.78 for the benign-aware ones, none below 0.54) while combining them gains
+much less (the frozen experts average 0.72 alone and 0.86 combined; the benign-aware ones 0.73 alone and 0.79 combined).
+The method lives on experts that err independently, and shared teaching pictures take that away.
+
+One observation pointed to the way out: the expert trained on Gdańsk alone, with UNI, scores 0.875 (at 0.40) and 0.918
+(at 0.57) on the second question by itself, above the whole frozen ensemble (0.881). Its Phikon-v2 twins score 0.65 and 0.71.
+
+**Round 2, not in the plan, designed after round 1: "two judges teach".** The frozen ensemble is left exactly as it is and
+becomes the first judge, T (tumour or normal tissue). A second judge, M (carcinoma or not), is one expert per benign teacher
+that has both classes, trained on that teacher alone, UNI at both scales, ranked scores averaged. In the new lab, with no label:
+pictures both judges are sure are cancer teach "cancer"; pictures either judge is sure are not cancer teach "not cancer";
+a picture T is sure is normal and M is sure is cancer teaches nothing. A classifier on the new lab's own features learns from
+those pictures (every picture scored by a model that did not see its case) and is mixed half and half by rank with min(T, M),
+that is, cancer only if both judges say so. Then one more round as in the frozen adaptation. "Sure", the classifier and its
+settings are those of the frozen adaptation (0.9 in a two-group mixture; C = 0.01).
+
+Benign teacher for SinaiU-OMP: Gdańsk. Everything that was tried in round 2:
+
+| Join of the two judges | Normal against OSCC | Normal and benign lesions against OSCC | Sensitivity / specificity on the second question, ten non-cancer pictures | Mean over the nine held-out sets (largest loss on one set) |
+|---|---|---|---|---|
+| Frozen ensemble (T) | 0.990 [0.98-1.00] | 0.881 [0.84-0.92] | 0.63 / 0.86 | 0.934 (+0.000) |
+| Second judge alone (M) | 0.890 [0.83-0.94] | 0.914 [0.88-0.94] | 0.75 / 0.87 | 0.875 (-0.186) |
+| M, then the frozen adaptation | 0.956 [0.93-0.98] | 0.959 [0.94-0.98] | 0.86 / 0.88 | 0.893 (-0.157) |
+| Min(T, M), then the frozen adaptation | 0.986 [0.97-1.00] | 0.944 [0.92-0.97] | 0.81 / 0.87 | 0.929 (-0.044) |
+| Mean(T, M), then the frozen adaptation | 0.986 [0.97-1.00] | 0.960 [0.94-0.98] | 0.85 / 0.87 | 0.926 (-0.056) |
+| **Two judges teach, mixed with min(T, M) (chosen)** | 0.983 [0.97-0.99] | 0.974 [0.96-0.99] | 0.90 / 0.87 | 0.928 (-0.047) |
+| Two judges teach, mixed with mean(T, M) | 0.983 [0.97-0.99] | 0.971 [0.95-0.99] | 0.89 / 0.87 | 0.927 (-0.057) |
+| Two judges teach, mixed with M | 0.971 [0.95-0.99] | 0.976 [0.96-0.99] | 0.91 / 0.88 | 0.915 (-0.100) |
+
+By kind of non-cancer picture, the chosen join against the frozen ensemble (AUROC against the OSCC pictures): ameloblastoma (plexiform) 0.77 to 0.94; normal 0.99 to 0.99; odontogenic keratocyst 0.88 to 0.99; pleomorphic adenoma 0.77 to 0.94.
+Gain on the second question +0.094 [+0.062 to +0.128]; on the first -0.007 [-0.018 to +0.003]. A model trained inside SinaiU-OMP: 0.998.
+The teaching pictures of the two judges on the second question: 76 taught "cancer", of which 68 are OSCC; 139 taught "not cancer", of which 133 are not; 76 taught nothing.
+
+| Second judge (with the chosen join) | Alone, second question | Two judges teach, second question | Two judges teach, first question |
+|---|---|---|---|
+| Gdańsk alone, UNI at both scales (chosen) | 0.914 | 0.974 | 0.983 |
+| Gdańsk alone, UNI and Phikon-v2 | 0.828 | 0.921 | 0.977 |
+| Gdańsk alone, Phikon-v2 at both scales | 0.687 | 0.808 | 0.943 |
+| Gdańsk's benign tumours against its carcinomas, UNI | 0.853 | 0.936 | 0.979 |
+| Gdańsk with DOLCHID as non-cancer pictures, UNI | 0.885 | 0.953 | 0.985 |
+| The same, each lab standardised by itself, UNI | 0.866 | 0.925 | 0.989 |
+
+With the settings moved a little, the chosen join gives on the second question: sure at 0.8 0.964, sure at 0.95 0.982, C 0.003 0.978, C 0.03 0.974, stricter rule for not cancer 0.974; on the first question all five stay between 0.982 and 0.985.
+
+The nine held-out sets of the scoreboard hold no benign tumour; for them the benign teachers are SinaiU-OMP and Gdańsk. Frozen, then the chosen join: rahman100 0.893 to 0.889; rahman400 0.841 to 0.794; orchid 0.899 to 0.937; tcga 0.977 to 0.969; ndbfine 0.959 to 0.952; ndbcoarse 0.939 to 0.952; alexandria400 1.000 to 0.993; ocdc 0.972 to 0.972; orchid_osmf 0.924 to 0.897.
+
+Also tried and dropped: a label-free check of whether the second judge can be trusted in a new lab (does it rank the tenth of
+pictures the ensemble scores highest above those the ensemble is sure are not cancer). It reads 0.98 on Rahman 400x, where the
+second judge is at its worst (0.66 alone), so it tells nothing.
+
+What the rule of the plan says about the chosen join: (a) the gain on the second question is 0.094, more than 0.02; (b) the
+first question loses 0.007, less than 0.01; (c) the mean over the nine sets falls by 0.006, less than 0.01. It passes all
+three. Two things the rule does not show: where no benign tumour is present the second judge costs something on the
+weakest sets (Rahman 400x 0.841 to 0.794, ORCHID's OSMF question 0.924 to 0.897), and gains on others (ORCHID 0.899 to 0.937).
+
+**What was chosen on SinaiU-OMP, and so is not a result:** the structure itself; UNI alone for the second judge; a second
+judge trained on its teacher alone, without DOLCHID (as extra non-cancer pictures DOLCHID made the judge worse, 0.914 to
+0.885 alone, even on the kinds it holds); mixing with min(T, M) rather than with the mean or with M (chosen for the nine
+sets: 0.928 against 0.927 and 0.915). DOLCHID therefore has no part in the recipe.
+
+**Frozen for the confirmation, 12:39.** `lists/benign_aware_choice.json`, committed with this section and before
+`benign_aware.py confirm` is run. On Gdańsk the only benign teacher with both classes is SinaiU-OMP, so the second judge is
+two experts: SinaiU-OMP alone, UNI at 0.40 and at 0.57. The marks are those of the plan: *solved on this collection* if
+benign tumours against squamous cell carcinoma comes within 0.03 of the model trained inside Gdańsk (0.990, so 0.960);
+*improved* if the gain over the frozen method on that question has a 95% interval that excludes zero; *must not break*: the
+primary question no more than 0.01 below part A (0.898). Written down beforehand: I do not expect the first mark to be
+reached. The frozen ensemble is 7 points short on this collection's main question, its teaching pictures will be less pure
+than on SinaiU-OMP, and the second judge has one teacher of 291 pictures, taken through a microscope camera, to judge
+whole scanned slides with. The question the run can answer is whether the gain is real.
