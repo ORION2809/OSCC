@@ -98,3 +98,48 @@ thirteen, and "over the sixteen sets" in part C means the seventeen. Gdańsk's n
 
 The frozen figures on record that part A must reproduce are those in `evidence/scoreboard.json` (`draw2_both_encoders_two_scales`)
 and the `confirm_*.json` files.
+
+## Results in one paragraph (run 19 December 2026; `evidence/robustness.txt`)
+
+The recomputed frozen figures match the record on all seventeen sets (to 0.001). **A:** pooling many teachers is what carries the
+result (frozen method minus the median expert: +0.085, positive on 13 of 13 primary sets; about level with the best expert, which
+can only be picked with labels). The agreement weighting adds little over a plain average (+0.004 median), and adaptation adds +0.010
+median (up to +0.057). "Plain average, then adapted" is level with the frozen method (+0.001). **B: mark not met.** The method holds at
+shares of cancer from about 35 to 65 %, and only 2 of 13 primary sets stay within 0.03 at every share from 5 to 95 %. At 10 % cancer:
+CPTAC 0.864 (0.995 at its own share), SinaiU-OMP 0.788 (0.971), Gdańsk non-tumour 0.712 (0.899). The combination before adaptation does
+not fall (CPTAC 0.993, SinaiU-OMP 0.886, Gdańsk 0.849 at 10 %): the two-group mixture of the adaptation step is what fails when one group
+is small. **C: mark not met.** The mixture estimate of the method's own AUROC is overconfident (0.97 to 1.00 on every set, Spearman 0.47)
+and warns on none of the four sets that fell short. Its estimate of the share of cancer follows the truth only loosely (Spearman 0.75,
+mean error 0.125). A bug in the first run of part B is recorded in the commit history: the combination's AUROC was overwritten by a
+key clash. It was fixed and rerun, and the adapted figures were unchanged.
+
+# Fifth plan: an adaptation step that does not need cancer to be common, written before it is developed
+
+Written 19 December 2026, after the results above and before any candidate recipe has been run.
+
+**The idea.** A lab adopting the method already supplies ten known non-cancer pictures, to set the decision threshold. The same ten
+pictures can (i) estimate the share of cancer in the pool (the share above the threshold they set, corrected for the one in ten
+non-cancer pictures expected above it) and (ii) anchor the adaptation, instead of a two-group mixture that assumes both groups are large.
+
+**Development: the nine scoreboard rows only** (TCGA, OCDC, NDB fine, NDB coarse, Alexandria 400x quarter, ORCHID normal and OSMF, Rahman
+100x and 400x), the sets used while the method was built. Shares of 5, 10, 20, 35, 50, 65, 80 and 95 %, 10 drawings each, as in part B.
+On every drawing, ten non-cancer pictures are drawn as the known ones. They take part in the adaptation as known non-cancer, and
+every AUROC, for every recipe including the frozen one, is computed on the other pictures of the drawing. Candidates, at most six:
+
+1. the frozen adaptation (reference);
+2. no adaptation (the combination alone);
+3. anchored adaptation: the share of cancer estimated from the ten pictures; the teaching pictures are the ten known ones and the lowest-scored
+   half of the estimated non-cancer pictures as non-cancer, and the highest-scored half of the estimated cancer pictures, above the threshold, as cancer;
+4. as 3, but adaptation is skipped (the combination is kept) when the estimated share is below 10 % or above 90 %;
+5. the frozen adaptation with the mixture replaced by counts from the estimated share (no anchors);
+6. one variant of 3 or 4, if development shows a clear reason for one; it is named and committed with the choice.
+
+**The choice**, made on development alone and committed (`lists/prevalence_choice.json`) before anything else is run: the candidate with the
+highest mean, over the nine rows, of its worst mean AUROC over the shares from 5 to 95 %, among those no more than 0.005 below the frozen
+adaptation at each row's own share (mean over the nine rows).
+
+**Then, once, on the kept-aside sets**: CPTAC, Alexandria 100x, Alexandria 400x unseen, SinaiU-OMP normal (primary), Gdańsk non-tumour
+(primary), and descriptively Gdańsk benign tumours and SinaiU-OMP with benign lesions. The frozen method's behaviour under these shares has been
+seen on them (part B). The chosen recipe's has not. **Marks:** (1) on at least four of the five primary kept-aside sets, the chosen recipe's mean AUROC
+at every share from 5 to 95 % (where it can be drawn) is within 0.03 of the frozen method at the set's own share; (2) at the own share, the chosen
+recipe is no more than 0.01 below the frozen method on every primary kept-aside set. Both are reported whatever they show.
