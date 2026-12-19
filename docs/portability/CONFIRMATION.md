@@ -898,3 +898,43 @@ Benign tumours against carcinoma:
   counts as harm by slide is a slide carrying its case's diagnosis; by case (section 12) round 2 still loses on the main
   question (0.954 to 0.906), so that is not all of it.
 - Four cases of mouth carcinoma are too few to say anything firm about the mouth alone.
+
+### 14. A fifth collection, HISTAI: the plan, written before any of its slides could be opened (19 December, 15:07)
+
+HISTAI (hist.ai; Hugging Face `histai/HISTAI-*`; CC BY-NC 4.0) is about 112,800 scanned slides of 47,300 cases from a
+laboratory that is none of the others here. Its slide repositories are released on request. Access to `HISTAI-mixed` was
+requested on 19 December from the repository owner's Hugging Face account and is awaiting review by HISTAI. Its case list
+(a 61 MB file the dataset's page links on Google Drive) is public, and was read at 15:04. No slide has been opened.
+
+What it holds for this question, by a rule on each case's final conclusion alone (`tools/portability/histai_cases.py`; the
+list, without any clinical text, is `features/portability/lists/histai_mixed_cases.json`): 445 cases of `HISTAI-mixed` name a
+site of the mouth, jaws, salivary glands, throat or larynx. Used: the 299 with an H&E slide and one of three classes.
+
+| Class | Cases | H&E slides | Kinds |
+|---|---|---|---|
+| Squamous cell carcinoma | 15 | 32 | tonsil 3, larynx and vocal fold 3, oral cavity, cheek, gum, tongue and oral mucosa 6, nasopharynx 2, oropharynx 1 |
+| Benign tumours | 40 | 50 | papilloma 21, pleomorphic adenoma 8, other benign salivary tumours 3, jaw tumours 2, other 6 |
+| Non-tumour | 244 | 325 | tonsillitis or lymphoid hyperplasia 195, cysts 23, other 26 |
+
+Not used: 16 cases with a metastasis, 18 whose conclusion has several numbered parts (the slides cannot be told apart), 3 with
+carcinoma in situ or dysplasia, 67 with another malignant tumour, 22 the rule does not classify, and cases without an H&E slide.
+
+Fixed now, for the day access is given:
+
+- **Reading the slides**: as for Gdańsk, 16 tissue tiles per H&E slide at 0.486 um per pixel, by range requests, no slide
+  downloaded; the scale from each file; a slide whose file gives no scale is left out. Both encoders.
+- **Methods**: the frozen method; and the round 3 recipe (`lists/benign_aware_choice_v2.json`) with SinaiU-OMP and Gdańsk both as
+  benign teachers, the configuration of the safety check. Nothing is tuned on HISTAI. One run.
+- **Questions**: non-tumour against squamous cell carcinoma; benign tumours against squamous cell carcinoma; all non-cancer
+  against squamous cell carcinoma.
+- **By case is the planned reading this time** (a case's score is the mean of its slides; cases resampled for intervals): the
+  conclusion belongs to the case, as on Gdańsk. By slide is reported beside it.
+- **Marks.** *Must not break*: with the second judge, non-tumour against carcinoma by case no more than 0.01 below the frozen
+  method. *Improved*: the gain on benign tumours against carcinoma by case has a 95% interval that excludes zero. No mark
+  against a model trained inside: fifteen carcinoma cases cannot train a yardstick; it is reported for information.
+- **Read-outs**: by kind of non-cancer case, papillomas apart from the other benign tumours (on Gdańsk the frozen method
+  already told papillomas from carcinoma, 0.98).
+
+What this can and cannot settle. Fifteen carcinoma cases give intervals about 0.1 wide on each side, so a real gain can fail
+the *improved* mark; that would be "not shown", not "refuted". More than half of the benign tumours are papillomas, the
+easy kind. It is nonetheless the only material with benign tumours beside carcinoma that has not been seen.

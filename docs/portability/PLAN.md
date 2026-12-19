@@ -174,8 +174,11 @@ error of the scale estimate, which is one reason to expect the two-scale setting
   (0.939 and 0.930; by case on Gdańsk 2 to 3 points). The gain is confirmed once on a collection that had no part in
   the recipe; the repaired recipe's own figures are not, and no public collection with benign tumours is left
   untouched to confirm them on. The second judge has one teacher in each direction; a third collection with benign
-  tumours beside carcinoma would give each judge two teachers and a clean test. HISTAI (Hugging Face) may hold such
-  cases; its slides are released on request.
+  tumours beside carcinoma would give each judge two teachers and a clean test. HISTAI (Hugging Face) is the one
+  candidate: access to its slides was requested on 19 December and awaits its owners' review. Its public case list
+  holds, by a fixed rule, 15 carcinoma cases, 40 benign-tumour cases (21 of them papillomas) and 244 non-tumour cases
+  of mouth, throat and salivary gland with H&E slides: enough for one small confirmation, whose plan is written
+  (`CONFIRMATION.md` 14), not enough to settle it.
 - **Whole surgical slides.** On Gdańsk the frozen method reaches 0.90 by slide on the main question, where the three
   earlier kept-aside collections gave 0.97 to 0.995. By case it is 0.954 against 0.969. Sixteen tiles drawn at random
   from a large specimen need not show the tumour; nothing was done about that.
@@ -186,9 +189,9 @@ error of the scale estimate, which is one reason to expect the two-scale setting
   The inside bars of both camera collections are flattered where class and source coincide
   (SinaiU-OMP's normal and cancer pictures come from different sources). With one teaching lab
   taken away, either can fall just under its pass line (2.18); CPTAC cannot.
-- No public human collection is left untouched now: the Gdańsk slides and DOLCHID were the last two found (19
-  December, second search). A further confirmation needs HISTAI, if it is released to us, or pictures from a lab
-  outside this list (OralEpitheliumDB, mouse tongue, was seen and not opened).
+- No public human collection that can be opened without a request is left untouched: the Gdańsk slides and DOLCHID
+  were the last two found (19 December, second search). A further confirmation needs HISTAI, requested and awaiting
+  review, or pictures from a lab outside this list (OralEpitheliumDB, mouse tongue, was seen and not opened).
 - Rahman 100x is 4 points below its own model and NDB coarse 3. Other ways of adapting did not close
   it (2.8).
 - No pathologist has looked at the disputed pictures yet (2.11). The by-patient result is what the

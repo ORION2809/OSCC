@@ -1,0 +1,4533 @@
+[
+{
+"case": "case_01448",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_17719",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "oropharyn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19809",
+"cls": "metastasis",
+"kind": "metastasis",
+"site": "oropharyn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 2
+},
+{
+"case": "case_16549",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_00837",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_08617",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11276",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "vocal cord",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_04947",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "palat",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_10253",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_17517",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02957",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18564",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "mandib",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07524",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "palat",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07964",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "tongue",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_20025",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tongue",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_06701",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "laryn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 1
+},
+{
+"case": "case_00980",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "oral cavity",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_03334",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_01896",
+"cls": "metastasis",
+"kind": "metastasis",
+"site": "salivary",
+"he_slides": [],
+"other_slides": 4
+},
+{
+"case": "case_12428",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "oropharyn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19073",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "palat",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_03908",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_05412",
+"cls": "benign_tumour",
+"kind": "pleomorphic adenoma",
+"site": "parotid",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_06765",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "palat",
+"he_slides": [],
+"other_slides": 1
+},
+{
+"case": "case_11848",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_00294",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_04278",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07312",
+"cls": "benign_tumour",
+"kind": "other benign tumour",
+"site": "laryn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02820",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_05718",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_00780",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02014",
+"cls": "metastasis",
+"kind": "metastasis",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_11.tiff",
+"slide_H&E_3.tiff",
+"slide_H&E_5.tiff",
+"slide_H&E_6.tiff",
+"slide_H&E_7.tiff",
+"slide_H&E_8.tiff",
+"slide_H&E_9.tiff"
+],
+"other_slides": 5
+},
+{
+"case": "case_19910",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19640",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_14693",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18449",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_15214",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "lower lip",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18716",
+"cls": "benign_tumour",
+"kind": "benign jaw tumour",
+"site": "mandib",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 1
+},
+{
+"case": "case_06333",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_20823",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_04701",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07734",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "nasopharyn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_04501",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09886",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_14767",
+"cls": "benign_tumour",
+"kind": "pleomorphic adenoma",
+"site": "parotid",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 3
+},
+{
+"case": "case_04714",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07338",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_12926",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_06204",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11194",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_12352",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [],
+"other_slides": 2
+},
+{
+"case": "case_11634",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_13341",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07180",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "palat",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_08208",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09708",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_01343",
+"cls": "precancer",
+"kind": "precancer",
+"site": "palat",
+"he_slides": [
+"slide_H&E_10.tiff",
+"slide_H&E_11.tiff",
+"slide_H&E_7.tiff",
+"slide_H&E_8.tiff",
+"slide_H&E_9.tiff"
+],
+"other_slides": 7
+},
+{
+"case": "case_08370",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "palat",
+"he_slides": [],
+"other_slides": 3
+},
+{
+"case": "case_09463",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "palat",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_14101",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_8.tiff"
+],
+"other_slides": 8
+},
+{
+"case": "case_01229",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_05618",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "laryn",
+"he_slides": [
+"slide_H&E_3.tiff"
+],
+"other_slides": 3
+},
+{
+"case": "case_20863",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_13289",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_10839",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_10.tiff",
+"slide_H&E_2.tiff",
+"slide_H&E_3.tiff",
+"slide_H&E_8.tiff",
+"slide_H&E_9.tiff"
+],
+"other_slides": 4
+},
+{
+"case": "case_00166",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_20550",
+"cls": "precancer",
+"kind": "precancer",
+"site": "palat",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_03302",
+"cls": "benign_tumour",
+"kind": "other benign tumour",
+"site": "palat",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11495",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_13848",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "salivary",
+"he_slides": [],
+"other_slides": 7
+},
+{
+"case": "case_11331",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_00756",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_12219",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19336",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "nasopharyn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_08430",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_08881",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "oropharyn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_00074",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11945",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "palat",
+"he_slides": [
+"slide_H&E_2.tiff"
+],
+"other_slides": 2
+},
+{
+"case": "case_16782",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "tonsil",
+"he_slides": [],
+"other_slides": 4
+},
+{
+"case": "case_03606",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "lingual",
+"he_slides": [],
+"other_slides": 4
+},
+{
+"case": "case_18787",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02597",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11593",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "mandib",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07459",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_3.tiff"
+],
+"other_slides": 3
+},
+{
+"case": "case_15265",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "salivary",
+"he_slides": [],
+"other_slides": 6
+},
+{
+"case": "case_11377",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09636",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_17622",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_12354",
+"cls": "benign_tumour",
+"kind": "other benign tumour",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_05746",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "tongue",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_10915",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19132",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_13611",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_10818",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_10681",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07802",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_17922",
+"cls": "metastasis",
+"kind": "metastasis",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_10.tiff",
+"slide_H&E_11.tiff",
+"slide_H&E_12.tiff",
+"slide_H&E_13.tiff",
+"slide_H&E_15.tiff",
+"slide_H&E_16.tiff",
+"slide_H&E_2.tiff",
+"slide_H&E_3.tiff",
+"slide_H&E_4.tiff",
+"slide_H&E_5.tiff",
+"slide_H&E_6.tiff",
+"slide_H&E_7.tiff",
+"slide_H&E_8.tiff",
+"slide_H&E_9.tiff"
+],
+"other_slides": 1
+},
+{
+"case": "case_09702",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "palat",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_21031",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_10.tiff",
+"slide_H&E_3.tiff",
+"slide_H&E_8.tiff",
+"slide_H&E_9.tiff"
+],
+"other_slides": 6
+},
+{
+"case": "case_10986",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "parotid",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_15095",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02447",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_00251",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_04690",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "laryn",
+"he_slides": [],
+"other_slides": 1
+},
+{
+"case": "case_01245",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "palat",
+"he_slides": [],
+"other_slides": 2
+},
+{
+"case": "case_09992",
+"cls": "scc",
+"kind": "scc",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_03308",
+"cls": "benign_tumour",
+"kind": "other benign tumour",
+"site": "palat",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_14093",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_06908",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18032",
+"cls": "scc",
+"kind": "scc",
+"site": "oral cavity",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_12329",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07358",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_00319",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_16914",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18292",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_00165",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [],
+"other_slides": 1
+},
+{
+"case": "case_15006",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11428",
+"cls": "scc",
+"kind": "scc",
+"site": "oropharyn",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02950",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "palat",
+"he_slides": [],
+"other_slides": 7
+},
+{
+"case": "case_11267",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "gingiv",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_12062",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "oropharyn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11505",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_01412",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_16437",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_15491",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19902",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "vocal cord",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_04258",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19106",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_14153",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_03748",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_03026",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "nasopharyn",
+"he_slides": [
+"slide_H&E_4.tiff",
+"slide_H&E_6.tiff"
+],
+"other_slides": 8
+},
+{
+"case": "case_13273",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_15897",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_10.tiff",
+"slide_H&E_11.tiff",
+"slide_H&E_12.tiff",
+"slide_H&E_2.tiff",
+"slide_H&E_6.tiff",
+"slide_H&E_7.tiff",
+"slide_H&E_9.tiff"
+],
+"other_slides": 4
+},
+{
+"case": "case_13376",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_06971",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_16980",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_08923",
+"cls": "metastasis",
+"kind": "metastasis",
+"site": "salivary",
+"he_slides": [],
+"other_slides": 6
+},
+{
+"case": "case_16466",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_12789",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_05442",
+"cls": "scc",
+"kind": "scc",
+"site": "laryn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_05344",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "palat",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 3
+},
+{
+"case": "case_00741",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "tongue",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09480",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09183",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_15123",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_00810",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09598",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "nasopharyn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18421",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_01998",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_12096",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_16874",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_14593",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19098",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_10555",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_14857",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_20796",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "maxill",
+"he_slides": [],
+"other_slides": 2
+},
+{
+"case": "case_16870",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "nasopharyn",
+"he_slides": [
+"slide_H&E_2.tiff"
+],
+"other_slides": 2
+},
+{
+"case": "case_08717",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "tongue",
+"he_slides": [],
+"other_slides": 2
+},
+{
+"case": "case_06119",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "laryn",
+"he_slides": [
+"slide_H&E_6.tiff"
+],
+"other_slides": 7
+},
+{
+"case": "case_06836",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "palat",
+"he_slides": [],
+"other_slides": 1
+},
+{
+"case": "case_09000",
+"cls": "scc",
+"kind": "scc",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07422",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "laryn",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_4.tiff",
+"slide_H&E_5.tiff"
+],
+"other_slides": 3
+},
+{
+"case": "case_19266",
+"cls": "scc",
+"kind": "scc",
+"site": "nasopharyn",
+"he_slides": [],
+"other_slides": 4
+},
+{
+"case": "case_19411",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_12384",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18821",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19380",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_10907",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_21023",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "jaw",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_01572",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "oropharyn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19537",
+"cls": "metastasis",
+"kind": "metastasis",
+"site": "nasopharyn",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 4
+},
+{
+"case": "case_01436",
+"cls": "benign_tumour",
+"kind": "pleomorphic adenoma",
+"site": "parotid",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_17926",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19514",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_20576",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "epiglott",
+"he_slides": [
+"slide_H&E_3.tiff"
+],
+"other_slides": 3
+},
+{
+"case": "case_20483",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02297",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "oropharyn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_04462",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07491",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "laryn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_00919",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_04908",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_13103",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "tonsil",
+"he_slides": [],
+"other_slides": 4
+},
+{
+"case": "case_14698",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_3.tiff",
+"slide_H&E_8.tiff"
+],
+"other_slides": 6
+},
+{
+"case": "case_13100",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "upper lip",
+"he_slides": [],
+"other_slides": 2
+},
+{
+"case": "case_01063",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "mandib",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_14770",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18909",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "tongue",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19270",
+"cls": "scc",
+"kind": "scc",
+"site": "oropharyn",
+"he_slides": [],
+"other_slides": 1
+},
+{
+"case": "case_17929",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "tongue",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_15427",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_05214",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_05255",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "palat",
+"he_slides": [],
+"other_slides": 3
+},
+{
+"case": "case_16103",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "parotid",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_05918",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "nasopharyn",
+"he_slides": [],
+"other_slides": 5
+},
+{
+"case": "case_19547",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "tonsil",
+"he_slides": [],
+"other_slides": 1
+},
+{
+"case": "case_16878",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_20925",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "lower lip",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_10783",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "oral mucosa",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_06643",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_03642",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "tongue",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_17666",
+"cls": "scc",
+"kind": "scc",
+"site": "buccal",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02885",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "tonsil",
+"he_slides": [],
+"other_slides": 5
+},
+{
+"case": "case_08634",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_03042",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07592",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "palat",
+"he_slides": [
+"slide_H&E_8.tiff"
+],
+"other_slides": 8
+},
+{
+"case": "case_03669",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_00076",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "oral mucosa",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 2
+},
+{
+"case": "case_14359",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_05500",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "oropharyn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_12729",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_10170",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "tonsil",
+"he_slides": [],
+"other_slides": 7
+},
+{
+"case": "case_06050",
+"cls": "benign_tumour",
+"kind": "pleomorphic adenoma",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19480",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_03150",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_13351",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "tonsil",
+"he_slides": [],
+"other_slides": 3
+},
+{
+"case": "case_15035",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "nasopharyn",
+"he_slides": [
+"slide_H&E_3.tiff"
+],
+"other_slides": 3
+},
+{
+"case": "case_04976",
+"cls": "scc",
+"kind": "scc",
+"site": "laryn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11208",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19919",
+"cls": "metastasis",
+"kind": "metastasis",
+"site": "oropharyn",
+"he_slides": [
+"slide_H&E_11.tiff",
+"slide_H&E_2.tiff",
+"slide_H&E_7.tiff",
+"slide_H&E_8.tiff"
+],
+"other_slides": 8
+},
+{
+"case": "case_10573",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11567",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_21035",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "parotid",
+"he_slides": [],
+"other_slides": 3
+},
+{
+"case": "case_04697",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_17049",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_05529",
+"cls": "scc",
+"kind": "scc",
+"site": "nasopharyn",
+"he_slides": [
+"slide_H&E_10.tiff",
+"slide_H&E_11.tiff",
+"slide_H&E_12.tiff",
+"slide_H&E_14.tiff",
+"slide_H&E_15.tiff",
+"slide_H&E_16.tiff",
+"slide_H&E_17.tiff",
+"slide_H&E_18.tiff",
+"slide_H&E_19.tiff",
+"slide_H&E_5.tiff",
+"slide_H&E_6.tiff",
+"slide_H&E_7.tiff",
+"slide_H&E_8.tiff",
+"slide_H&E_9.tiff"
+],
+"other_slides": 10
+},
+{
+"case": "case_07675",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "gingiv",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11192",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_06811",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "palat",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_20551",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "oral mucosa",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_16978",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_13592",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09410",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff",
+"slide_H&E_3.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_13417",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_15861",
+"cls": "metastasis",
+"kind": "metastasis",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_04820",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07284",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07117",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_08867",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_12943",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "oral mucosa",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18940",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "nasopharyn",
+"he_slides": [],
+"other_slides": 4
+},
+{
+"case": "case_14060",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "oral mucosa",
+"he_slides": [],
+"other_slides": 4
+},
+{
+"case": "case_18931",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "nasopharyn",
+"he_slides": [],
+"other_slides": 4
+},
+{
+"case": "case_17813",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_12982",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_15199",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11658",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_10492",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "laryn",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_13392",
+"cls": "metastasis",
+"kind": "metastasis",
+"site": "parotid",
+"he_slides": [
+"slide_H&E_10.tiff",
+"slide_H&E_11.tiff",
+"slide_H&E_12.tiff",
+"slide_H&E_13.tiff",
+"slide_H&E_6.tiff",
+"slide_H&E_7.tiff",
+"slide_H&E_8.tiff",
+"slide_H&E_9.tiff"
+],
+"other_slides": 6
+},
+{
+"case": "case_02038",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "nasopharyn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_05030",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 5
+},
+{
+"case": "case_18079",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "palat",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19457",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "parotid",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_4.tiff"
+],
+"other_slides": 2
+},
+{
+"case": "case_03545",
+"cls": "scc",
+"kind": "scc",
+"site": "mouth",
+"he_slides": [],
+"other_slides": 3
+},
+{
+"case": "case_00161",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "parotid",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_05713",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_14709",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_4.tiff",
+"slide_H&E_5.tiff",
+"slide_H&E_6.tiff",
+"slide_H&E_7.tiff",
+"slide_H&E_8.tiff",
+"slide_H&E_9.tiff"
+],
+"other_slides": 4
+},
+{
+"case": "case_15187",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "jaw",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02723",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "nasopharyn",
+"he_slides": [],
+"other_slides": 4
+},
+{
+"case": "case_02552",
+"cls": "scc",
+"kind": "scc",
+"site": "oral mucosa",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_01072",
+"cls": "metastasis",
+"kind": "metastasis",
+"site": "parotid",
+"he_slides": [],
+"other_slides": 1
+},
+{
+"case": "case_08764",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09077",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_04930",
+"cls": "benign_tumour",
+"kind": "other benign tumour",
+"site": "mandib",
+"he_slides": [],
+"other_slides": 2
+},
+{
+"case": "case_17050",
+"cls": "scc",
+"kind": "scc",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_10627",
+"cls": "benign_tumour",
+"kind": "benign jaw tumour",
+"site": "mandib",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_15277",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07088",
+"cls": "precancer",
+"kind": "precancer",
+"site": "mandib",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_04383",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "oropharyn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_04823",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "palat",
+"he_slides": [],
+"other_slides": 2
+},
+{
+"case": "case_04730",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_20665",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "epiglott",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18147",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "oral mucosa",
+"he_slides": [
+"slide_H&E_1.tiff",
+"slide_H&E_3.tiff",
+"slide_H&E_4.tiff",
+"slide_H&E_5.tiff",
+"slide_H&E_6.tiff",
+"slide_H&E_7.tiff"
+],
+"other_slides": 2
+},
+{
+"case": "case_12394",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07147",
+"cls": "benign_tumour",
+"kind": "pleomorphic adenoma",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_13384",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_06555",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02435",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "tonsil",
+"he_slides": [],
+"other_slides": 13
+},
+{
+"case": "case_19345",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 1
+},
+{
+"case": "case_09926",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "mandib",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09792",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "lower lip",
+"he_slides": [],
+"other_slides": 8
+},
+{
+"case": "case_06374",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "nasopharyn",
+"he_slides": [],
+"other_slides": 2
+},
+{
+"case": "case_12034",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "oral mucosa",
+"he_slides": [
+"slide_H&E_9.tiff"
+],
+"other_slides": 10
+},
+{
+"case": "case_14163",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_06868",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_04220",
+"cls": "scc",
+"kind": "scc",
+"site": "oral cavity",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02171",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09897",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "laryn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_00638",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18971",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07092",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09170",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "tongue",
+"he_slides": [],
+"other_slides": 10
+},
+{
+"case": "case_12720",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "nasopharyn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_17490",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "salivary",
+"he_slides": [],
+"other_slides": 5
+},
+{
+"case": "case_17501",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_16141",
+"cls": "scc",
+"kind": "scc",
+"site": "vocal fold",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11522",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "oral cavity",
+"he_slides": [],
+"other_slides": 5
+},
+{
+"case": "case_03720",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_04941",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "salivary",
+"he_slides": [],
+"other_slides": 2
+},
+{
+"case": "case_20694",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_03628",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_05662",
+"cls": "scc",
+"kind": "scc",
+"site": "gingiv",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18856",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_01562",
+"cls": "scc",
+"kind": "scc",
+"site": "oropharyn",
+"he_slides": [],
+"other_slides": 1
+},
+{
+"case": "case_19669",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "vocal cord",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_03035",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02356",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09737",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11875",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "tongue",
+"he_slides": [],
+"other_slides": 1
+},
+{
+"case": "case_06950",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_14985",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_01994",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [],
+"other_slides": 3
+},
+{
+"case": "case_18279",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "salivary",
+"he_slides": [],
+"other_slides": 7
+},
+{
+"case": "case_08853",
+"cls": "scc",
+"kind": "scc",
+"site": "salivary",
+"he_slides": [],
+"other_slides": 7
+},
+{
+"case": "case_19751",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11460",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09658",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_06382",
+"cls": "scc",
+"kind": "scc",
+"site": "tongue",
+"he_slides": [
+"slide_H&E_5.tiff"
+],
+"other_slides": 5
+},
+{
+"case": "case_14713",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "tonsil",
+"he_slides": [],
+"other_slides": 8
+},
+{
+"case": "case_07161",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "vocal cord",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11388",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09109",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18199",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_13594",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_16648",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "palat",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_17686",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "palat",
+"he_slides": [
+"slide_H&E_5.tiff"
+],
+"other_slides": 5
+},
+{
+"case": "case_19168",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_13725",
+"cls": "benign_tumour",
+"kind": "other benign salivary tumour",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_08445",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_04837",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_01585",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_03980",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_12941",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_2.tiff"
+],
+"other_slides": 5
+},
+{
+"case": "case_05516",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09703",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02978",
+"cls": "benign_tumour",
+"kind": "pleomorphic adenoma",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_3.tiff"
+],
+"other_slides": 2
+},
+{
+"case": "case_19204",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "hypopharyn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_20457",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18213",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_2.tiff"
+],
+"other_slides": 2
+},
+{
+"case": "case_09748",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_12294",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07157",
+"cls": "metastasis",
+"kind": "metastasis",
+"site": "tonsil",
+"he_slides": [],
+"other_slides": 6
+},
+{
+"case": "case_14069",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "jaw",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18055",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 6
+},
+{
+"case": "case_04954",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_03344",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_15634",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_05099",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_5.tiff",
+"slide_H&E_6.tiff",
+"slide_H&E_7.tiff"
+],
+"other_slides": 5
+},
+{
+"case": "case_18247",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19437",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_16835",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "oropharyn",
+"he_slides": [],
+"other_slides": 6
+},
+{
+"case": "case_13964",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18673",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "salivary",
+"he_slides": [],
+"other_slides": 1
+},
+{
+"case": "case_00083",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11771",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_06292",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11094",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "jaw",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02729",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_14442",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "nasopharyn",
+"he_slides": [
+"slide_H&E_2.tiff"
+],
+"other_slides": 2
+},
+{
+"case": "case_18822",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "mandib",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_10512",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "parotid",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff",
+"slide_H&E_3.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18979",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_04283",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "palat",
+"he_slides": [
+"slide_H&E_1.tiff"
+],
+"other_slides": 4
+},
+{
+"case": "case_06657",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "tongue",
+"he_slides": [],
+"other_slides": 5
+},
+{
+"case": "case_07909",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_08265",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "palat",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_14842",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_01732",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "tongue",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19862",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_08099",
+"cls": "metastasis",
+"kind": "metastasis",
+"site": "salivary",
+"he_slides": [],
+"other_slides": 6
+},
+{
+"case": "case_13693",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11525",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07401",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "salivary",
+"he_slides": [],
+"other_slides": 6
+},
+{
+"case": "case_15659",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_19512",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_03095",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_06704",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "oral cavity",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_20718",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "nasopharyn",
+"he_slides": [],
+"other_slides": 1
+},
+{
+"case": "case_13963",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "palat",
+"he_slides": [],
+"other_slides": 6
+},
+{
+"case": "case_04553",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "palat",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 5
+},
+{
+"case": "case_00373",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "vocal cord",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_04586",
+"cls": "benign_tumour",
+"kind": "other benign tumour",
+"site": "oral mucosa",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_20827",
+"cls": "benign_tumour",
+"kind": "pleomorphic adenoma",
+"site": "parotid",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02158",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "vocal cord",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_12630",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_12418",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02668",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11117",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_07520",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "palat",
+"he_slides": [],
+"other_slides": 2
+},
+{
+"case": "case_07060",
+"cls": "metastasis",
+"kind": "metastasis",
+"site": "salivary",
+"he_slides": [],
+"other_slides": 3
+},
+{
+"case": "case_11079",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11258",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "maxill",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_17484",
+"cls": "benign_tumour",
+"kind": "other benign tumour",
+"site": "tongue",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_14419",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_08194",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_06770",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_00626",
+"cls": "unclassified",
+"kind": "unclassified",
+"site": "epiglott",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02755",
+"cls": "scc",
+"kind": "scc",
+"site": "nasopharyn",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_2.tiff",
+"slide_H&E_3.tiff"
+],
+"other_slides": 1
+},
+{
+"case": "case_12138",
+"cls": "benign_tumour",
+"kind": "pleomorphic adenoma",
+"site": "parotid",
+"he_slides": [
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff",
+"slide_H&E_3.tiff"
+],
+"other_slides": 1
+},
+{
+"case": "case_01565",
+"cls": "benign_tumour",
+"kind": "other benign salivary tumour",
+"site": "parotid",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_00926",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_08202",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_00054",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_05909",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_08991",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_16642",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_00257",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09962",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_10963",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "palat",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_02384",
+"cls": "benign_tumour",
+"kind": "other benign salivary tumour",
+"site": "salivary",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 1
+},
+{
+"case": "case_09129",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "palat",
+"he_slides": [
+"slide_H&E_1.tiff"
+],
+"other_slides": 1
+},
+{
+"case": "case_09781",
+"cls": "metastasis",
+"kind": "metastasis",
+"site": "salivary",
+"he_slides": [],
+"other_slides": 5
+},
+{
+"case": "case_03976",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_08984",
+"cls": "non_tumour",
+"kind": "cyst",
+"site": "parotid",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff",
+"slide_H&E_3.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_17566",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "oral cavity",
+"he_slides": [
+"slide_H&E_2.tiff"
+],
+"other_slides": 2
+},
+{
+"case": "case_16372",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff",
+"slide_H&E_3.tiff",
+"slide_H&E_4.tiff"
+],
+"other_slides": 7
+},
+{
+"case": "case_05393",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_13386",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_05603",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_15373",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "parotid",
+"he_slides": [],
+"other_slides": 4
+},
+{
+"case": "case_01995",
+"cls": "metastasis",
+"kind": "metastasis",
+"site": "nasopharyn",
+"he_slides": [
+"slide_H&E_3.tiff"
+],
+"other_slides": 3
+},
+{
+"case": "case_04743",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11292",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_08046",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "palat",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_16042",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_14371",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_14422",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "parotid",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff",
+"slide_H&E_2.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09194",
+"cls": "metastasis",
+"kind": "metastasis",
+"site": "parotid",
+"he_slides": [
+"slide_H&E_7.tiff"
+],
+"other_slides": 7
+},
+{
+"case": "case_14100",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "palat",
+"he_slides": [],
+"other_slides": 5
+},
+{
+"case": "case_18440",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_21000",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_09441",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "mouth",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_08682",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "oropharyn",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11076",
+"cls": "several specimens",
+"kind": "several specimens",
+"site": "oral cavity",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_18030",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_16777",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_15868",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "nasopharyn",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_00561",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_12020",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_11881",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_01421",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_17030",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 1
+},
+{
+"case": "case_14830",
+"cls": "non_tumour",
+"kind": "tonsillitis or lymphoid hyperplasia",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff",
+"slide_H&E_1.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_15538",
+"cls": "other_cancer",
+"kind": "other_cancer",
+"site": "salivary",
+"he_slides": [],
+"other_slides": 6
+},
+{
+"case": "case_00523",
+"cls": "benign_tumour",
+"kind": "papilloma",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+},
+{
+"case": "case_03921",
+"cls": "non_tumour",
+"kind": "other non-tumour lesion",
+"site": "tonsil",
+"he_slides": [
+"slide_H&E_0.tiff"
+],
+"other_slides": 0
+}
+]

@@ -146,7 +146,11 @@ SinaiU-OMP, then the Gdańsk slides), and tumour grade once on CPTAC:
 [docs/portability/CONFIRMATION.md](docs/portability/CONFIRMATION.md). No public collection is left
 untouched. The largest open gap is carcinoma against benign tumours: a second judge beside the frozen
 method closes more than half of it (`tools/portability/benign_aware.py`; plan, sections 0 and 2.19), and
-its repaired recipe still needs a collection with benign tumours that has not been seen.
+its repaired recipe still needs a collection with benign tumours that has not been seen. One is waiting:
+access to HISTAI's slides (`histai/HISTAI-mixed` on Hugging Face) was requested on 19 December from the owner's
+account. When it is granted: the cases to use are already fixed in `features/portability/lists/histai_mixed_cases.json`
+(`tools/portability/histai_cases.py`), the plan and marks are in `CONFIRMATION.md` section 14, and what is left to write
+is a reader that takes 16 tiles per slide by range requests, as `gumed_features.py` does for Gdańsk.
 
 ```bash
 pip install -r tools/phone/requirements.txt -r tools/portability/requirements.txt

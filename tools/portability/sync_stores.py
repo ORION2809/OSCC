@@ -21,7 +21,7 @@ from paths import LISTS, OUT, REPO, WORK  # noqa: E402
 KEPT = REPO / "features" / "portability"
 FILES_OUT = ["scale_regressor_uni.npz", "scale_regressor_meta.json", "scale_table_v2.json", "multi_oscc_scale.json", "scale_table.json"]
 FILES_LISTS = ["orchid_sizes.json", "rahman_local_hashes.json", "tcga_hnsc_slides.json", "tcga_hnsc_grades.json", "cptac_hnscc_slides.json",
-               "alexandria_seen_before_confirmation.json", "mendeley_7m9zkcx539_files.json", "mendeley_y9cjhmf8rz_files.json", "cptac_hnscc_clinical.json", "gumed_slides.json", "benign_aware_choice.json", "benign_aware_choice_v2.json"]
+               "alexandria_seen_before_confirmation.json", "mendeley_7m9zkcx539_files.json", "mendeley_y9cjhmf8rz_files.json", "cptac_hnscc_clinical.json", "gumed_slides.json", "benign_aware_choice.json", "benign_aware_choice_v2.json", "histai_mixed_cases.json"]
 
 
 def copy_if_changed(src: Path, dst: Path) -> int:
