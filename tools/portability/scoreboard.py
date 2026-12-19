@@ -211,6 +211,48 @@ def main() -> int:
             text += ["", "Added after the run, not part of the plan. With a scale read for each picture instead of one per image size: " + "; ".join(got) + "."]
             record[f"{name}_each_extra"] = each
         record[f"{name}_confirmation"] = k
+    gumed, aware, develop = saved("confirm_gumed.json"), saved("confirm_gumed_benign_aware.json"), saved("benign_aware_develop.json")
+    if gumed:
+        n = gumed["slides_by_class"]
+        text += ["", f"Gdańsk slides (Medical University of Gdańsk, Poland): scanned slides of mouth, throat, salivary gland, larynx and jaw from an open catalogue, read through its viewer. "
+                 f"{n['scc'][0]} slides of squamous cell carcinoma ({n['scc'][1]} cases), {n['benign_tumour'][0]} of benign tumours ({n['benign_tumour'][1]}), {n['non_tumour'][0]} of cysts, "
+                 f"inflammation and reactive lesions ({n['non_tumour'][1]}). No slide is labelled normal, and no teacher has seen a benign tumour.", "",
+                 "| Question | Not cancer / cancer (slides) | Before adaptation | After adaptation | Trained inside it | Sensitivity / specificity, ten of its non-cancer slides | Within 0.03 of inside |", "|---|---|---|---|---|---|---|"]
+        for q, r in gumed.items():
+            if isinstance(r, dict) and "inside" in r:
+                prim = r[next(x for x in r if x.startswith("primary"))]
+                bar = max(r["inside"].values(), key=lambda v: v[0])
+                ss = prim["sensitivity_specificity_ten_slides"]
+                text.append(f"| {q[0].upper() + q[1:]} | {r['slides'][0]} / {r['slides'][1]} | {prim['combined']['auroc']:.3f} [{prim['combined']['ci'][0]:.2f}-{prim['combined']['ci'][1]:.2f}] | "
+                            f"**{prim['adapted']['auroc']:.3f} [{prim['adapted']['ci'][0]:.2f}-{prim['adapted']['ci'][1]:.2f}]** | {bar[0]:.3f} | {ss[0]:.2f} / {ss[1]:.2f} | {'yes' if r['passed'] else 'no'} |")
+        last = [r for r in gumed.values() if isinstance(r, dict) and "by_kind_of_non_cancer_slide" in r][-1]
+        text += ["", "Planned read-out, all non-cancer slides against the cancer slides, by kind of non-cancer slide (AUROC against the cancer slides; share called cancer): "
+                 + "; ".join(f"{k} {v['auroc_against_cancer'][0]:.2f}, {v['share_called_cancer']:.2f}" for k, v in last["by_kind_of_non_cancer_slide"].items()) + ".",
+                 "By site of the cancer (AUROC against all non-cancer slides): " + "; ".join(f"{k} {v['auroc_against_non_cancer'][0]:.2f} ({v['slides']} slides)" for k, v in last["by_site_of_the_cancer"].items()) + "."]
+        record["gumed_confirmation"] = gumed
+    if develop and aware:
+        recipe = aware["recipe"]
+        text += ["", "## Teaching the method benign tumours", "",
+                 "Every expert of the frozen method learned cancer against normal tissue. With collections that hold benign tumours as extra teachers (a collection is never its own teacher), "
+                 "three ways of using them were compared on SinaiU-OMP, which had been scored before, and the one chosen by a rule fixed beforehand was run once on the Gdańsk slides (`CONFIRMATION.md`, third plan).", "",
+                 "Development, SinaiU-OMP (benign teachers: Gdańsk and DOLCHID). AUROC after adaptation:", "",
+                 "| Method | " + " | ".join(q[0].upper() + q[1:] for q in develop if isinstance(develop[q], dict) and "frozen" in develop[q]) + " | Mean over the nine held-out sets of the scoreboard |", "|---|---|---|---|"]
+        qs = [q for q in develop if isinstance(develop[q], dict) and "frozen" in develop[q]]
+        for m in ["frozen"] + develop["recipes"]:
+            name = f"**{m[0].upper() + m[1:]} (chosen)**" if m == recipe else m[0].upper() + m[1:]
+            text.append(f"| {name} | " + " | ".join(f"{develop[q][m]['adapted']['auroc']:.3f} [{develop[q][m]['adapted']['ci'][0]:.2f}-{develop[q][m]['adapted']['ci'][1]:.2f}]" for q in qs) + f" | {develop['guard_mean'][m]:.3f} |")
+        text += ["", f"Confirmation, Gdańsk slides (benign teachers: SinaiU-OMP and DOLCHID), run once:", "",
+                 "| Question | Frozen method | Benign-aware method | Gain [95% interval] | Trained inside it | Within 0.03 of inside |", "|---|---|---|---|---|---|"]
+        for q, r in aware.items():
+            if isinstance(r, dict) and "inside" in r:
+                bar = max(r["inside"].values(), key=lambda v: v[0])
+                f, a, g = r["frozen"]["adapted"], r[recipe]["adapted"], r["gain_over_frozen"]
+                text.append(f"| {q[0].upper() + q[1:]} | {f['auroc']:.3f} [{f['ci'][0]:.2f}-{f['ci'][1]:.2f}] | **{a['auroc']:.3f} [{a['ci'][0]:.2f}-{a['ci'][1]:.2f}]** | {g[0]:+.3f} [{g[1]:+.3f} to {g[2]:+.3f}] | {bar[0]:.3f} | {'yes' if r['passed'] else 'no'} |")
+        q2 = next(q for q in aware if q.startswith("benign"))
+        text += ["", "Benign tumours against squamous cell carcinoma, by diagnosis (AUROC against the cancer slides, frozen then benign-aware; share called cancer, frozen then benign-aware): "
+                 + "; ".join(f"{k} ({v['pictures']} slides) {aware[q2]['frozen']['by_diagnosis'][k]['auroc_against_cancer'][0]:.2f} to {v['auroc_against_cancer'][0]:.2f}, "
+                             f"{aware[q2]['frozen']['by_diagnosis'][k]['share_called_cancer']:.2f} to {v['share_called_cancer']:.2f}" for k, v in aware[q2][recipe]["by_diagnosis"].items()) + "."]
+        record["benign_aware"] = {"develop": develop, "confirm": aware}
     if patients:
         text += ["", "## ORCHID by patient", "",
                  "ORCHID's label is the patient's diagnosis, whatever the single picture shows. The same scores read by patient",
