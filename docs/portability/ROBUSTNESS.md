@@ -85,3 +85,16 @@ setting. B tests one assumption of the method, and it simulates the share of can
 first look on sixteen sets, too few to set a clinical warning level; its threshold 0.93 is fixed here without having seen any estimate.
 
 Writes `work/portability/out/robustness.json`; the evidence copy goes to `docs/portability/evidence/`.
+
+## Correction, 19 December 2026, before any result of this plan was seen
+
+Written after a smoke test of the script on two sets (NDB fine and SinaiU-OMP normal against OSCC, part A only, and part B on NDB
+fine with two drawings), which showed nothing about any mark below. The set counts above are wrong arithmetic: nine scoreboard rows
+and eight kept-aside questions make **seventeen** sets, not sixteen. By the rule written above ("all except ORCHID OSMF, SinaiU-OMP
+with benign lesions, and Gdańsk's benign and all-non-cancer questions"), the primary sets are **thirteen**: the twelve named, plus
+Gdańsk's non-tumour question. The rule stands and the counts follow it: "the twelve primary sets" in parts A and B means these
+thirteen, and "over the sixteen sets" in part C means the seventeen. Gdańsk's non-tumour question is therefore both a primary set
+(parts A and B) and one of the four sets where the frozen method fell short (part C, mark b). Nothing else changes.
+
+The frozen figures on record that part A must reproduce are those in `evidence/scoreboard.json` (`draw2_both_encoders_two_scales`)
+and the `confirm_*.json` files.
