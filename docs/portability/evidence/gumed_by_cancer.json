@@ -1,0 +1,251 @@
+{
+ "non-tumour tissue against squamous cell carcinoma": {
+  "site: mouth": {
+   "slides": 23,
+   "cases": 4,
+   "frozen": 0.95,
+   "second_judge_alone": 0.592,
+   "round_2": 0.73,
+   "round_3": 0.862,
+   "share_that_taught_not_cancer_in_round_2": 0.43
+  },
+  "site: throat": {
+   "slides": 49,
+   "cases": 26,
+   "frozen": 0.906,
+   "second_judge_alone": 0.799,
+   "round_2": 0.91,
+   "round_3": 0.916,
+   "share_that_taught_not_cancer_in_round_2": 0.18
+  },
+  "site: larynx": {
+   "slides": 79,
+   "cases": 7,
+   "frozen": 0.878,
+   "second_judge_alone": 0.697,
+   "round_2": 0.841,
+   "round_3": 0.88,
+   "share_that_taught_not_cancer_in_round_2": 0.3
+  },
+  "diagnosis: Squamous cell carcinoma, HPV negative": {
+   "slides": 9,
+   "cases": 4,
+   "frozen": 0.847,
+   "second_judge_alone": 0.771,
+   "round_2": 0.897,
+   "round_3": 0.886,
+   "share_that_taught_not_cancer_in_round_2": 0.33
+  },
+  "diagnosis: Squamous cell carcinoma, HPV positive": {
+   "slides": 27,
+   "cases": 10,
+   "frozen": 0.943,
+   "second_judge_alone": 0.878,
+   "round_2": 0.962,
+   "round_3": 0.956,
+   "share_that_taught_not_cancer_in_round_2": 0.04
+  },
+  "diagnosis: Squamous cell carcinoma, NOS": {
+   "slides": 80,
+   "cases": 10,
+   "frozen": 0.885,
+   "second_judge_alone": 0.694,
+   "round_2": 0.846,
+   "round_3": 0.886,
+   "share_that_taught_not_cancer_in_round_2": 0.3
+  },
+  "diagnosis: Squamous cell carcinoma, keratinizing, NOS": {
+   "slides": 12,
+   "cases": 1,
+   "frozen": 0.925,
+   "second_judge_alone": 0.447,
+   "round_2": 0.622,
+   "round_3": 0.794,
+   "share_that_taught_not_cancer_in_round_2": 0.58
+  },
+  "diagnosis: Squamous cell carcinoma, nonkeratinizing, NOS": {
+   "slides": 13,
+   "cases": 10,
+   "frozen": 0.838,
+   "second_judge_alone": 0.678,
+   "round_2": 0.794,
+   "round_3": 0.824,
+   "share_that_taught_not_cancer_in_round_2": 0.38
+  },
+  "diagnosis: Verrucous squamous cell carcinoma": {
+   "slides": 10,
+   "cases": 2,
+   "frozen": 0.975,
+   "second_judge_alone": 0.744,
+   "round_2": 0.833,
+   "round_3": 0.93,
+   "share_that_taught_not_cancer_in_round_2": 0.3
+  }
+ },
+ "benign tumours against squamous cell carcinoma": {
+  "site: mouth": {
+   "slides": 23,
+   "cases": 4,
+   "frozen": 0.849,
+   "second_judge_alone": 0.768,
+   "round_2": 0.917,
+   "round_3": 0.91,
+   "share_that_taught_not_cancer_in_round_2": 0.22
+  },
+  "site: throat": {
+   "slides": 49,
+   "cases": 26,
+   "frozen": 0.871,
+   "second_judge_alone": 0.938,
+   "round_2": 0.969,
+   "round_3": 0.953,
+   "share_that_taught_not_cancer_in_round_2": 0.08
+  },
+  "site: larynx": {
+   "slides": 79,
+   "cases": 7,
+   "frozen": 0.821,
+   "second_judge_alone": 0.849,
+   "round_2": 0.939,
+   "round_3": 0.921,
+   "share_that_taught_not_cancer_in_round_2": 0.18
+  },
+  "diagnosis: Squamous cell carcinoma, HPV negative": {
+   "slides": 9,
+   "cases": 4,
+   "frozen": 0.802,
+   "second_judge_alone": 0.907,
+   "round_2": 0.94,
+   "round_3": 0.907,
+   "share_that_taught_not_cancer_in_round_2": 0.22
+  },
+  "diagnosis: Squamous cell carcinoma, HPV positive": {
+   "slides": 27,
+   "cases": 10,
+   "frozen": 0.902,
+   "second_judge_alone": 0.987,
+   "round_2": 0.987,
+   "round_3": 0.977,
+   "share_that_taught_not_cancer_in_round_2": 0.0
+  },
+  "diagnosis: Squamous cell carcinoma, NOS": {
+   "slides": 80,
+   "cases": 10,
+   "frozen": 0.824,
+   "second_judge_alone": 0.85,
+   "round_2": 0.941,
+   "round_3": 0.925,
+   "share_that_taught_not_cancer_in_round_2": 0.17
+  },
+  "diagnosis: Squamous cell carcinoma, keratinizing, NOS": {
+   "slides": 12,
+   "cases": 1,
+   "frozen": 0.801,
+   "second_judge_alone": 0.654,
+   "round_2": 0.862,
+   "round_3": 0.852,
+   "share_that_taught_not_cancer_in_round_2": 0.33
+  },
+  "diagnosis: Squamous cell carcinoma, nonkeratinizing, NOS": {
+   "slides": 13,
+   "cases": 10,
+   "frozen": 0.845,
+   "second_judge_alone": 0.864,
+   "round_2": 0.945,
+   "round_3": 0.916,
+   "share_that_taught_not_cancer_in_round_2": 0.15
+  },
+  "diagnosis: Verrucous squamous cell carcinoma": {
+   "slides": 10,
+   "cases": 2,
+   "frozen": 0.898,
+   "second_judge_alone": 0.883,
+   "round_2": 0.974,
+   "round_3": 0.971,
+   "share_that_taught_not_cancer_in_round_2": 0.1
+  }
+ },
+ "all non-cancer slides against squamous cell carcinoma": {
+  "site: mouth": {
+   "slides": 23,
+   "cases": 4,
+   "frozen": 0.869,
+   "second_judge_alone": 0.692,
+   "round_2": 0.829,
+   "round_3": 0.851,
+   "share_that_taught_not_cancer_in_round_2": 0.22
+  },
+  "site: throat": {
+   "slides": 49,
+   "cases": 26,
+   "frozen": 0.863,
+   "second_judge_alone": 0.878,
+   "round_2": 0.918,
+   "round_3": 0.914,
+   "share_that_taught_not_cancer_in_round_2": 0.1
+  },
+  "site: larynx": {
+   "slides": 79,
+   "cases": 7,
+   "frozen": 0.845,
+   "second_judge_alone": 0.785,
+   "round_2": 0.897,
+   "round_3": 0.896,
+   "share_that_taught_not_cancer_in_round_2": 0.18
+  },
+  "diagnosis: Squamous cell carcinoma, HPV negative": {
+   "slides": 9,
+   "cases": 4,
+   "frozen": 0.786,
+   "second_judge_alone": 0.849,
+   "round_2": 0.885,
+   "round_3": 0.856,
+   "share_that_taught_not_cancer_in_round_2": 0.22
+  },
+  "diagnosis: Squamous cell carcinoma, HPV positive": {
+   "slides": 27,
+   "cases": 10,
+   "frozen": 0.913,
+   "second_judge_alone": 0.94,
+   "round_2": 0.962,
+   "round_3": 0.964,
+   "share_that_taught_not_cancer_in_round_2": 0.0
+  },
+  "diagnosis: Squamous cell carcinoma, NOS": {
+   "slides": 80,
+   "cases": 10,
+   "frozen": 0.851,
+   "second_judge_alone": 0.784,
+   "round_2": 0.9,
+   "round_3": 0.9,
+   "share_that_taught_not_cancer_in_round_2": 0.17
+  },
+  "diagnosis: Squamous cell carcinoma, keratinizing, NOS": {
+   "slides": 12,
+   "cases": 1,
+   "frozen": 0.825,
+   "second_judge_alone": 0.564,
+   "round_2": 0.774,
+   "round_3": 0.778,
+   "share_that_taught_not_cancer_in_round_2": 0.33
+  },
+  "diagnosis: Squamous cell carcinoma, nonkeratinizing, NOS": {
+   "slides": 13,
+   "cases": 10,
+   "frozen": 0.786,
+   "second_judge_alone": 0.784,
+   "round_2": 0.835,
+   "round_3": 0.829,
+   "share_that_taught_not_cancer_in_round_2": 0.23
+  },
+  "diagnosis: Verrucous squamous cell carcinoma": {
+   "slides": 10,
+   "cases": 2,
+   "frozen": 0.913,
+   "second_judge_alone": 0.823,
+   "round_2": 0.882,
+   "round_3": 0.923,
+   "share_that_taught_not_cancer_in_round_2": 0.1
+  }
+ }
+}

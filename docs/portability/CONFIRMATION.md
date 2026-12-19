@@ -725,14 +725,16 @@ What this shows.
   0.51 to 0.88. The second judge had 291 camera pictures from Egypt as its only teacher and judged whole scanned slides from Poland.
 - **It also helps on kinds its teacher does not hold**: myoepithelioma 0.70 to 0.93. Warthin tumour and the papillomas were
   told from carcinoma by the frozen method already (0.97 and 0.99) and stay there.
-- **It breaks on this collection's non-tumour slides**, most of which are tonsil. Alone, the second judge scores 0.71 on
-  that question, and with it chronic tonsillitis falls from 0.95 to 0.85 against the cancer slides. The teaching pictures
-  show how: on that question 43 of the 130 pictures that taught "not cancer" were carcinoma. The second judge is "sure" a
-  carcinoma is not cancer when it is unlike the carcinomas it was taught (its one teacher holds oral carcinoma photographed
-  field by field; this collection's carcinomas are mostly of the larynx and tonsil, on whole slides), and the rule let that teach.
-- So the flaw is in the rule, not in the idea: the second judge was allowed to say what is not cancer on tissue and on
-  carcinomas unlike its teacher's. It should only be able to take a picture off the cancer list when it recognises a
-  benign tumour.
+- **It breaks the main question, and the harm sits in particular carcinoma slides** (by site and diagnosis in section 13;
+  *this bullet was corrected on 19 December, 13:15: as first written it put the harm on tonsil tissue and on carcinomas of
+  the larynx and tonsil, which the figures do not bear out*). Alone, the second judge scores 0.71 on that question. Against
+  the non-tumour slides, the carcinomas of the mouth fall from 0.95 to 0.73 (23 slides of 4 cases: one carcinoma that
+  infiltrates the jaw bone, 12 slides, 0.93 to 0.62; verrucous carcinoma, 0.98 to 0.83), those of the larynx from 0.88 to
+  0.84, and those of the throat do not fall (0.91 to 0.91; HPV-positive tonsil carcinoma 0.94 to 0.96). The teaching
+  pictures show the mechanism: on that question 43 of the 130 pictures that taught "not cancer" were carcinoma slides. The
+  second judge is "sure" such a slide is not cancer, and the rule let that teach. Chronic tonsillitis reads 0.95 then
+  0.85 against the cancer slides because carcinoma slides moved down, not because tonsil moved up.
+- So the flaw is in the rule, not in the idea: one judge with one teacher was allowed to say, alone, what is not cancer.
 
 ### 10. Round 3: a second judge that does not break the main question (development on both collections; 19 December, 12:44 to 13:02)
 
@@ -740,7 +742,7 @@ Both collections with benign tumours have now been scored with a second judge, s
 every figure in this section is a development figure: SinaiU-OMP with Gdańsk as benign teacher, Gdańsk with SinaiU-OMP.
 `python tools/portability/benign_aware.py develop3`, `evidence/benign_aware_develop3.json`.
 
-What round 2's judge lacked is carcinomas unlike its one teacher's. Two ways of supplying that were tried.
+Round 2's judge, with one teacher, takes some carcinoma slides for "surely not cancer" (section 13 says which). Two repairs were tried.
 
 *A benign-tumour detector* (the teacher's benign tumours against everything else in it), so that a picture leaves the cancer
 list only when it is recognised as a benign tumour. It does not carry between the two labs: benign tumours against the rest
@@ -844,3 +846,52 @@ With a case's highest slide in place of the mean the figures are within 0.03 of 
   first one does not (0.906).
 - This reading was chosen after the by-slide results were known. The planned reading is by slide, and by slide no mark of
   parts A and B was met except "improved".
+
+### 13. The carcinoma slides by site and by diagnosis under each recipe (19 December, 13:14; added after the runs, not in the plan)
+
+Written to check the explanation first given in section 9, which it corrects. Each group of carcinoma slides against the
+question's non-cancer slides (AUROC): the frozen method, the second judge alone, the round 2 recipe (the one of the
+confirmation), the round 3 recipe; and the share of the group that taught "not cancer" in round 2's teaching step.
+`python tools/portability/gumed_by_cancer.py`, `evidence/gumed_by_cancer.json`.
+
+Non-tumour slides against carcinoma:
+
+| Carcinoma slides | Slides (cases) | Frozen | Second judge alone | Round 2 | Round 3 | Share that taught "not cancer" in round 2 |
+|---|---|---|---|---|---|---|
+| Of the mouth | 23 (4) | 0.950 | 0.592 | 0.730 | 0.862 | 0.43 |
+| Of the throat | 49 (26) | 0.906 | 0.799 | 0.910 | 0.916 | 0.18 |
+| Of the larynx | 79 (7) | 0.878 | 0.697 | 0.841 | 0.880 | 0.30 |
+| Squamous cell carcinoma, HPV negative | 9 (4) | 0.847 | 0.771 | 0.897 | 0.886 | 0.33 |
+| Squamous cell carcinoma, HPV positive | 27 (10) | 0.943 | 0.878 | 0.962 | 0.956 | 0.04 |
+| Squamous cell carcinoma, NOS | 80 (10) | 0.885 | 0.694 | 0.846 | 0.886 | 0.30 |
+| Squamous cell carcinoma, keratinizing, NOS | 12 (1) | 0.925 | 0.447 | 0.622 | 0.794 | 0.58 |
+| Squamous cell carcinoma, nonkeratinizing, NOS | 13 (10) | 0.838 | 0.678 | 0.794 | 0.824 | 0.38 |
+| Verrucous squamous cell carcinoma | 10 (2) | 0.975 | 0.744 | 0.833 | 0.930 | 0.30 |
+
+Benign tumours against carcinoma:
+
+| Carcinoma slides | Slides (cases) | Frozen | Second judge alone | Round 2 | Round 3 | Share that taught "not cancer" in round 2 |
+|---|---|---|---|---|---|---|
+| Of the mouth | 23 (4) | 0.849 | 0.768 | 0.917 | 0.910 | 0.22 |
+| Of the throat | 49 (26) | 0.871 | 0.938 | 0.969 | 0.953 | 0.08 |
+| Of the larynx | 79 (7) | 0.821 | 0.849 | 0.939 | 0.921 | 0.18 |
+| Squamous cell carcinoma, HPV negative | 9 (4) | 0.802 | 0.907 | 0.940 | 0.907 | 0.22 |
+| Squamous cell carcinoma, HPV positive | 27 (10) | 0.902 | 0.987 | 0.987 | 0.977 | 0.00 |
+| Squamous cell carcinoma, NOS | 80 (10) | 0.824 | 0.850 | 0.941 | 0.925 | 0.17 |
+| Squamous cell carcinoma, keratinizing, NOS | 12 (1) | 0.801 | 0.654 | 0.862 | 0.852 | 0.33 |
+| Squamous cell carcinoma, nonkeratinizing, NOS | 13 (10) | 0.845 | 0.864 | 0.945 | 0.916 | 0.15 |
+| Verrucous squamous cell carcinoma | 10 (2) | 0.898 | 0.883 | 0.974 | 0.971 | 0.10 |
+
+- **On benign tumours against carcinoma the second judge helps at every site and for every kind of carcinoma**: mouth 0.85 to
+  0.92, throat 0.87 to 0.97, larynx 0.82 to 0.94 (round 2), and nearly as much in round 3.
+- **On the main question the harm of round 2 is concentrated**: one carcinoma of the floor of the mouth that infiltrates the jaw
+  (12 slides of one case; 0.93 to 0.62, and 58% of its slides taught "not cancer"), verrucous carcinoma
+  (0.97 to 0.83; a variant that looks bland by design of the disease), and the larynx carcinomas filed as "squamous cell
+  carcinoma, NOS" (0.89 to 0.85). HPV-positive carcinoma, nearly all of it tonsil, gains (0.94 to 0.96).
+- Round 3 brings the larynx and the verrucous carcinomas back to where the frozen method had them and the jaw-infiltrating
+  case most of the way (0.79).
+- Whether the slides of that one case show tumour in their sixteen tiles was not checked. The one slide of it whose tiles
+  were looked at, before any scoring, showed bone and blood. If the second judge is right about such tiles, part of what
+  counts as harm by slide is a slide carrying its case's diagnosis; by case (section 12) round 2 still loses on the main
+  question (0.954 to 0.906), so that is not all of it.
+- Four cases of mouth carcinoma are too few to say anything firm about the mouth alone.

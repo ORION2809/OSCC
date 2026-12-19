@@ -1,0 +1,33 @@
+
+non-tumour tissue against squamous cell carcinoma
+   site: mouth                                                 23 slides,  4 cases: frozen 0.950  judge alone 0.592  round 2 0.730  round 3 0.862  taught 'not cancer' 0.43
+   site: throat                                                49 slides, 26 cases: frozen 0.906  judge alone 0.799  round 2 0.910  round 3 0.916  taught 'not cancer' 0.18
+   site: larynx                                                79 slides,  7 cases: frozen 0.878  judge alone 0.697  round 2 0.841  round 3 0.880  taught 'not cancer' 0.30
+   diagnosis: Squamous cell carcinoma, HPV negative             9 slides,  4 cases: frozen 0.847  judge alone 0.771  round 2 0.897  round 3 0.886  taught 'not cancer' 0.33
+   diagnosis: Squamous cell carcinoma, HPV positive            27 slides, 10 cases: frozen 0.943  judge alone 0.878  round 2 0.962  round 3 0.956  taught 'not cancer' 0.04
+   diagnosis: Squamous cell carcinoma, NOS                     80 slides, 10 cases: frozen 0.885  judge alone 0.694  round 2 0.846  round 3 0.886  taught 'not cancer' 0.30
+   diagnosis: Squamous cell carcinoma, keratinizing, NOS       12 slides,  1 cases: frozen 0.925  judge alone 0.447  round 2 0.622  round 3 0.794  taught 'not cancer' 0.58
+   diagnosis: Squamous cell carcinoma, nonkeratinizing, NOS    13 slides, 10 cases: frozen 0.838  judge alone 0.678  round 2 0.794  round 3 0.824  taught 'not cancer' 0.38
+   diagnosis: Verrucous squamous cell carcinoma                10 slides,  2 cases: frozen 0.975  judge alone 0.744  round 2 0.833  round 3 0.930  taught 'not cancer' 0.30
+
+benign tumours against squamous cell carcinoma
+   site: mouth                                                 23 slides,  4 cases: frozen 0.849  judge alone 0.768  round 2 0.917  round 3 0.910  taught 'not cancer' 0.22
+   site: throat                                                49 slides, 26 cases: frozen 0.871  judge alone 0.938  round 2 0.969  round 3 0.953  taught 'not cancer' 0.08
+   site: larynx                                                79 slides,  7 cases: frozen 0.821  judge alone 0.849  round 2 0.939  round 3 0.921  taught 'not cancer' 0.18
+   diagnosis: Squamous cell carcinoma, HPV negative             9 slides,  4 cases: frozen 0.802  judge alone 0.907  round 2 0.940  round 3 0.907  taught 'not cancer' 0.22
+   diagnosis: Squamous cell carcinoma, HPV positive            27 slides, 10 cases: frozen 0.902  judge alone 0.987  round 2 0.987  round 3 0.977  taught 'not cancer' 0.00
+   diagnosis: Squamous cell carcinoma, NOS                     80 slides, 10 cases: frozen 0.824  judge alone 0.850  round 2 0.941  round 3 0.925  taught 'not cancer' 0.17
+   diagnosis: Squamous cell carcinoma, keratinizing, NOS       12 slides,  1 cases: frozen 0.801  judge alone 0.654  round 2 0.862  round 3 0.852  taught 'not cancer' 0.33
+   diagnosis: Squamous cell carcinoma, nonkeratinizing, NOS    13 slides, 10 cases: frozen 0.845  judge alone 0.864  round 2 0.945  round 3 0.916  taught 'not cancer' 0.15
+   diagnosis: Verrucous squamous cell carcinoma                10 slides,  2 cases: frozen 0.898  judge alone 0.883  round 2 0.974  round 3 0.971  taught 'not cancer' 0.10
+
+all non-cancer slides against squamous cell carcinoma
+   site: mouth                                                 23 slides,  4 cases: frozen 0.869  judge alone 0.692  round 2 0.829  round 3 0.851  taught 'not cancer' 0.22
+   site: throat                                                49 slides, 26 cases: frozen 0.863  judge alone 0.878  round 2 0.918  round 3 0.914  taught 'not cancer' 0.10
+   site: larynx                                                79 slides,  7 cases: frozen 0.845  judge alone 0.785  round 2 0.897  round 3 0.896  taught 'not cancer' 0.18
+   diagnosis: Squamous cell carcinoma, HPV negative             9 slides,  4 cases: frozen 0.786  judge alone 0.849  round 2 0.885  round 3 0.856  taught 'not cancer' 0.22
+   diagnosis: Squamous cell carcinoma, HPV positive            27 slides, 10 cases: frozen 0.913  judge alone 0.940  round 2 0.962  round 3 0.964  taught 'not cancer' 0.00
+   diagnosis: Squamous cell carcinoma, NOS                     80 slides, 10 cases: frozen 0.851  judge alone 0.784  round 2 0.900  round 3 0.900  taught 'not cancer' 0.17
+   diagnosis: Squamous cell carcinoma, keratinizing, NOS       12 slides,  1 cases: frozen 0.825  judge alone 0.564  round 2 0.774  round 3 0.778  taught 'not cancer' 0.33
+   diagnosis: Squamous cell carcinoma, nonkeratinizing, NOS    13 slides, 10 cases: frozen 0.786  judge alone 0.784  round 2 0.835  round 3 0.829  taught 'not cancer' 0.23
+   diagnosis: Verrucous squamous cell carcinoma                10 slides,  2 cases: frozen 0.913  judge alone 0.823  round 2 0.882  round 3 0.923  taught 'not cancer' 0.10
