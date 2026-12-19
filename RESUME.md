@@ -181,6 +181,10 @@ python tools/portability/sync_stores.py save        # after computing new featur
 Checked on 19 December 2026: a fresh clone of `main`, `sync_stores.py restore`, then `confirm_cptac.py`,
 `confirm_kept_aside.py` (alexandria, sinai, sinai_each), `grading.py` and `confirm_grade_cptac.py` give
 result files identical to those in `docs/portability/evidence/`. No picture and no encoder is needed for that.
+Checked again the same day for the benign-tumour work, from a clean checkout of the pushed commit: `confirm_gumed.py`,
+`benign_aware.py` (develop, develop2, develop3, confirm, safety), `gumed_by_case.py` and `gumed_by_cancer.py` give result
+files identical to the evidence. `benign_aware.py` sets itself to one thread for that: with several, a few figures on the
+largest set (ORCHID) moved by 0.001 to 0.002 from run to run.
 
 Raw pictures are deleted once their features exist; the fetch tools below bring them back.
 

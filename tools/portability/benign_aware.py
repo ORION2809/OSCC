@@ -53,11 +53,15 @@ Those two collections hold no benign tumour and had no part in rounds 1 to 3; th
 from __future__ import annotations
 
 import json
+import os
 import sys
 import warnings
 from pathlib import Path
 
-import numpy as np
+for _name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_name, "1")       # one thread, set before numpy loads: with several, a few figures on the largest set (ORCHID) move by 0.001 to 0.002 from run to run
+
+import numpy as np  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import leave_one_out as L  # noqa: E402

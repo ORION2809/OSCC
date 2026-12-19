@@ -774,7 +774,10 @@ method), take the one whose smaller benign gain over the two collections is larg
 | Pooled judge, every collection and class the same weight | 0.988 | 0.915 | 0.910 | 0.860 | 0.871 | 0.935 (-0.033) | yes | +0.019 |
 | Pooled judge, each lab standardised by itself | 0.988 | 0.910 | 0.873 | 0.812 | 0.824 | 0.927 (-0.041) | no | -0.029 |
 
-All 28 variants are in the evidence file. What the table says:
+All 28 variants are in the evidence file.
+*Note, 19 December, 14:20.* Run again from a clean checkout, single cells of the nine-set part of the evidence file moved by up to 0.002 for a few variants: on the largest set (ORCHID, 2,244 pictures) the arithmetic was multi-threaded and not identical from run to run. `benign_aware.py` now runs single-threaded and gives the same figures every time; `evidence/benign_aware_develop3.json` holds those. No figure in the table above changed at three decimals, and the five question columns, the choice and the chosen recipe's figures did not move at all.
+
+What the table says:
 
 - The own-teacher judge gives the largest benign gain in both directions (0.09 and 0.10) and breaks Gdańsk's non-tumour question (0.898 to 0.846).
 - The pooled judge breaks nothing (Gdańsk's non-tumour question 0.898 to 0.905, nine sets 0.934 to 0.932) and gains less (0.04 and 0.05).

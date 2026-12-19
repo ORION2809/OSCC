@@ -222,33 +222,33 @@
   "orchid": {
    "frozen": 0.8988307390165843,
    "own-teacher judge (round 2) | round 2 | min": 0.9368653622345069,
-   "own-teacher judge (round 2) | round 2 | mean": 0.937660023276113,
+   "own-teacher judge (round 2) | round 2 | mean": 0.9375945592086121,
    "own-teacher judge (round 2) | round 2 | T": 0.9282022839685772,
-   "own-teacher judge (round 2) | contradictions teach nothing | min": 0.92965340413151,
+   "own-teacher judge (round 2) | contradictions teach nothing | min": 0.9297161405295316,
    "own-teacher judge (round 2) | contradictions teach nothing | mean": 0.9337867326156531,
-   "own-teacher judge (round 2) | contradictions teach nothing | T": 0.9181971923188827,
-   "pooled judge | round 2 | min": 0.9162269057317428,
+   "own-teacher judge (round 2) | contradictions teach nothing | T": 0.9190136747163223,
+   "pooled judge | round 2 | min": 0.916055971777713,
    "pooled judge | round 2 | mean": 0.9136419842886238,
    "pooled judge | round 2 | T": 0.9160368780913588,
    "pooled judge | contradictions teach nothing | min": 0.9169360997963341,
    "pooled judge | contradictions teach nothing | mean": 0.9127236688972942,
-   "pooled judge | contradictions teach nothing | T": 0.9120217486179808,
-   "mean of the two | round 2 | min": 0.927367617107943,
-   "mean of the two | round 2 | mean": 0.9304771603142276,
-   "mean of the two | round 2 | T": 0.9233124818155368,
-   "mean of the two | contradictions teach nothing | min": 0.9233379400640093,
-   "mean of the two | contradictions teach nothing | mean": 0.9261419842886237,
-   "mean of the two | contradictions teach nothing | T": 0.9134419551934827,
-   "max of the two | round 2 | min": 0.9268384492289787,
-   "max of the two | round 2 | mean": 0.9254546115798662,
-   "max of the two | round 2 | T": 0.9212321792260691,
-   "max of the two | contradictions teach nothing | min": 0.9218731815536806,
-   "max of the two | contradictions teach nothing | mean": 0.924178062263602,
-   "max of the two | contradictions teach nothing | T": 0.9133001163805644,
-   "pooled judge with DOLCHID | round 2 | min": 0.9206875545533896,
-   "mean of own-teacher and pooled with DOLCHID | round 2 | min": 0.9259637765493163,
-   "pooled, every collection and class the same weight | round 2 | min": 0.9177389438463777,
-   "pooled, each lab standardised by itself | round 2 | min": 0.8996954102414896
+   "pooled judge | contradictions teach nothing | T": 0.9123290660459703,
+   "mean of the two | round 2 | min": 0.9266929735234215,
+   "mean of the two | round 2 | mean": 0.9302080302589468,
+   "mean of the two | round 2 | T": 0.9230469886528949,
+   "mean of the two | contradictions teach nothing | min": 0.9232415624090777,
+   "mean of the two | contradictions teach nothing | mean": 0.9261365289496654,
+   "mean of the two | contradictions teach nothing | T": 0.9146294006400931,
+   "max of the two | round 2 | min": 0.9272994253709631,
+   "max of the two | round 2 | mean": 0.9254073319755601,
+   "max of the two | round 2 | T": 0.9216740616816992,
+   "max of the two | contradictions teach nothing | min": 0.921756800989235,
+   "max of the two | contradictions teach nothing | mean": 0.9243108088449228,
+   "max of the two | contradictions teach nothing | T": 0.9123927116671515,
+   "pooled judge with DOLCHID | round 2 | min": 0.9205993599068955,
+   "mean of own-teacher and pooled with DOLCHID | round 2 | min": 0.9258610343322666,
+   "pooled, every collection and class the same weight | round 2 | min": 0.916922461448938,
+   "pooled, each lab standardised by itself | round 2 | min": 0.8997563281931917
   },
   "tcga": {
    "frozen": 0.9773109243697479,
@@ -351,24 +351,24 @@
    "own-teacher judge (round 2) | contradictions teach nothing | min": 0.9967741935483871,
    "own-teacher judge (round 2) | contradictions teach nothing | mean": 0.997614247311828,
    "own-teacher judge (round 2) | contradictions teach nothing | T": 0.9995967741935484,
-   "pooled judge | round 2 | min": 0.9913474462365591,
-   "pooled judge | round 2 | mean": 0.994119623655914,
-   "pooled judge | round 2 | T": 0.9959005376344087,
-   "pooled judge | contradictions teach nothing | min": 0.9962701612903226,
-   "pooled judge | contradictions teach nothing | mean": 0.9979166666666667,
-   "pooled judge | contradictions teach nothing | T": 0.9995967741935484,
+   "pooled judge | round 2 | min": 0.9893145161290322,
+   "pooled judge | round 2 | mean": 0.9945900537634409,
+   "pooled judge | round 2 | T": 0.9940188172043011,
+   "pooled judge | contradictions teach nothing | min": 0.9941028225806452,
+   "pooled judge | contradictions teach nothing | mean": 0.9972782258064516,
+   "pooled judge | contradictions teach nothing | T": 0.9993951612903226,
    "mean of the two | round 2 | min": 0.986391129032258,
    "mean of the two | round 2 | mean": 0.989616935483871,
    "mean of the two | round 2 | T": 0.9973118279569892,
    "mean of the two | contradictions teach nothing | min": 0.9966229838709677,
    "mean of the two | contradictions teach nothing | mean": 0.9979502688172043,
    "mean of the two | contradictions teach nothing | T": 0.9997983870967743,
-   "max of the two | round 2 | min": 0.997143817204301,
-   "max of the two | round 2 | mean": 0.9985215053763441,
-   "max of the two | round 2 | T": 0.9996639784946236,
-   "max of the two | contradictions teach nothing | min": 0.9992607526881719,
+   "max of the two | round 2 | min": 0.9970262096774194,
+   "max of the two | round 2 | mean": 0.9971102150537634,
+   "max of the two | round 2 | T": 0.9993279569892474,
+   "max of the two | contradictions teach nothing | min": 0.999260752688172,
    "max of the two | contradictions teach nothing | mean": 0.9999327956989248,
-   "max of the two | contradictions teach nothing | T": 0.9999327956989248,
+   "max of the two | contradictions teach nothing | T": 0.9998991935483871,
    "pooled judge with DOLCHID | round 2 | min": 0.9932795698924731,
    "mean of own-teacher and pooled with DOLCHID | round 2 | min": 0.9857862903225807,
    "pooled, every collection and class the same weight | round 2 | min": 0.9946068548387096,
@@ -547,31 +547,31 @@
    "smaller_benign_gain": 0.065
   },
   "own-teacher judge (round 2) | contradictions teach nothing | T": {
-   "nine_sets_mean": 0.9331,
+   "nine_sets_mean": 0.9332,
    "largest_loss_on_one_set": -0.024,
    "keeps_what_was_there": true,
    "smaller_benign_gain": 0.029
   },
   "pooled judge | round 2 | min": {
-   "nine_sets_mean": 0.9321,
+   "nine_sets_mean": 0.9318,
    "largest_loss_on_one_set": -0.021,
    "keeps_what_was_there": true,
    "smaller_benign_gain": 0.037
   },
   "pooled judge | round 2 | mean": {
-   "nine_sets_mean": 0.9318,
+   "nine_sets_mean": 0.9319,
    "largest_loss_on_one_set": -0.019,
    "keeps_what_was_there": true,
    "smaller_benign_gain": 0.039
   },
   "pooled judge | round 2 | T": {
-   "nine_sets_mean": 0.9331,
+   "nine_sets_mean": 0.9329,
    "largest_loss_on_one_set": -0.031,
    "keeps_what_was_there": true,
    "smaller_benign_gain": 0.027
   },
   "pooled judge | contradictions teach nothing | min": {
-   "nine_sets_mean": 0.9342,
+   "nine_sets_mean": 0.934,
    "largest_loss_on_one_set": -0.021,
    "keeps_what_was_there": true,
    "smaller_benign_gain": 0.027
@@ -619,19 +619,19 @@
    "smaller_benign_gain": 0.046
   },
   "mean of the two | contradictions teach nothing | T": {
-   "nine_sets_mean": 0.9329,
+   "nine_sets_mean": 0.9331,
    "largest_loss_on_one_set": -0.024,
    "keeps_what_was_there": true,
    "smaller_benign_gain": 0.017
   },
   "max of the two | round 2 | min": {
-   "nine_sets_mean": 0.9308,
+   "nine_sets_mean": 0.9309,
    "largest_loss_on_one_set": -0.039,
    "keeps_what_was_there": false,
    "smaller_benign_gain": 0.053
   },
   "max of the two | round 2 | mean": {
-   "nine_sets_mean": 0.9304,
+   "nine_sets_mean": 0.9302,
    "largest_loss_on_one_set": -0.045,
    "keeps_what_was_there": false,
    "smaller_benign_gain": 0.053
@@ -655,7 +655,7 @@
    "smaller_benign_gain": 0.03
   },
   "max of the two | contradictions teach nothing | T": {
-   "nine_sets_mean": 0.9333,
+   "nine_sets_mean": 0.9332,
    "largest_loss_on_one_set": -0.026,
    "keeps_what_was_there": true,
    "smaller_benign_gain": 0.01
@@ -673,7 +673,7 @@
    "smaller_benign_gain": 0.058
   },
   "pooled, every collection and class the same weight | round 2 | min": {
-   "nine_sets_mean": 0.9347,
+   "nine_sets_mean": 0.9346,
    "largest_loss_on_one_set": -0.033,
    "keeps_what_was_there": true,
    "smaller_benign_gain": 0.019
