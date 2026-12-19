@@ -1,0 +1,6 @@
+CPTAC-HNSCC, normal against tumour slides: 69 / 111
+   frozen 0.995 [0.99-1.00], second judge alone 0.976, two judges teach 0.995 [0.99-1.00], change +0.001 [-0.004 to +0.005], sensitivity / specificity 0.98 / 0.86 then 0.98 / 0.87: kept
+Alexandria, 100x, normal against OSCC (nothing of it seen before): 424 / 421
+   frozen 0.975 [0.95-0.99], second judge alone 0.976, two judges teach 0.989 [0.97-1.00], change +0.014 [+0.004 to +0.026], sensitivity / specificity 0.92 / 0.86 then 0.96 / 0.87: kept
+Alexandria, 400x, unseen cancer pictures against the normal pictures: 480 / 391
+   frozen 1.000 [1.00-1.00], second judge alone 0.999, two judges teach 1.000 [1.00-1.00], change -0.000 [-0.000 to +0.000], sensitivity / specificity 1.00 / 0.86 then 1.00 / 0.86: kept

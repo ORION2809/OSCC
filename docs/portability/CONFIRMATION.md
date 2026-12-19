@@ -789,3 +789,32 @@ recipe (`lists/benign_aware_choice_v2.json`), with SinaiU-OMP and Gdańsk both a
 Alexandria 100x 0.975; Alexandria 400x, unseen cancer pictures, 1.000). This confirms or refutes the "does no harm" half only.
 The benign half has one clean result, section 9, for the idea; the chosen recipe's benign figures above are development figures
 and need a collection with benign tumours that has not been seen.
+
+### 11. The round 3 recipe on CPTAC and the rest of Alexandria (safety check; run once on 19 December 2026, 13:02, after commit f10a3bd)
+
+Benign teachers: SinaiU-OMP and Gdańsk. `python tools/portability/benign_aware.py safety`, `evidence/benign_aware_safety.json`.
+
+| Kept aside, no benign tumour in it | Not cancer / cancer | Frozen method | Second judge alone | Two judges teach | Change [95% interval] | Sensitivity / specificity, frozen then two judges | Within 0.01 of the frozen method |
+|---|---|---|---|---|---|---|---|
+| CPTAC-HNSCC, normal against tumour slides | 69 / 111 | 0.995 [0.99-1.00] | 0.976 | **0.995 [0.99-1.00]** | +0.001 [-0.004 to +0.005] | 0.98 / 0.86, then 0.98 / 0.87 | **yes** |
+| Alexandria, 100x, normal against OSCC (nothing of it seen before) | 424 / 421 | 0.975 [0.95-0.99] | 0.976 | **0.989 [0.97-1.00]** | +0.014 [+0.004 to +0.026] | 0.92 / 0.86, then 0.96 / 0.87 | **yes** |
+| Alexandria, 400x, unseen cancer pictures against the normal pictures | 480 / 391 | 1.000 [1.00-1.00] | 0.999 | **1.000 [1.00-1.00]** | -0.000 [-0.000 to +0.000] | 1.00 / 0.86, then 1.00 / 0.86 | **yes** |
+
+**Kept, on all three.** CPTAC and the 400x pictures do not move. The 100x set, the one narrow pass of the frozen method
+(0.975 against 0.998 for a model trained inside), gains 0.014 with an interval that excludes zero and stands at 0.989.
+
+Where the benign-tumour question stands after sections 7 to 11.
+
+| | What was shown | How clean |
+|---|---|---|
+| The gap | The frozen method does not tell carcinoma from benign tumours: 0.867 on SinaiU-OMP, 0.841 on Gdańsk, where models trained inside reach 0.99 or more | Two kept-aside collections, each run once (sections 3 and 7) |
+| The cure, as an idea | A second judge that has seen benign tumours, beside the unchanged ensemble: Gdańsk 0.841 to 0.945, gain 0.104 [0.059 to 0.158] | One run, recipe fixed beforehand on another collection (section 9) |
+| Its flaw | With one teacher, that judge breaks the main question where the carcinomas are unlike its teacher's: 0.898 to 0.846 | The same run |
+| The repair | Second judge = mean of the own-teacher judge and a pooled judge. Benign question 0.881 to 0.939 (SinaiU-OMP) and 0.841 to 0.930 (Gdańsk); the questions without benign tumours within about a point | Development on both collections (section 10): not a confirmed result |
+| The repair does no harm | CPTAC 0.995 to 0.995, Alexandria 100x 0.975 to 0.989, Alexandria 400x 1.000 to 1.000 | Two kept-aside collections, run once, mark fixed beforehand (this section) |
+
+What is still open: the repaired recipe's benign figures have not been confirmed on a collection that has not been seen, and
+they are still 6 points below models trained inside. Both need the same thing, another collection that holds benign tumours
+next to carcinoma: as a third teacher it would let each judge have two teachers instead of one, and as a test it would
+confirm the figures. None was found in public that can be opened without an account (HISTAI, on Hugging Face, may hold such
+cases; its slides are released on request).

@@ -1,0 +1,155 @@
+{
+ "choice": {
+  "recipe": "two judges teach, second judge the mean of own-teacher and pooled",
+  "written": "19 December 2026, before benign_aware.py safety was run",
+  "first_judge": "the frozen method of portable.py, after adaptation",
+  "second_judge": "the mean of the ranked scores of (a) one expert per benign teacher that has both classes, trained on it alone, and (b) one model on every teaching collection and the benign teachers together, with normal tissue, benign tumours and carcinoma weighing 1 : 1 : 2; UNI at 0.40 and 0.57 um per pixel in both",
+  "benign_teachers": [
+   "sinai",
+   "gumed"
+  ],
+  "teaching": "as in round 2: both judges sure of cancer: cancer; either judge sure of not cancer: not cancer; first judge sure of normal and second sure of cancer: nothing",
+  "mixing": "half and half by rank with min(T, J); then one more round as in the frozen adaptation",
+  "chosen_on": "SinaiU-OMP and the Gdańsk slides, each with the other as benign teacher, and the nine held-out sets of the scoreboard (benign_aware.py develop3)"
+ },
+ "benign_teachers": [
+  "sinai",
+  "gumed"
+ ],
+ "allowed_loss": 0.01,
+ "CPTAC-HNSCC, normal against tumour slides": {
+  "pictures": [
+   69,
+   111
+  ],
+  "frozen": {
+   "auroc": 0.995,
+   "ci": [
+    0.988,
+    1.0
+   ],
+   "sensitivity_specificity_ten_pictures": [
+    0.98,
+    0.864
+   ]
+  },
+  "second judge alone": {
+   "auroc": 0.976,
+   "ci": [
+    0.955,
+    0.991
+   ],
+   "sensitivity_specificity_ten_pictures": [
+    0.93,
+    0.863
+   ]
+  },
+  "two judges teach": {
+   "auroc": 0.995,
+   "ci": [
+    0.988,
+    0.999
+   ],
+   "sensitivity_specificity_ten_pictures": [
+    0.985,
+    0.872
+   ]
+  },
+  "change": [
+   0.001,
+   -0.004,
+   0.005
+  ],
+  "kept": true
+ },
+ "Alexandria, 100x, normal against OSCC (nothing of it seen before)": {
+  "pictures": [
+   424,
+   421
+  ],
+  "frozen": {
+   "auroc": 0.975,
+   "ci": [
+    0.95,
+    0.993
+   ],
+   "sensitivity_specificity_ten_pictures": [
+    0.918,
+    0.86
+   ]
+  },
+  "second judge alone": {
+   "auroc": 0.976,
+   "ci": [
+    0.956,
+    0.992
+   ],
+   "sensitivity_specificity_ten_pictures": [
+    0.922,
+    0.869
+   ]
+  },
+  "two judges teach": {
+   "auroc": 0.989,
+   "ci": [
+    0.975,
+    0.998
+   ],
+   "sensitivity_specificity_ten_pictures": [
+    0.963,
+    0.866
+   ]
+  },
+  "change": [
+   0.014,
+   0.004,
+   0.026
+  ],
+  "kept": true
+ },
+ "Alexandria, 400x, unseen cancer pictures against the normal pictures": {
+  "pictures": [
+   480,
+   391
+  ],
+  "frozen": {
+   "auroc": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ],
+   "sensitivity_specificity_ten_pictures": [
+    0.996,
+    0.856
+   ]
+  },
+  "second judge alone": {
+   "auroc": 0.999,
+   "ci": [
+    0.997,
+    1.0
+   ],
+   "sensitivity_specificity_ten_pictures": [
+    0.992,
+    0.856
+   ]
+  },
+  "two judges teach": {
+   "auroc": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ],
+   "sensitivity_specificity_ten_pictures": [
+    0.997,
+    0.861
+   ]
+  },
+  "change": [
+   -0.0,
+   -0.0,
+   0.0
+  ],
+  "kept": true
+ }
+}
