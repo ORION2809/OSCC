@@ -41,7 +41,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import ALEXANDRIA, LISTS, MULTI_OSCC, NDB_UFES, OCDC, ORCHID, ORCHID_KAGGLE, OUT, RAHMAN, SINAI, UNI_WEIGHTS, WORK  # noqa: E402
+from paths import ALEXANDRIA, DOLCHID, LISTS, MULTI_OSCC, NDB_UFES, OCDC, ORCHID, ORCHID_KAGGLE, OUT, RAHMAN, SINAI, UNI_WEIGHTS, WORK  # noqa: E402
 from tiles import tiles_at_factor, whole_image  # noqa: E402
 
 SETTINGS = {"whole": None, "nd16": (16.0, 2), "nd32": (32.0, 6)}
@@ -242,6 +242,28 @@ def sinai_plan(each: bool = False) -> list[dict]:
     return plan
 
 
+def dolchid_plan() -> list[dict]:
+    """DOLCHID (Wuhan University): one H&E picture per patient of four jaw lesions, none of them cancer. The class is
+    in the file name (AME ameloblastoma, KCOT odontogenic keratocyst, RC radicular cyst, DC dentigerous cyst). All
+    pictures have one size but two magnifications, so each gets its own scale reading (scale_tool.py measure dolchid all)."""
+    table = json.loads((OUT / "scale_table_v2.json").read_text())
+    kinds = {"AME": "ameloblastoma", "KCOT": "odontogenic keratocyst", "RC": "radicular cyst", "DC": "dentigerous cyst"}
+    plan = []
+    for p in sorted(DOLCHID.rglob("*.png")):
+        m = re.match(r"([A-Za-z]+)_(\d+)_HIST", p.name)
+        if not m or m.group(1).upper() not in kinds or "label" in p.parent.name.lower():
+            continue
+        with Image.open(p) as im:
+            w, h = im.size
+        name = str(p.relative_to(DOLCHID))
+        um = table.get(f"dolchid_{w}x{h}", {}).get("per_image", {}).get(name)
+        if um is None:
+            continue
+        plan.append({"name": name, "cls": kinds[m.group(1).upper()], "label": 0, "benign": True, "case": f"{m.group(1).upper()}-{m.group(2)}", "split": "all",
+                     "width": w, "height": h, "group": f"dolchid_{w}x{h}", "um": float(um)})
+    return plan
+
+
 def ocdc_plan() -> list[dict]:
     """OCDC: 640-pixel patches cut from scanned OSCC slides, some holding tumour (with a mask), some holding none.
     Cancer = a patch at least a quarter tumour by its mask; not cancer = a patch from the tumour-free set of the same slides."""
@@ -310,6 +332,9 @@ def main() -> int:
     elif collection in ("sinai", "sinai_each"):
         preset = sys.argv[2] if len(sys.argv) > 2 else "dense"
         plan, arc, root = sinai_plan(each=collection == "sinai_each"), None, SINAI
+    elif collection == "dolchid":
+        preset = sys.argv[2] if len(sys.argv) > 2 else "dense"
+        plan, arc, root = dolchid_plan(), None, DOLCHID
     elif collection == "multioscc":
         preset = sys.argv[2] if len(sys.argv) > 2 else "std"
         plan, arc = multioscc_plan()

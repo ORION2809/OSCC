@@ -10,6 +10,7 @@ and repeated at any time.
   python tools/portability/fetch_parallel.py ndb               # all 237 NDB-UFES images and their metadata (1.7 GB)
   python tools/portability/fetch_parallel.py alexandria        # Alexandria from a Kaggle copy, matched to Mendeley's listing by checksum (0.7 GB)
   python tools/portability/fetch_parallel.py sinai             # SinaiU-OMP from its Kaggle copy, checked against Mendeley's checksums (0.6 GB)
+  python tools/portability/fetch_parallel.py dolchid           # DOLCHID's 262 microscope pictures out of its 42.6 GB archive on Figshare (1.2 GB)
 """
 from __future__ import annotations
 
@@ -26,7 +27,7 @@ import requests
 from remotezip import RemoteZip
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import ALEXANDRIA, ALEXANDRIA_KAGGLE, ALEXANDRIA_MENDELEY, LISTS, NDB_UFES, NDB_UFES_KAGGLE, OCDC, OCDC_KAGGLE, RAHMAN, RAHMAN_KAGGLE, SINAI, SINAI_KAGGLE, SINAI_MENDELEY  # noqa: E402
+from paths import ALEXANDRIA, ALEXANDRIA_KAGGLE, ALEXANDRIA_MENDELEY, DOLCHID, DOLCHID_URL, LISTS, NDB_UFES, NDB_UFES_KAGGLE, OCDC, OCDC_KAGGLE, RAHMAN, RAHMAN_KAGGLE, SINAI, SINAI_KAGGLE, SINAI_MENDELEY  # noqa: E402
 
 MULTI_OSCC_URL = "https://zenodo.org/api/records/16842637/files/Multi-OSCCPI-Dataset.zip/content"
 
@@ -225,6 +226,15 @@ def main() -> int:
         failed = arc.fetch_many(sorted(arc.infos), SINAI, threads=12, label="sinai")
         print("failed:", len(failed))
         return 1 if failed else check_mendeley(SINAI_MENDELEY, SINAI)
+    if what == "dolchid":
+        # One archive holds a CBCT scan and a microscope picture per patient; only the pictures are fetched (each
+        # is checked against the checksum the archive stores for it).
+        arc = RemoteArchive(lambda: DOLCHID_URL)
+        names = sorted(n for n in arc.infos if "hist_image" in n.lower() and n.lower().endswith((".png", ".jpg", ".jpeg")))
+        print(f"DOLCHID: {len(names)} pictures, {sum(arc.infos[n].file_size for n in names) / 1e9:.2f} GB", flush=True)
+        failed = arc.fetch_many(names, DOLCHID, threads=10, label="dolchid")
+        print("failed:", len(failed))
+        return 1 if failed else 0
     if what == "ocdc":
         arc = RemoteArchive(lambda: kaggle_url(OCDC_KAGGLE))
         names = sorted(n for n in arc.infos if "/01-original/" in n or "/02-mask/" in n)

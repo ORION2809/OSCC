@@ -166,6 +166,103 @@ yardstick on CPTAC will say little, and the mark stays as written: 0.70 or more 
 interval that excludes 0.5. Next commit: the run, once.
 
 
+## Benign tumours: a third plan, written before its results
+
+Written 19 December 2026, 10:25, and committed before any picture of the two new collections below was
+scored. Their features were still being computed while this was written.
+
+**What changed.** The open gap after the results below was carcinoma against benign tumours: on
+SinaiU-OMP the frozen method reached 0.867 where a model trained inside reaches 0.999, because no
+teaching collection holds a benign tumour, and SinaiU-OMP was the only public collection found that
+does. A second, wider search (the registries of published datasets instead of Kaggle and the web)
+found two more:
+
+- **Gdańsk** (Medical University of Gdańsk, Poland; "ZMDL-GUMED"). About 19,800 scanned slides of
+  every organ, published one by one with a DOI in the open research data catalogue of Gdańsk
+  University of Technology (mostwiedzy.pl), CC BY-NC-SA 4.0. Each has an ICD-O diagnosis, organ and
+  stain. By a rule fixed from the catalogue text alone (`gumed_features.py`: H&E, FFPE; mouth,
+  throat, salivary glands, larynx and jaws), 566 slides fit: 151 squamous cell carcinoma, 168 benign
+  tumour (Warthin tumour, pleomorphic adenoma, ameloblastoma, papilloma, myoepithelioma and others),
+  126 cysts, inflammation and reactive lesions, 121 other malignant tumours. No slide is labelled
+  normal. No patient numbers; the catalogue's viewer links the slides of one case, and those links
+  define the cases. No slide is downloaded: 16 tissue tiles per slide are read through the viewer's
+  image interface, at the scale and layout used for CPTAC.
+- **DOLCHID** (Wuhan University, China; Figshare 30156622, CC BY 4.0). One microscope-camera picture
+  per patient of four jaw lesions, 262 patients: 92 odontogenic keratocyst, 72 ameloblastoma,
+  54 radicular cyst, 44 dentigerous cyst. No cancer and no normal tissue, so it cannot be a test set
+  for cancer against non-cancer; it can teach.
+
+Neither has been opened in this project before today. SinaiU-OMP has: it was scored once with the
+frozen method (result 3 below), then again with teachers removed and with an unfamiliar-tissue flag.
+
+### Part A. The frozen method, unchanged, on the Gdańsk slides
+
+Settings, teachers and pass mark exactly as for CPTAC (`confirm_gumed.py`). One run. Cases are
+resampled for the intervals and held out for the yardstick.
+
+| | Question | Why |
+|---|---|---|
+| Primary | Non-tumour slides (inflamed tonsil and throat, cysts, reactive lesions) against squamous cell carcinoma | The nearest this collection has to "normal against cancer" |
+| Second | Benign tumours against squamous cell carcinoma | The gap. Expected to fall short, as on SinaiU-OMP |
+| Third | Both sorts of non-cancer slide against squamous cell carcinoma | What a user would meet |
+
+**Pass mark, each question:** primary setting within 0.03 of a model trained inside the collection.
+
+Written down now so that it is not read into the result afterwards: I expect the primary to be
+harder here than on the three earlier collections, because most of the non-tumour slides are
+tonsil, which is lymphoid tissue that few teaching pictures show; and I expect the second to fail.
+
+Planned read-outs of each question's primary scores: by kind of non-cancer slide (benign salivary
+tumour, benign jaw tumour, papilloma, other benign tumour; inflamed tonsil or throat, cyst, other
+non-tumour lesion), each against the cancer slides and as the share called cancer at the threshold
+that ten non-cancer slides set; and by site of the cancer (mouth, throat, larynx). Also planned: the
+same figures within the slides scanned at the most common scale, since the scan scale differs from
+slide to slide (0.24 to 0.50 um per pixel) and could differ between the classes. Descriptive only, in
+no pass mark: one run that also holds the 121 other malignant tumours, to see how many of them the
+detector calls cancer.
+
+### Part B. Teaching the method benign tumours
+
+**Development, on SinaiU-OMP** (not untouched, as said above; its figures are development figures).
+The benign teachers are Gdańsk and DOLCHID: in a benign teacher every non-cancer picture is "not
+cancer" and every squamous cell carcinoma "cancer". Everything after the experts stays the frozen
+method. Three candidates (`benign_aware.py develop`):
+
+1. *One more expert*: the frozen experts as they are, plus one expert per benign teacher that has
+   both classes.
+2. *Benign-aware experts*: every expert is trained on its own collection and on the benign teachers
+   together, each collection and each class inside it carrying the same weight; a benign teacher with
+   both classes is an expert too.
+3. *The same, each lab standardised by itself*: as 2, with every collection's features, the new
+   lab's too, standardised by that collection's own mean and spread, so that an expert cannot tell
+   its own pictures from the borrowed ones by their lab.
+
+SinaiU-OMP is used with the scale read for each picture (the `sinai_each` store: 0.990 normal
+against OSCC and 0.881 with the benign lesions under the frozen method).
+
+**Choice rule, fixed now.** The candidate with the highest AUROC on SinaiU-OMP's "normal and benign
+lesions against OSCC", provided that (a) it is at least 0.02 above the frozen method there, (b) it
+loses no more than 0.01 on "normal against OSCC", and (c) on the nine held-out sets of the
+scoreboard, which hold no benign tumour, with all three benign teachers added, its mean is no more
+than 0.01 below the frozen mean. If the best fails (b) or (c), the next best is taken. If none
+passes, none is adopted, and that is the result.
+
+**Confirmation, on Gdańsk.** The chosen candidate, written into `lists/benign_aware_choice.json` and
+committed before it is run, with SinaiU-OMP and DOLCHID as benign teachers (Gdańsk is left out, as
+any held-out lab). `benign_aware.py confirm`, once. By then Gdańsk will have been scored once, by
+the frozen method in part A; nothing is chosen on it.
+
+- **Mark for "solved on this collection":** benign tumours against squamous cell carcinoma within
+  0.03 of a model trained inside Gdańsk.
+- **Mark for "improved":** the gain over the frozen method on that question has a 95% interval
+  (cases resampled, both methods scored on each draw) that excludes zero.
+- **Must not break:** the primary question of part A no more than 0.01 lower than in part A.
+- Reported whatever it shows, by kind and by diagnosis. The benign teachers cover keratocyst,
+  ameloblastoma, pleomorphic adenoma and two jaw cysts. Gdańsk's largest benign group, Warthin
+  tumour, and its papillomas, myoepitheliomas and others are kinds no teacher has. So the table
+  will show taught and untaught kinds side by side, and a pass on the taught ones alone is not a pass.
+
+
 ## Results
 
 ### 1. CPTAC-HNSCC (run on 19 December 2026, after commit e954916 that fixed the plan above)
