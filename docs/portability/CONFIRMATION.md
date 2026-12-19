@@ -800,7 +800,7 @@ Benign teachers: SinaiU-OMP and Gdańsk. `python tools/portability/benign_aware.
 | Alexandria, 100x, normal against OSCC (nothing of it seen before) | 424 / 421 | 0.975 [0.95-0.99] | 0.976 | **0.989 [0.97-1.00]** | +0.014 [+0.004 to +0.026] | 0.92 / 0.86, then 0.96 / 0.87 | **yes** |
 | Alexandria, 400x, unseen cancer pictures against the normal pictures | 480 / 391 | 1.000 [1.00-1.00] | 0.999 | **1.000 [1.00-1.00]** | -0.000 [-0.000 to +0.000] | 1.00 / 0.86, then 1.00 / 0.86 | **yes** |
 
-**Kept, on all three.** CPTAC and the 400x pictures do not move. The 100x set, the one narrow pass of the frozen method
+**Kept, on all three.** CPTAC and the 400x pictures do not move. The 100x set, one of the two narrow passes of the frozen method
 (0.975 against 0.998 for a model trained inside), gains 0.014 with an interval that excludes zero and stands at 0.989.
 
 Where the benign-tumour question stands after sections 7 to 11.
@@ -818,3 +818,29 @@ they are still 6 points below models trained inside. Both need the same thing, a
 next to carcinoma: as a third teacher it would let each judge have two teachers instead of one, and as a test it would
 confirm the figures. None was found in public that can be opened without an account (HISTAI, on Hugging Face, may hold such
 cases; its slides are released on request).
+
+### 12. The Gdańsk scores read by case (19 December, 13:04; added after the runs, not in the plan)
+
+The catalogue's diagnosis belongs to the case, and a case has four slides on average. A slide of a carcinoma case can be a
+margin, a lymph node or a piece of bone, and sixteen tiles drawn at random from it need not show the tumour: the same
+situation as ORCHID, whose label is the patient's (`PLAN.md` 2.13). Here a case's score is the mean of its slides' scores, a
+case is cancer if any of its slides in the question is, and cases are resampled for the intervals.
+`python tools/portability/gumed_by_case.py`, `evidence/gumed_by_case.json`.
+
+| Question | Cases, not cancer / cancer | Frozen method, by slide | Frozen method, by case | Two judges teach (round 2, the recipe of the confirmation), by case | Two judges teach (round 3), by case | Trained inside Gdańsk, by case |
+|---|---|---|---|---|---|---|
+| Non-tumour slides against carcinoma | 57 / 37 | 0.898 | 0.954 [0.91-0.99] | 0.906 [0.84-0.96] | 0.945 [0.90-0.98] | 0.969 [0.93-0.99] |
+| Benign tumours against carcinoma | 88 / 37 | 0.841 | 0.896 [0.84-0.94] | 0.979 [0.96-0.99] | 0.969 [0.94-0.99] | 0.994 [0.98-1.00] |
+| All non-cancer slides against carcinoma | 144 / 37 | 0.855 | 0.896 [0.84-0.94] | 0.935 [0.90-0.97] | 0.936 [0.90-0.97] | 0.990 [0.98-1.00] |
+
+With a case's highest slide in place of the mean the figures are within 0.03 of these, in both directions.
+
+- **By case the frozen method is close to the model trained inside on the main question**: 0.954 against 0.969, where by slide
+  it was 0.898 against 0.973. The likeliest reason is slides that carry a cancer case's label without showing its tumour;
+  that was not checked slide by slide.
+- **The benign-tumour gap is not a matter of reading**: by case the frozen method is still at 0.896 against 0.994.
+- **With a second judge it closes to within three points by case**: 0.979 for the recipe of the confirmation (section 9) and 0.969 for the repaired one
+  (section 10), against 0.994. The repaired recipe leaves the main question about where the frozen method had it (0.945); the
+  first one does not (0.906).
+- This reading was chosen after the by-slide results were known. The planned reading is by slide, and by slide no mark of
+  parts A and B was met except "improved".

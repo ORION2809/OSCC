@@ -1,0 +1,188 @@
+{
+ "non-tumour tissue against squamous cell carcinoma": {
+  "slides": [
+   126,
+   151
+  ],
+  "frozen method": {
+   "by_slide": 0.898,
+   "by_case_mean": [
+    0.954,
+    0.91,
+    0.987
+   ],
+   "by_case_max": [
+    0.943,
+    0.892,
+    0.982
+   ]
+  },
+  "cases": [
+   57,
+   37
+  ],
+  "two judges teach, round 2": {
+   "by_slide": 0.846,
+   "by_case_mean": [
+    0.906,
+    0.844,
+    0.957
+   ],
+   "by_case_max": [
+    0.923,
+    0.86,
+    0.974
+   ]
+  },
+  "two judges teach, round 3": {
+   "by_slide": 0.889,
+   "by_case_mean": [
+    0.945,
+    0.895,
+    0.98
+   ],
+   "by_case_max": [
+    0.937,
+    0.88,
+    0.981
+   ]
+  },
+  "trained inside Gdańsk": {
+   "by_slide": 0.973,
+   "by_case_mean": [
+    0.969,
+    0.933,
+    0.995
+   ],
+   "by_case_max": [
+    0.96,
+    0.912,
+    0.994
+   ]
+  }
+ },
+ "benign tumours against squamous cell carcinoma": {
+  "slides": [
+   168,
+   151
+  ],
+  "frozen method": {
+   "by_slide": 0.841,
+   "by_case_mean": [
+    0.896,
+    0.836,
+    0.944
+   ],
+   "by_case_max": [
+    0.92,
+    0.862,
+    0.962
+   ]
+  },
+  "cases": [
+   88,
+   37
+  ],
+  "two judges teach, round 2": {
+   "by_slide": 0.945,
+   "by_case_mean": [
+    0.979,
+    0.956,
+    0.994
+   ],
+   "by_case_max": [
+    0.98,
+    0.958,
+    0.995
+   ]
+  },
+  "two judges teach, round 3": {
+   "by_slide": 0.93,
+   "by_case_mean": [
+    0.969,
+    0.939,
+    0.988
+   ],
+   "by_case_max": [
+    0.971,
+    0.94,
+    0.991
+   ]
+  },
+  "trained inside Gdańsk": {
+   "by_slide": 0.99,
+   "by_case_mean": [
+    0.994,
+    0.982,
+    0.999
+   ],
+   "by_case_max": [
+    0.991,
+    0.979,
+    0.999
+   ]
+  }
+ },
+ "all non-cancer slides against squamous cell carcinoma": {
+  "slides": [
+   294,
+   151
+  ],
+  "frozen method": {
+   "by_slide": 0.855,
+   "by_case_mean": [
+    0.896,
+    0.845,
+    0.94
+   ],
+   "by_case_max": [
+    0.908,
+    0.852,
+    0.953
+   ]
+  },
+  "cases": [
+   144,
+   37
+  ],
+  "two judges teach, round 2": {
+   "by_slide": 0.893,
+   "by_case_mean": [
+    0.935,
+    0.898,
+    0.966
+   ],
+   "by_case_max": [
+    0.937,
+    0.894,
+    0.971
+   ]
+  },
+  "two judges teach, round 3": {
+   "by_slide": 0.895,
+   "by_case_mean": [
+    0.936,
+    0.897,
+    0.97
+   ],
+   "by_case_max": [
+    0.939,
+    0.891,
+    0.977
+   ]
+  },
+  "trained inside Gdańsk": {
+   "by_slide": 0.989,
+   "by_case_mean": [
+    0.99,
+    0.978,
+    0.998
+   ],
+   "by_case_max": [
+    0.983,
+    0.964,
+    0.997
+   ]
+  }
+ }
+}

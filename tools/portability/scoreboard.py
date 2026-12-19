@@ -211,7 +211,7 @@ def main() -> int:
             text += ["", "Added after the run, not part of the plan. With a scale read for each picture instead of one per image size: " + "; ".join(got) + "."]
             record[f"{name}_each_extra"] = each
         record[f"{name}_confirmation"] = k
-    gumed, aware, develop = saved("confirm_gumed.json"), saved("confirm_gumed_benign_aware.json"), saved("benign_aware_develop.json")
+    gumed, aware = saved("confirm_gumed.json"), saved("confirm_gumed_benign_aware.json")
     if gumed:
         n = gumed["slides_by_class"]
         text += ["", f"Gdańsk slides (Medical University of Gdańsk, Poland): scanned slides of mouth, throat, salivary gland, larynx and jaw from an open catalogue, read through its viewer. "
@@ -230,29 +230,44 @@ def main() -> int:
                  + "; ".join(f"{k} {v['auroc_against_cancer'][0]:.2f}, {v['share_called_cancer']:.2f}" for k, v in last["by_kind_of_non_cancer_slide"].items()) + ".",
                  "By site of the cancer (AUROC against all non-cancer slides): " + "; ".join(f"{k} {v['auroc_against_non_cancer'][0]:.2f} ({v['slides']} slides)" for k, v in last["by_site_of_the_cancer"].items()) + "."]
         record["gumed_confirmation"] = gumed
-    if develop and aware:
-        recipe = aware["recipe"]
-        text += ["", "## Teaching the method benign tumours", "",
-                 "Every expert of the frozen method learned cancer against normal tissue. With collections that hold benign tumours as extra teachers (a collection is never its own teacher), "
-                 "three ways of using them were compared on SinaiU-OMP, which had been scored before, and the one chosen by a rule fixed beforehand was run once on the Gdańsk slides (`CONFIRMATION.md`, third plan).", "",
-                 "Development, SinaiU-OMP (benign teachers: Gdańsk and DOLCHID). AUROC after adaptation:", "",
-                 "| Method | " + " | ".join(q[0].upper() + q[1:] for q in develop if isinstance(develop[q], dict) and "frozen" in develop[q]) + " | Mean over the nine held-out sets of the scoreboard |", "|---|---|---|---|"]
-        qs = [q for q in develop if isinstance(develop[q], dict) and "frozen" in develop[q]]
-        for m in ["frozen"] + develop["recipes"]:
-            name = f"**{m[0].upper() + m[1:]} (chosen)**" if m == recipe else m[0].upper() + m[1:]
-            text.append(f"| {name} | " + " | ".join(f"{develop[q][m]['adapted']['auroc']:.3f} [{develop[q][m]['adapted']['ci'][0]:.2f}-{develop[q][m]['adapted']['ci'][1]:.2f}]" for q in qs) + f" | {develop['guard_mean'][m]:.3f} |")
-        text += ["", f"Confirmation, Gdańsk slides (benign teachers: SinaiU-OMP and DOLCHID), run once:", "",
-                 "| Question | Frozen method | Benign-aware method | Gain [95% interval] | Trained inside it | Within 0.03 of inside |", "|---|---|---|---|---|---|"]
-        for q, r in aware.items():
-            if isinstance(r, dict) and "inside" in r:
-                bar = max(r["inside"].values(), key=lambda v: v[0])
-                f, a, g = r["frozen"]["adapted"], r[recipe]["adapted"], r["gain_over_frozen"]
-                text.append(f"| {q[0].upper() + q[1:]} | {f['auroc']:.3f} [{f['ci'][0]:.2f}-{f['ci'][1]:.2f}] | **{a['auroc']:.3f} [{a['ci'][0]:.2f}-{a['ci'][1]:.2f}]** | {g[0]:+.3f} [{g[1]:+.3f} to {g[2]:+.3f}] | {bar[0]:.3f} | {'yes' if r['passed'] else 'no'} |")
-        q2 = next(q for q in aware if q.startswith("benign"))
-        text += ["", "Benign tumours against squamous cell carcinoma, by diagnosis (AUROC against the cancer slides, frozen then benign-aware; share called cancer, frozen then benign-aware): "
-                 + "; ".join(f"{k} ({v['pictures']} slides) {aware[q2]['frozen']['by_diagnosis'][k]['auroc_against_cancer'][0]:.2f} to {v['auroc_against_cancer'][0]:.2f}, "
-                             f"{aware[q2]['frozen']['by_diagnosis'][k]['share_called_cancer']:.2f} to {v['share_called_cancer']:.2f}" for k, v in aware[q2][recipe]["by_diagnosis"].items()) + "."]
-        record["benign_aware"] = {"develop": develop, "confirm": aware}
+    d2, d3, safe, cases = saved("benign_aware_develop2.json"), saved("benign_aware_develop3.json"), saved("benign_aware_safety.json"), saved("gumed_by_case.json")
+    if aware and d2 and d3:
+        r2 = aware["recipe"]
+        qb = next(q for q, r in aware.items() if isinstance(r, dict) and "inside" in r and q.startswith("benign"))
+        qp = next(q for q, r in aware.items() if isinstance(r, dict) and "inside" in r and q.startswith("non-tumour"))
+        sb, sn = "normal and benign lesions against OSCC", "normal against OSCC"
+        j2 = "two judges teach, mixed with min(T, M)"
+        ch = d3["chosen_by_the_rule"]
+        t3 = d3["questions"]
+        ci = lambda v: f"{v['auroc']:.3f} [{v['ci'][0]:.2f}-{v['ci'][1]:.2f}]"  # noqa: E731
+        g = aware[qb]["gain_over_frozen"]
+        text += ["", "## Carcinoma against benign tumours", "",
+                 "Every expert of the frozen method learned cancer against normal tissue, and on both collections that hold benign tumours it falls short (SinaiU-OMP and Gdańsk, above).",
+                 "The cure tried: the frozen ensemble stays as it is, and a second judge that has seen benign tumours is set beside it; pictures both judges are sure of teach the new lab's own classifier",
+                 "(`benign_aware.py`, `CONFIRMATION.md` sections 8 to 12). A collection is never its own teacher: for SinaiU-OMP the benign teacher is Gdańsk, for Gdańsk it is SinaiU-OMP.", "",
+                 "| | SinaiU-OMP, normal and benign lesions against OSCC | SinaiU-OMP, normal against OSCC | Gdańsk, benign tumours against carcinoma | Gdańsk, non-tumour slides against carcinoma | Nine held-out sets above, mean |", "|---|---|---|---|---|---|",
+                 f"| Frozen method | {ci(d2[sb]['joins']['frozen ensemble (T)'])} | {ci(d2[sn]['joins']['frozen ensemble (T)'])} | {ci(aware[qb]['frozen']['adapted'])} | {ci(aware[qp]['frozen']['adapted'])} | {d2['guard_mean']['frozen ensemble (T)']:.3f} |",
+                 f"| Second judge with one teacher (round 2) | {ci(d2[sb]['joins'][j2])} (development) | {ci(d2[sn]['joins'][j2])} (development) | **{ci(aware[qb][r2]['adapted'])} (run once, recipe fixed beforehand)** | "
+                 f"**{ci(aware[qp][r2]['adapted'])} (the same run)** | {d2['guard_mean'][j2]:.3f} |",
+                 f"| Second judge = own-teacher and pooled judges averaged (round 3) | {t3['SinaiU-OMP, normal and benign lesions against OSCC'][ch]:.3f} (development) | {t3['SinaiU-OMP, normal against OSCC'][ch]:.3f} (development) | "
+                 f"{t3['Gdańsk, benign tumours against carcinoma'][ch]:.3f} (development) | {t3['Gdańsk, non-tumour slides against carcinoma'][ch]:.3f} (development) | {d3['summary'][ch]['nine_sets_mean']:.3f} |",
+                 f"| Trained inside that collection | {max(v[0] for v in d2[sb]['inside'].values()):.3f} | {max(v[0] for v in d2[sn]['inside'].values()):.3f} | {max(v[0] for v in aware[qb]['inside'].values()):.3f} | {max(v[0] for v in aware[qp]['inside'].values()):.3f} | |",
+                 "", f"The one clean result: on Gdańsk, with a recipe fixed beforehand on SinaiU-OMP, benign tumours against carcinoma gain {g[0]:+.3f} [{g[1]:+.3f} to {g[2]:+.3f}]. In the same run the non-tumour question lost "
+                 f"{-aware[qp]['gain_over_frozen'][0]:.3f}, so that recipe was not adopted; round 3 repairs it, and its figures are development figures on both collections.",
+                 "By diagnosis on Gdańsk, round 2 (AUROC against the cancer slides, frozen then with the second judge): "
+                 + "; ".join(f"{k} ({v['pictures']} slides) {aware[qb]['frozen']['by_diagnosis'][k]['auroc_against_cancer'][0]:.2f} to {v['auroc_against_cancer'][0]:.2f}" for k, v in aware[qb][r2]["by_diagnosis"].items()) + "."]
+        if safe:
+            rows = [(q, r) for q, r in safe.items() if isinstance(r, dict) and "frozen" in r]
+            text += ["", "The round 3 recipe on the two kept-aside collections without benign tumours, which had no part in designing it (run once, mark fixed beforehand: no more than 0.01 below the frozen method): "
+                     + "; ".join(f"{q} {r['frozen']['auroc']:.3f} to {r['two judges teach']['auroc']:.3f}" for q, r in rows) + ". Kept on all three."]
+        if cases:
+            qc = {q[:6]: r for q, r in cases.items()}
+            text += ["", "Added after the runs: Gdańsk read by case (the diagnosis belongs to the case; a case's score is the mean of its slides). Non-tumour against carcinoma: frozen "
+                     f"{qc['non-tu']['frozen method']['by_case_mean'][0]:.3f}, round 3 {qc['non-tu']['two judges teach, round 3']['by_case_mean'][0]:.3f}, trained inside {qc['non-tu']['trained inside Gdańsk']['by_case_mean'][0]:.3f}. "
+                     f"Benign tumours against carcinoma: frozen {qc['benign']['frozen method']['by_case_mean'][0]:.3f}, round 2 {qc['benign']['two judges teach, round 2']['by_case_mean'][0]:.3f}, "
+                     f"round 3 {qc['benign']['two judges teach, round 3']['by_case_mean'][0]:.3f}, trained inside {qc['benign']['trained inside Gdańsk']['by_case_mean'][0]:.3f}."]
+        record["benign_aware"] = {"confirm_round2_on_gumed": aware, "develop_round2": d2, "develop_round3_summary": {"chosen": ch, "questions": {q: {"frozen": v["frozen"], "chosen": v[ch]} for q, v in t3.items()}},
+                                  "safety": safe, "gumed_by_case": cases}
     if patients:
         text += ["", "## ORCHID by patient", "",
                  "ORCHID's label is the patient's diagnosis, whatever the single picture shows. The same scores read by patient",

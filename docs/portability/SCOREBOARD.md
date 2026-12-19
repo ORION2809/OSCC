@@ -62,6 +62,37 @@ The rest of Alexandria (Egypt): pictures through a microscope. A quarter of this
 | 100x, normal against OSCC (nothing of it seen before) | 424 / 421 | 0.965 [0.94-0.99] | **0.975 [0.95-0.99]** | 0.998 | 0.92 / 0.86 | yes |
 | 400x, unseen cancer pictures against the normal pictures | 480 / 391 | 1.000 [1.00-1.00] | **1.000 [1.00-1.00]** | 1.000 | 1.00 / 0.85 | yes |
 
+Gdańsk slides (Medical University of Gdańsk, Poland): scanned slides of mouth, throat, salivary gland, larynx and jaw from an open catalogue, read through its viewer. 151 slides of squamous cell carcinoma (37 cases), 168 of benign tumours (88), 126 of cysts, inflammation and reactive lesions (59). No slide is labelled normal, and no teacher has seen a benign tumour.
+
+| Question | Not cancer / cancer (slides) | Before adaptation | After adaptation | Trained inside it | Sensitivity / specificity, ten of its non-cancer slides | Within 0.03 of inside |
+|---|---|---|---|---|---|---|
+| Non-tumour tissue against squamous cell carcinoma | 126 / 151 | 0.842 [0.79-0.90] | **0.898 [0.84-0.94]** | 0.973 | 0.76 / 0.85 | no |
+| Benign tumours against squamous cell carcinoma | 168 / 151 | 0.831 [0.77-0.89] | **0.841 [0.77-0.90]** | 0.990 | 0.59 / 0.83 | no |
+| All non-cancer slides against squamous cell carcinoma | 294 / 151 | 0.837 [0.79-0.89] | **0.855 [0.80-0.90]** | 0.989 | 0.63 / 0.84 | no |
+
+Planned read-out, all non-cancer slides against the cancer slides, by kind of non-cancer slide (AUROC against the cancer slides; share called cancer): benign jaw tumour 0.64, 0.44; benign salivary tumour 0.84, 0.20; cyst 0.94, 0.03; inflamed tonsil or throat 0.91, 0.06; other benign tumour 0.95, 0.04; other non-tumour lesion 0.85, 0.18; papilloma 0.98, 0.01.
+By site of the cancer (AUROC against all non-cancer slides): mouth 0.87 (23 slides); throat 0.86 (49 slides); larynx 0.84 (79 slides).
+
+## Carcinoma against benign tumours
+
+Every expert of the frozen method learned cancer against normal tissue, and on both collections that hold benign tumours it falls short (SinaiU-OMP and Gdańsk, above).
+The cure tried: the frozen ensemble stays as it is, and a second judge that has seen benign tumours is set beside it; pictures both judges are sure of teach the new lab's own classifier
+(`benign_aware.py`, `CONFIRMATION.md` sections 8 to 12). A collection is never its own teacher: for SinaiU-OMP the benign teacher is Gdańsk, for Gdańsk it is SinaiU-OMP.
+
+| | SinaiU-OMP, normal and benign lesions against OSCC | SinaiU-OMP, normal against OSCC | Gdańsk, benign tumours against carcinoma | Gdańsk, non-tumour slides against carcinoma | Nine held-out sets above, mean |
+|---|---|---|---|---|---|
+| Frozen method | 0.881 [0.84-0.92] | 0.990 [0.98-1.00] | 0.841 [0.77-0.90] | 0.898 [0.84-0.94] | 0.934 |
+| Second judge with one teacher (round 2) | 0.974 [0.96-0.99] (development) | 0.983 [0.97-0.99] (development) | **0.945 [0.91-0.97] (run once, recipe fixed beforehand)** | **0.846 [0.78-0.91] (the same run)** | 0.928 |
+| Second judge = own-teacher and pooled judges averaged (round 3) | 0.939 (development) | 0.989 (development) | 0.930 (development) | 0.889 (development) | 0.931 |
+| Trained inside that collection | 0.998 | 0.999 | 0.990 | 0.973 | |
+
+The one clean result: on Gdańsk, with a recipe fixed beforehand on SinaiU-OMP, benign tumours against carcinoma gain +0.104 [+0.059 to +0.158]. In the same run the non-tumour question lost 0.052, so that recipe was not adopted; round 3 repairs it, and its figures are development figures on both collections.
+By diagnosis on Gdańsk, round 2 (AUROC against the cancer slides, frozen then with the second judge): Ameloblastoma, NOS (23 slides) 0.51 to 0.88; Myoepithelioma, NOS (11 slides) 0.70 to 0.93; Pleomorphic adenoma (24 slides) 0.73 to 0.88; Squamous cell papilloma, NOS (16 slides) 0.99 to 0.99; Warthin tumor (42 slides) 0.97 to 0.98.
+
+The round 3 recipe on the two kept-aside collections without benign tumours, which had no part in designing it (run once, mark fixed beforehand: no more than 0.01 below the frozen method): CPTAC-HNSCC, normal against tumour slides 0.995 to 0.995; Alexandria, 100x, normal against OSCC (nothing of it seen before) 0.975 to 0.989; Alexandria, 400x, unseen cancer pictures against the normal pictures 1.000 to 1.000. Kept on all three.
+
+Added after the runs: Gdańsk read by case (the diagnosis belongs to the case; a case's score is the mean of its slides). Non-tumour against carcinoma: frozen 0.954, round 3 0.945, trained inside 0.969. Benign tumours against carcinoma: frozen 0.896, round 2 0.979, round 3 0.969, trained inside 0.994.
+
 ## ORCHID by patient
 
 ORCHID's label is the patient's diagnosis, whatever the single picture shows. The same scores read by patient

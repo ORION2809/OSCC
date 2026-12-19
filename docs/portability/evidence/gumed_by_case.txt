@@ -1,0 +1,18 @@
+
+non-tumour tissue against squamous cell carcinoma: [126, 151] slides, [57, 37] cases
+   frozen method                by slide 0.898   by case, mean of its slides 0.954 [0.91-0.99]   by case, highest slide 0.943 [0.89-0.98]
+   two judges teach, round 2    by slide 0.846   by case, mean of its slides 0.906 [0.84-0.96]   by case, highest slide 0.923 [0.86-0.97]
+   two judges teach, round 3    by slide 0.889   by case, mean of its slides 0.945 [0.90-0.98]   by case, highest slide 0.937 [0.88-0.98]
+   trained inside Gdańsk        by slide 0.973   by case, mean of its slides 0.969 [0.93-0.99]   by case, highest slide 0.960 [0.91-0.99]
+
+benign tumours against squamous cell carcinoma: [168, 151] slides, [88, 37] cases
+   frozen method                by slide 0.841   by case, mean of its slides 0.896 [0.84-0.94]   by case, highest slide 0.920 [0.86-0.96]
+   two judges teach, round 2    by slide 0.945   by case, mean of its slides 0.979 [0.96-0.99]   by case, highest slide 0.980 [0.96-0.99]
+   two judges teach, round 3    by slide 0.930   by case, mean of its slides 0.969 [0.94-0.99]   by case, highest slide 0.971 [0.94-0.99]
+   trained inside Gdańsk        by slide 0.990   by case, mean of its slides 0.994 [0.98-1.00]   by case, highest slide 0.991 [0.98-1.00]
+
+all non-cancer slides against squamous cell carcinoma: [294, 151] slides, [144, 37] cases
+   frozen method                by slide 0.855   by case, mean of its slides 0.896 [0.84-0.94]   by case, highest slide 0.908 [0.85-0.95]
+   two judges teach, round 2    by slide 0.893   by case, mean of its slides 0.935 [0.90-0.97]   by case, highest slide 0.937 [0.89-0.97]
+   two judges teach, round 3    by slide 0.895   by case, mean of its slides 0.936 [0.90-0.97]   by case, highest slide 0.939 [0.89-0.98]
+   trained inside Gdańsk        by slide 0.989   by case, mean of its slides 0.990 [0.98-1.00]   by case, highest slide 0.983 [0.96-1.00]

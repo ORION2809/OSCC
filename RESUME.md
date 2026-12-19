@@ -142,9 +142,11 @@ No passwords or tokens are stored in this repository.
 Read [docs/portability/PLAN.md](docs/portability/PLAN.md) first: what was found, what is being built, the
 stages and their pass marks. Section 7 of the plan lists the commands in order. The settings were frozen
 on 19 December and then run once on each collection kept aside (CPTAC-HNSCC, the rest of Alexandria,
-SinaiU-OMP), and tumour grade once on CPTAC:
+SinaiU-OMP, then the Gdańsk slides), and tumour grade once on CPTAC:
 [docs/portability/CONFIRMATION.md](docs/portability/CONFIRMATION.md). No public collection is left
-untouched. The largest open gap is carcinoma against benign tumours (plan, section 0).
+untouched. The largest open gap is carcinoma against benign tumours: a second judge beside the frozen
+method closes more than half of it (`tools/portability/benign_aware.py`; plan, sections 0 and 2.19), and
+its repaired recipe still needs a collection with benign tumours that has not been seen.
 
 ```bash
 pip install -r tools/phone/requirements.txt -r tools/portability/requirements.txt
@@ -157,7 +159,7 @@ Working files go to `work/portability/` (not in git): downloaded images, feature
 `docs/portability/evidence/`.
 
 The computed features of every collection are kept in git under `features/portability/` (about
-860 MB: two encoders, scales of about 0.40, 0.57 and 0.80 um per pixel), so nothing has to be
+990 MB: two encoders, scales of about 0.40, 0.57 and 0.80 um per pixel), so nothing has to be
 downloaded to repeat the analysis:
 
 ```bash
@@ -168,6 +170,11 @@ python tools/portability/confirm_cptac.py           # the frozen method on the s
 python tools/portability/confirm_kept_aside.py alexandria   # ... on the rest of Alexandria (also: sinai, sinai_each)
 python tools/portability/grading.py                 # tumour grade between three labs, every scale
 python tools/portability/confirm_grade_cptac.py     # tumour grade on CPTAC, kept aside
+python tools/portability/confirm_gumed.py           # the frozen method on the Gdańsk slides
+python tools/portability/benign_aware.py develop    # benign tumours: round 1 on SinaiU-OMP (then develop2, develop3)
+python tools/portability/benign_aware.py confirm    # the round 2 recipe on the Gdańsk slides
+python tools/portability/benign_aware.py safety     # the round 3 recipe on CPTAC and the rest of Alexandria
+python tools/portability/gumed_by_case.py           # the Gdańsk scores read by case
 python tools/portability/sync_stores.py save        # after computing new features: copy them back, then commit
 ```
 
@@ -184,6 +191,8 @@ Raw pictures are deleted once their features exist; the fetch tools below bring 
 | Alexandria (0.7 GB, 1,778 files) | `python tools/portability/fetch_parallel.py alexandria` takes it from a public copy on Kaggle (`shuvoalok/duplicate-aware-oscc-datset`, folder "Alexandria OSCC") and keeps only files whose SHA-256 is in Mendeley's listing (`7m9zkcx539`), under Mendeley's names. Mendeley itself refuses scripted downloads. Then `python tools/portability/scale_tool.py measure alexandria` and `ORALPATH_ENCODERS=uni,phikon python tools/portability/stream_features.py alexandria dense`. The teacher and the scoreboard row use only the 542 pictures listed in `features/portability/lists/alexandria_seen_before_confirmation.json` |
 | SinaiU-OMP (0.6 GB, 303 files) | `python tools/portability/fetch_parallel.py sinai` takes it from Kaggle (`radwahashiesh/sinaiu-omp-dataset`) and checks every file against Mendeley's SHA-256 (`y9cjhmf8rz`). Then the commands at the top of `tools/portability/confirm_kept_aside.py`; `stream_features.py sinai_each dense` is the variant with a scale read for each picture. `shared_content.py sinai` looks for re-saved copies of other collections' pictures |
 | NDB-UFES (1.7 GB) | `python tools/portability/fetch_parallel.py ndb` |
+| Gdańsk slides (566 slides of 0.5 to 13 GB each) | Never downloaded: `python tools/portability/gumed_features.py list` builds the slide list from the DOI registry and the catalogue's viewer (the list is in `features/portability/lists/gumed_slides.json`), then `ORALPATH_ENCODERS=uni,phikon python tools/portability/gumed_features.py` reads 16 tiles per slide through the viewer's image interface (1.2 GB in all, about 1.5 hours). Do not request a slide's own download address: it streams a whole archive, and a request cut short keeps their server busy |
+| DOLCHID (1.2 GB of a 42.6 GB archive) | `python tools/portability/fetch_parallel.py dolchid` takes only the 262 microscope pictures from Figshare; then `scale_tool.py measure dolchid all` and `stream_features.py dolchid dense` |
 | TCGA head-and-neck slides | Never downloaded: `python tools/portability/tcga_features.py` reads a few tiles per slide over the network |
 | CPTAC head-and-neck slides (the collection kept aside) | Never downloaded: `python tools/portability/cptac_features.py` reads eight tiles per slide from the Imaging Data Commons' public bucket. The slide list is in `features/portability/lists/`; rebuilding it needs `pip install idc-index` |
 | Multi-OSCC (34.6 GB) | Streamed: `python tools/portability/stream_features.py multioscc std` (0.40 um per pixel; `multioscc grade` for 0.57 and 0.80) fetches the two "4X" pictures of each of the 1,325 patients from Zenodo, embeds and deletes (about 3 hours; features in git). `fetch_multi_oscc_sample.py` takes a few whole patients |

@@ -2,7 +2,10 @@
 > Work since then is the portability study: a cancer detector that works on a lab it has never seen, with no labels from it.
 > Results: [docs/portability/SCOREBOARD.md](docs/portability/SCOREBOARD.md). The settings were then frozen and run once on each of three
 > collections kept aside: scanned slides of another consortium 0.995 (1.000 for a model trained on that collection), and two
-> microscope-camera labs in Egypt 0.975 (0.998) and 0.971 (1.000). Not passed: carcinoma against benign tumours, 0.867.
+> microscope-camera labs in Egypt 0.975 (0.998) and 0.971 (1.000). Not passed: carcinoma against benign tumours, 0.867; and a
+> fourth collection, whole slides from Gdańsk with benign tumours in it, 0.898 (0.973) and 0.841 (0.990). A second judge that has
+> seen benign tumours, set beside the unchanged method, lifts that last figure to 0.945 in a run with the recipe fixed beforehand
+> (gain 0.104, interval 0.059 to 0.158); the recipe then had to be repaired, and the repaired one is not yet confirmed on benign tumours.
 > Tumour grade carried to a fourth lab at 0.88 by patient: [docs/portability/CONFIRMATION.md](docs/portability/CONFIRMATION.md).
 > What was found, the method and what is still open: [docs/portability/PLAN.md](docs/portability/PLAN.md). To pick the work up, read [RESUME.md](RESUME.md).
 > The sections below were written in July 2026 and mix plans with finished work. Where they differ from those documents,
