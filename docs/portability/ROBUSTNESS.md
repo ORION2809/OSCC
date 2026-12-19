@@ -143,3 +143,34 @@ adaptation at each row's own share (mean over the nine rows).
 seen on them (part B). The chosen recipe's has not. **Marks:** (1) on at least four of the five primary kept-aside sets, the chosen recipe's mean AUROC
 at every share from 5 to 95 % (where it can be drawn) is within 0.03 of the frozen method at the set's own share; (2) at the own share, the chosen
 recipe is no more than 0.01 below the frozen method on every primary kept-aside set. Both are reported whatever they show.
+
+## Fifth plan: results (19 December 2026; `evidence/prevalence_develop.txt`, `evidence/prevalence_confirm.txt`)
+
+**Development** (the nine scoreboard rows). Mean over the rows of each recipe's worst mean AUROC over the shares from 5 to 95 %:
+frozen adaptation 0.893; no adaptation 0.911 (but 0.014 below the frozen method at the own share, so not eligible); anchored 0.914;
+anchored, skipped below 10 % or above 90 % 0.9145; counts from the estimated share without anchors 0.909. The rule chose the gated
+anchored recipe (`lists/prevalence_choice.json`, committed in 2e45e74 before the run below). The ten known pictures estimate the share of
+cancer well when it is low (5 to 20 %) and underestimate it when it is high (0.67 for 95 % on ORCHID), because some cancers score below the
+normals' threshold. The underestimate shrinks the teaching set and does no visible harm.
+
+**Confirmation, run once** on the kept-aside sets. Ten drawings per share, AUROC on the pictures other than the ten known:
+
+| Kept-aside set | Frozen method, own share | Frozen, worst share 5-95 % | Chosen recipe, own share | Chosen, worst share 5-95 % | Within 0.03 at every share |
+|---|---|---|---|---|---|
+| CPTAC-HNSCC | 0.995 | 0.856 (10 %) | 0.986 | **0.972** (10 %) | yes |
+| Alexandria 100x | 0.975 | 0.910 (95 %) | 0.977 | **0.948** (95 %) | yes |
+| Alexandria 400x unseen | 1.000 | 0.986 (5 %) | 1.000 | **0.998** | yes |
+| SinaiU-OMP normal against OSCC | 0.972 | 0.758 (10 %) | 0.970 | **0.899** (10 %) | no |
+| Gdańsk non-tumour against carcinoma | 0.900 | 0.611 (5 %) | 0.891 | **0.783** (10 %) | no |
+| *Gdańsk benign tumours (descriptive)* | 0.843 | 0.734 | **0.898** | 0.776 | |
+| *SinaiU-OMP with benign lesions (descriptive)* | 0.868 | 0.697 | **0.917** | 0.772 | |
+
+**Mark 1 (at least four of five robust): not met, three of five. Mark 2 (no loss over 0.01 at the own share): met** (the largest loss is CPTAC's, 0.009).
+The mean worst-share AUROC over the five primary sets rises from 0.824 to 0.920. On SinaiU-OMP and Gdańsk the floor at 10 % sits where the combination
+itself sits before any adaptation (0.862 and 0.787 at 10 %): the recipe removes the harm the old adaptation did, and it cannot repair the experts.
+
+Not planned, reported because it was in the output: at their own share, the anchored recipe lifts the two benign-tumour questions by 5 points
+(Gdańsk 0.843 to 0.898, SinaiU-OMP 0.868 to 0.917). On those questions the ten known non-cancer pictures are drawn from all non-cancer pictures,
+benign tumours included, so the adaptation is taught some benign tumours as non-cancer. That is the same ten pictures a lab already supplies, but
+it is a use of non-cancer labels, and the figure is from one run on sets seen before. It points to a cheaper route than a second judge, to be
+tested on a collection that has not been seen.
