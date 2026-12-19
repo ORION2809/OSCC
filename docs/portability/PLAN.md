@@ -796,6 +796,56 @@ ten-slide threshold, a quarter of the salivary carcinomas, one in seven lymphoma
 | Multi-OSCC baselines, 1,325 patients (2025) | One hospital, never tested elsewhere; magnification labels unreliable; images resized to 512 px |
 | Our own version 1 | Whole images inside ORCHID: carries the camera effect and no scale control |
 
+### 2.20 What is new and what is not, against the literature to 19 December 2026
+
+A literature check was run on 19 December 2026 (`LITERATURE_CHECK.md`: seven search threads, the nine closest papers read in
+full, and every preprint server swept from 1 September). Its figures from other papers were machine-read and need checking
+against the PDFs before they are quoted; "not found" means not found by search.
+
+| Piece of this study | Status | Closest published work |
+|---|---|---|
+| Detection in an unseen lab with no labels, within 0 to 4 points of a model trained there | Not found in print | Best unaided result 0.857 against 0.980 at home (Ren et al., Front Oncol 2026); chance level in Hua & Zhou and in Sumon et al. (Cancers 2026) |
+| Settings and pass mark fixed in advance, one run, failure reported | Rare; the device has precedents | Several 2026 oral papers assert one untuned run; a plan fixed as a dated commit in Thakur 2026 (arXiv 2612.08458) |
+| ORCHID's class can be read off the camera (2.1) | Not found in print | The kind of flaw is known (Howard et al. 2021); Ganie et al. 2026 re-split ORCHID without looking at cameras |
+| The "external" test set of Yan, Sun, Wang 2026 sits inside its training set (2.5) | Not found in print | The Kaggle copy's make-up is published (Nogueira & Gomes, SN Comput Sci 2026); no comment or correction on the paper |
+| Matched physical scale turns Rahman to ORCHID from 0.5-0.6 into 0.87-0.91 (2.3) | The explanation is in print, the repair is not | Hua & Zhou name scale and could not fix it; three published or posted attempts failed (centre crop, re-cropping, random zoom); none resampled to a common um per pixel |
+| Rahman's labels describe the patient (2.11) | Published | The dataset's own descriptor; duplicate and conflicting-label audits by Hua & Zhou and by Amien et al. (Zenodo, November 2026) |
+| Multi-OSCC's magnifications (2.6) | Not found in print | None |
+| The method: one expert per lab, combined by agreement, then self-training | Borrowed | Parisi et al. 2014; the same three steps for brain-signal data in Waytowich et al. 2016 and Wu 2017; Li et al., IEEE CIM 2026. First use in pathology |
+| The detector takes benign tumours for carcinoma (2.19) | Known in other organs, first measured in the mouth | Prostate (Olsson et al. 2022), breast (Kanavati & Tsuneki 2021) |
+| A second judge that has seen benign tumours (2.19) | A combination of published ingredients | The usual cure is one model with a benign class |
+| Tumour grade between labs (2.15) | Published | Xu et al. 2022; Shao et al. 2025 |
+
+What it is worth, by the same check. The scientific gap is real: published oral models lose 8 to 55 points when moved
+unaided to another collection. The clinical worth is narrow and untested: cancer against normal tissue is the call
+pathologists already agree on (kappa 0.975 in one 2026 study), the delays measured in oral cancer happen before the biopsy,
+and the hard calls are dysplasia, benign look-alikes and grade, which is where this study's numbers are weakest. It has no
+comparison with pathologists, no cases collected going forward and no patients of its own, and its one test on whole slides
+failed by slide.
+
+Others hold the same files. Audits of the same public datasets appeared from June to December 2026 (Hua & Zhou; Nogueira &
+Gomes; Ganie et al.; Sumon et al.; Amien et al.; a pre-specified leakage study in a public repository, stated as submitted
+to a journal; a registered systematic review of leakage in oral histopathology AI). The authors of SinaiU-OMP have announced
+a modelling study of their own. The unreported findings above can be found again from public files, so the lead is a matter
+of months.
+
+What follows for how this work is written up:
+
+- Claim what is new (the cross-lab result, the three dataset flaws, the scale repair, the benign-tumour measurement, first
+  use of the method in pathology) and credit the rest: Hua & Zhou for the scale explanation, Parisi and Wu for the recipe.
+- Say "pre-specified, with a publicly dated commit", not "pre-registered": a commit date can be set by its author. Future
+  plans should also be lodged with a registry that freezes them (OSF or Zenodo).
+- Show beside every adjusted figure the unadjusted ones (each expert alone, a plain average, one pooled classifier), and how
+  the result moves with the share of cancer among the new lab's unlabelled pictures: a published normals-only method fell
+  from 0.91 to 0.57 when cancer was rare in that pool (Sumon et al. 2026).
+- Worth, as distinct from novelty, needs pathologist-read cases at the hard end: a consecutive series from one new lab with
+  benign tumours, inflammatory lesions and dysplasia in it, settings frozen beforehand.
+
+Three facts the check turned up about collections used here, taken from their descriptor papers and not re-verified: SinaiU-OMP
+is one picture per case (Hammad et al., Sci Rep 2026;16:31147), so resampling its pictures is resampling its cases; Alexandria's
+descriptor (Bahaa, MELBA 2026) counts 1,714 pictures of 115 patients and defines a patient-wise split, where the Mendeley listing
+used here has 1,778 files; and a 2025 preprint from ORCHID's authors already calls a system "OralPatho", close to this app's name.
+
 ## 3. What exactly we build
 
 ### 3.1 A scale measurement that is right
@@ -1032,3 +1082,8 @@ python tools/portability/harmonise_test.py report
 - Ganie, Turkmen, Pacal, Frontiers in Oncology, November 2026 (ORCHID with a patient-level split).
 - Howard et al., Nature Communications 2021 (hospital signatures in digital histology), for the
   method of checking.
+- The literature check of 19 December 2026 and its references: `LITERATURE_CHECK.md`. Among them: Sumon et al., Cancers
+  2026;18(22):3624; Ren et al., Frontiers in Oncology 2026; Nogueira & Gomes, SN Computer Science 2026;7:530; Waytowich et al.,
+  Frontiers in Neuroscience 2016; Wu, arXiv 1805.05781 (2017); Li et al., IEEE Computational Intelligence Magazine 2026;
+  Olsson et al., Nature Communications 2022; Hammad et al., Scientific Reports 2026;16:31147 (SinaiU-OMP); Bahaa, MELBA 2026
+  (Alexandria); Xu et al., Frontiers in Oncology 2022.
