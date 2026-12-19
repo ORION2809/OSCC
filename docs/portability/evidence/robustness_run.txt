@@ -5,8 +5,8 @@ sets: rahman100 (85/436), rahman400 (190/483), orchid (280/1964), tcga (35/170),
    experts of view 4 trained
    ocdc: ablation done, frozen method 0.972
    alexandria400 unseen kept aside: ablation done, frozen method 1.000
-   orchid: ablation done, frozen method 0.898
    orchid_osmf: ablation done, frozen method 0.925
+   orchid: ablation done, frozen method 0.898
    alexandria100 kept aside: ablation done, frozen method 0.975
    alexandria400 unseen kept aside: prevalence done
    orchid: prevalence done
@@ -14,9 +14,9 @@ sets: rahman100 (85/436), rahman400 (190/483), orchid (280/1964), tcga (35/170),
    rahman400: ablation done, frozen method 0.841
    rahman100: ablation done, frozen method 0.893
    alexandria400: ablation done, frozen method 1.000
+   alexandria100 kept aside: prevalence done
    rahman100: prevalence done
    alexandria400: prevalence done
-   alexandria100 kept aside: prevalence done
    rahman400: prevalence done
    gumed benign: ablation done, frozen method 0.842
    gumed all non-cancer: ablation done, frozen method 0.856
@@ -108,6 +108,25 @@ Over the thirteen primary sets:
 | sinai normal | 0.57 | – | – | 0.788 [0.70] | 0.950 [0.92] | 0.981 [0.97] | 0.970 [0.96] | 0.949 [0.94] | 0.895 [0.88] | 0.801 [0.76] | no |
 | gumed non-tumour | 0.55 | – | 0.632 [0.55] | 0.712 [0.63] | 0.743 [0.66] | 0.893 [0.83] | 0.904 [0.89] | 0.897 [0.88] | 0.860 [0.84] | 0.787 [0.73] | no |
 | gumed benign | 0.47 | – | 0.739 [0.59] | 0.777 [0.74] | 0.805 [0.77] | 0.833 [0.81] | 0.836 [0.82] | 0.826 [0.80] | 0.811 [0.75] | 0.770 [0.67] | no |
+
+Mean AUROC of the combination before adaptation (and of the plain average, a diagnostic added after the first run):
+
+| Set | 2 % | 5 % | 10 % | 20 % | 35 % | 50 % | 65 % | 80 % | 95 % |
+|---|---|---|---|---|---|---|---|---|---|
+| tcga | – | – | – | 0.982 (0.979) | 0.981 (0.977) | 0.981 (0.977) | 0.981 (0.977) | 0.979 (0.975) | 0.980 (0.978) |
+| ocdc | 0.915 (0.914) | 0.927 (0.924) | 0.936 (0.932) | 0.939 (0.933) | 0.942 (0.935) | 0.943 (0.935) | 0.943 (0.935) | 0.939 (0.934) | 0.931 (0.932) |
+| ndbfine | – | – | – | 0.937 (0.938) | 0.943 (0.942) | 0.947 (0.947) | 0.951 (0.950) | 0.948 (0.947) | – |
+| ndbcoarse | – | – | – | 0.890 (0.887) | 0.896 (0.887) | 0.901 (0.891) | 0.910 (0.900) | 0.916 (0.905) | – |
+| alexandria400 | 1.000 (1.000) | 1.000 (1.000) | 1.000 (1.000) | 1.000 (1.000) | 1.000 (1.000) | 1.000 (1.000) | 1.000 (1.000) | 1.000 (1.000) | – |
+| orchid | 0.828 (0.835) | 0.875 (0.874) | 0.872 (0.869) | 0.884 (0.873) | 0.888 (0.872) | 0.882 (0.864) | 0.886 (0.870) | 0.881 (0.867) | 0.874 (0.865) |
+| rahman100 | – | – | 0.894 (0.889) | 0.877 (0.873) | 0.891 (0.888) | 0.882 (0.879) | 0.882 (0.880) | 0.883 (0.880) | 0.887 (0.885) |
+| rahman400 | – | 0.872 (0.866) | 0.829 (0.820) | 0.848 (0.839) | 0.850 (0.843) | 0.840 (0.834) | 0.844 (0.839) | 0.840 (0.837) | 0.844 (0.843) |
+| cptac | – | – | 0.993 (0.995) | 0.991 (0.992) | 0.991 (0.990) | 0.991 (0.989) | 0.990 (0.988) | 0.989 (0.987) | 0.984 (0.985) |
+| alexandria100 kept aside | 0.969 (0.963) | 0.959 (0.952) | 0.963 (0.956) | 0.966 (0.959) | 0.966 (0.959) | 0.965 (0.959) | 0.964 (0.958) | 0.961 (0.957) | 0.954 (0.952) |
+| alexandria400 unseen kept aside | 1.000 (1.000) | 1.000 (1.000) | 1.000 (1.000) | 1.000 (1.000) | 1.000 (1.000) | 1.000 (1.000) | 1.000 (1.000) | 1.000 (1.000) | 1.000 (1.000) |
+| sinai normal | – | – | 0.886 (0.895) | 0.926 (0.916) | 0.927 (0.908) | 0.924 (0.902) | 0.917 (0.894) | 0.912 (0.893) | 0.908 (0.896) |
+| gumed non-tumour | – | 0.851 (0.871) | 0.849 (0.852) | 0.818 (0.815) | 0.855 (0.846) | 0.841 (0.828) | 0.841 (0.829) | 0.842 (0.829) | 0.836 (0.828) |
+| gumed benign | – | 0.814 (0.804) | 0.816 (0.799) | 0.814 (0.792) | 0.827 (0.802) | 0.832 (0.805) | 0.827 (0.799) | 0.824 (0.800) | 0.833 (0.814) |
 
 Sensitivity / specificity, ten known non-cancer pictures of each drawing set the threshold:
 

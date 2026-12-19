@@ -233,10 +233,14 @@ def prevalence(name: str) -> dict:
             m = method(raw, st["tests"], idx)
             yy = y[idx]
             sens, spec = decision(m["adapted"], yy, repeats=50) if n_neg >= 20 else (float("nan"), float("nan"))
-            rows.append({"agreement": float(roc_auc_score(yy, m["agreement"])), "adapted": float(roc_auc_score(yy, m["adapted"])), "sens": sens, "spec": spec, **estimates(m)})
+            # "combination" was first stored under the key "agreement", which estimates() then overwrote with its expert-agreement
+            # level (fixed after the first run; the adapted figures were not affected). "plain_average" is a diagnostic added then.
+            rows.append({**estimates(m), "combination": float(roc_auc_score(yy, m["agreement"])), "plain_average": float(roc_auc_score(yy, m["average"])),
+                         "adapted": float(roc_auc_score(yy, m["adapted"])), "sens": sens, "spec": spec})
         r = {k: [x[k] for x in rows] for k in rows[0]}
         out[f"{share:.2f}"] = {"pictures": [n_neg, n_pos],
-                               "agreement_mean": round(float(np.mean(r["agreement"])), 4), "agreement_p10": round(float(np.percentile(r["agreement"], 10)), 4),
+                               "combination_mean": round(float(np.mean(r["combination"])), 4), "combination_p10": round(float(np.percentile(r["combination"], 10)), 4),
+                               "plain_average_mean": round(float(np.mean(r["plain_average"])), 4),
                                "adapted_mean": round(float(np.mean(r["adapted"])), 4), "adapted_p10": round(float(np.percentile(r["adapted"], 10)), 4),
                                "sensitivity": round(float(np.nanmean(r["sens"])), 3) if not np.all(np.isnan(r["sens"])) else None,
                                "specificity": round(float(np.nanmean(r["spec"])), 3) if not np.all(np.isnan(r["spec"])) else None,
@@ -336,6 +340,11 @@ def report(out: dict | None = None) -> None:
                 ok = False
         robust[k] = ok
         lines.append(f"| {k} | {S[k]['ablation']['true_share']:.2f} | " + " | ".join(cells) + f" | {'yes' if ok else 'no' if ok is False else 'not every share testable'} |")
+    lines += ["", "Mean AUROC of the combination before adaptation (and of the plain average, a diagnostic added after the first run):", "",
+              "| Set | " + " | ".join(f"{int(s * 100)} %" for s in out["shares"]) + " |", "|---|" + "---|" * len(out["shares"])]
+    for k in PREVALENCE_SETS:
+        p = S[k]["prevalence"]
+        lines.append(f"| {k} | " + " | ".join("–" if "skipped" in p[f"{s:.2f}"] else f"{p[f'{s:.2f}']['combination_mean']:.3f} ({p[f'{s:.2f}']['plain_average_mean']:.3f})" for s in out["shares"]) + " |")
     lines += ["", "Sensitivity / specificity, ten known non-cancer pictures of each drawing set the threshold:", "",
               "| Set | " + " | ".join(f"{int(s * 100)} %" for s in out["shares"]) + " |", "|---|" + "---|" * len(out["shares"])]
     for k in PREVALENCE_SETS:
