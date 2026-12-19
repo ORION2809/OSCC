@@ -743,7 +743,7 @@ ten-slide threshold, a quarter of the salivary carcinomas, one in seven lymphoma
   from 0.898 to 0.846: 43 of the 130 pictures that taught "not cancer" on that question were carcinoma slides. By
   diagnosis (`gumed_by_cancer.py`, added after the run) the harm is concentrated: one mouth carcinoma that
   infiltrates the jaw (12 slides of one case, 0.93 to 0.62), verrucous carcinoma (0.98 to 0.83) and the larynx
-  carcinomas (0.89 to 0.85); HPV-positive tonsil carcinoma gains (0.94 to 0.96). One judge with one teacher was
+  carcinomas (0.88 to 0.84); HPV-positive tonsil carcinoma gains (0.94 to 0.96). One judge with one teacher was
   allowed to say, alone, what is not cancer.
 - *Round 3, the repair, development on both collections.* The second judge becomes the mean of that own-teacher
   judge and a pooled judge (one model on every teaching collection and the benign teacher, with normal tissue,
