@@ -521,3 +521,62 @@ hospital cannot be ruled out for CPTAC's Polish patients. The result does not de
 the TCGA teacher the frozen method scores 0.991 on CPTAC, and with only the microscope-camera
 teachers 0.976 (result 1).
 
+### 7. The Gdańsk slides, frozen method (part A of the third plan; run once on 19 December 2026, 12:22, after commit ec97550)
+
+All 566 slides the rule selects were read through the catalogue's viewer, 16 tissue tiles each (9,056 tiles, 1.2 GB
+fetched in all, no slide file downloaded, no slide lost). 498 slides were scanned at 0.24 um per pixel, 17 at 0.27, 29 at
+0.39 and 22 at 0.50, whatever the catalogue's "20x" says; every tile was fetched at 0.486. Cases are the sets of slides the
+viewer links. `python tools/portability/confirm_gumed.py`, result in `evidence/confirm_gumed.json`.
+
+| Question | Slides (cases), not cancer / cancer | Before adaptation | After adaptation (primary setting) | Trained inside Gdańsk, cases held out | Sensitivity / specificity, ten non-cancer slides | Within 0.03 of inside |
+|---|---|---|---|---|---|---|
+| Primary: non-tumour slides against squamous cell carcinoma | 126 (59) / 151 (37) | 0.842 [0.79-0.90] | **0.898 [0.84-0.94]** | 0.973 [0.94-0.99] | 0.76 / 0.85 | **no** |
+| Second: benign tumours against squamous cell carcinoma | 168 (88) / 151 (37) | 0.831 [0.77-0.89] | **0.841 [0.77-0.90]** | 0.990 [0.97-1.00] | 0.59 / 0.83 | **no** |
+| Third: all non-cancer slides against squamous cell carcinoma | 294 (146) / 151 (37) | 0.837 [0.79-0.89] | **0.855 [0.80-0.90]** | 0.989 [0.97-1.00] | 0.63 / 0.84 | **no** |
+
+**Not passed, on any of the three questions.** The primary falls 0.075 short of the model trained inside, the second 0.149.
+Both were expected to be hard and the plan says so; the size of the primary's gap is larger than I expected.
+
+The other two settings, after adaptation: primary question 0.898 (UNI at both scales) and 0.890 (UNI at 0.40); second question 0.825 (UNI at both scales) and 0.840 (UNI at 0.40); third question 0.843 (UNI at both scales) and 0.834 (UNI at 0.40).
+
+Planned read-outs of the primary setting's scores. By kind of non-cancer slide, each against the cancer slides of its question:
+
+| Kind of non-cancer slide | Slides (cases) | AUROC against the cancer slides | Share called cancer at the ten-slide threshold |
+|---|---|---|---|
+| Cyst | 16 (8) | 0.953 [0.91-0.99] | 0.02 |
+| Inflamed tonsil or throat | 72 (26) | 0.925 [0.89-0.97] | 0.08 |
+| Other non-tumour lesion | 38 (25) | 0.824 [0.73-0.94] | 0.33 |
+| Benign jaw tumour | 36 (12) | 0.673 [0.46-0.87] | 0.35 |
+| Benign salivary tumour | 95 (47) | 0.856 [0.78-0.92] | 0.15 |
+| Other benign tumour | 20 (14) | 0.951 [0.89-0.99] | 0.03 |
+| Papilloma | 17 (15) | 0.984 [0.96-1.00] | 0.00 |
+
+By site of the cancer, against the non-cancer slides of the question, and within the slides scanned at the most common scale:
+
+| Question | Cancer of the mouth (23 slides) | Throat (49) | Larynx (79) | All slides scanned at 0.24 um per pixel |
+|---|---|---|---|---|
+| Primary | 0.950 [0.88-1.00] | 0.906 [0.84-0.97] | 0.878 [0.81-0.92] | 0.898 [0.84-0.95] (114 / 128) |
+| Second | 0.849 [0.77-0.94] | 0.871 [0.79-0.94] | 0.821 [0.76-0.89] | 0.849 [0.78-0.91] (150 / 128) |
+| Third | 0.869 [0.80-0.95] | 0.863 [0.79-0.93] | 0.845 [0.79-0.90] | 0.863 [0.81-0.91] (264 / 128) |
+
+Descriptive only: one run over all 566 slides. Share called cancer at the ten-slide threshold: mouth 0.65 (23 slides); throat 0.59 (49 slides); larynx 0.58 (79 slides); salivary carcinoma 0.28 (56 slides); lymphoma or plasmacytoma 0.15 (47 slides); other malignant tumour 0.25 (18 slides).
+
+What this shows.
+
+- **The frozen method does not carry to this collection as it did to the other three.** On non-tumour tissue against
+  carcinoma it reaches 0.90, where CPTAC gave 0.995 and the two Egyptian camera collections 0.97. No single expert does
+  well here: alone they score 0.51 to 0.87 on the primary question, half of them below 0.74 (on CPTAC the same 32 experts score 0.68 to 0.99, half of them above 0.94).
+  Adaptation helps (0.84 to 0.90) but does not close it.
+- **The scan scale is not the reason**: within the slides scanned at 0.24 um per pixel the figures are the same.
+- **The benign-tumour gap is there again, and it is the jaw tumours**: ameloblastoma and its relatives score 0.67 against
+  carcinoma and more than a third of their slides are called cancer; benign salivary tumours 0.86 and about one in six.
+  Papillomas and the other benign soft-tissue tumours are told from carcinoma well (0.98 and 0.95).
+- The detector is one for squamous cell carcinoma: it calls about six in ten of the carcinoma slides cancer at this
+  threshold, but only a quarter of the salivary carcinomas and one in seven lymphomas.
+- Two things differ here from every earlier collection, and this run cannot tell them apart. The slides are whole
+  surgical specimens, so sixteen tiles drawn at random from a carcinoma slide can be mostly bone, cartilage, muscle or
+  gland (the larynx, with the largest specimens, is the weakest site); the teachers are fields or tumour blocks chosen
+  to show the lesion. And the non-cancer tissue is of kinds the teachers hardly show: tonsil, jaw bone, salivary gland.
+- The yardstick is flattered here too. Class and organ go together (benign salivary tumours are parotid, the carcinomas
+  are larynx, tonsil and mouth), so a model trained inside can learn the organ. The true bar is somewhere below 0.97 to
+  0.99; how far is not known from this run.

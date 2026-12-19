@@ -1,0 +1,58 @@
+
+non-tumour tissue against squamous cell carcinoma: 126 slides of 59 cases not cancer, 151 slides of 37 cases cancer
+   primary: UNI + Phikon-v2, 0.40 and 0.57    combined 0.842, adapted 0.898 [0.84-0.94], sensitivity 0.76 / specificity 0.85
+      cyst                          16 slides: against cancer 0.953 [0.91-0.99], called cancer 0.02
+      inflamed tonsil or throat     72 slides: against cancer 0.925 [0.89-0.97], called cancer 0.08
+      other non-tumour lesion       38 slides: against cancer 0.824 [0.73-0.94], called cancer 0.33
+      cancer of the mouth    23 slides: against the non-cancer slides 0.950 [0.88-1.00]
+      cancer of the throat   49 slides: against the non-cancer slides 0.906 [0.84-0.97]
+      cancer of the larynx   79 slides: against the non-cancer slides 0.878 [0.81-0.92]
+      within the slides scanned at 0.24 um per pixel (114 / 128): 0.898 [0.84-0.95]
+   UNI, 0.40 and 0.57                         combined 0.844, adapted 0.898 [0.85-0.94], sensitivity 0.78 / specificity 0.85
+   UNI, 0.40 (earlier setting)                combined 0.824, adapted 0.890 [0.84-0.94], sensitivity 0.76 / specificity 0.85
+   trained inside (uni, nd16): 0.966 [0.92-0.99]
+   trained inside (uni, nd11): 0.973 [0.94-0.99]
+   within 0.03 of 0.973? primary 0.898: no
+
+benign tumours against squamous cell carcinoma: 168 slides of 88 cases not cancer, 151 slides of 37 cases cancer
+   primary: UNI + Phikon-v2, 0.40 and 0.57    combined 0.831, adapted 0.841 [0.77-0.90], sensitivity 0.59 / specificity 0.83
+      benign jaw tumour             36 slides: against cancer 0.673 [0.46-0.87], called cancer 0.35
+      benign salivary tumour        95 slides: against cancer 0.856 [0.78-0.92], called cancer 0.15
+      other benign tumour           20 slides: against cancer 0.951 [0.89-0.99], called cancer 0.03
+      papilloma                     17 slides: against cancer 0.984 [0.96-1.00], called cancer 0.00
+      cancer of the mouth    23 slides: against the non-cancer slides 0.849 [0.77-0.94]
+      cancer of the throat   49 slides: against the non-cancer slides 0.871 [0.79-0.94]
+      cancer of the larynx   79 slides: against the non-cancer slides 0.821 [0.76-0.89]
+      within the slides scanned at 0.24 um per pixel (150 / 128): 0.849 [0.78-0.91]
+   UNI, 0.40 and 0.57                         combined 0.830, adapted 0.825 [0.75-0.88], sensitivity 0.55 / specificity 0.82
+   UNI, 0.40 (earlier setting)                combined 0.831, adapted 0.840 [0.77-0.90], sensitivity 0.59 / specificity 0.83
+   trained inside (uni, nd16): 0.988 [0.97-1.00]
+   trained inside (uni, nd11): 0.990 [0.97-1.00]
+   within 0.03 of 0.990? primary 0.841: no
+
+all non-cancer slides against squamous cell carcinoma: 294 slides of 146 cases not cancer, 151 slides of 37 cases cancer
+   primary: UNI + Phikon-v2, 0.40 and 0.57    combined 0.837, adapted 0.855 [0.80-0.90], sensitivity 0.63 / specificity 0.84
+      benign jaw tumour             36 slides: against cancer 0.643 [0.42-0.85], called cancer 0.44
+      benign salivary tumour        95 slides: against cancer 0.842 [0.76-0.91], called cancer 0.20
+      cyst                          16 slides: against cancer 0.937 [0.89-0.98], called cancer 0.03
+      inflamed tonsil or throat     72 slides: against cancer 0.906 [0.86-0.95], called cancer 0.06
+      other benign tumour           20 slides: against cancer 0.954 [0.87-0.99], called cancer 0.04
+      other non-tumour lesion       38 slides: against cancer 0.846 [0.74-0.96], called cancer 0.18
+      papilloma                     17 slides: against cancer 0.980 [0.95-1.00], called cancer 0.01
+      cancer of the mouth    23 slides: against the non-cancer slides 0.869 [0.80-0.95]
+      cancer of the throat   49 slides: against the non-cancer slides 0.863 [0.79-0.93]
+      cancer of the larynx   79 slides: against the non-cancer slides 0.845 [0.79-0.89]
+      within the slides scanned at 0.24 um per pixel (264 / 128): 0.863 [0.81-0.91]
+   UNI, 0.40 and 0.57                         combined 0.836, adapted 0.843 [0.79-0.89], sensitivity 0.61 / specificity 0.84
+   UNI, 0.40 (earlier setting)                combined 0.828, adapted 0.834 [0.79-0.88], sensitivity 0.59 / specificity 0.84
+   trained inside (uni, nd16): 0.985 [0.97-0.99]
+   trained inside (uni, nd11): 0.989 [0.97-1.00]
+   within 0.03 of 0.989? primary 0.855: no
+
+descriptive, every slide in one run:
+      mouth                       23 slides: against the non-cancer slides 0.862 [0.80-0.95], called cancer 0.65
+      throat                      49 slides: against the non-cancer slides 0.837 [0.75-0.91], called cancer 0.59
+      larynx                      79 slides: against the non-cancer slides 0.817 [0.76-0.88], called cancer 0.58
+      salivary carcinoma          56 slides: against the non-cancer slides 0.672 [0.52-0.78], called cancer 0.28
+      lymphoma or plasmacytoma    47 slides: against the non-cancer slides 0.562 [0.39-0.72], called cancer 0.15
+      other malignant tumour      18 slides: against the non-cancer slides 0.615 [0.41-0.76], called cancer 0.25
