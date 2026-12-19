@@ -99,3 +99,28 @@ What would change the worth, as distinct from the novelty, is clinical evidence 
 Read together, the study's findings change how the 2026 literature should be read more than they add a method to it. That literature carries two headline messages: oral cancer models collapse when they change laboratory, and a foundation model solves the problem at 0.9992. If the study's records hold, both are products of the benchmarks: the collapse came largely from pictures compared at mismatched physical scale, and the success from a test set that was not external. That correction, with one honestly run protocol behind it, is the durable contribution, and it is also the part most easily taken by someone else.
 
 The study is lopsided in a way its headline hides. Its best numbers answer the question clinicians find easy; its weakest, on benign tumours and grade, sit on the questions where diagnoses change and where almost nothing has been tested in a second hospital. A 2026 systematic review of salivary-gland tumour models found none with independent outside validation ([Ardila et al. 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13108205/)), and the one curated public set that pairs benign oral tumours with carcinoma holds 300 pictures ([Hammad et al. 2026](https://www.nature.com/articles/s41598-026-70053-z)). Further work there would be both new and worth something, and it needs pathologist-read cases that no public collection supplies.
+
+---
+
+## Addendum, 19 December 2026 (evening): the share of cancer and the anchored adaptation
+
+Searched after the fourth and fifth plans (`ROBUSTNESS.md`) were run: web search for label shift, prevalence and pseudo-labelling in
+domain adaptation and in pathology. Results were read as search snippets, not full papers.
+
+- **That self-training breaks when the share of a class moves is known.** Pseudo-label distributions drift from the target under label shift
+  ([Liu et al., Cycle Self-Training, NeurIPS 2021](https://ise.thss.tsinghua.edu.cn/~mlong/doc/cycle-self-training-supp-nips21.pdf)); class-imbalanced
+  adaptation is its own line of work ([Jiang et al. 2019](https://arxiv.org/pdf/1910.10320)); in histopathology, imbalance re-emerging during unsupervised
+  test-time adaptation under scanner shift is reported by [AAC-TTA (2026)](https://pubmed.ncbi.nlm.nih.gov/42854390/), and class imbalance in histopathology
+  adaptation by [an EMBC 2023 paper](https://doi.org/10.1109/embc40787.2023.10340049). Regularising pseudo-label marginals is a 2026 theme in test-time adaptation
+  ([SCALAR](https://arxiv.org/html/2611.12242v1); [BP-TTA](https://arxiv.org/html/2606.31420v1)).
+- **Estimating a class's share from unlabelled data plus a few known examples** is positive-unlabelled learning (Elkan & Noto 2008 and successors;
+  with prior shift, [arXiv 2211.15646](https://arxiv.org/pdf/2211.15646v1)). Using a few labelled target images in imbalanced medical adaptation:
+  [arXiv 2303.01283](https://arxiv.org/pdf/2303.01283).
+- **Not found:** a measurement of how a label-free cross-laboratory cancer detector behaves as the share of cancer in the new lab is varied, on several
+  held-out collections, nor a repair that reuses the handful of known-normal pictures the deployment already requires.
+
+Verdict for the write-up: the phenomenon is **published in general**, and the size of the effect here (CPTAC 0.995 to 0.86, Gdańsk 0.90 to 0.61 at 5 to 10 %
+cancer) is the study's measurement. The anchored adaptation is **a combination of published ingredients** (PU-style class-prior estimate, anchored
+pseudo-labels), and it is first shown here for this problem, developed on one group of collections and confirmed once on another. Credit Liu et al. and
+the PU literature. The ablation (pooling many experts carries the result; agreement weighting adds 0.004 over a plain average) weakens the "spectral
+meta-learner in pathology" framing of the method. Say so, and frame the method as an ensemble of single-collection experts with anchored adaptation.

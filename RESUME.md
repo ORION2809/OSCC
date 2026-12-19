@@ -179,6 +179,8 @@ python tools/portability/benign_aware.py develop    # benign tumours: round 1 on
 python tools/portability/benign_aware.py confirm    # the round 2 recipe on the Gdańsk slides
 python tools/portability/benign_aware.py safety     # the round 3 recipe on CPTAC and the rest of Alexandria
 python tools/portability/gumed_by_case.py           # the Gdańsk scores read by case
+python tools/portability/robustness.py              # fourth plan: ablation, share of cancer, label-free self-estimate (ROBUSTNESS.md)
+python tools/portability/prevalence_guard.py develop   # fifth plan: anchored adaptation, development (then: confirm)
 python tools/portability/sync_stores.py save        # after computing new features: copy them back, then commit
 ```
 
