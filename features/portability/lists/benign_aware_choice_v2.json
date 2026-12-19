@@ -1,0 +1,13 @@
+{
+ "recipe": "two judges teach, second judge the mean of own-teacher and pooled",
+ "written": "19 December 2026, before benign_aware.py safety was run",
+ "first_judge": "the frozen method of portable.py, after adaptation",
+ "second_judge": "the mean of the ranked scores of (a) one expert per benign teacher that has both classes, trained on it alone, and (b) one model on every teaching collection and the benign teachers together, with normal tissue, benign tumours and carcinoma weighing 1 : 1 : 2; UNI at 0.40 and 0.57 um per pixel in both",
+ "benign_teachers": [
+  "sinai",
+  "gumed"
+ ],
+ "teaching": "as in round 2: both judges sure of cancer: cancer; either judge sure of not cancer: not cancer; first judge sure of normal and second sure of cancer: nothing",
+ "mixing": "half and half by rank with min(T, J); then one more round as in the frozen adaptation",
+ "chosen_on": "SinaiU-OMP and the Gdańsk slides, each with the other as benign teacher, and the nine held-out sets of the scoreboard (benign_aware.py develop3)"
+}

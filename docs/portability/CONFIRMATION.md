@@ -733,3 +733,59 @@ What this shows.
 - So the flaw is in the rule, not in the idea: the second judge was allowed to say what is not cancer on tissue and on
   carcinomas unlike its teacher's. It should only be able to take a picture off the cancer list when it recognises a
   benign tumour.
+
+### 10. Round 3: a second judge that does not break the main question (development on both collections; 19 December, 12:44 to 13:02)
+
+Both collections with benign tumours have now been scored with a second judge, so neither is untouched for this purpose and
+every figure in this section is a development figure: SinaiU-OMP with Gdańsk as benign teacher, Gdańsk with SinaiU-OMP.
+`python tools/portability/benign_aware.py develop3`, `evidence/benign_aware_develop3.json`.
+
+What round 2's judge lacked is carcinomas unlike its one teacher's. Two ways of supplying that were tried.
+
+*A benign-tumour detector* (the teacher's benign tumours against everything else in it), so that a picture leaves the cancer
+list only when it is recognised as a benign tumour. It does not carry between the two labs: benign tumours against the rest
+0.62 (taught on Gdańsk, read on SinaiU-OMP) and 0.60 (the other way); it recognises 31% and 15% of the benign tumours. "Benign tumour" is many different things, and each lab holds different ones. Dropped.
+
+*A pooled judge*: one model on every teaching collection (cancer against normal tissue) and the benign teacher together, with
+normal tissue, benign tumours and carcinoma weighing 1 : 1 : 2. It knows the carcinomas of every lab and benign tumours from
+the one that has them. Pooling was worse than separate experts for the first judge (`PLAN.md` 2.8); here it is a second
+opinion beside the ensemble. Also tried: the two judges' teaching rule changed so that a flat contradiction between them
+teaches nothing; three partners for the mixing (min(T, J), their mean, T alone); DOLCHID added to the pooled judge's benign
+tumours; other weights and standardisation for the pooled judge.
+
+The rule, written into the script before it was run: among the variants that keep SinaiU-OMP's normal question at 0.980 or
+more, Gdańsk's non-tumour question at 0.888 or more and the nine-set mean at 0.924 or more (each 0.01 below the frozen
+method), take the one whose smaller benign gain over the two collections is largest. AUROC:
+
+| Second judge, teaching rule, mixed with | SinaiU-OMP, normal | SinaiU-OMP, normal and benign | Gdańsk, non-tumour | Gdańsk, benign tumours | Gdańsk, all non-cancer | Nine sets, mean (largest loss) | Keeps what was there | Smaller benign gain |
+|---|---|---|---|---|---|---|---|---|
+| Frozen method | 0.990 | 0.881 | 0.898 | 0.841 | 0.855 | 0.934 (+0.000) | yes | +0.000 |
+| Own-teacher judge, as in round 2 | 0.983 | 0.974 | 0.846 | 0.945 | 0.893 | 0.928 (-0.046) | no | +0.094 |
+| Pooled judge | 0.989 | 0.918 | 0.905 | 0.888 | 0.878 | 0.932 (-0.021) | yes | +0.037 |
+| **Mean of the two judges (chosen by the rule)** | 0.989 | 0.939 | 0.889 | 0.930 | 0.895 | 0.931 (-0.034) | yes | +0.059 |
+| Max of the two judges | 0.987 | 0.934 | 0.876 | 0.919 | 0.882 | 0.931 (-0.039) | no | +0.053 |
+| Mean of the two, contradictions teach nothing | 0.991 | 0.926 | 0.899 | 0.905 | 0.887 | 0.934 (-0.026) | yes | +0.045 |
+| Mean of the two, mixed with mean(T, J) | 0.991 | 0.939 | 0.885 | 0.916 | 0.885 | 0.930 (-0.033) | no | +0.058 |
+| Mean of the two, mixed with T | 0.990 | 0.918 | 0.903 | 0.895 | 0.885 | 0.935 (-0.019) | yes | +0.037 |
+| Pooled judge with DOLCHID among its benign tumours | 0.991 | 0.899 | 0.893 | 0.872 | 0.872 | 0.935 (-0.024) | yes | +0.018 |
+| Mean of own-teacher and pooled with DOLCHID | 0.989 | 0.939 | 0.881 | 0.920 | 0.900 | 0.933 (-0.032) | no | +0.058 |
+| Pooled judge, every collection and class the same weight | 0.988 | 0.915 | 0.910 | 0.860 | 0.871 | 0.935 (-0.033) | yes | +0.019 |
+| Pooled judge, each lab standardised by itself | 0.988 | 0.910 | 0.873 | 0.812 | 0.824 | 0.927 (-0.041) | no | -0.029 |
+
+All 28 variants are in the evidence file. What the table says:
+
+- The own-teacher judge gives the largest benign gain in both directions (0.09 and 0.10) and breaks Gdańsk's non-tumour question (0.898 to 0.846).
+- The pooled judge breaks nothing (Gdańsk's non-tumour question 0.898 to 0.905, nine sets 0.934 to 0.932) and gains less (0.04 and 0.05).
+- Their mean keeps most of the gain (SinaiU-OMP 0.881 to 0.939, Gdańsk 0.841 to 0.930) and costs about a point where there is no benign tumour
+  (SinaiU-OMP's normal question 0.990 to 0.989, Gdańsk's non-tumour question 0.898 to 0.889, nine sets 0.934 to 0.931). It meets the rule's
+  bar on Gdańsk's non-tumour question by 0.001, which on a development set is no margin at all.
+- DOLCHID helps in none of the roles tried (rounds 1 to 3). A collection with benign lesions and no cancer cannot teach this method.
+- A model trained inside reaches 0.998 (SinaiU-OMP) and 0.990 (Gdańsk). The chosen recipe is 6 points below both. The gap was 12 and 15.
+
+**A check that is still clean, fixed 13:02, before it is run.** CPTAC-HNSCC and the rest of Alexandria hold no benign tumour, were
+kept aside for the frozen method, and had no part in rounds 1 to 3 (the guard there used the nine scoreboard sets). The chosen
+recipe (`lists/benign_aware_choice_v2.json`), with SinaiU-OMP and Gdańsk both as benign teachers, is run on them once:
+`python tools/portability/benign_aware.py safety`. **Mark: no question more than 0.01 below the frozen method** (CPTAC 0.995;
+Alexandria 100x 0.975; Alexandria 400x, unseen cancer pictures, 1.000). This confirms or refutes the "does no harm" half only.
+The benign half has one clean result, section 9, for the idea; the chosen recipe's benign figures above are development figures
+and need a collection with benign tumours that has not been seen.

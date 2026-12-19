@@ -35,6 +35,20 @@ lab, with no label:
   - a second round as in the frozen adaptation
 "develop2" also records what else was tried in round 2. "confirm" reads the choice from lists/benign_aware_choice.json
 (committed before "confirm" is run) and writes work/portability/out/confirm_gumed_benign_aware.json.
+
+The confirmation on Gdańsk (once): benign tumours against carcinoma 0.841 to 0.945, but non-tumour slides against carcinoma
+0.898 to 0.846. The second judge, with one teacher, is "sure" a carcinoma is not cancer when it is unlike its teacher's.
+
+Round 3 (python tools/portability/benign_aware.py develop3), development in both directions, since both collections have now
+been scored: SinaiU-OMP with Gdańsk as benign teacher, and Gdańsk with SinaiU-OMP. The second judge becomes the average of two:
+  the own-teacher judge  as in round 2: an expert trained on the benign teacher alone
+  the pooled judge       one model on every teaching collection (cancer against normal tissue) and the benign teacher
+                         together, where normal tissue, benign tumours and carcinoma weigh 1 : 1 : 2: it knows the carcinomas
+                         of every lab, and benign tumours from the one that has them
+Everything else stays as in round 2. "develop3" records every variant tried.
+
+  python tools/portability/benign_aware.py safety      # the round 3 recipe on CPTAC and the rest of Alexandria, once
+Those two collections hold no benign tumour and had no part in rounds 1 to 3; the check is that the second judge does no harm there.
 """
 from __future__ import annotations
 
@@ -384,6 +398,220 @@ def develop() -> int:
     return 0
 
 
+def is_benign(name: str, c: dict) -> np.ndarray:
+    """The benign-tumour pictures of a benign teacher (DOLCHID: all of them)."""
+    if name == "sinai":
+        return (c["y"] == 0) & (c["kind"] != "normal")
+    if name == "gumed":
+        return c["cls"] == "benign_tumour"
+    return np.ones(len(c["y"]), bool)
+
+
+_pooled: dict = {}
+
+
+def pooled_judge(v: int, teachers: dict[str, dict], benign: dict[str, dict], own: bool = False, weighting: str = "thirds"):
+    """One model on the teaching collections (cancer against normal tissue) and the benign teachers (their benign tumours are
+    not cancer). weighting "thirds": normal tissue, benign tumours and carcinoma weigh 1 : 1 : 2, every collection the same
+    inside its part; "collection": every collection and class the same weight."""
+    key = (v, tuple(teachers), tuple(benign), own, weighting)
+    if key not in _pooled:
+        cols = list(teachers.values()) + list(benign.values())
+        flags = [np.zeros(len(c["y"]), bool) for c in teachers.values()] + [is_benign(n, c) for n, c in benign.items()]
+        if own:
+            tr, stats = L.standardise(cols, cols[0], own=True)[0], None
+        else:
+            x = np.concatenate([b for c in cols for b in c["bags"]])
+            stats = (x.mean(0), x.std(0) + 1e-6)
+            tr = [[(b - stats[0]) / stats[1] for b in c["bags"]] for c in cols]
+        y = np.concatenate([c["y"] for c in cols])
+        if weighting == "collection":
+            w = np.concatenate(L.bag_weights(cols))
+        else:
+            n_normal = sum(((c["y"] == 0) & ~f).any() for c, f in zip(cols, flags))
+            n_benign, n_cancer = sum(f.any() for f in flags), sum((c["y"] == 1).any() for c in cols)
+            parts = []
+            for c, f in zip(cols, flags):
+                w_c = np.zeros(len(c["y"]))
+                for mask, share in (((c["y"] == 0) & ~f, 1.0 / n_normal), (f, 1.0 / max(n_benign, 1)), (c["y"] == 1, 2.0 / n_cancer)):
+                    if mask.any():
+                        w_c[mask] = share / mask.sum()
+                parts.append(w_c)
+            w = np.concatenate(parts)
+        _pooled[key] = (L.fit_select([b for part in tr for b in part], y, w), stats)
+    return _pooled[key]
+
+
+def pooled_scores(views: list[dict], benign: dict[str, list[dict]], tests: list[dict], **kw) -> np.ndarray:
+    """The pooled judge's ranked score: UNI at both scales, averaged. views: the teaching collections per (encoder, scale)."""
+    zs = []
+    for v in UNI_VIEWS:
+        model, stats = pooled_judge(v, {k: x for k, x in views[v].items() if k not in L.TEST_ONLY}, {n: lab[v] for n, lab in benign.items()}, **kw)
+        x = np.concatenate(tests[v]["bags"])
+        m, sd = (x.mean(0), x.std(0) + 1e-6) if stats is None else stats
+        zs.append(P.ranks(L.score_bags(model, [(b - m) / sd for b in tests[v]["bags"]], "top")))
+    return P.ranks(np.mean(zs, axis=0))
+
+
+def second_judge_v2(views: list[dict], benign: dict[str, list[dict]], tests: list[dict]) -> np.ndarray:
+    """Round 3: the average of the own-teacher judge and the pooled judge."""
+    return P.ranks((second_judge(benign, tests) + pooled_scores(views, benign, tests)) / 2)
+
+
+def teach(tests: list[dict], t_score: np.ndarray, j_score: np.ndarray, rule: str = "round 2", start: str = "min") -> np.ndarray:
+    """two_judges with the teaching rule as an option. "contradictions teach nothing": a picture one judge is sure is cancer and
+    the other is sure is not teaches nothing, whichever way round (tried in round 3, not adopted)."""
+    if rule == "round 2" and start in ("min", "mean", "M"):
+        return two_judges(tests, t_score, j_score, start=start)
+    g = tests[0]["group"]
+    x = np.stack([b.mean(0) for b in own_features(tests)])
+    x = (x - x.mean(0)) / (x.std(0) + 1e-6)
+    s_t, s_j = P.sure_ones(t_score), P.sure_ones(j_score)
+    if rule == "round 2":
+        pseudo = judges_pseudo(t_score, j_score)
+    else:
+        pseudo = np.full(len(t_score), -1)
+        pseudo[((s_t == 0) & (s_j != 1)) | ((s_j == 0) & (s_t != 1))] = 0
+        pseudo[(s_t == 1) & (s_j != 0)] = 1
+    first = P.ranks({"min": np.minimum(t_score, j_score), "mean": (t_score + j_score) / 2, "T": t_score}[start])
+    cur = 0.5 * P.ranks(crossfit(x, pseudo, g, first)) + 0.5 * first
+    return 0.5 * P.ranks(crossfit(x, P.sure_ones(cur), g, cur)) + 0.5 * P.ranks(cur)
+
+
+def scoreboard_tests(views: list[dict]) -> list[dict]:
+    from scoreboard import BOTH2
+    L.LAB["orchid_osmf"] = "orchid"
+    osmf = L.align([{"orchid_osmf": P.orchid_osmf(e, 2, s)} for e, s in BOTH2])
+    return [{**{t: v[t] for t in v if t not in L.TRAIN_ONLY}, "orchid_osmf": o["orchid_osmf"]} for v, o in zip(views, osmf)]
+
+
+def develop3() -> int:
+    """Round 3, in both directions and on the nine scoreboard sets. Written before the run: among the variants that keep SinaiU-OMP's
+    normal question at 0.980 or more, Gdańsk's non-tumour question at 0.888 or more and the nine-set mean at 0.924 or more (each
+    0.01 below the frozen method), take the one whose smaller benign gain (SinaiU-OMP: normal and benign; Gdańsk: benign) is largest."""
+    import itertools
+    from sklearn.metrics import roc_auc_score
+    views = L.align([L.load_collections(e, 2, s) for e, s in KEYS])
+    labs = {n: [LOADERS[n](e, s) for e, s in KEYS] for n in LOADERS}
+    out: dict = {"questions": {}, "guard": {}, "judges_alone": {}, "benign_detector": {}}
+
+    def judge_set(vs: list[dict], benign: dict[str, list[dict]], tests: list[dict]) -> dict[str, np.ndarray]:
+        own_teacher = second_judge(benign, tests)
+        pooled = pooled_scores(vs, benign, tests)
+        with_d = pooled_scores(vs, {**benign, "dolchid": labs["dolchid"]}, tests)
+        return {"own-teacher judge (round 2)": own_teacher, "pooled judge": pooled, "mean of the two": P.ranks((own_teacher + pooled) / 2), "max of the two": P.ranks(np.maximum(own_teacher, pooled)),
+                "pooled judge with DOLCHID": with_d, "mean of own-teacher and pooled with DOLCHID": P.ranks((own_teacher + with_d) / 2),
+                "pooled, every collection and class the same weight": pooled_scores(vs, benign, tests, weighting="collection"),
+                "pooled, each lab standardised by itself": pooled_scores(vs, benign, tests, own=True)}
+
+    variants = list(itertools.product(("own-teacher judge (round 2)", "pooled judge", "mean of the two", "max of the two"), ("round 2", "contradictions teach nothing"), ("min", "mean", "T")))
+    variants += [(j, "round 2", "min") for j in ("pooled judge with DOLCHID", "mean of own-teacher and pooled with DOLCHID", "pooled, every collection and class the same weight", "pooled, each lab standardised by itself")]
+
+    def run_all(vs: list[dict], benign: dict[str, list[dict]], tests: list[dict]) -> tuple[dict, dict]:
+        y = tests[0]["y"]
+        t1 = P.ranks(run_aware(vs, tests, [{}] * len(KEYS), "frozen")["_scores"])
+        judges = judge_set(vs, benign, tests)
+        res = {"frozen": float(roc_auc_score(y, t1))}
+        for j, rule, start in variants:
+            res[f"{j} | {rule} | {start}"] = float(roc_auc_score(y, teach(tests, t1, judges[j], rule, start)))
+        return res, {j: float(roc_auc_score(y, z)) for j, z in judges.items()}
+
+    for target, teacher in (("sinai", "gumed"), ("gumed", "sinai")):
+        L.LAB["kept_aside"] = target
+        full = labs[target]
+        if target == "sinai":
+            qs = {"SinaiU-OMP, normal against OSCC": (full[0]["kind"] == "normal") | (full[0]["y"] == 1), "SinaiU-OMP, normal and benign lesions against OSCC": np.ones(len(full[0]["y"]), bool)}
+        else:
+            qs = {"Gdańsk, non-tumour slides against carcinoma": (full[0]["cls"] == "non_tumour") | (full[0]["y"] == 1),
+                  "Gdańsk, benign tumours against carcinoma": (full[0]["cls"] == "benign_tumour") | (full[0]["y"] == 1), "Gdańsk, all non-cancer slides against carcinoma": np.ones(len(full[0]["y"]), bool)}
+        for q, keep in qs.items():
+            out["questions"][q], out["judges_alone"][q] = run_all(views, {teacher: labs[teacher]}, [pick(t, keep) for t in full])
+            print(q, "done", flush=True)
+        # A benign-tumour detector (the teacher's benign tumours against everything else in it): what does it recognise in the other lab?
+        zs = []
+        for v in UNI_VIEWS:
+            c = labs[teacher][v]
+            yb = is_benign(teacher, c).astype(int)
+            x = np.concatenate(c["bags"])
+            m, sd = x.mean(0), x.std(0) + 1e-6
+            w = np.where(yb == 1, 1.0 / yb.sum(), 1.0 / (1 - yb).sum())
+            model = L.fit_select([(b - m) / sd for b in c["bags"]], yb, w)
+            zs.append(L.score_bags(model, [(b - m) / sd for b in full[v]["bags"]], "top"))
+        z, flag, y = np.mean(zs, axis=0), is_benign(target, full[0]), full[0]["y"]
+        out["benign_detector"][f"taught on {teacher}, read on {target}"] = {
+            "benign_tumours_against_the_rest": round(float(roc_auc_score(flag, z)), 3), "benign_tumours_against_carcinoma": round(float(roc_auc_score(flag[flag | (y == 1)], z[flag | (y == 1)])), 3),
+            "share_recognised": {"benign tumours": round(float((z[flag] > 0).mean()), 2), "carcinoma": round(float((z[y == 1] > 0).mean()), 2), "other non-cancer": round(float((z[(y == 0) & ~flag] > 0).mean()), 2)}}
+    tests_all = scoreboard_tests(views)
+    for tgt in tests_all[0]:
+        vs = [{k: x for k, x in view.items() if L.LAB[k] != L.LAB[tgt]} for view in views]
+        out["guard"][tgt], _ = run_all(vs, {"sinai": labs["sinai"], "gumed": labs["gumed"]}, [x[tgt] for x in tests_all])
+        print("nine sets:", tgt, "done", flush=True)
+    qn, qb, gn, gb = list(out["questions"])[:4]
+    rows, best = {}, None
+    for r in out["questions"][qn]:
+        mean9 = float(np.mean([g[r] for g in out["guard"].values()]))
+        worst = float(min(g[r] - g["frozen"] for g in out["guard"].values()))
+        ok = bool(out["questions"][qn][r] >= 0.980 and out["questions"][gn][r] >= 0.888 and mean9 >= 0.924)
+        gain = float(min(out["questions"][qb][r] - out["questions"][qb]["frozen"], out["questions"][gb][r] - out["questions"][gb]["frozen"]))
+        rows[r] = {"nine_sets_mean": round(mean9, 4), "largest_loss_on_one_set": round(worst, 3), "keeps_what_was_there": ok, "smaller_benign_gain": round(gain, 3)}
+        if ok and r != "frozen" and (best is None or gain > best[1]):
+            best = (r, gain)
+    out["summary"], out["chosen_by_the_rule"] = rows, best[0]
+    print(f"\n{'second judge | teaching rule | mixed with':78s}" + "".join(f"{q.split(',')[0][:5] + q.split(',')[1][:14]:>20s}" for q in out["questions"]) + f"{'nine sets':>11s}{'worst':>8s}{'ok':>4s}{'gain':>8s}")
+    for r, v in rows.items():
+        print(f"{r:78s}" + "".join(f"{out['questions'][q][r]:20.3f}" for q in out["questions"]) + f"{v['nine_sets_mean']:11.3f}{v['largest_loss_on_one_set']:+8.3f}{'  y' if v['keeps_what_was_there'] else '  -'}{v['smaller_benign_gain']:+8.3f}")
+    print("\nby the rule:", best[0])
+    print("benign-tumour detector:", json.dumps(out["benign_detector"], ensure_ascii=False))
+    (OUT / "benign_aware_develop3.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    return 0
+
+
+def safety() -> int:
+    """The round 3 recipe on the two kept-aside collections that hold no benign tumour and had no part in rounds 1 to 3: CPTAC-HNSCC
+    and the rest of Alexandria. Benign teachers: SinaiU-OMP and Gdańsk. Mark: no question more than 0.01 below the frozen method."""
+    from confirm_cptac import cptac
+    from confirm_kept_aside import questions
+    from stream_features import load_store
+    choice = json.loads((LISTS / "benign_aware_choice_v2.json").read_text())
+    assert choice["recipe"] == "two judges teach, second judge the mean of own-teacher and pooled", choice
+    views = L.align([L.load_collections(e, 2, s) for e, s in KEYS])
+    benign = {n: [LOADERS[n](e, s) for e, s in KEYS] for n in ("sinai", "gumed")}
+    sets: dict[str, tuple[list[dict], list[dict]]] = {}
+    sets["CPTAC-HNSCC, normal against tumour slides"] = (views, [v["cptac"] for v in L.align([{"cptac": cptac(e, s)} for e, s in KEYS])])
+    stores = {e: load_store("alexandria", pooled=False, preset="dense", encoder=e) for e in ("uni", "phikon")}
+    rec = stores["uni"][0]
+    no_alex = [{k: x for k, x in view.items() if L.LAB[k] != "alexandria"} for view in views]
+    for q, picks in questions("alexandria", rec).items():
+        idx, y = [i for i, _ in picks], np.array([lab for _, lab in picks])
+        tests = []
+        for e, s in KEYS:
+            r, feats = stores[e]
+            pos = {x["name"]: n for n, x in enumerate(r)}
+            tests.append({"bags": [feats[s][pos[rec[i]["name"]]] for i in idx], "y": y, "group": np.array([str(rec[i].get("case") or rec[i]["name"]) for i in idx]),
+                          "stratum": np.array(["one"] * len(idx)), "id": np.array([rec[i]["name"] for i in idx])})
+        sets[f"Alexandria, {q}"] = (no_alex, tests)
+    out: dict = {"choice": choice, "benign_teachers": ["sinai", "gumed"], "allowed_loss": 0.01}
+    for name, (vs, tests) in sets.items():
+        y, g = tests[0]["y"], tests[0]["group"]
+        frozen = run_aware(vs, tests, [{}] * len(KEYS), "frozen")
+        t1 = P.ranks(frozen["_scores"])
+        j = second_judge_v2(vs, benign, tests)
+        final = two_judges(tests, t1, j)
+        res: dict = {"pictures": [int((y == 0).sum()), int((y == 1).sum())]}
+        for label, z in (("frozen", t1), ("second judge alone", j), ("two judges teach", final)):
+            sens, spec = decision(z, y)
+            res[label] = {**auc_of(tests[0], z), "sensitivity_specificity_ten_pictures": [round(sens, 3), round(spec, 3)]}
+        res["change"] = difference(y, g, final, t1)
+        res["kept"] = bool(res["two judges teach"]["auroc"] >= res["frozen"]["auroc"] - 0.01)
+        out[name] = res
+        print(f"{name}: {res['pictures'][0]} / {res['pictures'][1]}\n   frozen {res['frozen']['auroc']:.3f} [{res['frozen']['ci'][0]:.2f}-{res['frozen']['ci'][1]:.2f}], second judge alone {res['second judge alone']['auroc']:.3f}, "
+              f"two judges teach {res['two judges teach']['auroc']:.3f} [{res['two judges teach']['ci'][0]:.2f}-{res['two judges teach']['ci'][1]:.2f}], change {res['change'][0]:+.3f} [{res['change'][1]:+.3f} to {res['change'][2]:+.3f}], "
+              f"sensitivity / specificity {res['frozen']['sensitivity_specificity_ten_pictures'][0]:.2f} / {res['frozen']['sensitivity_specificity_ten_pictures'][1]:.2f} then "
+              f"{res['two judges teach']['sensitivity_specificity_ten_pictures'][0]:.2f} / {res['two judges teach']['sensitivity_specificity_ten_pictures'][1]:.2f}: {'kept' if res['kept'] else 'NOT kept'}", flush=True)
+    (OUT / "benign_aware_safety.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    return 0
+
+
 def confirm() -> int:
     """The chosen recipe ("two judges teach") on the Gdańsk slides. Benign teacher: SinaiU-OMP (DOLCHID has no cancer, so it
     cannot be a judge). The frozen ensemble is recomputed here; it must equal part A's figures."""
@@ -431,4 +659,5 @@ def confirm() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit({"develop": develop, "develop2": develop2, "confirm": confirm}[sys.argv[1]]() if sys.argv[1:] and sys.argv[1] in ("develop", "develop2", "confirm") else print(__doc__) or 2)
+    MODES = {"develop": develop, "develop2": develop2, "develop3": develop3, "confirm": confirm, "safety": safety}
+    raise SystemExit(MODES[sys.argv[1]]() if sys.argv[1:] and sys.argv[1] in MODES else print(__doc__) or 2)
