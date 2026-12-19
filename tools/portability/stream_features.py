@@ -256,9 +256,10 @@ def dolchid_plan() -> list[dict]:
         with Image.open(p) as im:
             w, h = im.size
         name = str(p.relative_to(DOLCHID))
-        um = table.get(f"dolchid_{w}x{h}", {}).get("per_image", {}).get(name)
-        if um is None:
+        group = table.get(f"dolchid_{w}x{h}")
+        if not group:
             continue
+        um = group.get("per_image", {}).get(name, group["um_per_pixel"])      # a picture too empty to read (a thin cyst wall) gets its size's median
         plan.append({"name": name, "cls": kinds[m.group(1).upper()], "label": 0, "benign": True, "case": f"{m.group(1).upper()}-{m.group(2)}", "split": "all",
                      "width": w, "height": h, "group": f"dolchid_{w}x{h}", "um": float(um)})
     return plan
