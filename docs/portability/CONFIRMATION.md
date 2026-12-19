@@ -668,3 +668,68 @@ primary question no more than 0.01 below part A (0.898). Written down beforehand
 reached. The frozen ensemble is 7 points short on this collection's main question, its teaching pictures will be less pure
 than on SinaiU-OMP, and the second judge has one teacher of 291 pictures, taken through a microscope camera, to judge
 whole scanned slides with. The question the run can answer is whether the gain is real.
+
+### 9. "Two judges teach" on the Gdańsk slides (part B, confirmation; run once on 19 December 2026, 12:40, after commit 5676c26)
+
+The recipe of section 8, frozen in `lists/benign_aware_choice.json` before the run. Second judge: SinaiU-OMP alone, UNI at
+0.40 and 0.57. `python tools/portability/benign_aware.py confirm`, result in `evidence/confirm_gumed_benign_aware.json`. The
+frozen ensemble is recomputed in the same run and equals part A's figures.
+
+| Question | Slides, not cancer / cancer | Frozen method (part A) | Second judge alone | Two judges teach | Gain over the frozen method [95% interval] | Sensitivity / specificity, frozen then two judges | Trained inside |
+|---|---|---|---|---|---|---|---|
+| Non-tumour slides against squamous cell carcinoma (part A's primary) | 126 / 151 | 0.898 [0.84-0.94] | 0.714 [0.62-0.81] | **0.846 [0.78-0.91]** | -0.052 [-0.102 to -0.005] | 0.76 / 0.85, then 0.66 / 0.85 | 0.973 |
+| **Benign tumours against squamous cell carcinoma** | 168 / 151 | 0.841 [0.77-0.90] | 0.866 [0.81-0.92] | **0.945 [0.91-0.97]** | +0.104 [+0.059 to +0.158] | 0.58 / 0.83, then 0.84 / 0.85 | 0.990 |
+| All non-cancer slides against squamous cell carcinoma | 294 / 151 | 0.855 [0.80-0.90] | 0.801 [0.73-0.86] | **0.893 [0.85-0.93]** | +0.039 [-0.002 to +0.080] | 0.63 / 0.84, then 0.71 / 0.84 | 0.989 |
+
+Against the three marks written before the run:
+
+- *Improved*: **met.** On benign tumours against carcinoma the gain is +0.104 and its interval (+0.059 to +0.158) excludes zero.
+- *Solved on this collection* (within 0.03 of the model trained inside, so 0.960): **not met**, by 0.015 (0.945).
+- *Must not break* (the primary question no more than 0.01 below part A): **not met.** It falls from 0.898 to 0.846, a loss of 0.052 whose interval (-0.102 to -0.005) excludes zero.
+
+So the recipe as frozen is not adopted. What it shows stands all the same, on a collection that had no part in designing it.
+
+Benign tumours against carcinoma, by kind and by diagnosis (AUROC against the cancer slides, frozen then two judges; share called cancer, frozen then two judges):
+
+| | Slides | AUROC against the cancer slides | Share called cancer |
+|---|---|---|---|
+| Benign jaw tumour | 36 | 0.673 to 0.916 | 0.35 to 0.24 |
+| Benign salivary tumour | 95 | 0.856 to 0.944 | 0.15 to 0.15 |
+| Other benign tumour | 20 | 0.951 to 0.969 | 0.03 to 0.07 |
+| Papilloma | 17 | 0.984 to 0.986 | 0.00 to 0.04 |
+| Ameloblastoma, NOS | 23 | 0.509 to 0.877 | 0.55 to 0.36 |
+| Myoepithelioma, NOS | 11 | 0.697 to 0.928 | 0.30 to 0.23 |
+| Pleomorphic adenoma | 24 | 0.731 to 0.875 | 0.34 to 0.32 |
+| Squamous cell papilloma, NOS | 16 | 0.991 to 0.988 | 0.00 to 0.04 |
+| Warthin tumor | 42 | 0.973 to 0.977 | 0.00 to 0.06 |
+
+Non-tumour slides against carcinoma, the same read-out:
+
+| | Slides | AUROC against the cancer slides | Share called cancer |
+|---|---|---|---|
+| Cyst | 16 | 0.953 to 0.985 | 0.03 to 0.00 |
+| Inflamed tonsil or throat | 72 | 0.925 to 0.848 | 0.08 to 0.13 |
+| Other non-tumour lesion | 38 | 0.824 to 0.785 | 0.32 to 0.25 |
+| Chronic diseases of tonsils and adenoids | 9 | 0.811 to 0.834 | 0.36 to 0.07 |
+| Chronic tonsillitis | 53 | 0.945 to 0.850 | 0.04 to 0.14 |
+| Nodules of vocal cords | 11 | 0.976 to 0.918 | 0.02 to 0.04 |
+| Other diseases of jaws | 9 | 0.607 to 0.496 | 0.77 to 0.76 |
+| Radicular cyst | 9 | 0.928 to 0.985 | 0.04 to 0.00 |
+
+The teaching pictures of the two judges: non-tumour slides against squamous cell carcinoma: 72 taught "cancer" (70 of them carcinoma), 130 taught "not cancer" (87 of them not), 75 taught nothing; benign tumours against squamous cell carcinoma: 88 taught "cancer" (83 of them carcinoma), 158 taught "not cancer" (135 of them not), 73 taught nothing; all non-cancer slides against squamous cell carcinoma: 113 taught "cancer" (97 of them carcinoma), 216 taught "not cancer" (192 of them not), 116 taught nothing.
+
+What this shows.
+
+- **A judge that has seen benign tumours closes most of the benign-tumour gap, in a lab neither judge was built on.** The
+  jaw tumours, where the frozen method was at its worst, go from 0.67 to 0.92 against carcinoma, ameloblastoma alone from
+  0.51 to 0.88. The second judge had 291 camera pictures from Egypt as its only teacher and judged whole scanned slides from Poland.
+- **It also helps on kinds its teacher does not hold**: myoepithelioma 0.70 to 0.93. Warthin tumour and the papillomas were
+  told from carcinoma by the frozen method already (0.97 and 0.99) and stay there.
+- **It breaks on this collection's non-tumour slides**, most of which are tonsil. Alone, the second judge scores 0.71 on
+  that question, and with it chronic tonsillitis falls from 0.95 to 0.85 against the cancer slides. The teaching pictures
+  show how: on that question 43 of the 130 pictures that taught "not cancer" were carcinoma. The second judge is "sure" a
+  carcinoma is not cancer when it is unlike the carcinomas it was taught (its one teacher holds oral carcinoma photographed
+  field by field; this collection's carcinomas are mostly of the larynx and tonsil, on whole slides), and the rule let that teach.
+- So the flaw is in the rule, not in the idea: the second judge was allowed to say what is not cancer on tissue and on
+  carcinomas unlike its teacher's. It should only be able to take a picture off the cancer list when it recognises a
+  benign tumour.
