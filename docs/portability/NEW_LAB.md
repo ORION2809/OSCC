@@ -13,7 +13,7 @@ diagnoses"). Everything runs on your own machine; no picture leaves it.
 
 | | |
 |---|---|
-| Pictures | H&E, photographed through a microscope or exported as image tiles from a scanner: jpg, png, tif, bmp or gif, in one folder (sub-folders are read too). Fifty or more is sensible; fewer than twenty is refused. Whole-slide files (svs, ndpi, mrxs) are not read. |
+| Pictures | H&E, photographed through a microscope or exported as image tiles from a scanner: jpg, png, tif, bmp or gif, in one folder (sub-folders are read too). Fifty or more is sensible; fewer than twenty is refused. Scanner slide files stored as SVS or another tiled pyramidal TIFF are read too: up to 64 tissue tiles of each slide at random positions, of which 16 are used (`--tiles`). Other slide formats (ndpi, mrxs, DICOM) are not read. |
 | Ten known non-cancer pictures | Ten or more pictures of that folder that you know hold no cancer. They fix the threshold, so they must be typical of **everything non-cancer you want the flag to stay quiet on**. See "Choosing the ten pictures". |
 | The scale, if you know it | Microns per pixel of your camera and objective. If you do not know it, the tool reads it from the pictures. |
 | A computer | Python 3.10 or later, about 8 GB of memory. A GPU or an Apple-silicon Mac helps: about 3 seconds a picture on a Mac mini (M-series), several times slower on a processor alone. |
@@ -93,8 +93,9 @@ Full tables: [`SCOREBOARD.md`](SCOREBOARD.md). How the tests were fixed beforeha
 3. **Low magnification** scores a few points lower than high magnification, and pictures coarser than about 1.1 or
    finer than about 0.05 µm per pixel were never tested: the tool refuses a folder whose middle scale lies outside
    that range, and leaves out single pictures outside 0.03 to 1.7.
-4. **Whole slides.** A slide's label belongs to the case, and a few tiles need not show the tumour. The command does
-   not read slide files.
+4. **Whole slides.** A slide's label belongs to the case, and a few tiles need not show the tumour: on whole
+   surgical specimens the method scored 0.90 by slide where a model trained inside scored 0.97. The command reads
+   slide files, but that caution applies to every score it gives for them.
 5. **It gives no warning.** Three label-free readings of how the experts agree were tested on every scored
    collection, and none follows the accuracy actually reached (`self_check.py`). A folder on which the method does
    badly looks, from the scores alone, like one on which it does well.
@@ -140,3 +141,6 @@ of roughly ±0.08 around an AUROC of 0.9.
   for normal against OSCC and 0.881 with the benign lesions in the folder (`score_frozen`).
 - Run from the same pictures with nothing but the pictures and ten normal ones, reading every picture's scale
   itself, it gives 0.989 and 0.889 (`evidence/new_lab_check_evaluate_*.json`).
+- Run on 48 TCGA frozen-section slide files on disk (24 normal, 24 tumour; TCGA left out of the teachers), it gives
+  0.977 for `score_frozen`, the figure the study obtained for TCGA held out, and 0.988 for `score_version2`
+  (`fetch_tcga_sample.py` fetches the files).

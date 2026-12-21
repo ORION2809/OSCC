@@ -286,6 +286,36 @@ def main() -> int:
     item("TCGA held out, UNI at both scales, no Phikon-v2: the method", f"{va['tcga']['uni both'][1]:.3f}", "variants_draw2.json: tcga.uni both[1]")
     item("TCGA held out, Phikon-v2 alone at both scales: the method", f"{va['tcga']['phikon both'][1]:.3f}", "variants_draw2.json: tcga.phikon both[1]")
 
+    section("What a positive call means: predictive values at stated prevalences (computed from the sensitivity and specificity above)")
+    points = [("CPTAC, normal against tumour slides", c[PRIMARY]["sensitivity_specificity_ten_slides"]),
+              ("Alexandria 100x, normal against OSCC", sb["alexandria_confirmation"]["100x, normal against OSCC (nothing of it seen before)"][PRIMARY]["sensitivity_specificity_ten_pictures"]),
+              ("SinaiU-OMP, normal against OSCC", sb["sinai_confirmation"]["normal against OSCC"][PRIMARY]["sensitivity_specificity_ten_pictures"]),
+              ("Gdańsk, non-tumour slides against carcinoma", next(v for k, v in g["non-tumour tissue against squamous cell carcinoma"][PRIMARY].items() if k.startswith("sensitivity_specificity"))),
+              ("SinaiU-OMP, normal and benign lesions against OSCC", sb["sinai_confirmation"]["normal and benign lesions against OSCC"][PRIMARY]["sensitivity_specificity_ten_pictures"])]
+    for name, (se, sp) in points:
+        cells = []
+        for prev in (0.05, 0.10, 0.30):
+            ppv = se * prev / (se * prev + (1 - sp) * (1 - prev))
+            npv = sp * (1 - prev) / (sp * (1 - prev) + (1 - se) * prev)
+            cells.append(f"at {prev:.0%}: PPV {ppv:.2f}, NPV {npv:.3f}")
+        item(f"{name} (sensitivity {se:.3f}, specificity {sp:.3f})", "; ".join(cells), "scoreboard.json (computed: PPV = se*p / (se*p + (1-sp)(1-p)); NPV = sp(1-p) / (sp(1-p) + (1-se)p))")
+
+    section("A baseline with no training, and the resolution-estimation tool")
+    zs = load("zero_shot_plip.json")
+    vals = [v["short"]["auroc"] for k, v in zs.items() if "dysplasia" not in k] + [v["sentences"]["auroc"] for k, v in zs.items() if "dysplasia" not in k]
+    item("Zero-shot vision-language model (PLIP), five test sets, two prompt styles: lowest / highest AUROC", f"{min(vals):.3f} / {max(vals):.3f}", "zero_shot_plip.json")
+    for k, v in zs.items():
+        item(f"Zero-shot PLIP, {k}: short prompts / sentence prompts", f"{v['short']['auroc']:.3f} / {v['sentences']['auroc']:.3f}", f"zero_shot_plip.json: {k}")
+    st = load("scale_tool_check.json")
+    for k, v in st["Rahman + TCGA"].items():
+        if isinstance(v, dict) and "true" in v:
+            item(f"Resolution tool, Multi-OSCC ratio {k}: true / read; sections within 10% / within 25%", f"{v['true']:.2f} / {v['read']:.2f}; {v['within_10']:.0%} / {v['within_25']:.0%}", f"scale_tool_check.json: Rahman + TCGA.{k}")
+    for k, v in st["TCGA only"].items():
+        if isinstance(v, float):
+            item(f"Resolution tool with no tile of that dataset in its bank, {k}: read (um per pixel)", f"{v:.3f}", f"scale_tool_check.json: TCGA only.{k}")
+    h = st["tcga_hospitals_held_out"]
+    item("Resolution tool, TCGA tiles of hospitals held out of the bank: typical error factor; single tiles within 25%", f"{h['typical_error_factor']:.2f}; {h['within_25']:.0%}", "scale_tool_check.json: tcga_hospitals_held_out")
+
     section("The one-command tool: further runs")
     for tag in sorted(files):
         if tag not in first and tag not in later:
