@@ -354,12 +354,14 @@ reached 0.963, 0.942 and 0.939, and sensitivity at the reference threshold rose 
 0.84 and from 0.65 to 0.84, at specificities of 0.86 to 0.87 (Table S17) [N444–N476].
 
 An in-domain reference given the same tiles and summary improved as well, to 0.989, 0.988 and 0.992 by WSI, and
-the method stayed below it: by case, by 0.032 [0.005–0.070] on the primary question, by 0.038 [0.015–0.072] for
-benign tumours (0.089 with 16 tiles) and by 0.048 [0.020–0.085] for all non-malignant WSIs. On 48 frozen-section
-WSI files of TCGA, where the original setting already sufficed, the selected one changed the AUROC by 0.010 at
-most (Table S18). These are development results: the catalogue had been tested before, and the selected pair is
-the best of twelve on the same WSIs. It is applied once, unchanged, in the planned further validation (section
-3.11) [N453–N478].
+the method stayed below it: on the primary question by 0.026 [0.010–0.043] by WSI and 0.032 [0.005–0.070] by
+case, for benign tumours by 0.038 [0.015–0.072] by case (0.089 with 16 tiles) and for all non-malignant WSIs by
+0.048 [0.020–0.085]. With carcinoma subsampled to 10% of the WSIs, the selected setting kept its advantage for the
+ensemble and for anchored self-training (0.886 to 0.900, against 0.793 to 0.801 with the tested setting), while
+the original self-training step collapsed under both (Table S19). On 48 frozen-section WSI files of TCGA, where
+the original setting already sufficed, the selected one changed the AUROC by 0.010 at most (Table S18). These are
+development results: the catalogue had been tested before, and the selected pair is the best of twelve on the same
+WSIs. It is applied once, unchanged, in the planned further validation (section 3.11) [N453–N478, N481–N486].
 
 ### 3.6 Contribution of the components and comparison with published adaptation methods
 

@@ -412,6 +412,16 @@ def main() -> int:
             item(f"{m}, {label}: mean over {len(names)} collections; lowest collection; collections above the pooled model; same pools as the first run",
                  f"{np.mean([ue[block][n][m] for n in names]):.3f}; {ue[block][low][m]:.3f} ({low}); {above}; {'yes' if same else 'NO'}", f"uda_baselines_extra.json: {block}.*.{m} (mean computed)")
 
+    section("Whole slides when cancer is rare: the Gdańsk slides with carcinoma thinned to a tenth (development, 21 December)")
+    tr = load("tiles_rare.json")
+    for q, r in tr.items():
+        if not isinstance(r, dict):
+            continue
+        for pair in ("16 tiles, top 30%", "64 tiles, highest tile"):
+            item(f"{q}, carcinoma a tenth ({r['pools_not_cancer_cancer'][0][0]} / {r['pools_not_cancer_cancer'][0][1]} slides a pool), {pair}: combination / frozen self-teaching / version 2, by slide; version 2 sensitivity / specificity",
+                 " / ".join(f"{r[pair][m]['by_slide']:.3f}" for m in ("combination", "frozen self-teaching", "version 2")) + f"; {r[pair]['version 2']['sensitivity_specificity_ten_slides'][0]:.2f} / {r[pair]['version 2']['sensitivity_specificity_ten_slides'][1]:.2f}",
+                 f"tiles_rare.json: {q}.{pair}")
+
     section("The one-command tool: runs added later")
     for tag in sorted(files):
         if tag not in first and tag not in later and tag not in further:

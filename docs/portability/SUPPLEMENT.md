@@ -465,7 +465,7 @@ carcinoma: 0.958) to an inverted ranking in another (Alexandria 400×, developme
 makes up 11% of the images). Its objective rewards predictions that are balanced between the two classes, which
 these targets are not.
 
-### S2.13 Sampling of whole-slide images (Tables S16 to S18)
+### S2.13 Sampling of whole-slide images (Tables S16 to S19)
 
 *Table S16. The twelve combinations of number of tiles and summary of tile scores on the Gdańsk catalogue: AUROC of
 the ensemble by WSI / by case.* The rule, recorded before any value with more than 16 tiles was computed: the
@@ -544,6 +544,20 @@ without TCGA).* Mean over twenty draws of ten reference WSIs.
 | 64, maximum | Ensemble | 0.968 | 0.96 / 0.89 |
 | 64, maximum | Ensemble + self-training | 0.977 | 0.99 / 0.86 |
 | 64, maximum | Ensemble + anchored self-training | 0.975 | 0.94 / 0.88 |
+
+*Table S19. The same two settings with carcinoma subsampled to 10% of the WSIs of each Gdańsk question.* Whole
+cases were drawn until carcinoma made up a tenth of the pool (five subsamples, two draws of ten reference WSIs in
+each), as in S2.2. AUROC by WSI on the WSIs not drawn. The planned further validation has a prevalence of this
+order.
+
+| Negative WSIs (negative / positive WSIs per subsample) | Setting | Ensemble | Ensemble + self-training | Ensemble + anchored self-training | Sens. / spec., anchored |
+|---|---|---|---|---|---|
+| Non-neoplastic (126 / 14) | 16 tiles, top 30% | 0.793 | 0.548 | 0.793 | 0.66 / 0.83 |
+| Non-neoplastic (126 / 14) | 64 tiles, maximum | 0.886 | 0.575 | 0.886 | 0.75 / 0.87 |
+| Benign tumours (168 / 19) | 16 tiles, top 30% | 0.801 | 0.705 | 0.801 | 0.47 / 0.88 |
+| Benign tumours (168 / 19) | 64 tiles, maximum | 0.900 | 0.728 | 0.900 | 0.74 / 0.86 |
+| All non-malignant (294 / 33) | 16 tiles, top 30% | 0.799 | 0.722 | 0.799 | 0.56 / 0.88 |
+| All non-malignant (294 / 33) | 64 tiles, maximum | 0.890 | 0.727 | 0.890 | 0.72 / 0.88 |
 
 All of S2.13 is development on datasets already tested: the selected setting is the best of twelve on the WSIs it
 was selected on. It is applied unchanged, once, to the planned further validation.

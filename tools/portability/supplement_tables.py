@@ -270,5 +270,16 @@ def tiles_tcga() -> str:
     return table(["Tiles, summary", "Method", "AUROC by WSI", "Sensitivity / specificity"], rows)
 
 
-TABLES = {"UDA": uda, "WHO": who, "SUBGROUPS": subgroups, "BY_SITE": by_site, "TILES_GRID": tiles_grid, "TILES_MORE": tiles_more, "TILES_TCGA": tiles_tcga, "ABLATION": ablation, "PREVALENCE": prevalence, "BENIGN": benign, "ZERO_SHOT": zero_shot, "SELF_CHECK": self_check, "RESOLUTION": resolution, "TOOL": tool, "GRADING": grading,
+def tiles_rare() -> str:
+    tr = load("tiles_rare.json")
+    rows = []
+    for q, title in TILE_QUESTIONS:
+        r = tr[q]
+        for pair, label in (("16 tiles, top 30%", "16 tiles, top 30%"), ("64 tiles, highest tile", "64 tiles, maximum")):
+            rows.append([f"{title} ({r['pools_not_cancer_cancer'][0][0]} / {r['pools_not_cancer_cancer'][0][1]})", label] + [f"{r[pair][m]['by_slide']:.3f}" for m in ("combination", "frozen self-teaching", "version 2")] +
+                        [f"{r[pair]['version 2']['sensitivity_specificity_ten_slides'][0]:.2f} / {r[pair]['version 2']['sensitivity_specificity_ten_slides'][1]:.2f}"])
+    return table(["Negative WSIs (negative / positive WSIs per subsample)", "Setting", "Ensemble", "Ensemble + self-training", "Ensemble + anchored self-training", "Sens. / spec., anchored"], rows)
+
+
+TABLES = {"TILES_RARE": tiles_rare, "UDA": uda, "WHO": who, "SUBGROUPS": subgroups, "BY_SITE": by_site, "TILES_GRID": tiles_grid, "TILES_MORE": tiles_more, "TILES_TCGA": tiles_tcga, "ABLATION": ablation, "PREVALENCE": prevalence, "BENIGN": benign, "ZERO_SHOT": zero_shot, "SELF_CHECK": self_check, "RESOLUTION": resolution, "TOOL": tool, "GRADING": grading,
           "ORCHID_PATIENT": orchid_patient, "VARIANTS": variants}

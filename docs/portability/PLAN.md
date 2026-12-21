@@ -29,7 +29,10 @@ untouched data: HISTAI's slides were still awaiting their owners' approval.
   0.96, 0.94 and 0.94 by slide, and at the ten-slide threshold it finds 84 to 90 in 100 cancers where it found 64
   to 74. A model trained inside Gdańsk gains from the same tiles too (0.99), so the method is still 0.03 to 0.05
   below it by case; for benign tumours that gap was 0.09. On 48 TCGA frozen-section slide files, where sixteen tiles
-  already worked, the new setting changes nothing that matters (within 0.01). The setting was chosen on the Gdańsk
+  already worked, the new setting changes nothing that matters (within 0.01). With carcinoma thinned to a tenth of
+  the Gdańsk slides (`tiles_rare.py`), which is about what HISTAI holds, the setting keeps its gain for the
+  combination and for version 2 (0.89 to 0.90 against 0.79 to 0.80) and the frozen self-teaching step collapses
+  either way. The setting was chosen on the Gdańsk
   slides themselves, so it counts as development until HISTAI: the same setting is written into HISTAI's plan as one
   further analysis, defined before any of its slides is opened. The tool offers it as an option
   (`--tiles 64 --slide-summary highest`), not as its default.
@@ -1139,6 +1142,7 @@ python tools/portability/uda_baselines.py                     # ... then the com
 python tools/portability/gumed_features.py more 4             # up to 48 further tiles of every Gdańsk slide (hours; light on their server)
 python tools/portability/tiles_study.py                       # section 0: whole slides, the rule's choice of tiles and summary
 python tools/portability/tiles_more.py                        # ... beside a model trained inside on the same tiles; TCGA slide files
+python tools/portability/tiles_rare.py                        # ... and with carcinoma thinned to a tenth of the Gdańsk slides
 python tools/portability/fetch_demographics.py                # age and sex of the TCGA and CPTAC patients (public case records)
 python tools/portability/subgroups.py                         # section 0: by sex, age and site of the tumour
 python tools/portability/precision_check.py                   # section 0: what another computer's arithmetic can move

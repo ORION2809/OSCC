@@ -308,7 +308,7 @@ carcinoma: 0.958) to an inverted ranking in another (Alexandria 400×, developme
 makes up 11% of the images). Its objective rewards predictions that are balanced between the two classes, which
 these targets are not.
 
-### S2.13 Sampling of whole-slide images (Tables S16 to S18)
+### S2.13 Sampling of whole-slide images (Tables S16 to S19)
 
 *Table S16. The twelve combinations of number of tiles and summary of tile scores on the Gdańsk catalogue: AUROC of
 the ensemble by WSI / by case.* The rule, recorded before any value with more than 16 tiles was computed: the
@@ -330,6 +330,13 @@ better resolution), each WSI scored by the same summary.
 without TCGA).* Mean over twenty draws of ten reference WSIs.
 
 {{TILES_TCGA}}
+
+*Table S19. The same two settings with carcinoma subsampled to 10% of the WSIs of each Gdańsk question.* Whole
+cases were drawn until carcinoma made up a tenth of the pool (five subsamples, two draws of ten reference WSIs in
+each), as in S2.2. AUROC by WSI on the WSIs not drawn. The planned further validation has a prevalence of this
+order.
+
+{{TILES_RARE}}
 
 All of S2.13 is development on datasets already tested: the selected setting is the best of twelve on the WSIs it
 was selected on. It is applied unchanged, once, to the planned further validation.
