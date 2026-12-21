@@ -120,7 +120,7 @@ def build(src: Path, out: Path) -> None:
             end_list()
             para.append(s.strip())
     end_para(); end_list(); end_table()
-    SimpleDocTemplate(str(out), pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm, bottomMargin=18 * mm, title=src.stem.replace("_", " ").title()).build(flow)
+    SimpleDocTemplate(str(out), pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm, bottomMargin=18 * mm, title=src.stem.replace("_", " ").title(), invariant=1).build(flow)      # invariant: no date in the file, so the same text gives the same PDF
 
 
 if __name__ == "__main__":
