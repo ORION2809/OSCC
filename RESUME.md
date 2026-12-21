@@ -226,8 +226,8 @@ the evidence; `paper_numbers.py` rewrites `PAPER_NUMBERS.md` unchanged.
 
 Correction, 21 December, afternoon: this paragraph also said that `figures.py` rewrote every figure unchanged. That check
 compared nothing: the figure files were not in the repository (a rule in `.gitignore` left out every PNG and PDF below
-`docs/portability/figures/`), so the draft on GitHub had no pictures either. They are tracked since commit after
-`a7f5389`; drawn again on this computer the PNG files are identical byte for byte, and the PDF files no longer carry a
+`docs/portability/figures/`), so the draft on GitHub had no pictures either. They are tracked since commit
+`938ee4c`; drawn again on this computer the PNG files are identical byte for byte, and the PDF files no longer carry a
 date, so they are identical from run to run as well.
 
 Raw pictures are deleted once their features exist; the fetch tools below bring them back.

@@ -105,7 +105,7 @@ LATER = "## Since the scoreboard: what each part is worth, and rare cancer (deve
 
 
 def later_sections() -> list[str]:
-    """Blocks written from saved result files alone (ablation.py, prevalence_dev.py, self_check.py). `python scoreboard.py later`
+    """Blocks written from saved result files alone (ablation.py, prevalence_dev.py, self_check.py, uda_baselines.py, tiles_study.py, tiles_more.py). `python scoreboard.py later`
     rewrites only these blocks at the end of SCOREBOARD.md and leaves every earlier line as it is."""
     ab, pv, sc = saved("ablation.json"), saved("prevalence_dev.json"), saved("self_check.json")
     if not (ab and pv):
@@ -134,6 +134,35 @@ def later_sections() -> list[str]:
         r = sc["summary"]
         text += ["", f"Can the method tell, without labels, how well it does on a lab (`self_check.py`, {len(sc['collections'])} scored settings, rule fixed first)? Rank correlation with the AUROC actually reached: "
                  + "; ".join(f"{k} {v['spearman_with_auroc']:+.2f}" for k, v in r.items()) + ". None is useful: the method gives no warning where it fails."]
+    ub, ue = saved("uda_baselines.json"), saved("uda_baselines_extra.json")
+    if ub:
+        mean = lambda src, block, key: sum(src[block][n][key] for n in ub[block]) / len(ub[block])
+        text += ["", "Published ways of adapting a model to a new lab without labels, each applied to the one pooled classifier with its published settings, on the same pictures as the table above "
+                 "(`uda_baselines.py`; the settings were pushed before the run):", "", f"| | The collections as they are | Cancer thinned to a tenth ({len(ub['cancer_a_tenth'])} settings) |", "|---|---|---|"]
+        labels = {"pooled model": "The pooled classifier, nothing adapted", "test-time normalisation": "Test-time normalisation (AdaBN)", "T3A, M = 20": "T3A, twenty supports a class",
+                  "T3A, M = 100": "T3A, a hundred supports a class", "T3A, no filter": "T3A, no filter", "Tent, online": "Tent, online", "Tent, offline": "Tent, offline"}
+        for key in next(iter(ub["as_it_is"].values())):
+            text.append(f"| {labels.get(key, key)} | {mean(ub, 'as_it_is', key):.3f} | {mean(ub, 'cancer_a_tenth', key):.3f} |")
+            if key == "SHOT" and ue:
+                k2 = "SHOT, learning rate 0.001"
+                text.append(f"| SHOT with its paper's lower learning rate (added after the run was read) | {mean(ue, 'as_it_is', k2):.3f} | {mean(ue, 'cancer_a_tenth', k2):.3f} |")
+        text.append(f"| *For comparison, version 2 (from the table above)* | {ab['mean_as_it_is']['version 2']:.3f} | {ab['mean_cancer_a_tenth']['version 2']:.3f} |")
+        text += ["", "None of them is ahead of version 2 in either column. T3A is level with it in each, with a different setting each time, which a lab cannot choose without labels."]
+    ts, tm = saved("tiles_study.json"), saved("tiles_more.json")
+    if ts and tm:
+        chosen = ts["chosen_by_the_rule"]
+        text += ["", f"Whole slides (the Gdańsk slides, {ts['slides']} of them, 64 tiles each; `tiles_study.py`, `tiles_more.py`). A rule written beforehand compared twelve ways of reading a slide and chose "
+                 f"**{chosen.replace(' | ', ', the ')}**. AUROC by slide, means over twenty drawings of ten known non-cancer slides; chosen on these same slides, so development:", "",
+                 "| | Combination | Version 2 | Trained inside, same tiles | Version 2 at the ten-slide threshold: sensitivity / specificity |", "|---|---|---|---|---|"]
+        for q, pairs in tm["gumed"].items():
+            for pair, r in pairs.items():
+                text.append(f"| {q[0].upper() + q[1:]}, {pair} | {r['combination']['by_slide'][0]:.3f} | {r['version 2']['by_slide'][0]:.3f} | {r['trained inside']['by_slide'][0]:.3f} | "
+                            f"{r['version 2']['sensitivity_specificity_ten_slides'][0]:.2f} / {r['version 2']['sensitivity_specificity_ten_slides'][1]:.2f} |")
+        t = tm.get("tcga_slide_files")
+        if t:
+            a, b = t["16 tiles, top 30%"], t["64 tiles, highest tile"]
+            text += ["", f"On {sum(a['slides'])} TCGA frozen-section slide files, where sixteen tiles already worked, the chosen setting changes little: combination {a['combination']['by_slide']:.3f} to "
+                     f"{b['combination']['by_slide']:.3f}, version 2 {a['version 2']['by_slide']:.3f} to {b['version 2']['by_slide']:.3f}. The same setting is applied once to HISTAI (`CONFIRMATION.md` 16)."]
     return text
 
 

@@ -157,3 +157,35 @@ Cancer made rarer among a collection's pictures, every non-cancer picture kept (
 Largest loss against the combination in any one collection and share: frozen step -0.281, anchored step -0.009. The anchored step was chosen by a rule written before the comparison; it is to be tested once on a collection that had no part in it (`CONFIRMATION.md` 16).
 
 Can the method tell, without labels, how well it does on a lab (`self_check.py`, 17 scored settings, rule fixed first)? Rank correlation with the AUROC actually reached: agreement +0.40; leading +0.24; two groups +0.48. None is useful: the method gives no warning where it fails.
+
+Published ways of adapting a model to a new lab without labels, each applied to the one pooled classifier with its published settings, on the same pictures as the table above (`uda_baselines.py`; the settings were pushed before the run):
+
+| | The collections as they are | Cancer thinned to a tenth (11 settings) |
+|---|---|---|
+| The pooled classifier, nothing adapted | 0.913 | 0.909 |
+| Test-time normalisation (AdaBN) | 0.909 | 0.906 |
+| CORAL | 0.863 | 0.888 |
+| T3A, twenty supports a class | 0.917 | 0.921 |
+| T3A, a hundred supports a class | 0.929 | 0.901 |
+| T3A, no filter | 0.937 | 0.891 |
+| Tent, online | 0.910 | 0.906 |
+| Tent, offline | 0.912 | 0.907 |
+| SHOT | 0.806 | 0.546 |
+| SHOT with its paper's lower learning rate (added after the run was read) | 0.766 | 0.570 |
+| DANN | 0.919 | 0.903 |
+| *For comparison, version 2 (from the table above)* | 0.947 | 0.920 |
+
+None of them is ahead of version 2 in either column. T3A is level with it in each, with a different setting each time, which a lab cannot choose without labels.
+
+Whole slides (the Gdańsk slides, 445 of them, 64 tiles each; `tiles_study.py`, `tiles_more.py`). A rule written beforehand compared twelve ways of reading a slide and chose **64 tiles, the highest tile**. AUROC by slide, means over twenty drawings of ten known non-cancer slides; chosen on these same slides, so development:
+
+| | Combination | Version 2 | Trained inside, same tiles | Version 2 at the ten-slide threshold: sensitivity / specificity |
+|---|---|---|---|---|
+| Non-tumour slides against carcinoma, 16 tiles, top 30% | 0.842 | 0.880 | 0.973 | 0.74 / 0.88 |
+| Non-tumour slides against carcinoma, 64 tiles, highest tile | 0.930 | 0.963 | 0.989 | 0.90 / 0.87 |
+| Benign tumours against carcinoma, 16 tiles, top 30% | 0.831 | 0.844 | 0.990 | 0.64 / 0.83 |
+| Benign tumours against carcinoma, 64 tiles, highest tile | 0.926 | 0.942 | 0.988 | 0.84 / 0.87 |
+| All non-cancer slides against carcinoma, 16 tiles, top 30% | 0.837 | 0.837 | 0.989 | 0.65 / 0.87 |
+| All non-cancer slides against carcinoma, 64 tiles, highest tile | 0.928 | 0.939 | 0.992 | 0.84 / 0.86 |
+
+On 48 TCGA frozen-section slide files, where sixteen tiles already worked, the chosen setting changes little: combination 0.978 to 0.968, version 2 0.982 to 0.975. The same setting is applied once to HISTAI (`CONFIRMATION.md` 16).
