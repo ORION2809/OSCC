@@ -162,7 +162,7 @@ def run_aware(views: list[dict], tests: list[dict], benign: list[dict], recipe: 
     own = [np.concatenate(parts, axis=1) for parts in zip(*[[bag.mean(0, keepdims=True) for bag in L.standardise([t], t, own=True)[1]] for t in tests])]
     final = P.adapt(own, ens, g)
     out = {"n": [int((y == 0).sum()), int((y == 1).sum())], "single": single, "weights": {n: round(float(x), 2) for n, x in zip(names, w)}, "_scores": final, "_combined": ens,
-           "_average": s_mat.mean(1)}
+           "_average": s_mat.mean(1), "_experts": s_mat}
     for name, sc in (("agreement", ens), ("adapted", final)):
         if len(np.unique(y)) < 2:                                    # a lab without labels (new_lab.py): scores only
             continue

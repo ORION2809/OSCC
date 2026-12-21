@@ -33,7 +33,9 @@ pictures like them fall below it (the rule of scoreboard.py).
 
 What it was proven on, and where it is known to fall short, is in docs/portability/NEW_LAB.md. In short: cancer against
 normal or non-tumour tissue carried to labs never seen (0.92 to 1.00); benign tumours are still called cancer too often;
-pictures coarser than about 0.6 microns per pixel and whole slides read from 16 tiles score lower. Research use only.
+pictures coarser than about 0.6 microns per pixel and whole slides read from 16 tiles score lower. The tool cannot tell
+a lab how well it does there (self_check.py): a lab that has the answer for some of its pictures can check with
+new_lab_check.py evaluate. Research use only; nothing leaves the machine it runs on.
 
 The teachers' features must be on disk: python tools/portability/sync_stores.py restore
 """
@@ -148,9 +150,11 @@ def scales(args: argparse.Namespace, folder: Path, names: list[str], out: Path, 
     if args.um_table:
         rows = {r[0].strip(): float(r[1]) for r in csv.reader(Path(args.um_table).open(encoding="utf-8-sig")) if len(r) >= 2 and re.match(r"^[0-9.]+$", r[1].strip())}
         missing = [n for n in names if n not in rows]
+        if len(missing) == len(names):
+            raise SystemExit(f"--um-table has no row for any picture; its first column must hold file names as they are below the folder, such as {names[0]}")
         if missing:
-            raise SystemExit(f"--um-table has no row for {len(missing)} picture(s), such as {missing[:3]}")
-        return {n: rows[n] for n in names}, {"from": "table given by the lab"}
+            notes.append(f"--um-table has no row for {len(missing)} picture(s), such as {missing[0]}: left out")
+        return {n: rows[n] for n in names if n in rows}, {"from": "table given by the lab"}
     from PIL import Image
     read = measure_scales(folder, names, out)
     sizes = {}
@@ -309,9 +313,9 @@ def main() -> int:
     if learned.get("surely_cancer", [0])[0] < 3:
         notes.append("no group of pictures stands clear of the known non-cancer ones: either this folder holds little or no cancer, or the method does not see it here. "
                      "The version2 score is then the experts' combination, unchanged")
-    negative = [k for k, w in s["weights"].items() if w < 0]
-    if len(negative) > len(s["weights"]) / 4:
-        notes.append(f"{len(negative)} of {len(s['weights'])} experts disagree with the rest on this folder (negative weight): the material may be unlike anything they were taught on")
+    # No reading of the experts' agreement is reported as a sign of how well the method does here: three such readings were
+    # tried on every scored collection and none follows the accuracy (self_check.py). A lab that wants to know checks the
+    # scores against its own answers for some pictures (new_lab_check.py evaluate).
 
     with (out / "scores.csv").open("w", newline="") as f:
         w = csv.writer(f)

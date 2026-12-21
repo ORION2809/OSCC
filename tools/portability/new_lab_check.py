@@ -84,8 +84,8 @@ def evaluate(folder: Path, cancer: str, leave_out: str | None) -> int:
     for m in N.METHODS:
         z = np.array([float(r[f"score_{m}"]) for r in keep])
         a, ci = L.auc_ci(y[rest], z[rest], g[rest])
-        out[m] = {"auroc": round(a, 3), "ci": [round(v, 3) for v in ci]}
-        print(f"   {m:12s} AUROC {a:.3f} [{ci[0]:.2f}-{ci[1]:.2f}] on the {int(rest.sum())} pictures not handed over")
+        out[m] = {"auroc": round(a, 3), "ci": [round(v, 3) for v in ci], "auroc_all_pictures": round(float(roc_auc_score(y, z)), 3)}
+        print(f"   {m:12s} AUROC {a:.3f} [{ci[0]:.2f}-{ci[1]:.2f}] on the {int(rest.sum())} pictures not handed over (all pictures: {out[m]['auroc_all_pictures']:.3f})")
     out["flag"] = {"by": flag_col.replace("flagged_by_", ""), "sensitivity": round(float(flag[rest & (y == 1)].mean()), 3), "specificity": round(float(1 - flag[rest & (y == 0)].mean()), 3)}
     print(f"   the flag ({out['flag']['by']}): sensitivity {out['flag']['sensitivity']:.2f}, specificity {out['flag']['specificity']:.2f}")
     (OUT / f"new_lab_check_evaluate_{re.sub(r'[^A-Za-z0-9]+', '_', report['folder']).strip('_')}.json").write_text(json.dumps(out, indent=1))

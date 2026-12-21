@@ -1,0 +1,364 @@
+{
+ "collections": {
+  "rahman100": {
+   "agreement": 0.553716704117826,
+   "leading": 0.58000142844545,
+   "two groups": 3.0844980514169524,
+   "auroc_combination": 0.8826497571505666,
+   "auroc_frozen": 0.8934700485698868,
+   "experts": 24,
+   "pictures": 521,
+   "cancer_share": 0.836852207293666
+  },
+  "rahman400": {
+   "agreement": 0.5825156478274479,
+   "leading": 0.6122881489899057,
+   "two groups": 3.556342249381627,
+   "auroc_combination": 0.8410264792415822,
+   "auroc_frozen": 0.8407213686389888,
+   "experts": 24,
+   "pictures": 673,
+   "cancer_share": 0.7176820208023774
+  },
+  "orchid": {
+   "agreement": 0.4023158309323545,
+   "leading": 0.4419175731670559,
+   "two groups": 2.675078990545296,
+   "auroc_combination": 0.8776894821064881,
+   "auroc_frozen": 0.8988307390165843,
+   "experts": 28,
+   "pictures": 2244,
+   "cancer_share": 0.875222816399287
+  },
+  "tcga": {
+   "agreement": 0.3774356769438749,
+   "leading": 0.41638365979483993,
+   "two groups": 2.6644136934195575,
+   "auroc_combination": 0.9781512605042016,
+   "auroc_frozen": 0.9773109243697479,
+   "experts": 28,
+   "pictures": 205,
+   "cancer_share": 0.8292682926829268
+  },
+  "ndbfine": {
+   "agreement": 0.7376342632510782,
+   "leading": 0.7508789831415549,
+   "two groups": 5.156772301329057,
+   "auroc_combination": 0.9495341614906833,
+   "auroc_frozen": 0.9588509316770186,
+   "experts": 24,
+   "pictures": 74,
+   "cancer_share": 0.6216216216216216
+  },
+  "ndbcoarse": {
+   "agreement": 0.5962891904505443,
+   "leading": 0.6449145215473866,
+   "two groups": 4.081895146015328,
+   "auroc_combination": 0.9118773946360154,
+   "auroc_frozen": 0.9394636015325671,
+   "experts": 24,
+   "pictures": 74,
+   "cancer_share": 0.6081081081081081
+  },
+  "alexandria400": {
+   "agreement": 0.3995338697036129,
+   "leading": 0.42672339427143335,
+   "two groups": 5.465147104250105,
+   "auroc_combination": 1.0,
+   "auroc_frozen": 1.0,
+   "experts": 28,
+   "pictures": 542,
+   "cancer_share": 0.11439114391143912
+  },
+  "ocdc": {
+   "agreement": 0.543545622895706,
+   "leading": 0.5744276564617934,
+   "two groups": 3.6328349664889985,
+   "auroc_combination": 0.94161731946761,
+   "auroc_frozen": 0.9715726551218474,
+   "experts": 28,
+   "pictures": 883,
+   "cancer_share": 0.3556058890147225
+  },
+  "orchid_osmf": {
+   "agreement": 0.43824639346227845,
+   "leading": 0.48170635071159457,
+   "two groups": 2.830929239057892,
+   "auroc_combination": 0.9008324275649076,
+   "auroc_frozen": 0.9242047704976274,
+   "experts": 28,
+   "pictures": 2543,
+   "cancer_share": 0.7723161620133701
+  },
+  "cptac": {
+   "agreement": 0.5804694086814314,
+   "leading": 0.6105416313842158,
+   "two groups": 3.823817419965433,
+   "auroc_combination": 0.9902075989032512,
+   "auroc_frozen": 0.9947773860817338,
+   "experts": 32,
+   "pictures": 180,
+   "cancer_share": 0.6166666666666667
+  },
+  "alexandria 100x": {
+   "agreement": 0.572061425899403,
+   "leading": 0.6173398392875559,
+   "two groups": 3.4702944918001193,
+   "auroc_combination": 0.9652612826603325,
+   "auroc_frozen": 0.9752582575180387,
+   "experts": 28,
+   "pictures": 845,
+   "cancer_share": 0.4982248520710059
+  },
+  "alexandria 400x": {
+   "agreement": 0.7384402780299831,
+   "leading": 0.7488908343307603,
+   "two groups": 6.258875005799205,
+   "auroc_combination": 0.9999840153452686,
+   "auroc_frozen": 1.0,
+   "experts": 28,
+   "pictures": 871,
+   "cancer_share": 0.4489092996555683
+  },
+  "sinai, normal against OSCC": {
+   "agreement": 0.41594918959075977,
+   "leading": 0.4679434390644822,
+   "two groups": 3.0989294409607275,
+   "auroc_combination": 0.953931924882629,
+   "auroc_frozen": 0.9897300469483568,
+   "experts": 32,
+   "pictures": 167,
+   "cancer_share": 0.5748502994011976
+  },
+  "gumed, non-tumour against carcinoma": {
+   "agreement": 0.36977612065815274,
+   "leading": 0.4305883267375089,
+   "two groups": 2.8102632770786236,
+   "auroc_combination": 0.8420056764427625,
+   "auroc_frozen": 0.8980342688951959,
+   "experts": 32,
+   "pictures": 277,
+   "cancer_share": 0.5451263537906137
+  },
+  "sinai, normal and benign lesions against OSCC": {
+   "agreement": 0.38155575252378465,
+   "leading": 0.42317187428265457,
+   "two groups": 2.6325166308683947,
+   "auroc_combination": 0.860309829059829,
+   "auroc_frozen": 0.8807959401709402,
+   "experts": 32,
+   "pictures": 291,
+   "cancer_share": 0.32989690721649484
+  },
+  "gumed, benign tumours against carcinoma": {
+   "agreement": 0.39671344320725527,
+   "leading": 0.46939750419725057,
+   "two groups": 3.509914767424471,
+   "auroc_combination": 0.8308893093661305,
+   "auroc_frozen": 0.8413749605802585,
+   "experts": 32,
+   "pictures": 319,
+   "cancer_share": 0.47335423197492166
+  },
+  "gumed, all non-cancer against carcinoma": {
+   "agreement": 0.3636965394649136,
+   "leading": 0.4243067734638586,
+   "two groups": 2.8543793918018214,
+   "auroc_combination": 0.836824796143623,
+   "auroc_frozen": 0.8546875703923954,
+   "experts": 32,
+   "pictures": 445,
+   "cancer_share": 0.3393258426966292
+  }
+ },
+ "summary": {
+  "agreement": {
+   "spearman_with_auroc": 0.4,
+   "every_collection_below_0.90_in_the_lowest_third": false,
+   "useful": false
+  },
+  "leading": {
+   "spearman_with_auroc": 0.24,
+   "every_collection_below_0.90_in_the_lowest_third": false,
+   "useful": false
+  },
+  "two groups": {
+   "spearman_with_auroc": 0.48,
+   "every_collection_below_0.90_in_the_lowest_third": false,
+   "useful": false
+  }
+ },
+ "cancer_a_tenth": {
+  "rahman100": {
+   "agreement": 0.4003802365342856,
+   "leading": 0.4397742006354563,
+   "two groups": 2.279417768309683,
+   "auroc_combination": 0.8823529411764707,
+   "auroc_frozen": 0.8169934640522876,
+   "experts": 24,
+   "pictures": 94,
+   "cancer_share": 0.09574468085106383
+  },
+  "rahman400": {
+   "agreement": 0.42851510488020145,
+   "leading": 0.4738062131498639,
+   "two groups": 2.3661947323590433,
+   "auroc_combination": 0.8641604010025062,
+   "auroc_frozen": 0.8771929824561404,
+   "experts": 24,
+   "pictures": 211,
+   "cancer_share": 0.0995260663507109
+  },
+  "orchid": {
+   "agreement": 0.31001927051232453,
+   "leading": 0.3646421555841686,
+   "two groups": 2.3514924216242665,
+   "auroc_combination": 0.9920506912442397,
+   "auroc_frozen": 0.9578341013824885,
+   "experts": 28,
+   "pictures": 311,
+   "cancer_share": 0.09967845659163987
+  },
+  "alexandria400": {
+   "agreement": 0.37265933816617297,
+   "leading": 0.4015928741215425,
+   "two groups": 5.362816769200369,
+   "auroc_combination": 1.0,
+   "auroc_frozen": 1.0,
+   "experts": 28,
+   "pictures": 533,
+   "cancer_share": 0.09943714821763602
+  },
+  "ocdc": {
+   "agreement": 0.3859229286020817,
+   "leading": 0.428885495118919,
+   "two groups": 3.2540574327727922,
+   "auroc_combination": 0.9510698245320389,
+   "auroc_frozen": 0.9586855245906212,
+   "experts": 28,
+   "pictures": 632,
+   "cancer_share": 0.09968354430379747
+  },
+  "orchid_osmf": {
+   "agreement": 0.3864205271514878,
+   "leading": 0.4294665849438038,
+   "two groups": 2.664422717115814,
+   "auroc_combination": 0.9239529360967185,
+   "auroc_frozen": 0.8745142487046632,
+   "experts": 28,
+   "pictures": 643,
+   "cancer_share": 0.09953343701399689
+  },
+  "cptac": {
+   "agreement": 0.38581590306387087,
+   "leading": 0.432710627877656,
+   "two groups": 2.625051796632289,
+   "auroc_combination": 1.0,
+   "auroc_frozen": 0.8695652173913044,
+   "experts": 32,
+   "pictures": 77,
+   "cancer_share": 0.1038961038961039
+  },
+  "alexandria 100x": {
+   "agreement": 0.4031105388630643,
+   "leading": 0.44497078084761227,
+   "two groups": 2.8989582348957303,
+   "auroc_combination": 0.9583500602167804,
+   "auroc_frozen": 0.9393315937374548,
+   "experts": 28,
+   "pictures": 471,
+   "cancer_share": 0.09978768577494693
+  },
+  "alexandria 400x": {
+   "agreement": 0.3738682915144447,
+   "leading": 0.4027608805833848,
+   "two groups": 5.351235100188099,
+   "auroc_combination": 1.0,
+   "auroc_frozen": 1.0,
+   "experts": 28,
+   "pictures": 533,
+   "cancer_share": 0.09943714821763602
+  },
+  "sinai, normal against OSCC": {
+   "agreement": 0.3170519466722394,
+   "leading": 0.36966598225244285,
+   "two groups": 2.37758570520683,
+   "auroc_combination": 0.9295774647887324,
+   "auroc_frozen": 0.737676056338028,
+   "experts": 32,
+   "pictures": 79,
+   "cancer_share": 0.10126582278481013
+  },
+  "gumed, non-tumour against carcinoma": {
+   "agreement": 0.2749909801023452,
+   "leading": 0.32746265588693124,
+   "two groups": 1.8008065005500677,
+   "auroc_combination": 0.9217687074829932,
+   "auroc_frozen": 0.7619047619047619,
+   "experts": 32,
+   "pictures": 140,
+   "cancer_share": 0.1
+  },
+  "sinai, normal and benign lesions against OSCC": {
+   "agreement": 0.3475859555278847,
+   "leading": 0.39201209091688005,
+   "two groups": 2.4856714232493493,
+   "auroc_combination": 0.8934731934731934,
+   "auroc_frozen": 0.7988344988344989,
+   "experts": 32,
+   "pictures": 217,
+   "cancer_share": 0.10138248847926268
+  },
+  "gumed, benign tumours against carcinoma": {
+   "agreement": 0.34308782624358675,
+   "leading": 0.3989163867113269,
+   "two groups": 3.20347571789706,
+   "auroc_combination": 0.8101503759398496,
+   "auroc_frozen": 0.7095864661654135,
+   "experts": 32,
+   "pictures": 187,
+   "cancer_share": 0.10160427807486631
+  },
+  "gumed, all non-cancer against carcinoma": {
+   "agreement": 0.30511803234266727,
+   "leading": 0.3548894434055164,
+   "two groups": 2.128664334199331,
+   "auroc_combination": 0.8560090702947846,
+   "auroc_frozen": 0.7947845804988662,
+   "experts": 32,
+   "pictures": 327,
+   "cancer_share": 0.10091743119266056
+  }
+ },
+ "summary_cancer_a_tenth": {
+  "agreement": {
+   "spearman_with_auroc": 0.09,
+   "every_collection_below_0.90_in_the_lowest_third": false,
+   "useful": false
+  },
+  "leading": {
+   "spearman_with_auroc": 0.12,
+   "every_collection_below_0.90_in_the_lowest_third": false,
+   "useful": false
+  },
+  "two groups": {
+   "spearman_with_auroc": 0.5,
+   "every_collection_below_0.90_in_the_lowest_third": false,
+   "useful": false
+  }
+ },
+ "change_when_cancer_is_thinned": {
+  "agreement": {
+   "median": -0.097,
+   "median_as_it_is": 0.427
+  },
+  "leading": {
+   "median": -0.101,
+   "median_as_it_is": 0.476
+  },
+  "two groups": {
+   "median": -0.646,
+   "median_as_it_is": 3.285
+  }
+ }
+}

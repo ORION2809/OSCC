@@ -1,0 +1,63 @@
+   done: rahman100
+   done: rahman400
+   done: orchid
+   done: tcga
+   done: ndbfine
+   done: ndbcoarse
+   done: alexandria400
+   done: ocdc
+   done: orchid_osmf
+   done: cptac
+   done: alexandria 100x
+   done: alexandria 400x
+   done: sinai, normal against OSCC
+   done: gumed, non-tumour against carcinoma
+   done: sinai, normal and benign lesions against OSCC
+   done: gumed, benign tumours against carcinoma
+   done: gumed, all non-cancer against carcinoma
+
+Every collection as it is
+   collection                                   AUROC comb.  frozen  agreement  leading two groups
+   gumed, benign tumours against carcinoma            0.831   0.841      0.397    0.469       3.51
+   gumed, all non-cancer against carcinoma            0.837   0.855      0.364    0.424       2.85
+   rahman400                                          0.841   0.841      0.583    0.612       3.56
+   gumed, non-tumour against carcinoma                0.842   0.898      0.370    0.431       2.81
+   sinai, normal and benign lesions against OSC       0.860   0.881      0.382    0.423       2.63
+   orchid                                             0.878   0.899      0.402    0.442       2.68
+   rahman100                                          0.883   0.893      0.554    0.580       3.08
+   orchid_osmf                                        0.901   0.924      0.438    0.482       2.83
+   ndbcoarse                                          0.912   0.939      0.596    0.645       4.08
+   ocdc                                               0.942   0.972      0.544    0.574       3.63
+   ndbfine                                            0.950   0.959      0.738    0.751       5.16
+   sinai, normal against OSCC                         0.954   0.990      0.416    0.468       3.10
+   alexandria 100x                                    0.965   0.975      0.572    0.617       3.47
+   tcga                                               0.978   0.977      0.377    0.416       2.66
+   cptac                                              0.990   0.995      0.580    0.611       3.82
+   alexandria 400x                                    1.000   1.000      0.738    0.749       6.26
+   alexandria400                                      1.000   1.000      0.400    0.427       5.47
+   agreement  Spearman with the AUROC of the combination +0.40; collections below 0.90 all in its lowest third: False; useful by the rule: False
+   leading    Spearman with the AUROC of the combination +0.24; collections below 0.90 all in its lowest third: False; useful by the rule: False
+   two groups Spearman with the AUROC of the combination +0.48; collections below 0.90 all in its lowest third: False; useful by the rule: False
+
+Cancer thinned to a tenth of each collection (one drawing)
+   collection                                   AUROC comb.  frozen  agreement  leading two groups
+   gumed, benign tumours against carcinoma            0.810   0.710      0.343    0.399       3.20
+   gumed, all non-cancer against carcinoma            0.856   0.795      0.305    0.355       2.13
+   rahman400                                          0.864   0.877      0.429    0.474       2.37
+   rahman100                                          0.882   0.817      0.400    0.440       2.28
+   sinai, normal and benign lesions against OSC       0.893   0.799      0.348    0.392       2.49
+   gumed, non-tumour against carcinoma                0.922   0.762      0.275    0.327       1.80
+   orchid_osmf                                        0.924   0.875      0.386    0.429       2.66
+   sinai, normal against OSCC                         0.930   0.738      0.317    0.370       2.38
+   ocdc                                               0.951   0.959      0.386    0.429       3.25
+   alexandria 100x                                    0.958   0.939      0.403    0.445       2.90
+   orchid                                             0.992   0.958      0.310    0.365       2.35
+   alexandria400                                      1.000   1.000      0.373    0.402       5.36
+   cptac                                              1.000   0.870      0.386    0.433       2.63
+   alexandria 400x                                    1.000   1.000      0.374    0.403       5.35
+   agreement  Spearman with the AUROC of the combination +0.09; collections below 0.90 all in its lowest third: False; useful by the rule: False
+   leading    Spearman with the AUROC of the combination +0.12; collections below 0.90 all in its lowest third: False; useful by the rule: False
+   two groups Spearman with the AUROC of the combination +0.50; collections below 0.90 all in its lowest third: False; useful by the rule: False
+   agreement  as it is (median over collections) 0.427; change when cancer is thinned to a tenth -0.097
+   leading    as it is (median over collections) 0.476; change when cancer is thinned to a tenth -0.101
+   two groups as it is (median over collections) 3.285; change when cancer is thinned to a tenth -0.646
