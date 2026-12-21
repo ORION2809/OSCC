@@ -12,6 +12,17 @@ order that matters. Items 1 to 3 can only be done by the authors.
 | **The journal** | Decides length, format and the reporting checklist | The 2026 papers on this subject appeared in Frontiers in Medicine, Cancers, BMC Oral Health, Translational Cancer Research; a methods-and-benchmark framing also fits a computational pathology or medical image analysis journal |
 | **Registering future test plans** | "Pre-specified with a publicly dated record" is honest but weaker than a registry entry | Lodge the HISTAI plan (`CONFIRMATION.md` 14 and 16) with OSF before its slides are opened |
 
+## 1a. A pathologist co-author (offered on 21 December)
+
+An oral pathologist with a record in oral oncology pathology is available as co-author. What she is asked to do
+is in [`FOR_THE_PATHOLOGIST.md`](FOR_THE_PATHOLOGIST.md) (as a PDF: `for_the_pathologist.pdf`; the draft as a
+PDF: `MANUSCRIPT.pdf`): the two blinded reading sheets, a check of how the diagnoses were grouped, and a critical
+reading of the draft. Send her the two `*_review.pdf` files and the two `*_review_answers.csv` files, **not** the
+`*_review_key.csv` files. When her answers are back, `make_review_sheet.py`'s key files turn them into a result
+for section 3 of the draft and the sentence in the Limits that no pathologist has reviewed the disputed pictures
+goes. Ask her as well whether her institution has an agreement that covers open-access fees, and which journal
+she would choose.
+
 ## 2. What only the authors can supply
 
 - Authors, affiliations, contributions, funding, competing interests.
