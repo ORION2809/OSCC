@@ -1,0 +1,424 @@
+{
+ "slides": 445,
+ "tiles_per_slide": {
+  "median": 64,
+  "with_64": 445,
+  "with_32_or_more": 445
+ },
+ "experts": 32,
+ "pairs": {
+  "16 tiles | top 30%": {
+   "non-tumour slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.842,
+     "by_case": 0.9355
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.898,
+     "by_case": 0.954
+    }
+   },
+   "benign tumours against carcinoma": {
+    "combination": {
+     "by_slide": 0.8309,
+     "by_case": 0.8922
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8414,
+     "by_case": 0.8953
+    }
+   },
+   "all non-cancer slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.8368,
+     "by_case": 0.9078
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8547,
+     "by_case": 0.8947
+    }
+   }
+  },
+  "16 tiles | top 10%": {
+   "non-tumour slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.8745,
+     "by_case": 0.9469
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.9199,
+     "by_case": 0.9459
+    }
+   },
+   "benign tumours against carcinoma": {
+    "combination": {
+     "by_slide": 0.8679,
+     "by_case": 0.9125
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8778,
+     "by_case": 0.9171
+    }
+   },
+   "all non-cancer slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.87,
+     "by_case": 0.9229
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8918,
+     "by_case": 0.9148
+    }
+   }
+  },
+  "16 tiles | top 5 tiles": {
+   "non-tumour slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.842,
+     "by_case": 0.9355
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.898,
+     "by_case": 0.954
+    }
+   },
+   "benign tumours against carcinoma": {
+    "combination": {
+     "by_slide": 0.8309,
+     "by_case": 0.8922
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8414,
+     "by_case": 0.8953
+    }
+   },
+   "all non-cancer slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.8368,
+     "by_case": 0.9078
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8547,
+     "by_case": 0.8947
+    }
+   }
+  },
+  "16 tiles | highest tile": {
+   "non-tumour slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.8851,
+     "by_case": 0.9431
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.9324,
+     "by_case": 0.9512
+    }
+   },
+   "benign tumours against carcinoma": {
+    "combination": {
+     "by_slide": 0.8777,
+     "by_case": 0.9168
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8823,
+     "by_case": 0.9229
+    }
+   },
+   "all non-cancer slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.88,
+     "by_case": 0.9245
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8914,
+     "by_case": 0.9092
+    }
+   }
+  },
+  "32 tiles | top 30%": {
+   "non-tumour slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.8512,
+     "by_case": 0.9398
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.9053,
+     "by_case": 0.9516
+    }
+   },
+   "benign tumours against carcinoma": {
+    "combination": {
+     "by_slide": 0.8413,
+     "by_case": 0.8999
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8365,
+     "by_case": 0.8907
+    }
+   },
+   "all non-cancer slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.8462,
+     "by_case": 0.9129
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8471,
+     "by_case": 0.8829
+    }
+   }
+  },
+  "32 tiles | top 10%": {
+   "non-tumour slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.8897,
+     "by_case": 0.944
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.9349,
+     "by_case": 0.9554
+    }
+   },
+   "benign tumours against carcinoma": {
+    "combination": {
+     "by_slide": 0.8826,
+     "by_case": 0.9162
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8602,
+     "by_case": 0.9057
+    }
+   },
+   "all non-cancer slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.886,
+     "by_case": 0.9234
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8842,
+     "by_case": 0.9048
+    }
+   }
+  },
+  "32 tiles | top 5 tiles": {
+   "non-tumour slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.8808,
+     "by_case": 0.944
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.9263,
+     "by_case": 0.9587
+    }
+   },
+   "benign tumours against carcinoma": {
+    "combination": {
+     "by_slide": 0.8757,
+     "by_case": 0.9134
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8507,
+     "by_case": 0.8956
+    }
+   },
+   "all non-cancer slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.8781,
+     "by_case": 0.9208
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8812,
+     "by_case": 0.9063
+    }
+   }
+  },
+  "32 tiles | highest tile": {
+   "non-tumour slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.9148,
+     "by_case": 0.9379
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.9567,
+     "by_case": 0.9606
+    }
+   },
+   "benign tumours against carcinoma": {
+    "combination": {
+     "by_slide": 0.9075,
+     "by_case": 0.9269
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8905,
+     "by_case": 0.9229
+    }
+   },
+   "all non-cancer slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.9096,
+     "by_case": 0.9272
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.9372,
+     "by_case": 0.9418
+    }
+   }
+  },
+  "64 tiles | top 30%": {
+   "non-tumour slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.8619,
+     "by_case": 0.9431
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.9224,
+     "by_case": 0.9687
+    }
+   },
+   "benign tumours against carcinoma": {
+    "combination": {
+     "by_slide": 0.8494,
+     "by_case": 0.9119
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8377,
+     "by_case": 0.8913
+    }
+   },
+   "all non-cancer slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.8568,
+     "by_case": 0.9223
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8536,
+     "by_case": 0.8985
+    }
+   }
+  },
+  "64 tiles | top 10%": {
+   "non-tumour slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.9019,
+     "by_case": 0.9507
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.9426,
+     "by_case": 0.9682
+    }
+   },
+   "benign tumours against carcinoma": {
+    "combination": {
+     "by_slide": 0.897,
+     "by_case": 0.934
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8754,
+     "by_case": 0.9171
+    }
+   },
+   "all non-cancer slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.8999,
+     "by_case": 0.9377
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8995,
+     "by_case": 0.923
+    }
+   }
+  },
+  "64 tiles | top 5 tiles": {
+   "non-tumour slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.9106,
+     "by_case": 0.9512
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.9485,
+     "by_case": 0.9701
+    }
+   },
+   "benign tumours against carcinoma": {
+    "combination": {
+     "by_slide": 0.9066,
+     "by_case": 0.9389
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8769,
+     "by_case": 0.914
+    }
+   },
+   "all non-cancer slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.9094,
+     "by_case": 0.9411
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.9004,
+     "by_case": 0.9212
+    }
+   }
+  },
+  "64 tiles | highest tile": {
+   "non-tumour slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.9298,
+     "by_case": 0.9412
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.9673,
+     "by_case": 0.9668
+    }
+   },
+   "benign tumours against carcinoma": {
+    "combination": {
+     "by_slide": 0.9256,
+     "by_case": 0.9386
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.8989,
+     "by_case": 0.9205
+    }
+   },
+   "all non-cancer slides against carcinoma": {
+    "combination": {
+     "by_slide": 0.9274,
+     "by_case": 0.9371
+    },
+    "frozen self-teaching": {
+     "by_slide": 0.9187,
+     "by_case": 0.927
+    }
+   }
+  }
+ },
+ "mean_by_slide_combination": {
+  "16 tiles | top 30%": 0.8366,
+  "16 tiles | top 10%": 0.8708,
+  "16 tiles | top 5 tiles": 0.8366,
+  "16 tiles | highest tile": 0.8809,
+  "32 tiles | top 30%": 0.8462,
+  "32 tiles | top 10%": 0.8861,
+  "32 tiles | top 5 tiles": 0.8782,
+  "32 tiles | highest tile": 0.9106,
+  "64 tiles | top 30%": 0.856,
+  "64 tiles | top 10%": 0.8996,
+  "64 tiles | top 5 tiles": 0.9089,
+  "64 tiles | highest tile": 0.9276
+ },
+ "qualifies": {
+  "16 tiles | top 30%": false,
+  "16 tiles | top 10%": true,
+  "16 tiles | top 5 tiles": false,
+  "16 tiles | highest tile": true,
+  "32 tiles | top 30%": false,
+  "32 tiles | top 10%": true,
+  "32 tiles | top 5 tiles": true,
+  "32 tiles | highest tile": true,
+  "64 tiles | top 30%": true,
+  "64 tiles | top 10%": true,
+  "64 tiles | top 5 tiles": true,
+  "64 tiles | highest tile": true
+ },
+ "chosen_by_the_rule": "64 tiles | highest tile"
+}

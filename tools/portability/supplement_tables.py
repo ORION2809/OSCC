@@ -153,7 +153,7 @@ def uda() -> str:
     """Published label-free adaptation methods beside this study's rows, on the same pools (uda_baselines.py and ablation.py)."""
     ub, ab = load("uda_baselines.json"), load("ablation.json")
     rows_ub = [("pooled model", "Pooled classifier, no adaptation"), ("test-time normalisation", "Test-time normalisation (AdaBN)"), ("CORAL", "CORAL"), ("T3A, M = 20", "T3A, M = 20"),
-               ("T3A, M = 100", "T3A, M = 100"), ("T3A, no filter", "T3A, no filter"), ("Tent", "Tent"), ("SHOT", "SHOT"), ("DANN", "DANN")]
+               ("T3A, M = 100", "T3A, M = 100"), ("T3A, no filter", "T3A, no filter"), ("Tent, online", "Tent, online"), ("Tent, offline", "Tent, offline"), ("SHOT", "SHOT"), ("DANN", "DANN")]
     rows_ab = [("one pooled model, then frozen self-teaching", "Pooled classifier + self-training (this study's step)"), ("combination", "Ensemble (this study)"),
                ("frozen method", "Ensemble + self-training (this study, pre-specified)"), ("version 2", "Ensemble + anchored self-training (this study)")]
     out = []

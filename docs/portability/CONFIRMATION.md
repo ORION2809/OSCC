@@ -1055,5 +1055,25 @@ Added, fixed now:
   line, and it records which slides were left out and of which class. The run is made once the reader, run again, no longer adds a
   slide.
 
+- **The further tiles: what the rule returned, and the analysis it sets** (added 21 December, 13:45, after `tiles_study.py` was run
+  once on the Gdańsk slides and still before any HISTAI slide is opened; the figures are in `evidence/tiles_study.json`). All 445
+  Gdańsk slides had 64 tiles. The rule returned **64 tiles, highest tile**. Mean over the three Gdańsk questions of the
+  combination's AUROC by slide: 0.928, against 0.837 for the frozen pair (16 tiles, top 30%); nine of the twelve pairs met both
+  conditions and this one had the highest mean. By question, frozen pair to chosen pair, combination by slide (by case):
+  non-tumour slides against carcinoma 0.842 to 0.930 (0.935 to 0.941); benign tumours against carcinoma 0.831 to 0.926 (0.892 to
+  0.939); all non-cancer slides against carcinoma 0.837 to 0.927 (0.908 to 0.937). After the frozen self-teaching step, by slide:
+  0.898 to 0.967, 0.841 to 0.899 and 0.855 to 0.919. This is development: the Gdańsk slides had been scored before, and the pair is
+  the best of twelve on those same slides, so its gain there is flattered by the choosing.
+
+  The further-tile analysis of HISTAI is therefore made, and it is defined here. Every expert scores a slide by the highest of its
+  tile scores over all the tiles read from that slide (up to 64; a slide with fewer tissue tiles uses those it has, and the number
+  of tiles read is reported by class). The experts' ranked scores are combined by their agreement, as before: *combination, 64
+  tiles*. *Version 2, 64 tiles* is `adapt2.safe_adapt` (soft 25) on that combination, a slide's own features being the mean over
+  the same tiles, with the same twenty drawings of ten known non-cancer slides as the sixteen-tile figures. Both are reported by
+  slide and by case with case-resampled intervals beside the sixteen-tile figures, with their differences from the sixteen-tile
+  combination and version 2 by case, and by kind of non-cancer case. No mark is attached. Written down beforehand: I expect both
+  to be above their sixteen-tile figures by slide on all three questions, and by case on the two questions that hold benign
+  tumours.
+
 What this can settle is as limited as section 14 says: fifteen carcinoma cases. It is still the first test of version 2 on pictures
 that had no part in it, and its pools are poor in cancer by themselves, which is the condition version 2 was built for.
