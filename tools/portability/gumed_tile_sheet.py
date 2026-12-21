@@ -21,6 +21,12 @@ tile's features and not its place. For each, the overview is fetched to rebuild 
 then the tile and its surroundings (three times as wide). The fetched tile is embedded again with UNI and compared with the
 stored features of that tile; a slide whose tile does not match (cosine similarity below 0.98) is left out and reported.
 
+Filled up on 21 December, after the first build and before anyone had read it: slides with no tile turned down gave only 33 of
+the 60 items (carcinoma not called 3, benign tumours called cancer 1, non-tumour lesions called cancer 4). The items of that first
+build are kept; each group short of its number is then filled from its other slides, drawn with a second fixed seed, each tile
+found by reading the slide's tiles again in their seeded order, one request at a time, until the tile's place in the read order
+is reached. The same feature check applies.
+
 Writes: work/portability/out/gumed_tile_review.pdf for the reviewer (kept out of the repository: the pictures are the
 catalogue's, under the licence it stated on 19 December 2026, CC BY-NC-SA 4.0); docs/portability/gumed_tile_review_key.csv
 (not for the reviewer) and gumed_tile_review_answers.csv (to fill in).
@@ -52,6 +58,7 @@ import leave_one_out as L  # noqa: E402
 import portable as P  # noqa: E402
 from confirm_cptac import KEYS  # noqa: E402
 from gumed_features import STD_UM, TILE_PX, Slide, load_gumed, more_path  # noqa: E402
+from tiles import tissue_fraction  # noqa: E402
 from paths import OUT, REPO  # noqa: E402
 
 warnings.filterwarnings("ignore")
@@ -96,33 +103,52 @@ def scores():
     return rows, y, v2, called, known, [int(np.argmax(t)) for t in tile], [stores["uni"][1]["nd16"][i] for i in idx]
 
 
-def choose(rows: list[dict], y: np.ndarray, called: np.ndarray, known: np.ndarray) -> list[tuple[int, str]]:
+def choose(rows: list[dict], y: np.ndarray, called: np.ndarray, known: np.ndarray) -> list[tuple[int, str, bool]]:
+    """(slide, group, whether its tile has to be found by reading the slide again)."""
     more = {r["id"]: r for r in json.loads((more_path("uni") / "index.json").read_text())}
     ok = [i for i, r in enumerate(rows) if i not in set(known.tolist()) and r["tried"] == r["n"] == 16 and r["id"] in more and more[r["id"]]["tried_more"] == more[r["id"]]["n_more"] == 48]
+    rest = [i for i, r in enumerate(rows) if i not in set(known.tolist()) and i not in set(ok) and r["id"] in more]
     kind = {"carcinoma slide, called cancer": lambda i: y[i] == 1 and called[i], "carcinoma slide, not called": lambda i: y[i] == 1 and not called[i],
             "benign tumour, called cancer": lambda i: rows[i]["cls"] == "benign_tumour" and called[i], "non-tumour lesion, called cancer": lambda i: rows[i]["cls"] == "non_tumour" and called[i],
             "not cancer, not called": lambda i: y[i] == 0 and not called[i]}
     rng = random.Random(SEED)
-    picks: list[tuple[int, str]] = []
+    picks: list[tuple[int, str, bool]] = []
+    seen: dict[str, dict[str, int]] = {why: {} for why, _ in WANT}
     print(f"{len(ok)} slides whose tiles can be placed without reading the slide again")
-    for why, n in WANT:
+    for why, n in WANT:                                              # the first build, unchanged
         pool = [i for i in ok if kind[why](i)]
         rng.shuffle(pool)
-        seen: dict[str, int] = {}
         got = []
         for i in pool:
-            if seen.get(rows[i]["case"], 0) < PER_CASE:
+            if seen[why].get(rows[i]["case"], 0) < PER_CASE:
                 got.append(i)
-                seen[rows[i]["case"]] = seen.get(rows[i]["case"], 0) + 1
+                seen[why][rows[i]["case"]] = seen[why].get(rows[i]["case"], 0) + 1
             if len(got) == n:
                 break
         print(f"   {why}: {len(pool)} eligible, {len(got)} taken")
-        picks += [(i, why) for i in got]
+        picks += [(i, why, False) for i in got]
+    fill = random.Random(SEED + 1)                                   # the fill-up, after the first build was seen to be short
+    for why, n in WANT:
+        have = sum(p[1] == why for p in picks)
+        if have >= n:
+            continue
+        pool = [i for i in rest if kind[why](i)]
+        fill.shuffle(pool)
+        got = []
+        for i in pool:
+            if seen[why].get(rows[i]["case"], 0) < PER_CASE:
+                got.append(i)
+                seen[why][rows[i]["case"]] = seen[why].get(rows[i]["case"], 0) + 1
+            if have + len(got) == n:
+                break
+        print(f"   fill-up, {why}: {len(pool)} further slides, {len(got)} taken")
+        picks += [(i, why, True) for i in got]
     return picks
 
 
-def fetch(row: dict, j: int) -> tuple[Image.Image, Image.Image, tuple[int, int]] | None:
-    """The j-th tile of a slide (in the order it was read) and its surroundings."""
+def fetch(row: dict, j: int, walk: bool = False, limit: int = 0) -> tuple[Image.Image, Image.Image, tuple[int, int]] | None:
+    """The j-th tile of a slide (in the order it was read) and its surroundings. walk: some tiles of the slide were turned down
+    when it was read, so the j-th accepted tile is found by reading the tiles again in their seeded order (at most `limit`)."""
     stem = CACHE / f"{row['id']}_{j}"
     if stem.with_suffix(".json").exists():
         meta = json.loads(stem.with_suffix(".json").read_text())
@@ -133,8 +159,25 @@ def fetch(row: dict, j: int) -> tuple[Image.Image, Image.Image, tuple[int, int]]
         print(f"   {row['id']}: the overview gives {len(cells)} tissue cells now, {row['tissue_cells']} when it was read: left out")
         return None
     order = np.random.default_rng(zlib.crc32(row["id"].encode())).permutation(len(cells))
-    x, y = cells[order[j]]
-    tile = sl.tile(x, y)
+    if not walk:
+        x, y = cells[order[j]]
+        tile = sl.tile(x, y)
+    else:
+        accepted, k, tile = -1, 0, None
+        while k < min(limit, len(order)):
+            x, y = cells[order[k]]
+            t = sl.tile(x, y)
+            k += 1
+            if t.size == (TILE_PX, TILE_PX) and tissue_fraction(t) >= 0.5:
+                accepted += 1
+                if accepted == j:
+                    tile = t
+                    break
+            time.sleep(0.15)
+        if tile is None:
+            print(f"   {row['id']}: tile {j} not reached in {k} reads: left out")
+            sl.close()
+            return None
     x0, y0 = max(0, x - sl.cell), max(0, y - sl.cell)
     x1, y1 = min(sl.width, x + 2 * sl.cell), min(sl.height, y + 2 * sl.cell)
     r = sl._get(f"{sl.base}/{x0},{y0},{x1 - x0},{y1 - y0}/{int(round((x1 - x0) * TILE_PX / sl.cell))},/0/default.jpg")
@@ -158,9 +201,12 @@ def main() -> int:
     uni = enc.load("uni")
     pct = np.array([100.0 * (v2 < v).mean() for v in v2])
     items = []
-    for i, why in picks:
+    more = {r["id"]: r for r in json.loads((more_path("uni") / "index.json").read_text())}
+    for n_done, (i, why, walk) in enumerate(picks, 1):
         row, j = rows[i], top_tile[i]
-        got = fetch(row, j)
+        got = fetch(row, j, walk, row["tried"] + more[row["id"]]["tried_more"])
+        if walk:
+            print(f"   {n_done}/{len(picks)} {row['id']} ({why}) placed by reading again", flush=True)
         if got is None:
             continue
         tile, around, xy = got
@@ -231,9 +277,11 @@ def finish(items: list[dict], rows: list[dict], y: np.ndarray, called: np.ndarra
         top = h - 40 - slot * (side + 34)
         for col, im in enumerate((it["around"], it["tile"])):
             buf = io.BytesIO()
-            im.resize((760, 760), Image.LANCZOS).save(buf, format="JPEG", quality=90)
+            f = 640 / max(im.size)                                     # proportions kept: near a slide's edge the surroundings are not square
+            im.resize((max(1, int(im.width * f)), max(1, int(im.height * f))), Image.LANCZOS).save(buf, format="JPEG", quality=85)
             buf.seek(0)
-            c.drawImage(ImageReader(buf), 50 + col * (side + gap), top - side, width=side, height=side)
+            dw, dh = side * im.width / max(im.size), side * im.height / max(im.size)
+            c.drawImage(ImageReader(buf), 50 + col * (side + gap), top - side + (side - dh), width=dw, height=dh)
         c.setFont("Helvetica-Bold", 11)
         c.drawString(50, top - side - 15, f"{it['number']}")
         c.setFont("Helvetica", 10)
