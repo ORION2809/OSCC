@@ -426,16 +426,21 @@ and salivary glands are frequently called positive.
 **Relation to previous work.** The resolution explanation was proposed by Hua and Zhou, who wrote that the binding
 constraint between the two datasets is field-of-view scale rather than stain; their one resolution experiment on
 the second dataset, a centre crop, increases magnification further and did not help [2]. Resampling both
-datasets to the same microns per pixel did. The ensemble recipe is not new [8, 9, 10], and the
+datasets to the same microns per pixel did. That frozen pathology encoders are sensitive to magnification has
+since been shown directly: the three most robust of eight foundation models lost 0.08 to 0.22 in balanced accuracy
+when a linear probe trained at one magnification was tested at another [27]. A recent leave-one-domain-out
+benchmark across 15 public histopathology datasets compared supervised domain-generalisation methods and found
+low-rank fine-tuning most effective [28]; such methods do not use the target's unlabelled images, which
+is what the present approach adds. The ensemble recipe is not new [8, 9, 10], and the
 component analysis shows where its value lies: in training one classifier per dataset and averaging them. Spectral
 weighting, the step that defines the recipe, added 0.006 on average, and a single pooled classifier at matched
 resolution was within about two points. What the comparison supports is resolution matching and rigorous external
 testing more than a particular way of combining classifiers. That self-training reinforces an initial error is
-well known [27], a change in class proportions between training and deployment is the label-shift problem
-[28], and a published normals-only adaptation method fell from 0.91 to 0.57 when tumour made up 1% of the
+well known [29], a change in class proportions between training and deployment is the label-shift problem
+[30], and a published normals-only adaptation method fell from 0.91 to 0.57 when tumour made up 1% of the
 unlabelled pool, on lymph-node patches [3]; our measurements add the size of the effect for this recipe and
 a repair that uses only what the laboratory already provides. Misclassification of benign mimics by cancer
-detectors has been documented in prostate and breast [29, 30]; to our knowledge it had not been
+detectors has been documented in prostate and breast [31, 32]; to our knowledge it had not been
 measured for oral and salivary lesions.
 
 **Intended use and clinical implications.** The method is a research tool for assessing whether an OSCC detection
@@ -460,10 +465,12 @@ identifiers in OCDC, positive images from four cases in the Alexandria subset us
 this close to 1.0 cannot separate two good models. In-domain references are flattered where class and source
 coincide within a dataset, as in SinaiU-OMP. "Label-free" needs its qualifier: ten reference images are labels of
 a kind. Labels assigned per patient or case do not guarantee that carcinoma is visible in every image, and no
-pathologist has yet reviewed the images on which the method and the labels disagree. Demographic characteristics
+pathologist has yet reviewed the images on which the method and the labels disagree; a recent study that had
+pathologists re-read carcinoma-labelled images of an external public dataset attributed part of its loss of
+external performance to label quality [33]. Demographic characteristics
 were unavailable, so performance across patient groups could not be assessed. The base classifiers share two
 encoders and are not independent, which the spectral ensemble assumes and without which it can be far from optimal
-[31]; no further encoder was compared. Phikon-v2's pre-training set, though unlabelled, includes TCGA and
+[34]; no further encoder was compared. Phikon-v2's pre-training set, though unlabelled, includes TCGA and
 CPTAC slides [24], whereas UNI's excludes both [23]; with UNI alone at both resolutions CPTAC scored 0.996
 [0.990–1.000] and TCGA 0.968 (0.939 with Phikon-v2 alone), so neither result depends on that exposure [N337–N339].
 The resolution of photomicrographs is an estimate; two resolutions a factor of 1.4 apart were used partly to
@@ -570,8 +577,11 @@ once).
 24. Filiot A, Jacob P, Mac Kain A, Saillard C. Phikon-v2, a large and public feature extractor for biomarker prediction. arXiv:2409.09173; 2024.
 25. Yan J, Sun L, Wang S. A weakly supervised deep learning model for OSCC diagnosis and lesion highlighting in histopathology images. *Transl Cancer Res.* 2026;15(7):531. doi:10.21037/tcr-2026-0470.
 26. Nechaev D, Pchelnikov A, Ivanova E. HISTAI: an open-source, large-scale whole slide image dataset for computational pathology. arXiv:2505.12120; 2025.
-27. Arazo E, Ortego D, Albert P, O'Connor NE, McGuinness K. Pseudo-labeling and confirmation bias in deep semi-supervised learning. In: *2020 International Joint Conference on Neural Networks (IJCNN)*; 2020. p. 1-8. doi:10.1109/IJCNN48605.2020.9207304.
-28. Lipton ZC, Wang Y-X, Smola A. Detecting and correcting for label shift with black box predictors. In: *Proceedings of the 35th International Conference on Machine Learning (ICML)*. PMLR 80; 2018. p. 3122-3130.
-29. Olsson H, Kartasalo K, Mulliqi N, et al. Estimating diagnostic uncertainty in artificial intelligence assisted pathology using conformal prediction. *Nat Commun.* 2022;13:7761. doi:10.1038/s41467-022-34945-8.
-30. Kanavati F, Tsuneki M. Breast invasive ductal carcinoma classification on whole slide images with weakly-supervised and transfer learning. *Cancers (Basel).* 2021;13(21):5368. doi:10.3390/cancers13215368.
-31. Jaffe A, Fetaya E, Nadler B, Jiang T, Kluger Y. Unsupervised ensemble learning with dependent classifiers. In: *Proceedings of the 19th International Conference on Artificial Intelligence and Statistics (AISTATS)*. PMLR 51; 2016. p. 351-360.
+27. Su F. PathScaleBench: a multidimensional benchmark of cross-scale representation behavior and magnification-shift robustness in pathology foundation models. *J Imaging Inform Med.* 2026. doi:10.1007/s10278-026-02354-8.
+28. Fernández-Romero J, Pachón-Alvarez R, Bhushan M, Domínguez-Mayo FJ, García-Gutiérrez J, Macías-García L. Domain generalization in computational pathology: analyzing shifts and benchmarking methods. *J Imaging Inform Med.* 2026. doi:10.1007/s10278-026-02583-x.
+29. Arazo E, Ortego D, Albert P, O'Connor NE, McGuinness K. Pseudo-labeling and confirmation bias in deep semi-supervised learning. In: *2020 International Joint Conference on Neural Networks (IJCNN)*; 2020. p. 1-8. doi:10.1109/IJCNN48605.2020.9207304.
+30. Lipton ZC, Wang Y-X, Smola A. Detecting and correcting for label shift with black box predictors. In: *Proceedings of the 35th International Conference on Machine Learning (ICML)*. PMLR 80; 2018. p. 3122-3130.
+31. Olsson H, Kartasalo K, Mulliqi N, et al. Estimating diagnostic uncertainty in artificial intelligence assisted pathology using conformal prediction. *Nat Commun.* 2022;13:7761. doi:10.1038/s41467-022-34945-8.
+32. Kanavati F, Tsuneki M. Breast invasive ductal carcinoma classification on whole slide images with weakly-supervised and transfer learning. *Cancers (Basel).* 2021;13(21):5368. doi:10.3390/cancers13215368.
+33. Beryl Rachel J, Maraimalai N, Sood A, et al. Generalizability of deep learning architectures for oral squamous cell carcinoma classification in histopathology: a comparative CNN-vision transformer study with external validation and label-quality analysis. *J Imaging Inform Med.* 2026. doi:10.1007/s10278-026-02355-7.
+34. Jaffe A, Fetaya E, Nadler B, Jiang T, Kluger Y. Unsupervised ensemble learning with dependent classifiers. In: *Proceedings of the 19th International Conference on Artificial Intelligence and Statistics (AISTATS)*. PMLR 51; 2016. p. 351-360.

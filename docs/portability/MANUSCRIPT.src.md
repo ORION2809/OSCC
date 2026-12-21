@@ -426,7 +426,12 @@ and salivary glands are frequently called positive.
 **Relation to previous work.** The resolution explanation was proposed by Hua and Zhou, who wrote that the binding
 constraint between the two datasets is field-of-view scale rather than stain; their one resolution experiment on
 the second dataset, a centre crop, increases magnification further and did not help [R-Hua]. Resampling both
-datasets to the same microns per pixel did. The ensemble recipe is not new [R-Parisi, R-Waytowich, R-Wu], and the
+datasets to the same microns per pixel did. That frozen pathology encoders are sensitive to magnification has
+since been shown directly: the three most robust of eight foundation models lost 0.08 to 0.22 in balanced accuracy
+when a linear probe trained at one magnification was tested at another [R-Su]. A recent leave-one-domain-out
+benchmark across 15 public histopathology datasets compared supervised domain-generalisation methods and found
+low-rank fine-tuning most effective [R-Fernandez]; such methods do not use the target's unlabelled images, which
+is what the present approach adds. The ensemble recipe is not new [R-Parisi, R-Waytowich, R-Wu], and the
 component analysis shows where its value lies: in training one classifier per dataset and averaging them. Spectral
 weighting, the step that defines the recipe, added 0.006 on average, and a single pooled classifier at matched
 resolution was within about two points. What the comparison supports is resolution matching and rigorous external
@@ -460,7 +465,9 @@ identifiers in OCDC, positive images from four cases in the Alexandria subset us
 this close to 1.0 cannot separate two good models. In-domain references are flattered where class and source
 coincide within a dataset, as in SinaiU-OMP. "Label-free" needs its qualifier: ten reference images are labels of
 a kind. Labels assigned per patient or case do not guarantee that carcinoma is visible in every image, and no
-pathologist has yet reviewed the images on which the method and the labels disagree. Demographic characteristics
+pathologist has yet reviewed the images on which the method and the labels disagree; a recent study that had
+pathologists re-read carcinoma-labelled images of an external public dataset attributed part of its loss of
+external performance to label quality [R-Rachel]. Demographic characteristics
 were unavailable, so performance across patient groups could not be assessed. The base classifiers share two
 encoders and are not independent, which the spectral ensemble assumes and without which it can be far from optimal
 [R-Jaffe]; no further encoder was compared. Phikon-v2's pre-training set, though unlabelled, includes TCGA and

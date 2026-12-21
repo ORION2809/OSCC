@@ -9,8 +9,43 @@ order that matters. Items 1 to 3 can only be done by the authors.
 |---|---|---|
 | **The statement about the overlapping test set** (section 3.1 of the draft names a published paper) | It says a published external test set lies inside its training set. The evidence is file names, sizes and checksums of two public archives (`evidence/lineage_oscc_normal_vs_rahman_archives.json`). A named claim about other authors' work should not first reach them through a journal | (a) Write to the authors with the evidence and wait for their answer before submitting; (b) submit with the statement and inform them the same day; (c) describe the overlap in the public archive without naming the paper. The literature check recommends (a), followed by a letter to that journal |
 | **A preprint** | Three of the findings (the camera link in ORCHID, the overlap, the scale repair) can be rediscovered by groups already auditing these collections; a dated preprint fixes priority | Post on medRxiv or arXiv at submission, earlier, or not at all |
-| **The journal** | Decides length, format and the reporting checklist | The 2026 papers on this subject appeared in Frontiers in Medicine, Cancers, BMC Oral Health, Translational Cancer Research; a methods-and-benchmark framing also fits a computational pathology or medical image analysis journal |
+| **The journal** | Decides length, format and the reporting checklist | See section 1b: with no fee, Artificial Intelligence in Medicine, IEEE JBHI or Computers in Biology and Medicine for the AI readership; Oral Oncology or JCO Clinical Cancer Informatics for the clinical one once the pathologist is a co-author; Journal of Imaging Informatics in Medicine as the closest in content |
 | **Registering future test plans** | "Pre-specified with a publicly dated record" is honest but weaker than a registry entry | Lodge the HISTAI plan (`CONFIRMATION.md` 14 and 16) with OSF before its slides are opened |
+
+## 1b. Journals: what was checked on 21 December
+
+The authors' conditions: a journal that welcomes AI in medicine, a recognised name, and no large fee. Checked on
+the publishers' own price lists and policy pages where they could be read; the notes, with what could not be read,
+are in [`evidence/reference_checks/journal_shortlist.md`](evidence/reference_checks/journal_shortlist.md). Impact
+factors are as the journal or publisher shows them.
+
+| Journal | Impact factor | Cost to the authors | What the check found |
+|---|---|---|---|
+| Artificial Intelligence in Medicine (Elsevier) | 7.8 | None on the subscription route (open access $3,440) | Fits if the work is framed as AI methodology |
+| IEEE Journal of Biomedical and Health Informatics | about 7 | None up to 8 pages; page charges beyond; limit 14 pages | States that public datasets are acceptable; AI tools, code included, disclosed in the acknowledgments |
+| Computers in Biology and Medicine (Elsevier) | 6.3 | None on the subscription route (open access $3,080) | Broad scope; good fit |
+| Medical Image Analysis (Elsevier) | 14 | None on the subscription route (open access $4,570) | The method has to be the contribution; the audit part fits less well |
+| Oral Oncology (Elsevier) | 4 | None on the subscription route (open access $4,500) | Disease fits; a clinical journal |
+| JCO Clinical Cancer Informatics (ASCO) | 2.8 (2024) on the one page read | None on the standard route (from search text only) | 3,000 words; asks for "clinically relevant research" |
+| Journal of Imaging Informatics in Medicine (Springer) | 3.1 | None on the subscription route (open access $4,890) | Closest in content: three related papers between October and December 2026 (references 32 to 34 of the draft) |
+| Journal of Dental Research | 6.6 | $40 per printed page | 3,200 words and five figures or tables |
+| MELBA | none | $10 to submit, nothing to publish | Its policy allows AI tools only for polishing text or drafting bullet points: not suitable for this draft as it stands |
+| npj Digital Medicine; npj Precision Oncology; Communications Medicine; Scientific Reports; Patterns; PLOS Digital Health | 18.0; 9.9; 7.4; 4.9; 10.8; not shown | Open access only: $4,290 to $4,590; $4,290 to $4,590; $3,890 to $4,090; $2,850 to $2,950; $4,900; not found | Out on cost. Springer Nature's automatic discount does not cover India. Patterns may charge a fifth of its fee to authors from lower-middle-income countries (seen in search text only: worth one direct check) |
+
+Preprints: allowed by Elsevier, Springer Nature, IEEE and Wiley as publishers; not confirmed for the society-owned
+journals (Modern Pathology, Laboratory Investigation, Journal of Pathology Informatics).
+
+**The limit that matters most: how much AI assistance a journal accepts.** Every journal read allows AI tools if
+their use is disclosed, but not to the same extent. Elsevier rules out "generating sections of a manuscript without
+genuine intellectual contribution from the author"; Springer Nature forbids AI "writing results or discussion
+independently" and permits drafting from the authors' input; Sage lists a submission generated "using a series of
+prompts" as inappropriate; MELBA allows polishing only; IEEE asks for disclosure, code included; PLOS Digital
+Health says that disclosure does not affect its decision. This draft, its analysis and its code were produced by an
+AI assistant from the authors' questions and direction. To meet these policies the authors have to make the paper
+theirs: check each analysis and statement, rewrite what they would put differently, add their own interpretation
+(the pathologist's reading and clinical judgement above all), and be able to defend every choice. The disclosure
+must describe the real extent of the assistance. Read the chosen journal's own guide before submitting: individual
+journals can be stricter than their publisher.
 
 ## 1a. A pathologist co-author (offered on 21 December)
 
