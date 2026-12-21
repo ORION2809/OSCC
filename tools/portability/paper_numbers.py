@@ -330,6 +330,18 @@ def main() -> int:
     item(f"Rank correlation of the two sets of picture scores, lowest of {views} views in {len(pc) - 1} collections", f"{pc['summary']['lowest_rank_correlation']:.4f}", "precision_check.json: summary.lowest_rank_correlation")
     item("Change of AUROC in one view: mean / largest", f"{pc['summary']['mean_change_of_auroc_in_a_view']:.4f} / {pc['summary']['largest_change_of_auroc_in_a_view']:.4f}", "precision_check.json: summary")
 
+    section("Age and sex where a collection publishes them, and the frozen method within each group (added 21 December, descriptive)")
+    sg = load("subgroups.json")
+    for key, title in (("tcga", "TCGA"), ("cptac", "CPTAC"), ("gumed, non-tumour against carcinoma", "Gdańsk, non-tumour against carcinoma")):
+        for side in ("cancer", "not_cancer"):
+            w = sg[key]["who"][side]
+            item(f"{title}, {side.replace('_', ' ')} pictures: patients or cases; age median (range); female / male / not stated",
+                 f"{w['patients_or_cases']}; {w['age_median']:.0f} ({w['age_range'][0]}-{w['age_range'][1]}); {w['female']} / {w['male']} / {w['sex_missing']}", f"subgroups.json: {key}.who.{side}")
+        for method in [m for m in ("frozen method", "frozen method, by case") if m in sg[key]]:
+            for grp, r in sg[key][method].items():
+                value = "too few" if r["auroc"] is None else ci(r["auroc"], r["ci"])
+                item(f"{title}, {method}, {grp}: AUROC; patients or cases not cancer / cancer", f"{value}; {r['patients_or_cases'][0]} / {r['patients_or_cases'][1]}", f"subgroups.json: {key}.{method}.{grp}")
+
     section("Published label-free adaptation methods on the same pools and pictures as the ablation (added 21 December)")
     if (EV / "uda_baselines.json").exists():
         ub = load("uda_baselines.json")

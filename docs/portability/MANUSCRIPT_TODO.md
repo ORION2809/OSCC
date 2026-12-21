@@ -133,8 +133,11 @@ Still to do for form:
   (now 4) and spells the second author "Adhikhmin"; the draft keeps "Ashikhmin". Look at the article's first
   page once for the issue number and the spelling.
 - A participant flow diagram (TRIPOD+AI item 20a) is not drawn; Table 1 and section 2.2 give the counts.
-- Demographic characteristics are reported as unavailable. The Gdańsk catalogue and NDB-UFES do carry age and
-  sex; a table of them would answer TRIPOD+AI items 20b and 23a better than the present statement.
+- Age and sex are now reported for TCGA, CPTAC and the Gdańsk catalogue, with the method's AUROC by sex and by
+  age group (supplement S2.11, Tables S12 and S13; `tools/portability/subgroups.py`). In the Gdańsk catalogue the
+  value for women is lower (0.852 by case against 0.978 for men) on seven carcinoma cases: the pathologist
+  co-author should say whether anything in those cases explains it. NDB-UFES also carries age and sex in its
+  metadata file, which is not in the repository; adding it needs that dataset downloaded again.
 - The pre-cancer question (leukoplakia with dysplasia against OSCC in NDB-UFES) was measured only with an early
   setting and is not in the draft; it should be re-run with the final setting or left out knowingly.
 

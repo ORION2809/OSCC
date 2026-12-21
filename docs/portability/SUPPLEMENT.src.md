@@ -233,6 +233,24 @@ interval excluding 0.5). Grade and tumour site are associated in CPTAC; within o
 
 {{GRADING}}
 
+### S2.11 Age, sex and performance within groups (Tables S12 and S13)
+
+Three datasets publish age and sex per patient or case: TCGA and CPTAC (open-access case records of the Genomic
+Data Commons) and the Gdańsk catalogue (its own fields). The analysis was added after all tests and is
+descriptive. Groups were fixed before any value was computed: sex as recorded, and age below or from 60 years.
+Scores are those of the pre-specified method exactly as tested; the AUROC of a group uses that group's WSIs only,
+positive and negative, and a group with fewer than five patients or cases on either side is not reported.
+
+*Table S12. Patients or cases behind the positive and the negative WSIs.* In TCGA and CPTAC the normal tissue
+comes from patients who also have a tumour WSI.
+
+{{WHO}}
+
+*Table S13. AUROC [95% interval] of the pre-specified method within each group (patients or cases, negative /
+positive).*
+
+{{SUBGROUPS}}
+
 ## S3. TRIPOD+AI checklist
 
 Items follow the TRIPOD+AI checklist (version of 11 January 2024). D: development; E: evaluation. To be
@@ -244,7 +262,7 @@ transferred to the journal's form with page numbers.
 | 2 | Abstract | Structured abstract |
 | 3a | Background: context and rationale | Introduction, paragraphs 1 and 2 |
 | 3b | Target population, intended purpose and users | Introduction, paragraphs 1 and 4; Discussion, "Intended use" |
-| 3c | Health inequalities | Not addressed: the datasets carry no sociodemographic data (section 2.2; Limitations) |
+| 3c | Health inequalities | Partly: age and sex are published for three datasets only and were analysed descriptively (S2.11); no other sociodemographic data (section 2.2; Limitations) |
 | 4 | Objectives | Introduction, last paragraph |
 | 5a | Data sources, rationale, representativeness | Section 2.2; Table 1; Limitations |
 | 5b | Dates of data collection | Not reported by most dataset providers; see the dataset references |
@@ -268,7 +286,7 @@ transferred to the journal's form with page numbers.
 | 12f | Model updating | Sections 2.4, 3.4, 3.6: unsupervised updating on the target dataset (self-training; anchored variant) |
 | 12g | How predictions were calculated | Section 3.9; code repository |
 | 13 | Class imbalance | Section 2.4 (balanced class weights); section 3.6 (prevalence experiments) |
-| 14 | Fairness | Not addressed: no sociodemographic data |
+| 14 | Fairness | Performance by sex and by age group in the three datasets that publish them (S2.11, Table S13); not otherwise addressed |
 | 15 | Model output and threshold | Section 2.4 ("Decision threshold"); section 3.8 |
 | 16 | Differences between development and evaluation data | Section 2.2; Table 1; section 3.3 |
 | 17 | Ethical approval | Declarations (public, de-identified data; to be completed by the authors) |
@@ -280,11 +298,11 @@ transferred to the journal's form with page numbers.
 | 18f | Code sharing | Declarations |
 | 19 | Patient and public involvement | None (Declarations) |
 | 20a | Flow of participants | Table 1; exclusions in section 2.2; counts in `PAPER_NUMBERS.md` (N287 to N299) |
-| 20b | Characteristics | Table 1; demographic characteristics unavailable |
+| 20b | Characteristics | Table 1; age and sex for TCGA, CPTAC and the Gdańsk catalogue in Table S12; unavailable for the other datasets |
 | 20c | Comparison of development and evaluation data | Table 1; section 3.3 |
 | 21 | Participants and events in each analysis | Tables 1 to 3 |
 | 22 | Full model specification | Code repository; S1; section 3.9 |
-| 23a | Performance with confidence intervals, subgroups | Tables 2 and 3; sections 3.3 and 3.4; Table S3 |
+| 23a | Performance with confidence intervals, subgroups | Tables 2 and 3; sections 3.3 and 3.4; Tables S3 and S13 |
 | 23b | Heterogeneity in performance | Tables 2 and 3; Table S1 |
 | 24 | Results of model updating | Sections 3.4 and 3.6; Tables S1 and S2 |
 | 25 | Interpretation | Discussion |

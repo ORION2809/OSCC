@@ -1,0 +1,734 @@
+{
+ "age_split": 60,
+ "least_patients_or_cases_per_side": 5,
+ "tcga": {
+  "who": {
+   "cancer": {
+    "pictures": 170,
+    "patients_or_cases": 170,
+    "female": 39,
+    "male": 131,
+    "sex_missing": 0,
+    "age_median": 61.0,
+    "age_range": [
+     24,
+     89
+    ],
+    "age_missing": 0,
+    "under_60": 74,
+    "60_or_over": 96
+   },
+   "not_cancer": {
+    "pictures": 35,
+    "patients_or_cases": 35,
+    "female": 12,
+    "male": 23,
+    "sex_missing": 0,
+    "age_median": 64.0,
+    "age_range": [
+     32,
+     87
+    ],
+    "age_missing": 0,
+    "under_60": 14,
+    "60_or_over": 21
+   }
+  },
+  "whole_collection": {
+   "frozen method": 0.977,
+   "combination": 0.978
+  },
+  "frozen method": {
+   "all": {
+    "pictures": [
+     35,
+     170
+    ],
+    "patients_or_cases": [
+     35,
+     170
+    ],
+    "auroc": 0.977,
+    "ci": [
+     0.952,
+     0.994
+    ]
+   },
+   "female": {
+    "pictures": [
+     12,
+     39
+    ],
+    "patients_or_cases": [
+     12,
+     39
+    ],
+    "auroc": 0.991,
+    "ci": [
+     0.968,
+     1.0
+    ]
+   },
+   "male": {
+    "pictures": [
+     23,
+     131
+    ],
+    "patients_or_cases": [
+     23,
+     131
+    ],
+    "auroc": 0.972,
+    "ci": [
+     0.944,
+     0.993
+    ]
+   },
+   "under 60": {
+    "pictures": [
+     14,
+     74
+    ],
+    "patients_or_cases": [
+     14,
+     74
+    ],
+    "auroc": 0.981,
+    "ci": [
+     0.949,
+     1.0
+    ]
+   },
+   "60 or over": {
+    "pictures": [
+     21,
+     96
+    ],
+    "patients_or_cases": [
+     21,
+     96
+    ],
+    "auroc": 0.974,
+    "ci": [
+     0.938,
+     1.0
+    ]
+   }
+  },
+  "combination": {
+   "all": {
+    "pictures": [
+     35,
+     170
+    ],
+    "patients_or_cases": [
+     35,
+     170
+    ],
+    "auroc": 0.978,
+    "ci": [
+     0.953,
+     0.995
+    ]
+   },
+   "female": {
+    "pictures": [
+     12,
+     39
+    ],
+    "patients_or_cases": [
+     12,
+     39
+    ],
+    "auroc": 0.987,
+    "ci": [
+     0.962,
+     1.0
+    ]
+   },
+   "male": {
+    "pictures": [
+     23,
+     131
+    ],
+    "patients_or_cases": [
+     23,
+     131
+    ],
+    "auroc": 0.974,
+    "ci": [
+     0.939,
+     0.997
+    ]
+   },
+   "under 60": {
+    "pictures": [
+     14,
+     74
+    ],
+    "patients_or_cases": [
+     14,
+     74
+    ],
+    "auroc": 0.982,
+    "ci": [
+     0.932,
+     1.0
+    ]
+   },
+   "60 or over": {
+    "pictures": [
+     21,
+     96
+    ],
+    "patients_or_cases": [
+     21,
+     96
+    ],
+    "auroc": 0.978,
+    "ci": [
+     0.951,
+     0.997
+    ]
+   }
+  }
+ },
+ "cptac": {
+  "who": {
+   "cancer": {
+    "pictures": 111,
+    "patients_or_cases": 110,
+    "female": 14,
+    "male": 96,
+    "sex_missing": 0,
+    "age_median": 62.0,
+    "age_range": [
+     23,
+     81
+    ],
+    "age_missing": 0,
+    "under_60": 44,
+    "60_or_over": 66
+   },
+   "not_cancer": {
+    "pictures": 69,
+    "patients_or_cases": 67,
+    "female": 7,
+    "male": 60,
+    "sex_missing": 0,
+    "age_median": 62.0,
+    "age_range": [
+     23,
+     81
+    ],
+    "age_missing": 0,
+    "under_60": 26,
+    "60_or_over": 41
+   }
+  },
+  "whole_collection": {
+   "frozen method": 0.995,
+   "combination": 0.99
+  },
+  "frozen method": {
+   "all": {
+    "pictures": [
+     69,
+     111
+    ],
+    "patients_or_cases": [
+     67,
+     110
+    ],
+    "auroc": 0.995,
+    "ci": [
+     0.988,
+     1.0
+    ]
+   },
+   "female": {
+    "pictures": [
+     7,
+     14
+    ],
+    "patients_or_cases": [
+     7,
+     14
+    ],
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "male": {
+    "pictures": [
+     62,
+     97
+    ],
+    "patients_or_cases": [
+     60,
+     96
+    ],
+    "auroc": 0.995,
+    "ci": [
+     0.988,
+     1.0
+    ]
+   },
+   "under 60": {
+    "pictures": [
+     27,
+     44
+    ],
+    "patients_or_cases": [
+     26,
+     44
+    ],
+    "auroc": 0.996,
+    "ci": [
+     0.988,
+     1.0
+    ]
+   },
+   "60 or over": {
+    "pictures": [
+     42,
+     67
+    ],
+    "patients_or_cases": [
+     41,
+     66
+    ],
+    "auroc": 0.995,
+    "ci": [
+     0.986,
+     1.0
+    ]
+   }
+  },
+  "combination": {
+   "all": {
+    "pictures": [
+     69,
+     111
+    ],
+    "patients_or_cases": [
+     67,
+     110
+    ],
+    "auroc": 0.99,
+    "ci": [
+     0.978,
+     0.998
+    ]
+   },
+   "female": {
+    "pictures": [
+     7,
+     14
+    ],
+    "patients_or_cases": [
+     7,
+     14
+    ],
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "male": {
+    "pictures": [
+     62,
+     97
+    ],
+    "patients_or_cases": [
+     60,
+     96
+    ],
+    "auroc": 0.989,
+    "ci": [
+     0.974,
+     0.998
+    ]
+   },
+   "under 60": {
+    "pictures": [
+     27,
+     44
+    ],
+    "patients_or_cases": [
+     26,
+     44
+    ],
+    "auroc": 0.981,
+    "ci": [
+     0.951,
+     1.0
+    ]
+   },
+   "60 or over": {
+    "pictures": [
+     42,
+     67
+    ],
+    "patients_or_cases": [
+     41,
+     66
+    ],
+    "auroc": 0.998,
+    "ci": [
+     0.993,
+     1.0
+    ]
+   }
+  }
+ },
+ "gumed, non-tumour against carcinoma": {
+  "who": {
+   "cancer": {
+    "pictures": 151,
+    "patients_or_cases": 37,
+    "female": 7,
+    "male": 28,
+    "sex_missing": 2,
+    "age_median": 65.0,
+    "age_range": [
+     23,
+     82
+    ],
+    "age_missing": 0,
+    "under_60": 11,
+    "60_or_over": 26
+   },
+   "not_cancer": {
+    "pictures": 126,
+    "patients_or_cases": 59,
+    "female": 28,
+    "male": 30,
+    "sex_missing": 1,
+    "age_median": 45.0,
+    "age_range": [
+     3,
+     94
+    ],
+    "age_missing": 0,
+    "under_60": 42,
+    "60_or_over": 17
+   }
+  },
+  "whole_collection": {
+   "frozen method": 0.898,
+   "combination": 0.842
+  },
+  "frozen method": {
+   "all": {
+    "pictures": [
+     126,
+     151
+    ],
+    "patients_or_cases": [
+     59,
+     37
+    ],
+    "auroc": 0.898,
+    "ci": [
+     0.845,
+     0.945
+    ]
+   },
+   "female": {
+    "pictures": [
+     70,
+     14
+    ],
+    "patients_or_cases": [
+     28,
+     7
+    ],
+    "auroc": 0.842,
+    "ci": [
+     0.636,
+     0.968
+    ]
+   },
+   "male": {
+    "pictures": [
+     53,
+     120
+    ],
+    "patients_or_cases": [
+     30,
+     28
+    ],
+    "auroc": 0.913,
+    "ci": [
+     0.875,
+     0.954
+    ]
+   },
+   "under 60": {
+    "pictures": [
+     86,
+     40
+    ],
+    "patients_or_cases": [
+     42,
+     11
+    ],
+    "auroc": 0.915,
+    "ci": [
+     0.861,
+     0.985
+    ]
+   },
+   "60 or over": {
+    "pictures": [
+     40,
+     111
+    ],
+    "patients_or_cases": [
+     17,
+     26
+    ],
+    "auroc": 0.919,
+    "ci": [
+     0.861,
+     0.968
+    ]
+   }
+  },
+  "frozen method, by case": {
+   "all": {
+    "pictures": [
+     57,
+     37
+    ],
+    "patients_or_cases": [
+     57,
+     37
+    ],
+    "auroc": 0.954,
+    "ci": [
+     0.91,
+     0.987
+    ]
+   },
+   "female": {
+    "pictures": [
+     28,
+     7
+    ],
+    "patients_or_cases": [
+     28,
+     7
+    ],
+    "auroc": 0.852,
+    "ci": [
+     0.663,
+     0.983
+    ]
+   },
+   "male": {
+    "pictures": [
+     29,
+     28
+    ],
+    "patients_or_cases": [
+     29,
+     28
+    ],
+    "auroc": 0.978,
+    "ci": [
+     0.938,
+     1.0
+    ]
+   },
+   "under 60": {
+    "pictures": [
+     41,
+     11
+    ],
+    "patients_or_cases": [
+     41,
+     11
+    ],
+    "auroc": 0.96,
+    "ci": [
+     0.893,
+     1.0
+    ]
+   },
+   "60 or over": {
+    "pictures": [
+     16,
+     26
+    ],
+    "patients_or_cases": [
+     16,
+     26
+    ],
+    "auroc": 0.957,
+    "ci": [
+     0.881,
+     1.0
+    ]
+   }
+  },
+  "combination": {
+   "all": {
+    "pictures": [
+     126,
+     151
+    ],
+    "patients_or_cases": [
+     59,
+     37
+    ],
+    "auroc": 0.842,
+    "ci": [
+     0.788,
+     0.902
+    ]
+   },
+   "female": {
+    "pictures": [
+     70,
+     14
+    ],
+    "patients_or_cases": [
+     28,
+     7
+    ],
+    "auroc": 0.817,
+    "ci": [
+     0.6,
+     0.959
+    ]
+   },
+   "male": {
+    "pictures": [
+     53,
+     120
+    ],
+    "patients_or_cases": [
+     30,
+     28
+    ],
+    "auroc": 0.844,
+    "ci": [
+     0.786,
+     0.916
+    ]
+   },
+   "under 60": {
+    "pictures": [
+     86,
+     40
+    ],
+    "patients_or_cases": [
+     42,
+     11
+    ],
+    "auroc": 0.888,
+    "ci": [
+     0.828,
+     0.991
+    ]
+   },
+   "60 or over": {
+    "pictures": [
+     40,
+     111
+    ],
+    "patients_or_cases": [
+     17,
+     26
+    ],
+    "auroc": 0.838,
+    "ci": [
+     0.755,
+     0.915
+    ]
+   }
+  },
+  "combination, by case": {
+   "all": {
+    "pictures": [
+     57,
+     37
+    ],
+    "patients_or_cases": [
+     57,
+     37
+    ],
+    "auroc": 0.936,
+    "ci": [
+     0.874,
+     0.983
+    ]
+   },
+   "female": {
+    "pictures": [
+     28,
+     7
+    ],
+    "patients_or_cases": [
+     28,
+     7
+    ],
+    "auroc": 0.796,
+    "ci": [
+     0.534,
+     0.99
+    ]
+   },
+   "male": {
+    "pictures": [
+     29,
+     28
+    ],
+    "patients_or_cases": [
+     29,
+     28
+    ],
+    "auroc": 0.97,
+    "ci": [
+     0.932,
+     0.998
+    ]
+   },
+   "under 60": {
+    "pictures": [
+     41,
+     11
+    ],
+    "patients_or_cases": [
+     41,
+     11
+    ],
+    "auroc": 0.953,
+    "ci": [
+     0.848,
+     1.0
+    ]
+   },
+   "60 or over": {
+    "pictures": [
+     16,
+     26
+    ],
+    "patients_or_cases": [
+     16,
+     26
+    ],
+    "auroc": 0.923,
+    "ci": [
+     0.828,
+     0.991
+    ]
+   }
+  }
+ }
+}

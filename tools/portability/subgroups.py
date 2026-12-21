@@ -45,13 +45,20 @@ def people(name: str, t: dict) -> tuple[np.ndarray, np.ndarray]:
     """Sex and age for every picture of the collection (None where the record has none)."""
     if name.startswith("gumed"):
         rec = {r["id"]: r for r in json.loads((LISTS / "gumed_slides.json").read_text())}
-        sex = [(rec[i].get("sex") or "").lower() or None for i in t["id"]]
+        sex = [(rec[i].get("sex") or "").lower() for i in t["id"]]
         age = [int(rec[i]["age"]) if str(rec[i].get("age") or "").isdigit() else None for i in t["id"]]
     else:
         rec = json.loads((LISTS / "gdc_demographics.json").read_text())
         sex = [rec.get(g, {}).get("sex") for g in t["group"]]
         age = [rec.get(g, {}).get("age") for g in t["group"]]
-    return np.array(sex, dtype=object), np.array(age, dtype=object)
+    sex = np.array([s if s in ("female", "male") else None for s in sex], dtype=object)      # "unknown" and "not available" count as missing
+    age = np.array(age, dtype=object)
+    for u in np.unique(t["group"]):                                  # a patient or case takes the first value stated on any of its pictures
+        k = np.flatnonzero(t["group"] == u)
+        for values in (sex, age):
+            stated = [values[i] for i in k if values[i] is not None]
+            values[k] = stated[0] if stated else None
+    return sex, age
 
 
 def describe(y: np.ndarray, g: np.ndarray, sex: np.ndarray, age: np.ndarray) -> dict:
@@ -68,14 +75,22 @@ def describe(y: np.ndarray, g: np.ndarray, sex: np.ndarray, age: np.ndarray) -> 
     return out
 
 
-def auc(y: np.ndarray, z: np.ndarray, g: np.ndarray, keep: np.ndarray) -> dict:
+def auc(y: np.ndarray, z: np.ndarray, g: np.ndarray, keep: np.ndarray, cases: bool = False) -> dict:
     y, z, g = y[keep], z[keep], g[keep]
     units = [int(len(np.unique(g[y == c]))) for c in (0, 1)]
     out = {"pictures": [int((y == 0).sum()), int((y == 1).sum())], "patients_or_cases": units}
     if min(units) < LEAST:
         out["auroc"] = None
         return out
-    a, ci = L.auc_ci(y, z, g)
+    if cases:                                                        # one row per case: the interval as in gumed_by_case.py (1,000 resamples of cases)
+        rng, vals = np.random.default_rng(0), []
+        for _ in range(1000):
+            k = rng.integers(0, len(y), len(y))
+            if len(np.unique(y[k])) == 2:
+                vals.append(roc_auc_score(y[k], z[k]))
+        a, ci = float(roc_auc_score(y, z)), [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))]
+    else:
+        a, ci = L.auc_ci(y, z, g)
     out["auroc"], out["ci"] = round(a, 3), [round(x, 3) for x in ci]
     return out
 
@@ -107,7 +122,7 @@ def main() -> int:
             block[method] = {k: auc(y, z, g, keep) for k, keep in groups(sex, age).items()}
             if name.startswith("gumed"):
                 yc, zc, gc, sc, ac = by_case(y, z, g, sex, age)
-                block[method + ", by case"] = {k: auc(yc, zc, gc, keep) for k, keep in groups(sc, ac).items()}
+                block[method + ", by case"] = {k: auc(yc, zc, gc, keep, cases=True) for k, keep in groups(sc, ac).items()}
         for method in [k for k in block if k not in ("who", "whole_collection")]:
             print(f"   {method}")
             for k, r in block[method].items():

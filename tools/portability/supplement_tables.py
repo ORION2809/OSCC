@@ -149,5 +149,58 @@ def variants() -> str:
     return table(["Test set"] + [h for _, h in cols], rows)
 
 
-TABLES = {"ABLATION": ablation, "PREVALENCE": prevalence, "BENIGN": benign, "ZERO_SHOT": zero_shot, "SELF_CHECK": self_check, "RESOLUTION": resolution, "TOOL": tool, "GRADING": grading,
+def uda() -> str:
+    """Published label-free adaptation methods beside this study's rows, on the same pools (uda_baselines.py and ablation.py)."""
+    ub, ab = load("uda_baselines.json"), load("ablation.json")
+    rows_ub = [("pooled model", "Pooled classifier, no adaptation"), ("test-time normalisation", "Test-time normalisation (AdaBN)"), ("CORAL", "CORAL"), ("T3A, M = 20", "T3A, M = 20"),
+               ("T3A, M = 100", "T3A, M = 100"), ("T3A, no filter", "T3A, no filter"), ("Tent", "Tent"), ("SHOT", "SHOT"), ("DANN", "DANN")]
+    rows_ab = [("one pooled model, then frozen self-teaching", "Pooled classifier + self-training (this study's step)"), ("combination", "Ensemble (this study)"),
+               ("frozen method", "Ensemble + self-training (this study, pre-specified)"), ("version 2", "Ensemble + anchored self-training (this study)")]
+    out = []
+    for src, rows in ((ub, rows_ub), (ab, rows_ab)):
+        for key, label in rows:
+            cells = [label]
+            for block in ("as_it_is", "cancer_a_tenth"):
+                names = list(ub[block])
+                vals = [src[block][n][key] for n in names]
+                base = [ub[block][n]["pooled model"] for n in names]
+                low = min(range(len(vals)), key=vals.__getitem__)
+                cells += [f"{sum(vals) / len(vals):.3f}", f"{vals[low]:.3f} ({NAMES.get(names[low], names[low])})",
+                          "" if key == "pooled model" else f"{sum(v > b for v, b in zip(vals, base))} of {len(vals)}"]
+            out.append(cells)
+    return table(["Method", "Own prevalence: mean", "Lowest setting", "Settings above pooled", "Carcinoma 10%: mean", "Lowest setting", "Settings above pooled"], out)
+
+
+SUBGROUP_SETS = (("tcga", "TCGA-HNSC, by WSI (leave-one-dataset-out)", "frozen method"), ("cptac", "CPTAC-HNSCC, by WSI (held out)", "frozen method"),
+                 ("gumed, non-tumour against carcinoma", "Gdańsk, non-neoplastic against carcinoma, by WSI (held out)", "frozen method"),
+                 ("gumed, non-tumour against carcinoma", "Gdańsk, non-neoplastic against carcinoma, by case (held out)", "frozen method, by case"))
+
+
+def who() -> str:
+    """Age and sex of the patients or cases behind the positive and the negative images, where a dataset publishes them."""
+    sg = load("subgroups.json")
+    rows = []
+    for key, title in (("tcga", "TCGA-HNSC"), ("cptac", "CPTAC-HNSCC"), ("gumed, non-tumour against carcinoma", "Gdańsk")):
+        for side, label in (("cancer", "carcinoma"), ("not_cancer", "normal tissue" if key != "gumed, non-tumour against carcinoma" else "non-neoplastic")):
+            w = sg[key]["who"][side]
+            rows.append([f"{title}, {label}", w["pictures"], w["patients_or_cases"], f"{w['age_median']:.0f} ({w['age_range'][0]}–{w['age_range'][1]})" + (f"; {w['age_missing']} not stated" if w["age_missing"] else ""),
+                         f"{w['female']} / {w['male']}" + (f"; {w['sex_missing']} not stated" if w["sex_missing"] else "")])
+    return table(["Dataset and class", "WSIs", "Patients or cases", "Age in years, median (range)", "Female / male"], rows)
+
+
+def subgroups() -> str:
+    sg = load("subgroups.json")
+    cols = ("all", "female", "male", "under 60", "60 or over")
+    rows = []
+    for key, title, method in SUBGROUP_SETS:
+        cells = []
+        for c in cols:
+            r = sg[key][method][c]
+            n = f"{r['patients_or_cases'][0]} / {r['patients_or_cases'][1]}"
+            cells.append(f"too few ({n})" if r["auroc"] is None else f"{r['auroc']:.3f} [{r['ci'][0]:.3f}–{r['ci'][1]:.3f}] ({n})")
+        rows.append([title] + cells)
+    return table(["Dataset and unit", "All", "Female", "Male", "Under 60 years", "60 years or over"], rows)
+
+
+TABLES = {"UDA": uda, "WHO": who, "SUBGROUPS": subgroups, "ABLATION": ablation, "PREVALENCE": prevalence, "BENIGN": benign, "ZERO_SHOT": zero_shot, "SELF_CHECK": self_check, "RESOLUTION": resolution, "TOOL": tool, "GRADING": grading,
           "ORCHID_PATIENT": orchid_patient, "VARIANTS": variants}

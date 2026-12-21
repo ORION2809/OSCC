@@ -88,8 +88,9 @@ case in Rahman, ORCHID, NDB-UFES, Alexandria, SinaiU-OMP and the Gdańsk catalog
 tissue sample) in TCGA and CPTAC; and per patch in OCDC, where a patch was positive if at least a quarter of it
 lay inside the providers' tumour annotation and negative if it came from the annotated tumour-free regions of the
 same slides. Where the label is assigned per patient or case, it does not guarantee that carcinoma is visible in
-every image (section 4). Demographic and clinical characteristics are not available at image level in most of
-these datasets and were not analysed.
+every image (section 4). Age and sex are published per patient or case for TCGA, CPTAC and the Gdańsk catalogue
+only; for these three, performance was also computed by sex and by age below or from 60 years, a descriptive
+analysis added after the tests (Supplement, S2.11). No other demographic or clinical characteristic was analysed.
 
 **Table 1. Datasets.** WSI: whole-slide image.
 
@@ -295,6 +296,10 @@ resolution estimated per image instead of per image size, its primary question s
 0.969 in-domain, while benign tumours against carcinoma remained at 0.896 against 0.994 [N91–N94, N101, N123–N136,
 N166–N171].
 
+By sex and by age group the AUROC stayed between 0.972 and 1.000 in TCGA and in CPTAC. In the Gdańsk catalogue,
+by case, it was 0.978 [0.938–1.000] in men and 0.852 [0.663–0.983] in women, who contributed seven of the 37
+carcinoma cases, and 0.960 and 0.957 below and from 60 years (Tables S12 and S13) [N365–N390].
+
 ### 3.4 Benign tumours
 
 No source dataset contains a benign tumour, and the method does not separate carcinoma from one. In the Gdańsk
@@ -467,8 +472,9 @@ coincide within a dataset, as in SinaiU-OMP. "Label-free" needs its qualifier: t
 a kind. Labels assigned per patient or case do not guarantee that carcinoma is visible in every image, and no
 pathologist has yet reviewed the images on which the method and the labels disagree; a recent study that had
 pathologists re-read carcinoma-labelled images of an external public dataset attributed part of its loss of
-external performance to label quality [33]. Demographic characteristics
-were unavailable, so performance across patient groups could not be assessed. The base classifiers share two
+external performance to label quality [33]. Age and sex were available for three datasets only and were
+analysed after the tests; the lower AUROC in women in the Gdańsk catalogue rests on seven carcinoma cases and can
+neither be confirmed nor dismissed. Ethnicity and other patient characteristics could not be assessed. The base classifiers share two
 encoders and are not independent, which the spectral ensemble assumes and without which it can be far from optimal
 [34]; no further encoder was compared. Phikon-v2's pre-training set, though unlabelled, includes TCGA and
 CPTAC slides [24], whereas UNI's excludes both [23]; with UNI alone at both resolutions CPTAC scored 0.996

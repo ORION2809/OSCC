@@ -118,7 +118,11 @@ the two benign questions.
 Software: Python 3.12.16, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0, PyTorch 2.15.0, timm 1.0.27,
 transformers 5.12.1, Pillow 13.0.0, tifffile 2026.12.12; figures with matplotlib 3.11.2. All analyses ran on one
 desktop computer (Apple M4, 16 GB memory). The scripts whose results depend on the order of floating-point operations fix the numerical
-libraries to a single thread, and the result files were reproduced exactly from a clean copy of the repository. Feature extraction takes about 3 seconds per photomicrograph and about 20 seconds per WSI file (64
+libraries to a single thread, and the result files were reproduced exactly from a clean copy of the repository. On
+other hardware or numerical libraries small differences are to be expected, because the selection of tiles between
+rounds is discrete: refitting the pooled classifier on the same tiles in double instead of single precision left
+the rank correlation of the image scores at 0.9985 or above and changed the AUROC of a single encoder and
+resolution by 0.001 on average and 0.004 at most (five test settings) [N363, N364]. Feature extraction takes about 3 seconds per photomicrograph and about 20 seconds per WSI file (64
 tiles); scoring a dataset takes under a minute.
 
 ### S1.8 Dated record of what was fixed before each test
@@ -355,6 +359,36 @@ interval excluding 0.5). Grade and tumour site are associated in CPTAC; within o
 | Multi-OSCC (China) | 0.79 [0.75–0.82] | 0.92 [0.90–0.95] |
 | CPTAC, held out; resolution chosen beforehand (0.57 µm per pixel) | 0.88 [0.73–0.98] |  |
 
+### S2.11 Age, sex and performance within groups (Tables S12 and S13)
+
+Three datasets publish age and sex per patient or case: TCGA and CPTAC (open-access case records of the Genomic
+Data Commons) and the Gdańsk catalogue (its own fields). The analysis was added after all tests and is
+descriptive. Groups were fixed before any value was computed: sex as recorded, and age below or from 60 years.
+Scores are those of the pre-specified method exactly as tested; the AUROC of a group uses that group's WSIs only,
+positive and negative, and a group with fewer than five patients or cases on either side is not reported.
+
+*Table S12. Patients or cases behind the positive and the negative WSIs.* In TCGA and CPTAC the normal tissue
+comes from patients who also have a tumour WSI.
+
+| Dataset and class | WSIs | Patients or cases | Age in years, median (range) | Female / male |
+|---|---|---|---|---|
+| TCGA-HNSC, carcinoma | 170 | 170 | 61 (24–89) | 39 / 131 |
+| TCGA-HNSC, normal tissue | 35 | 35 | 64 (32–87) | 12 / 23 |
+| CPTAC-HNSCC, carcinoma | 111 | 110 | 62 (23–81) | 14 / 96 |
+| CPTAC-HNSCC, normal tissue | 69 | 67 | 62 (23–81) | 7 / 60 |
+| Gdańsk, carcinoma | 151 | 37 | 65 (23–82) | 7 / 28; 2 not stated |
+| Gdańsk, non-neoplastic | 126 | 59 | 45 (3–94) | 28 / 30; 1 not stated |
+
+*Table S13. AUROC [95% interval] of the pre-specified method within each group (patients or cases, negative /
+positive).*
+
+| Dataset and unit | All | Female | Male | Under 60 years | 60 years or over |
+|---|---|---|---|---|---|
+| TCGA-HNSC, by WSI (leave-one-dataset-out) | 0.977 [0.952–0.994] (35 / 170) | 0.991 [0.968–1.000] (12 / 39) | 0.972 [0.944–0.993] (23 / 131) | 0.981 [0.949–1.000] (14 / 74) | 0.974 [0.938–1.000] (21 / 96) |
+| CPTAC-HNSCC, by WSI (held out) | 0.995 [0.988–1.000] (67 / 110) | 1.000 [1.000–1.000] (7 / 14) | 0.995 [0.988–1.000] (60 / 96) | 0.996 [0.988–1.000] (26 / 44) | 0.995 [0.986–1.000] (41 / 66) |
+| Gdańsk, non-neoplastic against carcinoma, by WSI (held out) | 0.898 [0.845–0.945] (59 / 37) | 0.842 [0.636–0.968] (28 / 7) | 0.913 [0.875–0.954] (30 / 28) | 0.915 [0.861–0.985] (42 / 11) | 0.919 [0.861–0.968] (17 / 26) |
+| Gdańsk, non-neoplastic against carcinoma, by case (held out) | 0.954 [0.910–0.987] (57 / 37) | 0.852 [0.663–0.983] (28 / 7) | 0.978 [0.938–1.000] (29 / 28) | 0.960 [0.893–1.000] (41 / 11) | 0.957 [0.881–1.000] (16 / 26) |
+
 ## S3. TRIPOD+AI checklist
 
 Items follow the TRIPOD+AI checklist (version of 11 January 2024). D: development; E: evaluation. To be
@@ -366,7 +400,7 @@ transferred to the journal's form with page numbers.
 | 2 | Abstract | Structured abstract |
 | 3a | Background: context and rationale | Introduction, paragraphs 1 and 2 |
 | 3b | Target population, intended purpose and users | Introduction, paragraphs 1 and 4; Discussion, "Intended use" |
-| 3c | Health inequalities | Not addressed: the datasets carry no sociodemographic data (section 2.2; Limitations) |
+| 3c | Health inequalities | Partly: age and sex are published for three datasets only and were analysed descriptively (S2.11); no other sociodemographic data (section 2.2; Limitations) |
 | 4 | Objectives | Introduction, last paragraph |
 | 5a | Data sources, rationale, representativeness | Section 2.2; Table 1; Limitations |
 | 5b | Dates of data collection | Not reported by most dataset providers; see the dataset references |
@@ -390,7 +424,7 @@ transferred to the journal's form with page numbers.
 | 12f | Model updating | Sections 2.4, 3.4, 3.6: unsupervised updating on the target dataset (self-training; anchored variant) |
 | 12g | How predictions were calculated | Section 3.9; code repository |
 | 13 | Class imbalance | Section 2.4 (balanced class weights); section 3.6 (prevalence experiments) |
-| 14 | Fairness | Not addressed: no sociodemographic data |
+| 14 | Fairness | Performance by sex and by age group in the three datasets that publish them (S2.11, Table S13); not otherwise addressed |
 | 15 | Model output and threshold | Section 2.4 ("Decision threshold"); section 3.8 |
 | 16 | Differences between development and evaluation data | Section 2.2; Table 1; section 3.3 |
 | 17 | Ethical approval | Declarations (public, de-identified data; to be completed by the authors) |
@@ -402,11 +436,11 @@ transferred to the journal's form with page numbers.
 | 18f | Code sharing | Declarations |
 | 19 | Patient and public involvement | None (Declarations) |
 | 20a | Flow of participants | Table 1; exclusions in section 2.2; counts in `PAPER_NUMBERS.md` (N287 to N299) |
-| 20b | Characteristics | Table 1; demographic characteristics unavailable |
+| 20b | Characteristics | Table 1; age and sex for TCGA, CPTAC and the Gdańsk catalogue in Table S12; unavailable for the other datasets |
 | 20c | Comparison of development and evaluation data | Table 1; section 3.3 |
 | 21 | Participants and events in each analysis | Tables 1 to 3 |
 | 22 | Full model specification | Code repository; S1; section 3.9 |
-| 23a | Performance with confidence intervals, subgroups | Tables 2 and 3; sections 3.3 and 3.4; Table S3 |
+| 23a | Performance with confidence intervals, subgroups | Tables 2 and 3; sections 3.3 and 3.4; Tables S3 and S13 |
 | 23b | Heterogeneity in performance | Tables 2 and 3; Table S1 |
 | 24 | Results of model updating | Sections 3.4 and 3.6; Tables S1 and S2 |
 | 25 | Interpretation | Discussion |
@@ -418,8 +452,7 @@ transferred to the journal's form with page numbers.
 ## S4. Supplementary references
 
 S1. Reinhard E, Ashikhmin M, Gooch B, Shirley P. Color transfer between images. *IEEE Comput Graph Appl.*
-2001;21(5):34-41. doi:10.1109/38.946629. [Cited from memory: to be checked against the source.]
+2001;21(4):34-41. doi:10.1109/38.946629
 
-S2. Huang Z, Bianchi F, Yuksekgonul M, Montine TJ, Zou J. A visual-language foundation model for pathology image
-analysis using medical Twitter. *Nat Med.* 2023;29(9):2307-2316. doi:10.1038/s41591-023-02504-3. [Cited from
-memory: to be checked against the source.]
+S2. Huang Z, Bianchi F, Yuksekgonul M, Montine TJ, Zou J. A visual–language foundation model for pathology image
+analysis using medical Twitter. *Nat Med.* 2023;29(9):2307-2316. doi:10.1038/s41591-023-02504-3
