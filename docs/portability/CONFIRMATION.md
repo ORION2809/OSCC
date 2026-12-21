@@ -938,3 +938,101 @@ Fixed now, for the day access is given:
 What this can and cannot settle. Fifteen carcinoma cases give intervals about 0.1 wide on each side, so a real gain can fail
 the *improved* mark; that would be "not shown", not "refuted". More than half of the benign tumours are papillomas, the
 easy kind. It is nonetheless the only material with benign tumours beside carcinoma that has not been seen.
+
+### 15. When cancer is rare among a new lab's pictures (19 to 21 December; a weakness of the frozen method, and a repair in development)
+
+Every result above scored a collection as it stands, a third to nine tenths of it cancer (Alexandria 400x, a tenth, is the one
+exception). A laboratory's own material is mostly not cancer. The frozen method reads its experts' weights from their agreement
+on the new lab's pictures and then teaches itself on the pictures it is surest about, found by a two-group mixture of its scores;
+both steps assume the lab's pictures hold a cancer group. The literature check pointed at this: a published method with
+known-normal pictures and an unlabelled pool fell from 0.91 to 0.57 when cancer became rare in the pool (Sumon et al. 2026).
+
+**The test** (`tools/portability/prevalence.py`, `prevalence_dev.py`). For each collection every non-cancer picture is kept and
+cancer pictures are drawn, whole patients at a time, up to a set share of the pool; six drawings a share (three for the two
+largest). In each pool ten non-cancer pictures are drawn as the lab's known non-cancer pictures, and AUROC is taken on the rest.
+Fourteen collections: the nine held-out sets, CPTAC, the two parts of the rest of Alexandria, SinaiU-OMP and Gdańsk (main question).
+All had been seen before, so this is development. Mean over the collections that allow each share:
+
+| | As the collection is (14) | Half cancer (10) | A quarter (13) | A tenth (11) | A twentieth (8) | A fiftieth (6) | All cells | Largest loss in one cell against the combination |
+|---|---|---|---|---|---|---|---|---|
+| The experts' plain average | 0.925 | 0.905 | 0.904 | 0.922 | 0.925 | 0.941 | 0.918 | -0.016 |
+| Their agreement-weighted combination (no self-teaching) | 0.932 | 0.912 | 0.911 | 0.923 | 0.925 | 0.944 | 0.923 | +0.000 |
+| The frozen method (combination, then self-teaching) | 0.947 | 0.939 | 0.904 | 0.855 | 0.856 | 0.862 | 0.901 | -0.281 |
+| Anchored, skipped below 8 surely-cancer pictures | 0.949 | 0.936 | 0.910 | 0.922 | 0.924 | 0.941 | 0.930 | -0.013 |
+| Anchored, skipped below 15 | 0.949 | 0.933 | 0.910 | 0.922 | 0.924 | 0.941 | 0.929 | -0.013 |
+| Anchored, skipped below 25 | 0.947 | 0.930 | 0.910 | 0.922 | 0.924 | 0.941 | 0.928 | -0.013 |
+| **Anchored, soft (chosen by the rule)** | 0.947 | 0.931 | 0.911 | 0.922 | 0.924 | 0.942 | 0.929 | -0.009 |
+| Smoothing over the lab's nearest-neighbour graph | 0.951 | 0.937 | 0.914 | 0.875 | 0.898 | 0.932 | 0.919 | -0.264 |
+| Smoothing, then anchored | 0.956 | 0.942 | 0.912 | 0.873 | 0.894 | 0.932 | 0.919 | -0.264 |
+
+**The frozen method's self-teaching step collapses when cancer is rare; the combination before it does not.** With cancer at a tenth of the pool:
+CPTAC 0.994 as it is and 0.823 at a tenth (the combination alone: 0.995); SinaiU-OMP 0.989 and 0.798 (0.943); Gdańsk 0.898 and 0.563 (0.844); OCDC at a fiftieth 0.811 (0.959).
+The reason is in the step's own rule: when the mixture finds no group of at least eight pictures it takes the top and the bottom
+tenth of the pool as "surely cancer" and "surely not", and a classifier is then trained on a handful of pictures.
+So the figures of sections 1 to 3 and 7 hold for a pool rich in cancer and not for a pool like a laboratory's own. That limit was not known when they were written.
+
+**A repair** (`tools/portability/adapt2.py`). The new lab already hands over ten known non-cancer pictures for the threshold. In the
+anchored step they also fix the non-cancer group of the mixture (centre and spread from the ten, with the allowance a sample of ten
+needs); only the cancer group is fitted; there is no fallback; the known pictures teach "not cancer"; and the weight of the
+lab's own classifier shrinks with the number of surely-cancer pictures (n / (n + 25), at most a half). The rule, written into
+`prevalence_dev.py` before its first run: the candidate with the highest mean over all cells, provided its mean at the collections'
+own shares is no more than 0.005 below the frozen method's and no cell is more than 0.01 below the combination. By that rule: the
+soft anchored step (0.947 against 0.947 at the collections' own shares; largest loss in a cell -0.009,
+against -0.281 for the frozen step). The three hard variants miss the second condition by 0.003. Where cancer is rare the
+anchored step mostly stands aside, so it gains nothing there over the combination; it gains where there is something to learn from.
+Smoothing over the lab's own neighbour graph, tried as an alternative with no mixture at all, fails as badly as the frozen step in one cell.
+
+**The two-judge recipe with the same anchor** (`adapt2.judges_adapt`, `prevalence_dev2.py`). AUROC, the frozen method, then round 3's
+recipe as it was, then the anchored recipe (its first judge being the anchored version above):
+
+| Pool | As the collection is | A quarter cancer | A tenth | A twentieth |
+|---|---|---|---|---|
+| SinaiU-OMP, normal and benign lesions against OSCC | 0.881 / 0.940 / **0.916** | 0.875 / 0.926 / **0.914** | 0.781 / 0.816 / **0.896** | 0.728 / 0.771 / **0.915** |
+| Gdańsk, benign tumours against carcinoma | 0.841 / 0.929 / **0.899** | 0.790 / 0.876 / **0.861** | 0.719 / 0.784 / **0.836** | 0.680 / 0.715 / **0.828** |
+| Gdańsk, all non-cancer against carcinoma | 0.855 / 0.895 / **0.861** | 0.833 / 0.878 / **0.861** | 0.745 / 0.757 / **0.836** | 0.707 / 0.737 / **0.839** |
+| CPTAC (no benign tumour) | 0.994 / 0.995 / **0.996** | 0.977 / 0.922 / **0.977** | 0.862 / 0.813 / **1.000** |  |
+| ORCHID, OSMF against cancer (no benign tumour) | 0.924 / 0.903 / **0.885** | 0.891 / 0.837 / **0.842** | 0.868 / 0.803 / **0.847** | 0.849 / 0.814 / **0.869** |
+| Rahman 400x (no benign tumour) | 0.841 / 0.806 / **0.809** | 0.849 / 0.806 / **0.797** | 0.835 / 0.810 / **0.787** | 0.876 / 0.848 / **0.833** |
+
+With the anchor the two-judge recipe no longer falls apart when cancer is rare (0.83 to 0.92 on the benign questions at a tenth and
+a twentieth, where round 3's recipe gives 0.72 to 0.82), and it gives up part of round 3's gain where cancer is plentiful (SinaiU-OMP
+0.940 to 0.916, Gdańsk 0.929 to 0.899). Where no benign tumour is present the second judge still costs a few points on the weakest
+collections (Rahman 400x, ORCHID's OSMF question), as in section 10.
+
+All of this is development on collections already seen. "Version 2" below means: the experts and their agreement-weighted
+combination as frozen; the soft anchored step in place of the frozen self-teaching; and, where benign tumours are to be told from
+carcinoma, the anchored two-judge recipe. It has not been confirmed on a collection that has not been seen.
+
+### 16. HISTAI: the plan of section 14, amended before any slide is opened (21 December, 09:38)
+
+Access to HISTAI's slides is still awaiting its owners' review; its case-list repository was opened to the account on 21 December and
+holds only the pointer to the case list read on the 19th. No slide has been opened. Section 14 stands as written and everything in
+it will be reported. This amendment adds what section 15 made necessary.
+
+Why. By the fixed list, HISTAI's pools are poor in cancer: 32 carcinoma slides among 407 (8%), 15 cases among 299 (5%); non-tumour
+against carcinoma is 32 slides against 325. Section 15 shows the frozen self-teaching step collapsing at such shares, and round 3's
+two-judge recipe with it. So the two methods section 14 names are expected to do badly on two of its three questions for a reason
+now known. Written down beforehand: I expect the frozen method after self-teaching to score below its own combination before
+self-teaching on the non-tumour and the all-non-cancer questions.
+
+Added, fixed now:
+
+- **Three more methods are scored in the same run**, on the same tiles: the experts' agreement-weighted combination with no
+  self-teaching; *version 2*, the combination followed by the soft anchored step (`adapt2.safe_adapt`, soft 25); and the *anchored
+  two-judge recipe* (`adapt2.judges_adapt`), its first judge being version 2 and its second judge the mean of the own-teacher judges
+  (SinaiU-OMP and Gdańsk) and the pooled judge, as in section 14.
+- **The ten known non-cancer pictures** are ten slides drawn at random from the question's non-cancer slides; twenty drawings; every
+  figure is the mean over the drawings, on the slides that were not drawn. By case, a case's score is the mean of its slides that
+  were not drawn, and a case all of whose slides were drawn is left out of that drawing.
+- **Marks for version 2** (by case, as in section 14). *Does no harm*: version 2 is no more than 0.01 below the combination without
+  self-teaching on each of the three questions. *Benign tumours, improved*: the anchored two-judge recipe is above version 2 on
+  benign tumours against carcinoma with a 95% interval of the difference that excludes zero (cases resampled). *Must not break*: it
+  is no more than 0.01 below version 2 on non-tumour against carcinoma. The marks of section 14, for the frozen method and round
+  3's recipe, stay and are reported beside these.
+- **Tiles.** Up to 64 tissue tiles are read from each slide and stored in the order drawn. Every analysis named here and in section
+  14 uses the first 16, summarised as the frozen method does (the mean of the top 30% of tile scores). Whether and how the further
+  tiles are used will be fixed from the Gdańsk slides (a study of tiles per slide is running there) and written here before any
+  HISTAI score that uses more than 16 tiles is computed.
+
+What this can settle is as limited as section 14 says: fifteen carcinoma cases. It is still the first test of version 2 on pictures
+that had no part in it, and its pools are poor in cancer by themselves, which is the condition version 2 was built for.
