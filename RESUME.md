@@ -222,7 +222,13 @@ largest set (ORCHID) moved by 0.001 to 0.002 from run to run.
 
 Checked on 21 December 2026, from a clean clone of the pushed commit after `sync_stores.py restore`: `new_lab_check.py scores`,
 `self_check.py`, `collection_counts.py`, `prevalence_dev.py`, `prevalence_dev2.py` and `ablation.py` give result files identical to
-the evidence; `paper_numbers.py` rewrites `PAPER_NUMBERS.md` unchanged and `figures.py` rewrites every figure unchanged.
+the evidence; `paper_numbers.py` rewrites `PAPER_NUMBERS.md` unchanged.
+
+Correction, 21 December, afternoon: this paragraph also said that `figures.py` rewrote every figure unchanged. That check
+compared nothing: the figure files were not in the repository (a rule in `.gitignore` left out every PNG and PDF below
+`docs/portability/figures/`), so the draft on GitHub had no pictures either. They are tracked since commit after
+`a7f5389`; drawn again on this computer the PNG files are identical byte for byte, and the PDF files no longer carry a
+date, so they are identical from run to run as well.
 
 Raw pictures are deleted once their features exist; the fetch tools below bring them back.
 
