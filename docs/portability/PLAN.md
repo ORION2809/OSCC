@@ -41,8 +41,10 @@ untouched data: HISTAI's slides were still awaiting their owners' approval.
   normalisation, each applied to the one pooled model on the same pictures as the ablation. With every collection
   as it is: pooled model 0.913; the best of them, T3A with no filter, 0.937; version 2 0.947. With cancer a tenth:
   T3A with no filter falls to 0.891, T3A keeping twenty pictures a class reaches 0.921, version 2 0.920. So none of
-  them is ahead of version 2 in either case, one comes close in each, and it is a different setting each time,
-  which a lab cannot choose without labels. CORAL (0.863) and SHOT (0.806; 0.766 with its paper's lower learning
+  them is ahead of version 2 in either case, one comes close in each, and it is a different setting each time.
+  Chosen the way T3A's paper chooses it (on labelled collections other than the new lab), the setting would be "no
+  filter" for every collection, which is the one that falls to 0.891 when cancer is rare; even so it beats version 2
+  in some single collections (by up to 0.05) and loses badly in others (by up to 0.18). CORAL (0.863) and SHOT (0.806; 0.766 with its paper's lower learning
   rate, tried afterwards) do worse than no adapting at all on these features.
 - *Who the patients are* (`subgroups.py`, `fetch_demographics.py`). Age and sex are published for TCGA, CPTAC and the
   Gdańsk slides. The frozen method scores the same for women and men and under and over 60 in TCGA and CPTAC (0.97

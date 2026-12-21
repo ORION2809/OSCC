@@ -391,9 +391,12 @@ afterwards), inverting the ranking in one test setting. T3A raised it to 0.917,
 0.929 or 0.937 as its filter was relaxed (20 supports per class, 100, none); the last is 0.010 below the method
 (0.947) and exceeded it in four of the 14 settings. With carcinoma subsampled to 10%, T3A without a filter fell to
 0.891, below the unadapted classifier (0.909), whereas with 20 supports it reached 0.921, level with the ensemble
-(0.921) and with anchored self-training (0.920). No published setting was best in both conditions, and the filter
-cannot be chosen without target labels; anchored self-training, with one setting, was first or level in both
-[N397–N443, N479, N480].
+(0.921) and with anchored self-training (0.920). No published setting was best in both conditions. Chosen as its
+publication prescribes, on labelled data other than the target (here the test settings of the other
+laboratories), T3A's filter would be none for all 14 targets: 0.937 at the datasets' own prevalence and 0.891 at
+10%, where it was 0.028 below anchored self-training on average, by up to 0.18 in single settings, while exceeding
+it by up to 0.05 in others. Anchored self-training, with one setting, was first or level in both conditions
+[N397–N443, N479, N480, N487–N489].
 
 ### 3.7 Low prevalence
 

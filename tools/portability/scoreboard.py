@@ -147,7 +147,8 @@ def later_sections() -> list[str]:
                 k2 = "SHOT, learning rate 0.001"
                 text.append(f"| SHOT with its paper's lower learning rate (added after the run was read) | {mean(ue, 'as_it_is', k2):.3f} | {mean(ue, 'cancer_a_tenth', k2):.3f} |")
         text.append(f"| *For comparison, version 2 (from the table above)* | {ab['mean_as_it_is']['version 2']:.3f} | {ab['mean_cancer_a_tenth']['version 2']:.3f} |")
-        text += ["", "None of them is ahead of version 2 in either column. T3A is level with it in each, with a different setting each time, which a lab cannot choose without labels."]
+        text += ["", "None of them is ahead of version 2 in either column. T3A is level with it in each, with a different setting each time; chosen the way its paper chooses it "
+                 "(on labelled collections other than the new lab), its setting would be \"no filter\" for every collection: the row that is 0.937 and 0.891."]
     ts, tm = saved("tiles_study.json"), saved("tiles_more.json")
     if ts and tm:
         chosen = ts["chosen_by_the_rule"]

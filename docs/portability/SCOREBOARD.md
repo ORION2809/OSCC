@@ -175,7 +175,7 @@ Published ways of adapting a model to a new lab without labels, each applied to 
 | DANN | 0.919 | 0.903 |
 | *For comparison, version 2 (from the table above)* | 0.947 | 0.920 |
 
-None of them is ahead of version 2 in either column. T3A is level with it in each, with a different setting each time, which a lab cannot choose without labels.
+None of them is ahead of version 2 in either column. T3A is level with it in each, with a different setting each time; chosen the way its paper chooses it (on labelled collections other than the new lab), its setting would be "no filter" for every collection: the row that is 0.937 and 0.891.
 
 Whole slides (the Gdańsk slides, 445 of them, 64 tiles each; `tiles_study.py`, `tiles_more.py`). A rule written beforehand compared twelve ways of reading a slide and chose **64 tiles, the highest tile**. AUROC by slide, means over twenty drawings of ten known non-cancer slides; chosen on these same slides, so development:
 

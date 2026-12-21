@@ -457,6 +457,11 @@ their own prevalence (14 settings) and with carcinoma subsampled to 10% of each 
 | Ensemble + self-training (this study, pre-specified) | 0.947 (0.840) | 11 of 14 | 0.857 (0.542) | 4 of 11 |
 | Ensemble + anchored self-training (this study) | 0.947 (0.845) | 12 of 14 | 0.920 (0.789) | 5 of 11 |
 
+T3A's publication selects the filter M on held-out labelled data of the training domains. The nearest equivalent
+here is to choose, for each target, the M with the highest mean AUROC over the test settings of the other
+laboratories at their own prevalence: that is "no filter" for all 14 targets, so T3A as its publication would
+configure it is the row "T3A, no filter" in both columns.
+
 SHOT fell far below the pooled classifier it starts from. Its publication gives two learning rates, 0.01 for
 newly initialised layers and 0.001 for the pre-trained network; the layer adapted here starts as the identity, so
 the comparison was repeated with 0.001 after the first result had been seen (row marked "added afterwards"). It did

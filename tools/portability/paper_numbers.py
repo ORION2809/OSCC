@@ -422,6 +422,20 @@ def main() -> int:
                  " / ".join(f"{r[pair][m]['by_slide']:.3f}" for m in ("combination", "frozen self-teaching", "version 2")) + f"; {r[pair]['version 2']['sensitivity_specificity_ten_slides'][0]:.2f} / {r[pair]['version 2']['sensitivity_specificity_ten_slides'][1]:.2f}",
                  f"tiles_rare.json: {q}.{pair}")
 
+    section("T3A with its filter chosen the way its paper chooses it: on labelled data that is not the new lab's (computed from uda_baselines.json)")
+    lab_of = {"rahman100": "rahman", "rahman400": "rahman", "orchid": "orchid", "orchid_osmf": "orchid", "tcga": "tcga", "ndbfine": "ndb", "ndbcoarse": "ndb", "alexandria400": "alexandria", "ocdc": "ocdc",
+              "cptac": "cptac", "alexandria 100x": "alexandria", "alexandria 400x": "alexandria", "sinai, normal against OSCC": "sinai", "gumed, non-tumour against carcinoma": "gumed"}
+    filters = ["T3A, M = 20", "T3A, M = 100", "T3A, no filter"]
+    settings = list(ub["as_it_is"])
+    pick = {t: max(filters, key=lambda m: np.mean([ub["as_it_is"][x][m] for x in settings if lab_of[x] != lab_of[t]])) for t in settings}
+    item(f"For each of the {len(settings)} settings, the filter with the highest mean AUROC over the settings of the other labs (as they are): settings for which it is 'no filter'",
+         f"{sum(v == 'T3A, no filter' for v in pick.values())} of {len(settings)}", "uda_baselines.json: as_it_is (computed)")
+    item("T3A with the filter so chosen: mean as they are; mean with cancer a tenth (the filter chosen as above, the lab's share of cancer being unknown to it)",
+         f"{np.mean([ub['as_it_is'][t][pick[t]] for t in settings]):.3f}; {np.mean([ub['cancer_a_tenth'][t][pick[t]] for t in ub['cancer_a_tenth']]):.3f}", "uda_baselines.json (computed)")
+    d = [ab["cancer_a_tenth"][t]["version 2"] - ub["cancer_a_tenth"][t][pick[t]] for t in ub["cancer_a_tenth"]]
+    item("Version 2 minus T3A with the filter so chosen, cancer a tenth: mean; lowest / highest by collection; collections in which version 2 is higher",
+         f"{np.mean(d):+.3f}; {min(d):+.3f} / {max(d):+.3f}; {sum(x > 0 for x in d)} of {len(d)}", "ablation.json: cancer_a_tenth.version 2; uda_baselines.json (computed)")
+
     section("The one-command tool: runs added later")
     for tag in sorted(files):
         if tag not in first and tag not in later and tag not in further:
