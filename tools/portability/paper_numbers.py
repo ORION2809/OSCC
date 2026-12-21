@@ -1,0 +1,229 @@
+"""Every number the manuscript quotes, pulled from the evidence files by this script, with the file and field it came from.
+
+  python tools/portability/paper_numbers.py        # writes docs/portability/PAPER_NUMBERS.md
+
+The manuscript (docs/portability/MANUSCRIPT.md) refers to the item numbers of this sheet. Nothing here is typed by
+hand: if an evidence file changes, run this again and compare.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+EV = REPO / "docs" / "portability" / "evidence"
+PRIMARY = "primary: UNI + Phikon-v2, 0.40 and 0.57"
+rows: list[str] = []
+count = {"n": 0}
+
+
+def load(name: str):
+    return json.loads((EV / name).read_text())
+
+
+def section(title: str) -> None:
+    rows.append(f"\n## {title}\n\n| Item | What | Value | Evidence file and field |\n|---|---|---|---|")
+
+
+def item(what: str, value, source: str) -> None:
+    count["n"] += 1
+    rows.append(f"| N{count['n']} | {what} | {value} | `{source}` |")
+
+
+def ci(a: float, c: list[float]) -> str:
+    return f"{a:.3f} [{c[0]:.3f}-{c[1]:.3f}]"
+
+
+def main() -> int:
+    sb = load("scoreboard.json")
+    best = lambda d: max(d.values(), key=lambda v: v[0])
+
+    section("ORCHID: class and camera; scale; the overlapping test set")
+    oc = load("orchid_class_by_camera.json")
+    total = sum(sum(v.values()) for v in oc["images"].values())
+    item("ORCHID images counted", total, "orchid_class_by_camera.json: images")
+    for cls, sizes in oc["images"].items():
+        item(f"ORCHID {cls}: images by image size", ", ".join(f"{k} {v}" for k, v in sorted(sizes.items())), f"orchid_class_by_camera.json: images.{cls}")
+    item("Rule that looks only at image size", json.dumps(oc["size_only_rule"]), "orchid_class_by_camera.json: size_only_rule")
+    se = load("scale_effect.json")
+    item("Rahman pictures used after removing duplicates", se["n"], "scale_effect.json: n")
+    for prep, name in (("whole", "whole image squashed to 224 px"), ("nd11d", "nuclei at 11 px, up to 16 tiles"), ("nd16d", "nuclei at 16 px, up to 16 tiles")):
+        a, b = se["across"][prep]["400x_to_100x"], se["across"][prep]["100x_to_400x"]
+        item(f"Rahman 400x to 100x / 100x to 400x, {name}", f"{ci(a[0], a[1])} / {ci(b[0], b[1])}", f"scale_effect.json: across.{prep}")
+        item(f"Rahman inside one magnification, {name}", f"400x {se['inside'][prep]['400x']:.3f}, 100x {se['inside'][prep]['100x']:.3f}", f"scale_effect.json: inside.{prep}")
+    for k, v in se["to_orchid"].items():
+        for src, r in v.items():
+            if isinstance(r, dict) and "clean_camera" in r:
+                item(f"Rahman {src} to ORCHID, {k}: clean camera / all cameras", f"{ci(r['clean_camera'][0], r['clean_camera'][1])} / {r['all_cameras']:.3f}", f"scale_effect.json: to_orchid.{k}.{src}")
+    lin = load("lineage_oscc_normal_vs_rahman_archives.json")
+    kag = {(Path(n).name, size, crc) for n, size, crc in lin["oscc_normal"]}
+    rah = [(Path(n).name, size, crc) for n, size, crc in lin["rahman"]]
+    inside = sum(1 for r in rah if r in kag)
+    aug = sum(1 for n, _, _ in lin["oscc_normal"] if Path(n).name.startswith("aug_"))
+    item("Files in the Kaggle set oscc-normal / of them named aug_*", f"{len(lin['oscc_normal'])} / {aug}", "lineage_oscc_normal_vs_rahman_archives.json: oscc_normal")
+    item("Rahman repository files found in it with the same name, size and CRC-32", f"{inside} of {len(rah)}", "lineage_oscc_normal_vs_rahman_archives.json")
+    ry = load("rahman_yardstick.json")
+    for mag in ("100x", "400x"):
+        r = ry[mag]["inside"]
+        item(f"Rahman {mag}, trained inside: single pictures held out / a fifth of the numbering held out",
+             f"{ci(*r['single pictures held out'])} / {ci(*r['a fifth of the numbering held out'])}", f"rahman_yardstick.json: {mag}.inside")
+
+    section("Each collection held out in turn (frozen setting, second draw)")
+    for key in ("tcga", "ocdc", "ndbfine", "ndbcoarse", "alexandria400", "orchid_osmf", "orchid", "rahman100", "rahman400"):
+        r = sb[key]
+        f = r["draw2_both_encoders_two_scales"]
+        item(f"{key}: not cancer / cancer", f"{r['n'][0]} / {r['n'][1]}", f"scoreboard.json: {key}.n")
+        item(f"{key}: the method, no label", ci(f["auroc"], f["ci"]), f"scoreboard.json: {key}.draw2_both_encoders_two_scales")
+        item(f"{key}: combination before self-teaching", ci(r["combined_only_draw2_frozen"]["auroc"], r["combined_only_draw2_frozen"]["ci"]), f"scoreboard.json: {key}.combined_only_draw2_frozen")
+        item(f"{key}: trained inside", ci(r["inside"][0], r["inside"][1]), f"scoreboard.json: {key}.inside")
+        item(f"{key}: sensitivity / specificity, ten non-cancer pictures", " / ".join(f"{v:.3f}" for v in r["sensitivity_specificity_ten_pictures"]), f"scoreboard.json: {key}.sensitivity_specificity_ten_pictures")
+        if "same_camera" in f:
+            item(f"{key}: within one camera or hospital", f"{f['same_camera']:.3f}", f"scoreboard.json: {key}.draw2_both_encoders_two_scales.same_camera")
+    gaps = [sb[k]["inside"][0] - sb[k]["draw2_both_encoders_two_scales"]["auroc"] for k in ("tcga", "ocdc", "ndbfine", "ndbcoarse", "alexandria400", "orchid_osmf", "orchid", "rahman100", "rahman400")]
+    item("Nine sets: inside minus method, smallest / largest / mean", f"{min(gaps):+.3f} / {max(gaps):+.3f} / {np.mean(gaps):+.3f}", "scoreboard.json (computed)")
+    pl = load("patient_level.json")
+    for q, r in pl.items():
+        d = r["draw2"]
+        item(f"ORCHID by patient, {q}: held out, clean camera / trained inside, clean camera",
+             f"{ci(*d['held_out_clean_camera']['by_patient'])} / {ci(*d['inside_clean_camera']['by_patient'])} (patients {d['held_out_clean_camera']['patients'][0]} / {d['held_out_clean_camera']['patients'][1]})",
+             f"patient_level.json: {q}.draw2")
+
+    section("Collections kept aside (settings fixed beforehand, each run once)")
+    c = sb["cptac_confirmation"]
+    item("CPTAC: slides not cancer / cancer; patients", f"{c['slides'][0]} / {c['slides'][1]}; {c['patients']}", "scoreboard.json: cptac_confirmation")
+    item("CPTAC: the method", ci(c[PRIMARY]["adapted"]["auroc"], c[PRIMARY]["adapted"]["ci"]), f"scoreboard.json: cptac_confirmation.{PRIMARY}.adapted")
+    item("CPTAC: combination before self-teaching", ci(c[PRIMARY]["combined"]["auroc"], c[PRIMARY]["combined"]["ci"]), f"scoreboard.json: cptac_confirmation.{PRIMARY}.combined")
+    item("CPTAC: trained inside (better scale)", ci(*best(c["inside"])), "scoreboard.json: cptac_confirmation.inside")
+    item("CPTAC: sensitivity / specificity, ten normal slides", " / ".join(f"{v:.3f}" for v in c[PRIMARY]["sensitivity_specificity_ten_slides"]), "scoreboard.json: cptac_confirmation")
+    for name, r in c["extra_not_in_the_plan"].items():
+        item(f"CPTAC, added after the run: {name}", ci(r["adapted"]["auroc"], r["adapted"]["ci"]), f"scoreboard.json: cptac_confirmation.extra_not_in_the_plan.{name}")
+    for block, label in (("alexandria_confirmation", "Alexandria"), ("sinai_confirmation", "SinaiU-OMP"), ("sinai_each_extra", "SinaiU-OMP, scale read per picture (added after the run)"), ("gumed_confirmation", "Gdańsk")):
+        for q, r in sb[block].items():
+            if not isinstance(r, dict) or PRIMARY not in r:
+                continue
+            n = r.get("pictures") or r.get("slides")
+            item(f"{label}, {q}: not cancer / cancer", f"{n[0]} / {n[1]}", f"scoreboard.json: {block}.{q}")
+            item(f"{label}, {q}: the method", ci(r[PRIMARY]["adapted"]["auroc"], r[PRIMARY]["adapted"]["ci"]), f"scoreboard.json: {block}.{q}.{PRIMARY}.adapted")
+            item(f"{label}, {q}: combination before self-teaching", ci(r[PRIMARY]["combined"]["auroc"], r[PRIMARY]["combined"]["ci"]), f"scoreboard.json: {block}.{q}.{PRIMARY}.combined")
+            item(f"{label}, {q}: trained inside (better scale)", ci(*best(r["inside"])), f"scoreboard.json: {block}.{q}.inside")
+            ss = r[PRIMARY].get("sensitivity_specificity_ten_pictures") or r[PRIMARY].get("sensitivity_specificity_ten_slides")
+            if ss:
+                item(f"{label}, {q}: sensitivity / specificity", " / ".join(f"{v:.3f}" for v in ss), f"scoreboard.json: {block}.{q}.{PRIMARY}")
+            item(f"{label}, {q}: passed (within 0.03 of inside)", r.get("passed"), f"scoreboard.json: {block}.{q}.passed")
+            earlier = r.get("UNI, 0.40 (earlier setting)")
+            if earlier:
+                item(f"{label}, {q}: one encoder, one scale (earlier setting)", ci(earlier["adapted"]["auroc"], earlier["adapted"]["ci"]), f"scoreboard.json: {block}.{q}.UNI, 0.40 (earlier setting)")
+    g = sb["gumed_confirmation"]
+    item("Gdańsk slides by class", json.dumps(g["slides_by_class"]), "scoreboard.json: gumed_confirmation.slides_by_class")
+    for q in ("non-tumour tissue against squamous cell carcinoma", "benign tumours against squamous cell carcinoma"):
+        for k, r in g[q]["by_kind_of_non_cancer_slide"].items():
+            item(f"Gdańsk, {q.split(' against')[0]}, {k}: AUROC against carcinoma; share called cancer; slides",
+                 f"{ci(*r['auroc_against_cancer'])}; {r.get('share_called_cancer')}; {r['slides']} slides of {r['cases']} cases", f"scoreboard.json: gumed_confirmation.{q}.by_kind_of_non_cancer_slide.{k}")
+    for k, r in g["non-tumour tissue against squamous cell carcinoma"]["by_site_of_the_cancer"].items():
+        item(f"Gdańsk, carcinoma of the {k} against the non-tumour slides: AUROC; slides and cases", f"{ci(*r['auroc_against_non_cancer'])}; {r['slides']} slides of {r['cases']} cases",
+             f"scoreboard.json: gumed_confirmation.non-tumour tissue against squamous cell carcinoma.by_site_of_the_cancer.{k}")
+    gc = load("gumed_by_case.json")
+    for q, r in gc.items():
+        item(f"Gdańsk by case (added after), {q}: frozen / round 2 / round 3 / inside",
+             " / ".join(f"{r[m]['by_case_mean'][0]:.3f}" for m in ("frozen method", "two judges teach, round 2", "two judges teach, round 3", "trained inside Gdańsk")) + f" (cases {r['cases'][0]} / {r['cases'][1]})",
+             f"gumed_by_case.json: {q}")
+
+    section("Benign tumours and the second judge")
+    ba = load("confirm_gumed_benign_aware.json")
+    item("Recipe fixed before the run", ba["choice"]["written"], "confirm_gumed_benign_aware.json: choice.written")
+    for q in ("non-tumour tissue against squamous cell carcinoma", "benign tumours against squamous cell carcinoma", "all non-cancer slides against squamous cell carcinoma"):
+        r = ba[q]
+        item(f"Gdańsk, {q}: frozen / second judge alone / two judges",
+             " / ".join(ci(r[m]["adapted"]["auroc"], r[m]["adapted"]["ci"]) for m in ("frozen", "second judge alone", "two judges teach")), f"confirm_gumed_benign_aware.json: {q}")
+        item(f"Gdańsk, {q}: gain of two judges over frozen", f"{r['gain_over_frozen'][0]:+.3f} [{r['gain_over_frozen'][1]:+.3f} to {r['gain_over_frozen'][2]:+.3f}]", f"confirm_gumed_benign_aware.json: {q}.gain_over_frozen")
+        item(f"Gdańsk, {q}: sensitivity / specificity frozen; two judges",
+             "; ".join(" / ".join(f"{v:.3f}" for v in r[m]["sensitivity_specificity_ten_pictures"]) for m in ("frozen", "two judges teach")), f"confirm_gumed_benign_aware.json: {q}")
+        item(f"Gdańsk, {q}: teaching pictures", json.dumps(r["teaching_pictures"]), f"confirm_gumed_benign_aware.json: {q}.teaching_pictures")
+    r = ba["all non-cancer slides against squamous cell carcinoma"]
+    for k in r["frozen"]["by_kind"]:
+        item(f"Gdańsk, all non-cancer run, {k}: frozen to two judges (slides)",
+             f"{r['frozen']['by_kind'][k]['auroc_against_cancer'][0]:.3f} to {r['two judges teach']['by_kind'][k]['auroc_against_cancer'][0]:.3f} ({r['frozen']['by_kind'][k]['pictures']})",
+             f"confirm_gumed_benign_aware.json: all non-cancer.by_kind.{k}")
+    d3 = load("benign_aware_develop3.json")
+    item("Round 3, chosen by the rule", d3["chosen_by_the_rule"], "benign_aware_develop3.json: chosen_by_the_rule")
+    ch = d3["chosen_by_the_rule"]
+    for q, r in d3["questions"].items():
+        item(f"Round 3 (development), {q}: frozen to chosen", f"{r['frozen']:.3f} to {r[ch]:.3f}", f"benign_aware_develop3.json: questions.{q}")
+    item("Round 3 (development): nine-set mean frozen / chosen; largest loss on one set", f"{d3['summary']['frozen']['nine_sets_mean']:.3f} / {d3['summary'][ch]['nine_sets_mean']:.3f}; {d3['summary'][ch]['largest_loss_on_one_set']:+.3f}",
+         "benign_aware_develop3.json: summary")
+    item("A benign-tumour detector carried between the two labs", json.dumps({k: v["benign_tumours_against_the_rest"] for k, v in d3["benign_detector"].items()}), "benign_aware_develop3.json: benign_detector")
+    sf = load("benign_aware_safety.json")
+    for q, r in sf.items():
+        if isinstance(r, dict) and "frozen" in r:
+            item(f"Safety check (run once), {q}: frozen to two judges (round 3)", f"{ci(r['frozen']['auroc'], r['frozen']['ci'])} to {ci(r['two judges teach']['auroc'], r['two judges teach']['ci'])}", f"benign_aware_safety.json: {q}")
+            ch_key = next((k for k in r if k.startswith("cha")), None)
+            if ch_key:
+                item(f"Safety check, {q}: change", json.dumps(r[ch_key]), f"benign_aware_safety.json: {q}.{ch_key}")
+
+    section("What each part is worth (ablation, 14 scored collections)")
+    ab = load("ablation.json")
+    for key, label in (("mean_as_it_is", "as they are"), ("mean_cancer_a_tenth", "cancer a tenth")):
+        for m, v in ab[key].items():
+            item(f"Mean over the collections, {label}: {m}", f"{v:.3f}", f"ablation.json: {key}.{m}")
+    for k, v in ab["steps_as_it_is"].items():
+        item(f"Step, as they are: {k}", f"{v:+.3f}", f"ablation.json: steps_as_it_is.{k}")
+    d = {n: r["combination"] - r["one pooled model, pooled standardisation"] for n, r in ab["as_it_is"].items()}
+    lo, hi = min(d, key=d.get), max(d, key=d.get)
+    item("Combination minus one pooled model, per collection: lowest / highest", f"{d[lo]:+.3f} ({lo}) / {d[hi]:+.3f} ({hi})", "ablation.json: as_it_is (computed)")
+    d = {n: r["version 2"] - r["one pooled model, pooled standardisation"] for n, r in ab["as_it_is"].items()}
+    lo, hi = min(d, key=d.get), max(d, key=d.get)
+    item("Version 2 minus one pooled model, per collection: lowest / highest", f"{d[lo]:+.3f} ({lo}) / {d[hi]:+.3f} ({hi})", "ablation.json: as_it_is (computed)")
+    item("Collections with cancer thinned to a tenth", len(ab["cancer_a_tenth"]), "ablation.json: cancer_a_tenth")
+    fp = load("few_pictures.json")
+    worst10 = min(r["10"]["19_of_20"] - r["all"] for r in fp.values())
+    mean10 = float(np.mean([r["10"]["mean"] - r["all"] for r in fp.values()]))
+    item("Weights read from ten pictures: mean change of the combination / worst 19-of-20 drawing, over the collections", f"{mean10:+.3f} / {worst10:+.3f}", "few_pictures.json (computed)")
+
+    section("When cancer is rare")
+    pv = load("prevalence_dev.json")
+    s = pv["summary"]
+    for share, row in s["mean_by_share"].items():
+        item(f"Mean over collections at share {share}: combination / frozen self-teaching / anchored (version 2)", f"{row['agreement']:.3f} / {row['frozen adaptation']:.3f} / {row['anchored, soft']:.3f}", f"prevalence_dev.json: summary.mean_by_share.{share}")
+    for m in ("frozen adaptation", "anchored, soft", "anchored, at least 15", "smoothing"):
+        item(f"Largest loss against the combination in one cell: {m}", f"{s['largest_loss_against_agreement_in_one_cell'][m]:+.3f}", f"prevalence_dev.json: summary.largest_loss_against_agreement_in_one_cell.{m}")
+        item(f"Mean over all cells: {m}", f"{s['mean_over_all_cells'][m]:.3f}", f"prevalence_dev.json: summary.mean_over_all_cells.{m}")
+    item("Chosen by the rule written before the run", s["chosen"], "prevalence_dev.json: summary.chosen")
+    for name in ("cptac", "sinai, normal against OSCC", "gumed, non-tumour against carcinoma", "ocdc"):
+        cells = pv[name]["cells"]
+        for share in ("own", "0.10", "0.02"):
+            if share in cells:
+                item(f"{name} at share {share}: combination / frozen / anchored", f"{cells[share]['agreement']:.3f} / {cells[share]['frozen adaptation']:.3f} / {cells[share]['anchored, soft']:.3f}", f"prevalence_dev.json: {name}.cells.{share}")
+    p2 = load("prevalence_dev2.json")
+    for name in ("sinai, normal and benign against OSCC", "gumed, benign tumours against carcinoma"):
+        for share, row in p2[name]["cells"].items():
+            item(f"{name} at share {share}: frozen / version 2 / two judges round 3 / two judges anchored", " / ".join(f"{row[m]:.3f}" for m in ("frozen method", "first judge, version 2", "two judges, round 3", "two judges, anchored")), f"prevalence_dev2.json: {name}.cells.{share}")
+
+    section("Can the method tell how well it does? and the tool")
+    sc = load("self_check.json")
+    for k, v in sc["summary"].items():
+        item(f"Label-free reading '{k}': Spearman with AUROC over {len(sc['collections'])} settings; useful by the rule", f"{v['spearman_with_auroc']:+.2f}; {v['useful']}", f"self_check.json: summary.{k}")
+    for k, v in sc["summary_cancer_a_tenth"].items():
+        item(f"The same with cancer a tenth, '{k}'", f"{v['spearman_with_auroc']:+.2f}", f"self_check.json: summary_cancer_a_tenth.{k}")
+    nl = load("new_lab_check_scores.json")
+    item("new_lab.py against the frozen method on CPTAC: largest difference, slide for slide", nl["largest_difference_between_the_tool_and_the_frozen_method"], "new_lab_check_scores.json")
+    for m in ("combination", "frozen", "version2"):
+        item(f"new_lab.py on CPTAC, {m}: AUROC; sensitivity / specificity at its threshold", f"{nl[m]['auroc_all_slides']:.3f}; {nl[m]['sensitivity']:.2f} / {nl[m]['specificity']:.2f}", f"new_lab_check_scores.json: {m}")
+    for f in sorted(EV.glob("new_lab_check_evaluate_*.json")):
+        r = load(f.name)
+        item(f"new_lab.py from pictures, {f.stem.replace('new_lab_check_evaluate_', '')}: pictures not cancer / cancer",  f"{r['not_cancer']} / {r['cancer']}", f"{f.name}")
+        for m in ("combination", "frozen", "version2"):
+            item(f"new_lab.py from pictures, {f.stem.replace('new_lab_check_evaluate_', '')}, {m}", ci(r[m]["auroc"], r[m]["ci"]), f"{f.name}: {m}")
+        item(f"new_lab.py from pictures, {f.stem.replace('new_lab_check_evaluate_', '')}: flag sensitivity / specificity", f"{r['flag']['sensitivity']:.2f} / {r['flag']['specificity']:.2f} (by {r['flag']['by']})", f"{f.name}: flag")
+
+    out = REPO / "docs" / "portability" / "PAPER_NUMBERS.md"
+    head = ("# Numbers quoted in the manuscript\n\nGenerated by `tools/portability/paper_numbers.py` from the files in `docs/portability/evidence/`; nothing here is typed by hand. "
+            "AUROC with 95% intervals in square brackets (patients or cases resampled). The manuscript cites these items as N1, N2 and so on.\n")
+    out.write_text(head + "\n".join(rows) + "\n")
+    print(f"{count['n']} items written to {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
