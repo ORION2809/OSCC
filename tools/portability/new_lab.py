@@ -281,17 +281,33 @@ def slide_features(folder: Path, names: list[str], um_stated: float | None, out:
     return kept, bags, {n: by_name[n]["um"] for n in kept}
 
 
-def score(bags: dict[tuple[str, str], list[np.ndarray]], groups: np.ndarray, normals: np.ndarray, without: tuple[str, ...] = ()) -> dict:
-    """The three scores. `without`: teaching collections to leave out (only for checks on a collection that is itself a teacher)."""
+def score(bags: dict[tuple[str, str], list[np.ndarray]], groups: np.ndarray, normals: np.ndarray, without: tuple[str, ...] = (), highest: bool = False) -> dict:
+    """The three scores. `without`: teaching collections to leave out (only for checks on a collection that is itself a teacher).
+    `highest`: every expert scores a picture by its highest tile, not by the mean of its top 30% (scanned slides only; in development)."""
     import adapt2 as A
     import benign_aware as B
     import leave_one_out as L
+    import portable as P
     views = L.align([L.load_collections(e, 2, s) for e, s in KEYS])
     views = [{k: v for k, v in view.items() if k not in without} for view in views]
     n = len(groups)
     tests = [{"bags": bags[k], "y": np.full(n, -1), "group": groups, "stratum": np.array(["one"] * n), "id": np.arange(n)} for k in KEYS]
-    r = B.run_aware(views, tests, [{}] * len(KEYS), "frozen")          # the frozen method itself; with no labels it returns scores only
     own = B.own_features(tests)
+    if highest:                                                      # as tiles_study.py: the experts are the same, only the summary of a slide's tiles differs
+        cols, names = [], []
+        for v, (c, t) in enumerate(zip(views, tests)):
+            for k, x in c.items():
+                if k in L.TEST_ONLY:
+                    continue
+                model, (m, sd) = B.expert(v, k, {k: x}, "frozen")
+                cols.append(P.ranks(np.array([model.decision_function((b - m) / sd).max() for b in t["bags"]])))
+                names.append(k if v == 0 else f"{k}#{v + 1}")
+        s_mat = np.stack(cols, axis=1)
+        w = P.agreement_weights(s_mat)
+        r = {"_combined": s_mat @ w, "weights": {name: round(float(x), 2) for name, x in zip(names, w)}}
+        r["_scores"] = P.adapt(own, r["_combined"], groups)
+    else:
+        r = B.run_aware(views, tests, [{}] * len(KEYS), "frozen")      # the frozen method itself; with no labels it returns scores only
     learned: dict = {}
     version2 = A.safe_adapt(own, r["_combined"], groups, normals, soft=25.0, notes=learned)
     return {"combination": np.asarray(r["_combined"], float), "frozen": np.asarray(r["_scores"], float), "version2": np.asarray(version2, float),
@@ -313,6 +329,8 @@ def main() -> int:
     ap.add_argument("--out", help="where the results go (default: <folder>/oralpath)")
     ap.add_argument("--method", choices=METHODS, default="version2", help="the score that decides the flag (all three are written)")
     ap.add_argument("--tiles", type=int, default=16, help="tissue tiles of a scanned slide that are used (up to 64 are read and kept)")
+    ap.add_argument("--slide-summary", choices=("top30", "highest"), default="top30",
+                    help="how a scanned slide's tiles are summed up: the mean of the top 30%% (as tested) or the highest tile (in development; use with --tiles 64, slides only)")
     ap.add_argument("--without", default="", help="teaching collections to leave out, comma-separated (for checks only)")
     ap.add_argument("--force", action="store_true", help="go on where the tool would refuse (too few pictures, scale outside the tested range)")
     args = ap.parse_args()
@@ -348,7 +366,12 @@ def main() -> int:
             notes.append(f"most pictures are coarser than {COARSE_UM} microns per pixel (low magnification): the held-out collections of that kind scored 0.89 to 0.98, lower than finer ones")
         print(f"scale: {scale_note['from']}; median {np.median(vals):.3f} microns per pixel (from {vals.min():.3f} to {vals.max():.3f})")
     if slide_names:
-        notes.append("scanned slides are read from a few tiles each: on the one collection of whole surgical slides tested, the method scored 0.90 by slide where a model trained inside scored 0.97")
+        if args.slide_summary == "highest":
+            notes.append("slides scored by their highest tile: in development. On the one collection of whole surgical slides tested (and on which this setting was chosen) version2 scored 0.96 by slide "
+                         "with 64 tiles, where a model trained inside on the same tiles scored 0.99; not yet confirmed on another collection")
+        else:
+            notes.append("scanned slides are read from a few tiles each: on the one collection of whole surgical slides tested, the method scored 0.90 by slide where a model trained inside scored 0.97. "
+                         "For whole surgical specimens see --tiles 64 --slide-summary highest (in development)")
     if refuse and not args.force:
         print("\nNot run:")
         for r in refuse:
@@ -367,7 +390,7 @@ def main() -> int:
         bags = {k: bags[k] + [b[:args.tiles] for b in s_bags[k]] for k in KEYS}
         um = {**um, **s_um}
         vals = np.array([um[n] for n in kept])
-        scale_note = {**scale_note, "slides": len(s_kept), "tiles_used_per_slide": args.tiles}
+        scale_note = {**scale_note, "slides": len(s_kept), "tiles_used_per_slide": args.tiles, "slide_summary": args.slide_summary}
     if len(kept) < LEAST_PICTURES and not args.force:
         raise SystemExit(f"only {len(kept)} pictures or slides could be read: fewer than {LEAST_PICTURES}")
     n_tiles = np.array([len(b) for b in bags[KEYS[0]]])
@@ -387,7 +410,9 @@ def main() -> int:
         groups = np.array(kept)
     print(f"{len(kept)} pictures with features ({int(np.median(n_tiles))} tiles a picture in the middle), {len(np.unique(groups))} patients or slides, {len(normals)} known non-cancer pictures")
 
-    s = score(bags, groups, normals, tuple(w for w in args.without.split(",") if w))
+    if args.slide_summary == "highest" and names:
+        raise SystemExit("--slide-summary highest was studied on scanned slides only: run it on a folder that holds slides and no other pictures")
+    s = score(bags, groups, normals, tuple(w for w in args.without.split(",") if w), highest=args.slide_summary == "highest")
     thr = {m: threshold(s[m], normals) for m in METHODS}
     flagged = {m: s[m] > thr[m] for m in METHODS}
     learned = s["self_teaching"]

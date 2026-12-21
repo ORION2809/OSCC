@@ -2,6 +2,8 @@
 
   python tools/portability/uda_baselines.py check     # identity checks of the code, without any AUROC of a new lab
   python tools/portability/uda_baselines.py           # every collection; writes work/portability/out/uda_baselines.json
+  python tools/portability/uda_baselines.py resume    # the same, keeping the collections a run that was cut short had finished
+  python tools/portability/uda_baselines.py extra     # one row added after the run was read (see the end of this note)
 
 Added on 21 December, after the ablation: development collections and collections already scored only. The settings below are
 those of the papers named or, where a paper is silent, of its authors' code; they were checked against both before the script was
@@ -59,6 +61,12 @@ encoder can change: that is the comparison made, and it says nothing about these
 Where a method has random parts (order of batches, first weights) the seed is fixed (0). Pools, thinned pools and the drawings of
 ten known non-cancer pictures are drawn exactly as in ablation.py, with the same generator, so every row here can be set beside
 the rows of ablation.json (combination, frozen method, version 2). The scores are AUROC on the pool's other pictures.
+
+Added after the run above had been read (21 December; writes uda_baselines_extra.json, the first file is not touched). SHOT as set
+above fell far below the pooled model it starts from (mean 0.806 against 0.913) and turned the ranking over in one collection. Its
+paper gives two learning rates: 0.01 for layers that start untrained and a tenth of that for the pre-trained network. The layer
+used here starts as the identity, which is closer to the second case, so SHOT is run again with 0.001 and everything else as
+before. This row was chosen with the first result in view and in the method's favour; both rows are reported.
 """
 from __future__ import annotations
 
@@ -308,11 +316,23 @@ def scores(vs: list[dict], tests: list[dict]) -> dict[str, np.ndarray]:
     return out
 
 
-def pool(vs: list[dict], tests: list[dict], normal_sets: int, rng: np.random.Generator) -> dict[str, list[float]]:
+EXTRA_ROWS = ("pooled model", "SHOT, learning rate 0.001")
+
+
+def scores_extra(vs: list[dict], tests: list[dict]) -> dict[str, np.ndarray]:
+    """The row added after the first run: SHOT with the paper's learning rate for a pre-trained network."""
+    per = []
+    for v, (c, t) in enumerate(zip(vs, tests)):
+        own = [bag.astype(np.float64) for bag in L.standardise([t], t, own=True)[1]]
+        per.append(P.ranks(top(shot(source(v, c)["model"], own, lr=1e-3), own)))
+    return {"pooled model": pooled_model(vs, tests, False), "SHOT, learning rate 0.001": np.mean(per, axis=0)}
+
+
+def pool(vs: list[dict], tests: list[dict], normal_sets: int, rng: np.random.Generator, extra: bool = False) -> dict[str, list[float]]:
     """As ablation.pool: the same drawings of ten known non-cancer pictures; AUROC on the pool's other pictures."""
     y = tests[0]["y"]
-    fixed = scores(vs, tests)
-    out: dict[str, list[float]] = {k: [] for k in ROWS}
+    fixed = scores_extra(vs, tests) if extra else scores(vs, tests)
+    out: dict[str, list[float]] = {k: [] for k in fixed}
     neg = np.flatnonzero(y == 0)
     for _ in range(normal_sets):
         known = rng.choice(neg, size=10, replace=False)
@@ -324,14 +344,14 @@ def pool(vs: list[dict], tests: list[dict], normal_sets: int, rng: np.random.Gen
     return out
 
 
-def show(title: str, cells: dict[str, dict[str, float]]) -> dict[str, float]:
+def show(title: str, cells: dict[str, dict[str, float]], rows: tuple[str, ...] = ROWS) -> dict[str, float]:
     print(f"\n{title}")
-    short = ("pooled", "test norm", "CORAL", "T3A 20", "T3A 100", "T3A all", "Tent on", "Tent off", "SHOT", "DANN")
+    short = ("pooled", "test norm", "CORAL", "T3A 20", "T3A 100", "T3A all", "Tent on", "Tent off", "SHOT", "DANN") if rows == ROWS else ("pooled", "SHOT 0.001")
     print(f"   {'':40s}" + "".join(f"{s:>11s}" for s in short))
     for name, row in cells.items():
-        print(f"   {name[:40]:40s}" + "".join(f"{row[k]:11.3f}" for k in ROWS))
-    mean = {k: float(np.mean([row[k] for row in cells.values()])) for k in ROWS}
-    print(f"   {'mean over the collections':40s}" + "".join(f"{mean[k]:11.3f}" for k in ROWS))
+        print(f"   {name[:40]:40s}" + "".join(f"{row[k]:11.3f}" for k in rows))
+    mean = {k: float(np.mean([row[k] for row in cells.values()])) for k in rows}
+    print(f"   {'mean over the collections':40s}" + "".join(f"{mean[k]:11.3f}" for k in rows))
     return {k: round(v, 4) for k, v in mean.items()}
 
 
@@ -388,29 +408,37 @@ def main() -> int:
     L.LAB["kept_aside"], L.LAB["cptac"] = "kept_aside", "cptac"
     if len(sys.argv) > 1 and sys.argv[1] == "check":
         return check()
+    extra = "extra" in sys.argv[1:]
+    rows = EXTRA_ROWS if extra else ROWS
     natural: dict[str, dict[str, float]] = {}
     tenth: dict[str, dict[str, float]] = {}
+    saved = OUT / ("uda_baselines_extra.json" if extra else "uda_baselines.json")
+    if "resume" in sys.argv[1:] and saved.exists():                   # a run that was cut short: the collections it finished are kept (each has its own generator)
+        before = json.loads(saved.read_text())
+        natural, tenth = before["as_it_is"], before["cancer_a_tenth"]
     for name, (vs, tests, _) in collections().items():
+        if name in natural:
+            continue
         y = tests[0]["y"]
         rng = np.random.default_rng(1)
-        natural[name] = {k: round(float(np.mean(v)), 4) for k, v in pool(vs, tests, 5, rng).items()}
-        acc: dict[str, list[float]] = {k: [] for k in ROWS}
+        natural[name] = {k: round(float(np.mean(v)), 4) for k, v in pool(vs, tests, 5, rng, extra).items()}
+        acc: dict[str, list[float]] = {k: [] for k in rows}
         for _ in range(5):
             idx = draw(tests[0], 0.10, rng)
             if idx is None:
                 break
             keep = np.zeros(len(y), bool)
             keep[idx] = True
-            for k, v in pool(vs, [B.pick(t, keep) for t in tests], 2, rng).items():
+            for k, v in pool(vs, [B.pick(t, keep) for t in tests], 2, rng, extra).items():
                 acc[k] += v
-        if acc[ROWS[0]]:
+        if acc[rows[0]]:
             tenth[name] = {k: round(float(np.mean(v)), 4) for k, v in acc.items()}
         _source.clear()
         print(f"done: {name}", flush=True)
-        (OUT / "uda_baselines.json").write_text(json.dumps({"as_it_is": natural, "cancer_a_tenth": tenth}, indent=1))
-    out = {"as_it_is": natural, "mean_as_it_is": show("Every collection as it is", natural),
-           "cancer_a_tenth": tenth, "mean_cancer_a_tenth": show("Cancer thinned to a tenth of each collection", tenth)}
-    (OUT / "uda_baselines.json").write_text(json.dumps(out, indent=1))
+        saved.write_text(json.dumps({"as_it_is": natural, "cancer_a_tenth": tenth}, indent=1))
+    out = {"as_it_is": natural, "mean_as_it_is": show("Every collection as it is", natural, rows),
+           "cancer_a_tenth": tenth, "mean_cancer_a_tenth": show("Cancer thinned to a tenth of each collection", tenth, rows)}
+    saved.write_text(json.dumps(out, indent=1))
     return 0
 
 

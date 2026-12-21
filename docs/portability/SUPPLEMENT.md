@@ -147,6 +147,37 @@ is set by its author; the record is offered as a public, ordered log, not as a r
 | 21 Dec, 09:38 | `c8b88bd` | HISTAI protocol amended (ensemble alone, anchored self-training, criteria), before any slide was opened |
 | 21 Dec, 10:27 | `2a051b1` | Rule for the number of tiles per WSI and their aggregation, before the additional Gdańsk tiles were read |
 | 21 Dec, 10:31 | `bb6bd7b` | Rule for slides that cannot be read |
+| 21 Dec, 13:33 | `4e6da48` | Groups for the analysis by sex and age (S2.11), before it was run |
+| 21 Dec, 13:46 | `0323687` | Result of the tile rule recorded; the 64-tile analysis of HISTAI defined, before any of its slides was opened; settings of the published adaptation methods (S1.9), before the comparison was run |
+
+### S1.9 Published label-free adaptation methods, as implemented
+
+The comparison of section 3.6 applies published methods for adapting a classifier to an unlabelled target dataset
+(references in the main text). Each starts from the pooled classifier: for each encoder and resolution, one
+classifier trained on all source datasets with the recipe of S1.1, an image scored by the mean of its top 30% of
+tile scores, and the four rank-transformed image scores averaged. Each method changes only what that method
+changes, in every one of the four views. Settings are those of the original publications or, where a publication
+is silent, of its authors' code; they were checked against both (repository,
+`docs/portability/evidence/reference_checks/verify_refs_D.md`) and recorded in the repository before the
+comparison was run (S1.8). No method uses a target label or the reference images. *w*, *b*: weights and intercept
+of the pooled classifier of a view; *p*: fraction of training completed.
+
+| Method | Implementation on the frozen tile features | Settings |
+|---|---|---|
+| Test-time normalisation (AdaBN) | Target tiles standardised by the mean and standard deviation of all target tiles, in place of the source statistics | None |
+| CORAL | Source tiles (standardised) whitened and re-coloured with the covariance of the target tiles (standardised by themselves), A = (C_s + I)^(−1/2) (C_t + I)^(1/2); the classifier refitted on the aligned source tiles; target tiles unchanged | Regularisation 1 |
+| T3A | Class prototypes built from +*w*/2 and −*w*/2 and from the target tiles pseudo-labelled by the classifier, keeping per class the M of lowest prediction entropy; a tile scored by its inner product with the difference of the two normalised prototypes; all target tiles seen before scoring | M = 20, 100, and no filter |
+| Tent | A scale and a shift per feature, after standardisation by target statistics, updated to minimise the entropy of the predictions in one pass. Online: a batch is scored before the update it causes. Offline: all tiles are scored after the pass | Adam, learning rate 0.001, batch 128 |
+| SHOT | A linear layer before the fixed classifier, initialised to the identity, trained on target tiles: entropy of the predictions minus entropy of their batch mean, plus β times cross-entropy to centroid-based pseudo-labels renewed every epoch | 15 epochs; batch 64; SGD, Nesterov momentum 0.9, weight decay 0.001; learning rate 0.01 (1 + 10p)^(−0.75); β = 0.3 |
+| DANN | One hidden layer (256 units), a label output and a domain classifier (256 units) behind a gradient-reversal layer; trained on the source tiles retained in the pooled classifier's last round, sampled by its weights, and on target tiles | 20 epochs of the source tiles; batches of 64 + 64; SGD, momentum 0.9; learning rate 0.01 / (1 + 10p)^0.75; reversal strength 2 / (1 + e^(−10p)) − 1 |
+
+Tent, SHOT and DANN were designed to adapt a whole network. Here, as for the method under study, only parameters
+downstream of the frozen encoder can change; the comparison says nothing about these methods with the encoder
+unfrozen. Random elements (batch order, initial weights) use a fixed seed. Before the comparison, the
+implementations passed checks that need no target label: Tent with a learning rate of zero and SHOT with no epoch
+reproduce test-time normalisation exactly, CORAL reduces the distance between the source and target covariances,
+T3A ranks the target images in the same direction as the pooled classifier, and DANN separates its own source
+tiles.
 
 ## S2. Supplementary results
 
@@ -400,6 +431,123 @@ to TCGA afterwards.
 | TCGA-HNSC (leave-one-dataset-out) | 0.967 [0.932–0.994] (25 / 74) | 0.975 [0.917–1.000] (9 / 48) | too few (1 / 47) |
 | CPTAC-HNSCC (held out) | 0.985 [0.959–0.999] (24 / 53) | 1.000 [1.000–1.000] (37 / 49) | too few (4 / 6) |
 
+### S2.12 Published label-free adaptation methods (Table S15)
+
+The methods of S1.9 on the same features, test settings, subsamples and reference-image draws as Table S1, so that
+every row can be read beside the rows of this study (repeated at the foot of the table from Table S1). Mean AUROC
+over the test settings on the images other than the ten reference images, with the lowest setting in parentheses,
+and the number of settings in which the method was above the pooled classifier it starts from; for the datasets at
+their own prevalence (14 settings) and with carcinoma subsampled to 10% of each dataset (11 settings).
+
+| Method | Own prevalence: mean (lowest) | Above pooled | Carcinoma 10%: mean (lowest) | Above pooled |
+|---|---|---|---|---|
+| Pooled classifier, no adaptation | 0.913 (0.769) |  | 0.909 (0.808) |  |
+| Test-time normalisation (AdaBN) | 0.909 (0.768) | 2 of 14 | 0.906 (0.803) | 2 of 11 |
+| CORAL | 0.863 (0.641) | 1 of 14 | 0.888 (0.718) | 2 of 11 |
+| T3A, M = 20 | 0.917 (0.813) | 6 of 14 | 0.921 (0.786) | 6 of 11 |
+| T3A, M = 100 | 0.929 (0.835) | 8 of 14 | 0.901 (0.761) | 6 of 11 |
+| T3A, no filter | 0.937 (0.806) | 10 of 14 | 0.891 (0.607) | 5 of 11 |
+| Tent, online | 0.910 (0.771) | 3 of 14 | 0.906 (0.803) | 2 of 11 |
+| Tent, offline | 0.912 (0.774) | 4 of 14 | 0.907 (0.804) | 2 of 11 |
+| SHOT | 0.806 (0.119) | 4 of 14 | 0.546 (0.104) | 1 of 11 |
+| SHOT, learning rate 0.001 (added afterwards) | 0.766 (0.114) | 4 of 14 | 0.570 (0.109) | 1 of 11 |
+| DANN | 0.919 (0.858) | 6 of 14 | 0.903 (0.805) | 4 of 11 |
+| Pooled classifier + self-training (this study's step) | 0.934 (0.817) | 11 of 14 | 0.853 (0.624) | 1 of 11 |
+| Ensemble (this study) | 0.932 (0.841) | 7 of 14 | 0.921 (0.790) | 6 of 11 |
+| Ensemble + self-training (this study, pre-specified) | 0.947 (0.840) | 11 of 14 | 0.857 (0.542) | 4 of 11 |
+| Ensemble + anchored self-training (this study) | 0.947 (0.845) | 12 of 14 | 0.920 (0.789) | 5 of 11 |
+
+SHOT fell far below the pooled classifier it starts from. Its publication gives two learning rates, 0.01 for
+newly initialised layers and 0.001 for the pre-trained network; the layer adapted here starts as the identity, so
+the comparison was repeated with 0.001 after the first result had been seen (row marked "added afterwards"). It did
+not help. SHOT's results ranged from the highest of any method in one test setting (ORCHID, OSMF against
+carcinoma: 0.958) to an inverted ranking in another (Alexandria 400×, development subset: 0.119, where carcinoma
+makes up 11% of the images). Its objective rewards predictions that are balanced between the two classes, which
+these targets are not.
+
+### S2.13 Sampling of whole-slide images (Tables S16 to S18)
+
+*Table S16. The twelve combinations of number of tiles and summary of tile scores on the Gdańsk catalogue: AUROC of
+the ensemble by WSI / by case.* The rule, recorded before any value with more than 16 tiles was computed: the
+combination with the highest mean by WSI over the three questions, provided that it is no more than 0.01 below the
+tested setting (16 tiles, mean of the top 30%) by case on any question and at least 0.01 above it in the mean by
+WSI. With 16 tiles the top 30% are five tiles, so two rows coincide.
+
+| Tiles | Summary of tile scores | Non-neoplastic: by WSI / by case | Benign tumours: by WSI / by case | All non-malignant: by WSI / by case | Mean by WSI | Meets the rule |
+|---|---|---|---|---|---|---|
+| 16 | mean of top 30% | 0.842 / 0.935 | 0.831 / 0.892 | 0.837 / 0.908 | 0.837 | tested setting |
+| 16 | mean of top 10% | 0.875 / 0.947 | 0.868 / 0.912 | 0.870 / 0.923 | 0.871 | yes |
+| 16 | mean of top 5 | 0.842 / 0.935 | 0.831 / 0.892 | 0.837 / 0.908 | 0.837 | no |
+| 16 | maximum | 0.885 / 0.943 | 0.878 / 0.917 | 0.880 / 0.924 | 0.881 | yes |
+| 32 | mean of top 30% | 0.851 / 0.940 | 0.841 / 0.900 | 0.846 / 0.913 | 0.846 | no |
+| 32 | mean of top 10% | 0.890 / 0.944 | 0.883 / 0.916 | 0.886 / 0.923 | 0.886 | yes |
+| 32 | mean of top 5 | 0.881 / 0.944 | 0.876 / 0.913 | 0.878 / 0.921 | 0.878 | yes |
+| 32 | maximum | 0.915 / 0.938 | 0.907 / 0.927 | 0.910 / 0.927 | 0.911 | yes |
+| 64 | mean of top 30% | 0.862 / 0.943 | 0.849 / 0.912 | 0.857 / 0.922 | 0.856 | yes |
+| 64 | mean of top 10% | 0.902 / 0.951 | 0.897 / 0.934 | 0.900 / 0.938 | 0.900 | yes |
+| 64 | mean of top 5 | 0.911 / 0.951 | 0.907 / 0.939 | 0.909 / 0.941 | 0.909 | yes |
+| **64** | **maximum** | **0.930 / 0.941** | **0.926 / 0.939** | **0.927 / 0.937** | **0.928** | **yes: selected** |
+
+*Table S17. The tested and the selected setting beside an in-domain reference given the same tiles and summary.*
+Added after the selection. Mean over twenty draws of ten reference WSIs, on the WSIs not drawn; 95% intervals with
+cases resampled; sensitivity and specificity at the threshold set by the ten reference WSIs. In-domain reference:
+the base-classifier recipe trained within the catalogue under case-grouped five-fold cross-validation (UNI, the
+better resolution), each WSI scored by the same summary.
+
+*Non-neoplastic WSIs against carcinoma (126 / 151 WSIs; 59 / 37 cases).*
+
+| Setting and method | AUROC by WSI | AUROC by case | Difference from in-domain, by case | Sens. / spec. |
+|---|---|---|---|---|
+| 16 tiles, top 30%: ensemble | 0.842 [0.790–0.902] | 0.934 [0.872–0.982] | −0.035 [−0.089 to +0.013] | 0.70 / 0.91 |
+| 16 tiles, top 30%: + self-training | 0.898 [0.845–0.946] | 0.953 [0.909–0.987] | −0.016 [−0.046 to +0.009] | 0.75 / 0.88 |
+| 16 tiles, top 30%: + anchored self-training | 0.880 [0.834–0.930] | 0.953 [0.909–0.986] | −0.016 [−0.050 to +0.016] | 0.74 / 0.88 |
+| 16 tiles, top 30%: in-domain reference | 0.973 [0.941–0.992] | 0.969 [0.933–0.994] |  | 0.92 / 0.89 |
+| 64 tiles, maximum: ensemble | 0.930 [0.901–0.958] | 0.940 [0.883–0.981] | −0.057 [−0.113 to −0.016] | 0.84 / 0.89 |
+| 64 tiles, maximum: + self-training | 0.967 [0.939–0.988] | 0.967 [0.929–0.991] | −0.030 [−0.066 to −0.006] | 0.90 / 0.86 |
+| 64 tiles, maximum: + anchored self-training | 0.963 [0.940–0.983] | 0.964 [0.925–0.992] | −0.032 [−0.070 to −0.005] | 0.90 / 0.87 |
+| 64 tiles, maximum: in-domain reference | 0.989 [0.970–0.999] | 0.996 [0.987–1.000] |  | 0.96 / 0.88 |
+
+*Benign-tumour WSIs against carcinoma (168 / 151 WSIs; 88 / 37 cases).*
+
+| Setting and method | AUROC by WSI | AUROC by case | Difference from in-domain, by case | Sens. / spec. |
+|---|---|---|---|---|
+| 16 tiles, top 30%: ensemble | 0.831 [0.769–0.889] | 0.891 [0.823–0.941] | −0.103 [−0.169 to −0.052] | 0.65 / 0.82 |
+| 16 tiles, top 30%: + self-training | 0.841 [0.774–0.899] | 0.893 [0.832–0.941] | −0.100 [−0.163 to −0.052] | 0.56 / 0.83 |
+| 16 tiles, top 30%: + anchored self-training | 0.844 [0.787–0.898] | 0.905 [0.847–0.948] | −0.089 [−0.147 to −0.046] | 0.64 / 0.83 |
+| 16 tiles, top 30%: in-domain reference | 0.990 [0.975–0.999] | 0.993 [0.982–0.999] |  | 0.97 / 0.86 |
+| 64 tiles, maximum: ensemble | 0.926 [0.890–0.957] | 0.938 [0.889–0.974] | −0.059 [−0.109 to −0.022] | 0.84 / 0.82 |
+| 64 tiles, maximum: + self-training | 0.899 [0.839–0.942] | 0.919 [0.862–0.960] | −0.078 [−0.134 to −0.039] | 0.68 / 0.85 |
+| 64 tiles, maximum: + anchored self-training | 0.942 [0.912–0.966] | 0.959 [0.925–0.982] | −0.038 [−0.072 to −0.015] | 0.84 / 0.87 |
+| 64 tiles, maximum: in-domain reference | 0.988 [0.967–0.999] | 0.997 [0.991–1.000] |  | 0.96 / 0.85 |
+
+*All non-malignant WSIs against carcinoma (294 / 151 WSIs; 146 / 37 cases).*
+
+| Setting and method | AUROC by WSI | AUROC by case | Difference from in-domain, by case | Sens. / spec. |
+|---|---|---|---|---|
+| 16 tiles, top 30%: ensemble | 0.837 [0.790–0.889] | 0.908 [0.850–0.952] | −0.083 [−0.137 to −0.037] | 0.64 / 0.88 |
+| 16 tiles, top 30%: + self-training | 0.855 [0.804–0.902] | 0.894 [0.843–0.939] | −0.096 [−0.146 to −0.053] | 0.62 / 0.85 |
+| 16 tiles, top 30%: + anchored self-training | 0.837 [0.790–0.887] | 0.902 [0.846–0.947] | −0.088 [−0.141 to −0.042] | 0.65 / 0.87 |
+| 16 tiles, top 30%: in-domain reference | 0.989 [0.975–0.997] | 0.990 [0.979–0.998] |  | 0.95 / 0.90 |
+| 64 tiles, maximum: ensemble | 0.928 [0.902–0.954] | 0.937 [0.890–0.973] | −0.060 [−0.108 to −0.024] | 0.83 / 0.88 |
+| 64 tiles, maximum: + self-training | 0.919 [0.882–0.950] | 0.927 [0.887–0.964] | −0.071 [−0.111 to −0.034] | 0.77 / 0.86 |
+| 64 tiles, maximum: + anchored self-training | 0.939 [0.916–0.961] | 0.949 [0.913–0.977] | −0.048 [−0.085 to −0.020] | 0.84 / 0.86 |
+| 64 tiles, maximum: in-domain reference | 0.992 [0.980–0.999] | 0.997 [0.993–1.000] |  | 0.96 / 0.89 |
+
+*Table S18. The same two settings on 48 frozen-section WSI files of TCGA (24 normal, 24 tumour; base classifiers
+without TCGA).* Mean over twenty draws of ten reference WSIs.
+
+| Tiles, summary | Method | AUROC by WSI | Sensitivity / specificity |
+|---|---|---|---|
+| 16, mean of top 30% | Ensemble | 0.978 | 0.97 / 0.86 |
+| 16, mean of top 30% | Ensemble + self-training | 0.973 | 0.95 / 0.86 |
+| 16, mean of top 30% | Ensemble + anchored self-training | 0.982 | 0.98 / 0.87 |
+| 64, maximum | Ensemble | 0.968 | 0.96 / 0.89 |
+| 64, maximum | Ensemble + self-training | 0.977 | 0.99 / 0.86 |
+| 64, maximum | Ensemble + anchored self-training | 0.975 | 0.94 / 0.88 |
+
+All of S2.13 is development on datasets already tested: the selected setting is the best of twelve on the WSIs it
+was selected on. It is applied unchanged, once, to the planned further validation.
+
 ## S3. TRIPOD+AI checklist
 
 Items follow the TRIPOD+AI checklist (version of 11 January 2024). D: development; E: evaluation. To be
@@ -432,11 +580,11 @@ transferred to the journal's form with page numbers.
 | 12c | Model type, building steps, tuning, internal validation | Section 2.4; S1.1 to S1.7; settings chosen on the leave-one-dataset-out sets (section 2.6) |
 | 12d | Heterogeneity across clusters | Results by dataset (Tables 2 and 3), by tumour site and lesion type (sections 3.3, 3.4); cluster bootstrap |
 | 12e | Performance measures | Section 2.5: AUROC, sensitivity, specificity, predictive values; calibration not assessed because the output is a rank-based score |
-| 12f | Model updating | Sections 2.4, 3.4, 3.6: unsupervised updating on the target dataset (self-training; anchored variant) |
-| 12g | How predictions were calculated | Section 3.9; code repository |
-| 13 | Class imbalance | Section 2.4 (balanced class weights); section 3.6 (prevalence experiments) |
+| 12f | Model updating | Sections 2.4, 3.4, 3.7: unsupervised updating on the target dataset (self-training; anchored variant) |
+| 12g | How predictions were calculated | Section 3.10; code repository |
+| 13 | Class imbalance | Section 2.4 (balanced class weights); section 3.7 (prevalence experiments) |
 | 14 | Fairness | Performance by sex and by age group in the three datasets that publish them (S2.11, Table S13); not otherwise addressed |
-| 15 | Model output and threshold | Section 2.4 ("Decision threshold"); section 3.8 |
+| 15 | Model output and threshold | Section 2.4 ("Decision threshold"); section 3.9 |
 | 16 | Differences between development and evaluation data | Section 2.2; Table 1; section 3.3 |
 | 17 | Ethical approval | Declarations (public, de-identified data; to be completed by the authors) |
 | 18a | Funding | Declarations (to be completed) |
@@ -450,15 +598,15 @@ transferred to the journal's form with page numbers.
 | 20b | Characteristics | Table 1; age and sex for TCGA, CPTAC and the Gdańsk catalogue in Table S12; unavailable for the other datasets |
 | 20c | Comparison of development and evaluation data | Table 1; section 3.3 |
 | 21 | Participants and events in each analysis | Tables 1 to 3 |
-| 22 | Full model specification | Code repository; S1; section 3.9 |
+| 22 | Full model specification | Code repository; S1; section 3.10 |
 | 23a | Performance with confidence intervals, subgroups | Tables 2 and 3; sections 3.3 and 3.4; Tables S3 and S13 |
 | 23b | Heterogeneity in performance | Tables 2 and 3; Table S1 |
-| 24 | Results of model updating | Sections 3.4 and 3.6; Tables S1 and S2 |
+| 24 | Results of model updating | Sections 3.4 and 3.7; Tables S1 and S2 |
 | 25 | Interpretation | Discussion |
 | 26 | Limitations | Discussion, "Limitations" |
-| 27a | Poor quality or unavailable input data | Section 3.9; the tool excludes images without an estimable resolution or outside the tested range and reports them |
-| 27b | User interaction and expertise | Sections 3.8 and 3.9: the user supplies ten reference images known to be non-malignant, which requires a pathologist |
-| 27c | Next steps | Discussion, "Future work"; section 3.10 |
+| 27a | Poor quality or unavailable input data | Section 3.10; the tool excludes images without an estimable resolution or outside the tested range and reports them |
+| 27b | User interaction and expertise | Sections 3.9 and 3.10: the user supplies ten reference images known to be non-malignant, which requires a pathologist |
+| 27c | Next steps | Discussion, "Future work"; section 3.11 |
 
 ## S4. Supplementary references
 

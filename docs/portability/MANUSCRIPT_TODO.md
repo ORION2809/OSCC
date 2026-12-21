@@ -73,9 +73,10 @@ she would choose.
 
 | Item | State | What it needs |
 |---|---|---|
-| Confirmation on HISTAI | Plan, reader and scoring script are fixed and rehearsed; the slides (`histai/HISTAI-mixed`) had not been approved on 21 December | The owners' approval; then three commands (`RESUME.md`, section 9). Section 3.9 of the draft is a placeholder until then |
+| Confirmation on HISTAI | Plan, reader and scoring script are fixed and rehearsed; the slides (`histai/HISTAI-mixed`) had not been approved on 21 December | The owners' approval; then three commands (`RESUME.md`, section 9). Section 3.11 of the draft is a placeholder until then |
 | A pathologist's reading of the disputed pictures | Two blinded sheets are ready (`rahman_review.pdf`, `orchid_review.pdf`) | A pathologist; answers into the `*_review_answers.csv` files |
-| Whole slides | Failed by slide on Gdańsk; a study of more tiles per slide is prepared (`tiles_study.py`, rule fixed first) | The study's result, then either a repair or a stated scope |
+| Whole slides | Failed by slide on Gdańsk. The study of more tiles per slide was run on 21 December under its rule: 64 tiles and the highest tile lift the three Gdańsk results to 0.94 to 0.96 by slide (section 3.5 of the draft). Chosen on those slides, so development | HISTAI, where the same setting is applied once (already in its plan and scoring script) |
+| Comparison with published label-free adaptation methods | Done on 21 December with published settings (section 3.6, Table S15): none ahead of the method; T3A level with it in each condition with a different setting | A reviewer may ask for tuned settings or an adapted encoder: neither is possible without target labels or more compute, and the draft says so |
 | The anchored self-teaching step and the revised second classifier | Development only | HISTAI, or another untouched collection |
 | A further encoder without adjustment | Not done (the literature check suggests it as a comparison) | Access to a third encoder and a re-run of `ablation.py` |
 | A consecutive series from a working laboratory, read by pathologists | None | The authors' own or a partner's laboratory |
@@ -116,17 +117,21 @@ still open each one once.
 ## 4a. Form (state on 21 December)
 
 The draft is now in journal form: standard terms, a structured abstract of about 300 words, a main text of about
-5,000 words without tables, 31 references, five figures, four tables, and a supplement
-([`SUPPLEMENT.md`](SUPPLEMENT.md): formal methods, all settings and software versions, the dated record of what was
-fixed before each test, eleven supplementary tables, the completed TRIPOD+AI checklist). Edit the sources, not the
+6,100 words without tables (5,000 before the additions of the afternoon of 21 December), an abstract of about 320
+words, 40 references, five figures, four tables, and a supplement ([`SUPPLEMENT.md`](SUPPLEMENT.md): formal
+methods, all settings and software versions, the dated record of what was fixed before each test, eighteen
+supplementary tables, the completed TRIPOD+AI checklist). Edit the sources, not the
 built files: `MANUSCRIPT.src.md`, `SUPPLEMENT.src.md` and `references.json`, then run
 `python tools/portability/build_manuscript.py`, which numbers the references and writes `MANUSCRIPT.md`,
 `SUPPLEMENT.md` and both PDFs (the PDFs leave out the `[N..]` tags).
 
 Still to do for form:
 
-- Fit the chosen journal's limits. Several journals allow 3,000 to 3,500 words; sections 3.1 (detail of the three
-  artefacts), 3.8 (second paragraph), 3.9 and 3.10 are the first candidates to move into the supplement.
+- Fit the chosen journal's limits. Several journals allow 3,000 to 3,500 words and abstracts of 250 to 300; sections
+  3.1 (detail of the three artefacts), 3.5 (second paragraph), 3.9 (second paragraph), 3.10 and 3.11 are the first
+  candidates to move into the supplement.
+- A figure for the whole-slide study (AUROC against the number of tiles for each summary, with the in-domain
+  reference) is not drawn; Tables S16 and S17 carry the numbers.
 - Transfer the TRIPOD+AI table (supplement, S3) into the journal's official form with page numbers.
 - The two supplementary references were checked against their DOI registry records on 21 December. S2 (PLIP)
   agrees in every field. S1 (Reinhard et al.) agrees except that the record gives issue 4 where the draft had 5

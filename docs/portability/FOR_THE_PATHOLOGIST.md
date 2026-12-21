@@ -27,6 +27,14 @@ is, what it found, and exactly what we would ask you to look at. Nothing here ne
    papillomas and cysts are not.
 3. **How we grouped diagnoses.** Two collections come with free-text or coded diagnoses, which we sorted by rule
    into squamous cell carcinoma, benign tumour, non-tumour lesion and other malignancy (lists at the end).
+4. **How much of a whole slide is looked at.** On whole surgical specimens the method first looked at 16 small
+   fields per slide, taken at random, and missed many carcinomas (0.84 to 0.90). Looking at 64 fields and letting
+   the most suspicious field decide for the slide raised this to 0.94 to 0.96, and the share of carcinoma slides
+   flagged from about two thirds to 84 to 90 in 100. This was worked out on the same slides, so it still has to
+   be confirmed. Is "the most suspicious field decides" how you would want such an aid to behave?
+5. **Women and men.** In the Polish slides the score is lower for women than for men (0.85 against 0.98, by
+   case), but on seven carcinoma cases only; the two larger collections show no such difference. We would like to
+   know whether anything about those cases could explain it, or whether it is chance.
 
 ## What we would ask of you
 

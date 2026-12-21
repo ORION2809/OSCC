@@ -363,10 +363,11 @@ def main() -> int:
                 low = min(names, key=lambda n: ub[block][n][m])
                 above = sum(ub[block][n][m] > ub[block][n]["pooled model"] for n in names)
                 item(f"{m}, {label}: mean over {len(names)} collections; lowest collection; collections above the pooled model",
-                     f"{ub[mean_key][m]:.3f}; {ub[block][low][m]:.3f} ({low}); {'-' if m == 'pooled model' else above}", f"uda_baselines.json: {mean_key}.{m}, {block}")
+                     f"{np.mean(vals):.3f}; {ub[block][low][m]:.3f} ({low}); {'-' if m == 'pooled model' else above}", f"uda_baselines.json: {block}.*.{m} (mean computed)")
             published = [m for m in ub[mean_key] if m != "pooled model"]
-            best = max(published, key=lambda m: ub[mean_key][m])
-            item(f"Highest mean among the published methods, {label}", f"{best}: {ub[mean_key][best]:.3f}", f"uda_baselines.json: {mean_key}")
+            mean_of = lambda m: float(np.mean([ub[block][n][m] for n in names]))
+            best = max(published, key=mean_of)
+            item(f"Highest mean among the published methods, {label}", f"{best}: {mean_of(best):.3f}", f"uda_baselines.json: {block} (means computed)")
             for key, name in ours:
                 d = [ab[block][n][key] - ub[block][n][best] for n in names]
                 item(f"{name} minus that method, {label}: mean; lowest / highest by collection; collections in which {name} is higher",
@@ -374,6 +375,42 @@ def main() -> int:
             for m in published:
                 d = [ub[block][n][m] - ub[block][n]["pooled model"] for n in names]
                 item(f"{m} minus the pooled model, {label}: lowest / highest by collection", f"{min(d):+.3f} ({names[int(np.argmin(d))]}) / {max(d):+.3f} ({names[int(np.argmax(d))]})", f"uda_baselines.json: {block}")
+
+    section("Whole slides: how many tiles and how they are summed up (development on the Gdańsk slides, 21 December)")
+    ts, tm = load("tiles_study.json"), load("tiles_more.json")
+    item("Slides in the study; with 64 tiles; pairs compared; pairs that meet the rule's two conditions", f"{ts['slides']}; {ts['tiles_per_slide']['with_64']}; {len(ts['pairs'])}; {sum(ts['qualifies'].values())}", "tiles_study.json")
+    item("Pair chosen by the rule", ts["chosen_by_the_rule"], "tiles_study.json: chosen_by_the_rule")
+    frozen_pair = "16 tiles | top 30%"
+    item("Mean over the three questions of the combination by slide: frozen pair / chosen pair", f"{ts['mean_by_slide_combination'][frozen_pair]:.3f} / {ts['mean_by_slide_combination'][ts['chosen_by_the_rule']]:.3f}", "tiles_study.json: mean_by_slide_combination")
+    for q in ts["pairs"][frozen_pair]:
+        a, b = ts["pairs"][frozen_pair][q], ts["pairs"][ts["chosen_by_the_rule"]][q]
+        item(f"{q}, combination by slide (by case): frozen pair to chosen pair", f"{a['combination']['by_slide']:.3f} ({a['combination']['by_case']:.3f}) to {b['combination']['by_slide']:.3f} ({b['combination']['by_case']:.3f})", f"tiles_study.json: pairs.*.{q}.combination")
+        item(f"{q}, after the frozen self-teaching step, by slide (by case): frozen pair to chosen pair", f"{a['frozen self-teaching']['by_slide']:.3f} ({a['frozen self-teaching']['by_case']:.3f}) to {b['frozen self-teaching']['by_slide']:.3f} ({b['frozen self-teaching']['by_case']:.3f})",
+             f"tiles_study.json: pairs.*.{q}.frozen self-teaching")
+    iv = lambda v: f"{v[0]:.3f} [{v[1]:.3f}-{v[2]:.3f}]"
+    dv = lambda v: f"{v[0]:+.3f} [{v[1]:+.3f} to {v[2]:+.3f}]"
+    for q, pairs in tm["gumed"].items():
+        for pair, r in pairs.items():
+            for m in ("combination", "frozen self-teaching", "version 2", "trained inside"):
+                extra = "" if m == "trained inside" else f"; minus trained inside by slide {dv(r[m]['minus_trained_inside_by_slide'])}, by case {dv(r[m]['minus_trained_inside_by_case'])}"
+                item(f"{q}, {pair}, {m} (twenty drawings of ten known slides): by slide; by case; sensitivity / specificity{'' if m == 'trained inside' else '; differences from trained inside'}",
+                     f"{iv(r[m]['by_slide'])}; {iv(r[m]['by_case'])}; {r[m]['sensitivity_specificity_ten_slides'][0]:.2f} / {r[m]['sensitivity_specificity_ten_slides'][1]:.2f}{extra}", f"tiles_more.json: gumed.{q}.{pair}.{m}")
+    for pair, r in tm["tcga_slide_files"].items():
+        item(f"TCGA frozen-section slide files ({r['slides'][0]} normal, {r['slides'][1]} tumour; teachers without TCGA), {pair}: combination / frozen self-teaching / version 2, by slide; on all slides: combination / frozen self-teaching",
+             f"{r['combination']['by_slide']:.3f} / {r['frozen self-teaching']['by_slide']:.3f} / {r['version 2']['by_slide']:.3f}; {r['on_all_slides_by_slide']['combination']:.3f} / {r['on_all_slides_by_slide']['frozen self-teaching']:.3f}",
+             f"tiles_more.json: tcga_slide_files.{pair}")
+
+    section("Published adaptation methods: one row added after the comparison was read (SHOT with its paper's lower learning rate)")
+    if (EV / "uda_baselines_extra.json").exists():
+        ue = load("uda_baselines_extra.json")
+        m = "SHOT, learning rate 0.001"
+        for block, mean_key, label in (("as_it_is", "mean_as_it_is", "as they are"), ("cancer_a_tenth", "mean_cancer_a_tenth", "cancer a tenth")):
+            names = list(ue[block])
+            low = min(names, key=lambda n: ue[block][n][m])
+            above = sum(ue[block][n][m] > ue[block][n]["pooled model"] for n in names)
+            same = all(abs(ue[block][n]["pooled model"] - ub[block][n]["pooled model"]) < 1e-9 for n in names)
+            item(f"{m}, {label}: mean over {len(names)} collections; lowest collection; collections above the pooled model; same pools as the first run",
+                 f"{np.mean([ue[block][n][m] for n in names]):.3f}; {ue[block][low][m]:.3f} ({low}); {above}; {'yes' if same else 'NO'}", f"uda_baselines_extra.json: {block}.*.{m} (mean computed)")
 
     section("The one-command tool: runs added later")
     for tag in sorted(files):

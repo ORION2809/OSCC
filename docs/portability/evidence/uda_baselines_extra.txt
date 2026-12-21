@@ -1,0 +1,33 @@
+
+Every collection as it is
+                                                pooled SHOT 0.001
+   rahman100                                     0.884      0.709
+   rahman400                                     0.840      0.743
+   orchid                                        0.769      0.778
+   tcga                                          0.983      0.751
+   ndbfine                                       0.966      0.932
+   ndbcoarse                                     0.881      0.888
+   alexandria400                                 1.000      0.114
+   ocdc                                          0.921      0.913
+   orchid_osmf                                   0.809      0.947
+   cptac                                         0.993      0.791
+   alexandria 100x                               0.966      0.878
+   alexandria 400x                               1.000      1.000
+   sinai, normal against OSCC                    0.915      0.832
+   gumed, non-tumour against carcinoma           0.857      0.455
+   mean over the collections                     0.913      0.766
+
+Cancer thinned to a tenth of each collection
+                                                pooled SHOT 0.001
+   rahman100                                     0.890      0.641
+   rahman400                                     0.826      0.568
+   orchid                                        0.808      0.843
+   alexandria400                                 1.000      0.109
+   ocdc                                          0.934      0.925
+   orchid_osmf                                   0.829      0.736
+   cptac                                         0.989      0.675
+   alexandria 100x                               0.980      0.327
+   alexandria 400x                               1.000      0.237
+   sinai, normal against OSCC                    0.911      0.883
+   gumed, non-tumour against carcinoma           0.831      0.323
+   mean over the collections                     0.909      0.570

@@ -11,26 +11,27 @@ What remains to be done before submission: [`MANUSCRIPT_TODO.md`](MANUSCRIPT_TOD
 images often fail outside their training dataset, and some reports of near-perfect external accuracy rest on flawed
 benchmarks. We tested whether detection can be transferred to a laboratory that provides no labels.
 
-**Methods.** Eleven public datasets were used. Images were tiled at two physical resolutions (about 0.40 and 0.57
-µm per pixel) and embedded with two frozen pathology foundation models. One classifier was trained per source
+**Methods.** Eleven public datasets were used. Images were tiled at two physical resolutions and embedded with two
+frozen pathology foundation models. One classifier was trained per source
 dataset, encoder and resolution; on a target dataset these were combined by an unsupervised spectral ensemble
 followed by self-training, and ten target images known to be non-malignant set the decision threshold. For four
 held-out datasets the analysis plan and a success criterion (area under the ROC curve, AUROC, within 0.03 of an
 in-domain model) were fixed publicly before testing; each was tested once.
 
-**Results.** Three benchmark artefacts emerged: class–camera confounding in one dataset (image size alone
-gave 97.1% accuracy), up to ten-fold differences in physical resolution between datasets, and a published external
-test set contained in its training set. In leave-one-dataset-out validation AUROC was 0.84 to 1.00, on average
+**Results.** Three benchmark artefacts emerged: class–camera confounding (image size alone gave 97.1% accuracy),
+up to ten-fold differences in physical resolution, and a published external test set contained in its training
+set. In leave-one-dataset-out validation AUROC was 0.84 to 1.00, on average
 0.021 below in-domain models. On held-out datasets the criterion was met for carcinoma against normal tissue
 (0.995, 0.975, 1.000, 0.971) and not met with benign tumours among the negatives (0.867, 0.841) or on whole
 surgical slides (0.898). A single classifier trained on pooled source datasets averaged 0.913, the ensemble 0.932
-and the full method 0.947. Self-training degraded performance at 10% prevalence (0.857 against 0.921 for the
-ensemble); a variant anchored on the reference images did not (0.920). No label-free statistic predicted target
-performance.
+and the full method 0.947; the best of six published adaptation methods reached 0.937. At 10% prevalence
+self-training fell to 0.857 (ensemble 0.921); a variant anchored on the reference images did not (0.920). In
+development, 64 tiles per whole slide scored by their maximum raised the whole-slide results from 0.84–0.88 to
+0.94–0.96. No label-free statistic predicted target performance.
 
 **Conclusions.** With matched physical resolution, OSCC detection against normal tissue transfers to unseen
-laboratories without labels, within a few points of in-domain models. Benign tumours, sparsely sampled whole
-slides and low prevalence remain unsolved or unconfirmed.
+laboratories without labels, within a few points of in-domain models. Benign tumours remain unsolved; the repairs
+for low prevalence and for whole slides are development results awaiting confirmation.
 
 ## 1. Introduction
 
@@ -155,7 +156,7 @@ score, and the step was repeated once.
 mean score plus 1.2816 standard deviations, corresponding to an expected specificity of about 0.9. Sensitivity and
 specificity are means over 200 random draws of the reference images, evaluated on the remaining images.
 
-*Anchored self-training.* Developed after the low-prevalence failure was found (section 3.6). The non-malignant
+*Anchored self-training.* Developed after the low-prevalence failure was found (section 3.7). The non-malignant
 component is not fitted but fixed by the mean and standard deviation of the reference images, with a Student-t
 predictive distribution to allow for a sample of ten; only the proportion, mean and spread of the malignant
 component are estimated. The reference images are used as negative examples, there is no decile fallback, and the
@@ -193,6 +194,21 @@ single classifier trained on all source datasets pooled. Sensitivity to prevalen
 positive images of each dataset to a half, a quarter, a tenth, a twentieth and a fiftieth of the pool while
 keeping every negative image. Three label-free statistics of the base classifiers' scores were tested as
 predictors of the achieved AUROC, with the criterion fixed beforehand (Supplement, S2.7).
+
+*Comparison with published adaptation methods.* Six published methods for adapting a classifier to an unlabelled
+target dataset were applied to the pooled classifier on the same features, test settings and images: test-time
+normalisation (AdaBN) [R-Li], correlation alignment (CORAL) [R-Sun], test-time classifier adjustment (T3A)
+[R-Iwasawa], entropy minimisation (Tent) [R-Wang], source hypothesis transfer (SHOT) [R-Liang] and
+domain-adversarial training (DANN) [R-Ganin]. Their settings were taken from the original publications and the
+authors' code and recorded before the comparison was run; without target labels none of them can be tuned. As for
+the method under study, only parameters downstream of the frozen encoders were adapted (Supplement, S1.9).
+
+*Sampling of whole-slide images.* After the held-out test on the Gdańsk catalogue, up to 64 tiles were extracted
+from each of its WSIs, and three numbers of tiles (16, 32, 64) were crossed with four summaries of a base
+classifier's tile scores (mean of the top 30%, mean of the top 10%, mean of the top five, maximum). The selection
+rule was recorded before any result with more than 16 tiles was computed: the pair with the highest mean AUROC of
+the ensemble by WSI over the three Gdańsk questions, provided that it lost no more than 0.01 by case on any
+question and gained at least 0.01 on average. This is a development analysis on a dataset already tested.
 
 ### 2.6 Pre-specification
 
@@ -326,7 +342,26 @@ benign tumours, it preserved their results (CPTAC 0.995 to 0.995, Alexandria 100
 two public datasets that pair benign tumours with carcinoma and are unconfirmed. A classifier trained to recognise
 benign tumours as such did not transfer between the two datasets (0.63 and 0.60) [N192–N205].
 
-### 3.5 Contribution of the components
+### 3.5 Sampling of whole-slide images
+
+The Gdańsk catalogue is the only dataset of whole surgical specimens, and the pre-specified method failed on it by
+WSI (Table 3). Sixteen tiles at random tissue positions need not contain the tumour, and the mean of the top 30%
+of tile scores dilutes a small focus further as tiles are added. Among twelve combinations of the number of tiles
+and the summary of their scores, the rule fixed beforehand selected 64 tiles summarised by their maximum (Table
+S16). The ensemble's AUROC by WSI rose from 0.842 to 0.930 for non-neoplastic WSIs against carcinoma, from 0.831
+to 0.926 for benign tumours and from 0.837 to 0.927 for all non-malignant WSIs. With anchored self-training it
+reached 0.963, 0.942 and 0.939, and sensitivity at the reference threshold rose from 0.74 to 0.90, from 0.64 to
+0.84 and from 0.65 to 0.84, at specificities of 0.86 to 0.87 (Table S17) [N444–N476].
+
+An in-domain reference given the same tiles and summary improved as well, to 0.989, 0.988 and 0.992 by WSI, and
+the method stayed below it: by case, by 0.032 [0.005–0.070] on the primary question, by 0.038 [0.015–0.072] for
+benign tumours (0.089 with 16 tiles) and by 0.048 [0.020–0.085] for all non-malignant WSIs. On 48 frozen-section
+WSI files of TCGA, where the original setting already sufficed, the selected one changed the AUROC by 0.010 at
+most (Table S18). These are development results: the catalogue had been tested before, and the selected pair is
+the best of twelve on the same WSIs. It is applied once, unchanged, in the planned further validation (section
+3.11) [N453–N478].
+
+### 3.6 Contribution of the components and comparison with published adaptation methods
 
 Over 14 test settings (Figure 3), single base classifiers averaged 0.833, from 0.601 for the worst to 0.951 for
 the best, which cannot be identified without labels. Their unweighted average reached 0.925, the spectral ensemble
@@ -346,7 +381,19 @@ resolutions (differences by set from −0.005 to +0.029); the choice mattered fo
 (section 3.3) [N316–N321]. Approaches that did not improve transfer, including colour normalisation and a
 zero-shot vision-language model (0.67 to 0.87), are listed in the Supplement (S2.5, S2.6) [N345].
 
-### 3.6 Low prevalence
+Published adaptation methods, applied to the pooled classifier with their published settings, did not improve on
+the method at both prevalences (Table S15). At the datasets' own prevalence, test-time normalisation and Tent left
+the pooled classifier's mean AUROC essentially unchanged (0.909 to 0.912, against 0.913), DANN raised it to 0.919,
+CORAL lowered it to 0.863 and SHOT to 0.806 (0.766 with the lower of its two published learning rates, tried
+afterwards), inverting the ranking in one test setting. T3A raised it to 0.917,
+0.929 or 0.937 as its filter was relaxed (20 supports per class, 100, none); the last is 0.010 below the method
+(0.947) and exceeded it in four of the 14 settings. With carcinoma subsampled to 10%, T3A without a filter fell to
+0.891, below the unadapted classifier (0.909), whereas with 20 supports it reached 0.921, level with the ensemble
+(0.921) and with anchored self-training (0.920). No published setting was best in both conditions, and the filter
+cannot be chosen without target labels; anchored self-training, with one setting, was first or level in both
+[N397–N443, N479, N480].
+
+### 3.7 Low prevalence
 
 In all results above, carcinoma made up between a tenth and nine tenths of each dataset. With positives subsampled
 (Figure 4), the ensemble was unaffected (mean AUROC 0.932 at the datasets' own prevalence, 0.923 at a tenth, 0.944
@@ -362,7 +409,7 @@ the auxiliary-classifier recipe, anchoring held the benign questions at 0.83 to 
 where the unanchored recipe fell to 0.72 to 0.82, at the cost of part of its gain at the datasets' own prevalence
 (SinaiU-OMP 0.940 to 0.916; Gdańsk 0.929 to 0.899) [N234–N248, N258–N265].
 
-### 3.7 Label-free estimation of performance
+### 3.8 Label-free estimation of performance
 
 Three label-free statistics of the base classifiers' scores on a target dataset were tested as predictors of the
 AUROC achieved there: the mean pairwise correlation between classifiers, the share of variance of their leading
@@ -372,7 +419,7 @@ and all three varied more with prevalence than with accuracy. A feature-space di
 tested earlier, did not single out benign tumours either (0.47 against carcinoma images). The method therefore
 gives no warning where it fails [N266–N271, N286].
 
-### 3.8 Operating point and the role of the reference images
+### 3.9 Operating point and the role of the reference images
 
 At the reference threshold, specificity was close to its design value (0.83 to 0.87 in Tables 2 and 3) and
 sensitivity ranged from 0.59 to 1.00. Predictive values follow from these and from prevalence (Table 4): at a
@@ -391,14 +438,14 @@ prevalences.** PPV: positive predictive value; NPV: negative predictive value.
 | SinaiU-OMP, normal and benign against OSCC (0.62 / 0.86) | 0.19 / 0.978 | 0.33 / 0.954 | 0.66 / 0.842 |
 
 The composition of the reference images determines what the threshold means. In SinaiU-OMP, processed from the
-original image files with the software tool of section 3.9, ten normal reference images gave sensitivity 0.97
+original image files with the software tool of section 3.10, ten normal reference images gave sensitivity 0.97
 and specificity 0.92 (anchored score) when the folder held only normal and OSCC images. With the benign lesions added and the same
 ten normal reference images, sensitivity remained 0.97 but specificity fell to 0.49, with 61% to 82% of each
 benign lesion type called positive. With ten reference images drawn from all negatives (six normal, four benign),
 specificity was 0.94 and sensitivity 0.44. The reference images move the threshold; they do not repair the
 separation of carcinoma from benign tumours [N301–N315].
 
-### 3.9 Software
+### 3.10 Software
 
 The method is released as a command-line tool that takes a folder of images or WSI files and a list of ten or more
 reference images, estimates the resolution if it is not given, and writes the ensemble score, the original
@@ -406,10 +453,11 @@ method's score, the anchored score and a positive call for every image. On the s
 equals the pre-specified method's score for every slide (maximum difference 0). Run on the original SinaiU-OMP
 image files it reproduced the stored results (0.990 for normal against OSCC; 0.881 with benign lesions), and 0.989
 and 0.889 when it estimated every image's resolution itself. Run on 48 TCGA frozen-section WSI files stored
-locally, with all TCGA classifiers excluded, it gave 0.977, the value obtained in leave-one-dataset-out validation
-[N272–N275, N301–N309, N327–N336, and the items of the last section of `PAPER_NUMBERS.md`].
+locally, with all TCGA classifiers excluded, it gave 0.977, the value obtained in leave-one-dataset-out validation.
+The whole-slide setting of section 3.5 is available as an option and is not the default [N272–N275, N301–N309,
+N327–N336, N359–N362].
 
-### 3.10 Planned further validation
+### 3.11 Planned further validation
 
 One further public dataset, HISTAI [R-HISTAI], contains WSIs of mouth, throat and salivary gland lesions with
 diagnoses in its case list: by a rule fixed on that text alone, 15 carcinoma, 40 benign-tumour and 244
@@ -417,7 +465,9 @@ non-neoplastic cases. Access to its slides was requested on 19 December 2026 and
 of writing. The plan for a single test is fixed in the protocol file: the original method, the ensemble alone,
 anchored self-training and both auxiliary-classifier recipes on the same tiles, aggregated by case, with stated
 criteria, including the prediction that at this dataset's low prevalence the original self-training step scores
-below its own ensemble. [RESULTS TO BE ADDED AFTER THE TEST; NOT YET RUN.]
+below its own ensemble. The whole-slide setting of section 3.5 (64 tiles, maximum) is applied in the same run to
+the ensemble and to anchored self-training, as one further analysis without a criterion of its own, defined in the
+protocol file before any slide was opened. [RESULTS TO BE ADDED AFTER THE TEST; NOT YET RUN.]
 
 ## 4. Discussion
 
@@ -428,7 +478,9 @@ set contained in the training set. Once resolution is matched, detection of carc
 non-neoplastic tissue transfers to laboratories never seen, without their labels, to within a few points of an
 in-domain model: in nine leave-one-dataset-out tests and in three of four held-out datasets under a criterion
 fixed beforehand. By the same criterion the method fails where diagnosis is difficult: benign tumours of the jaws
-and salivary glands are frequently called positive.
+and salivary glands are frequently called positive. Part of the failure on whole surgical slides was a matter of
+sampling: in development, 64 tiles per slide scored by their maximum closed most of the gap to an in-domain model
+by WSI on the primary question, and more than half of it for benign tumours.
 
 **Relation to previous work.** The resolution explanation was proposed by Hua and Zhou, who wrote that the binding
 constraint between the two datasets is field-of-view scale rather than stain; their one resolution experiment on
@@ -442,7 +494,11 @@ is what the present approach adds. The ensemble recipe is not new [R-Parisi, R-W
 component analysis shows where its value lies: in training one classifier per dataset and averaging them. Spectral
 weighting, the step that defines the recipe, added 0.006 on average, and a single pooled classifier at matched
 resolution was within about two points. What the comparison supports is resolution matching and rigorous external
-testing more than a particular way of combining classifiers. That self-training reinforces an initial error is
+testing more than a particular way of combining classifiers. Of six published label-free adaptation methods
+applied to the pooled classifier, only T3A [R-Iwasawa] approached the ensemble-based method, and its best setting
+differed between high and low prevalence; test-time normalisation, entropy minimisation, covariance alignment,
+adversarial training and hypothesis transfer [R-Li, R-Wang, R-Sun, R-Ganin, R-Liang] gained little or lost accuracy
+on these frozen features. That self-training reinforces an initial error is
 well known [R-Arazo], a change in class proportions between training and deployment is the label-shift problem
 [R-Lipton], and a published normals-only adaptation method fell from 0.91 to 0.57 when tumour made up 1% of the
 unlabelled pool, on lymph-node patches [R-Sumon]; our measurements add the size of the effect for this recipe and
@@ -482,21 +538,24 @@ encoders and are not independent, which the spectral ensemble assumes and withou
 CPTAC slides [R-Phikon], whereas UNI's excludes both [R-UNI]; with UNI alone at both resolutions CPTAC scored 0.996
 [0.990–1.000] and TCGA 0.968 (0.939 with Phikon-v2 alone), so neither result depends on that exposure [N337–N339].
 The resolution of photomicrographs is an estimate; two resolutions a factor of 1.4 apart were used partly to
-bracket its error. The single test on surgical WSIs failed by slide and came close by case: sixteen random tiles
-need not contain the tumour, and the method as tested is not a whole-slide method. Anchored self-training and the
-revised auxiliary classifier are development results.
+bracket its error. The single test on surgical WSIs failed by slide and came close by case; the denser sampling
+that repaired much of this was selected on the same WSIs and is unconfirmed, as are anchored self-training and the
+revised auxiliary classifier. The published adaptation methods were run with their published settings on frozen
+features; with other settings, or with the encoder itself adapted, they might do better, SHOT in particular, whose
+objective favours predictions balanced between the classes.
 
 **Future work.** A consecutive series from a laboratory the method has never seen, read by pathologists and
-including benign tumours, inflammatory lesions and dysplasia, with settings frozen beforehand; a sampling or
-aggregation scheme for whole slides; and a third dataset that pairs benign tumours with carcinoma, so that the
+including benign tumours, inflammatory lesions and dysplasia, with settings frozen beforehand; confirmation of
+the whole-slide sampling on a further dataset; and a third dataset that pairs benign tumours with carcinoma, so that the
 auxiliary classifier has two sources and an independent test.
 
 ## 5. Conclusions
 
 OSCC detection against normal tissue can be transferred to unseen laboratories without their labels, within a few
 points of an in-domain model, once images are compared at the same physical resolution. It does not yet transfer
-to benign tumours or to sparsely sampled whole slides, self-training must be anchored or omitted when carcinoma is
-rare, and a laboratory cannot infer the method's accuracy from its scores alone.
+to benign tumours, whole slides need dense sampling whose benefit awaits confirmation, self-training must be
+anchored or omitted when carcinoma is rare, and a laboratory cannot infer the method's accuracy from its scores
+alone.
 
 ## Declarations
 

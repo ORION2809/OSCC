@@ -1,0 +1,114 @@
+{
+ "as_it_is": {
+  "rahman100": {
+   "pooled model": 0.8837,
+   "SHOT, learning rate 0.001": 0.7087
+  },
+  "rahman400": {
+   "pooled model": 0.8398,
+   "SHOT, learning rate 0.001": 0.7425
+  },
+  "orchid": {
+   "pooled model": 0.769,
+   "SHOT, learning rate 0.001": 0.7783
+  },
+  "tcga": {
+   "pooled model": 0.9831,
+   "SHOT, learning rate 0.001": 0.7506
+  },
+  "ndbfine": {
+   "pooled model": 0.9663,
+   "SHOT, learning rate 0.001": 0.9321
+  },
+  "ndbcoarse": {
+   "pooled model": 0.8808,
+   "SHOT, learning rate 0.001": 0.8877
+  },
+  "alexandria400": {
+   "pooled model": 1.0,
+   "SHOT, learning rate 0.001": 0.114
+  },
+  "ocdc": {
+   "pooled model": 0.9208,
+   "SHOT, learning rate 0.001": 0.9132
+  },
+  "orchid_osmf": {
+   "pooled model": 0.8094,
+   "SHOT, learning rate 0.001": 0.9466
+  },
+  "cptac": {
+   "pooled model": 0.9934,
+   "SHOT, learning rate 0.001": 0.7908
+  },
+  "alexandria 100x": {
+   "pooled model": 0.9656,
+   "SHOT, learning rate 0.001": 0.8783
+  },
+  "alexandria 400x": {
+   "pooled model": 0.9997,
+   "SHOT, learning rate 0.001": 1.0
+  },
+  "sinai, normal against OSCC": {
+   "pooled model": 0.9152,
+   "SHOT, learning rate 0.001": 0.8316
+  },
+  "gumed, non-tumour against carcinoma": {
+   "pooled model": 0.8572,
+   "SHOT, learning rate 0.001": 0.455
+  }
+ },
+ "mean_as_it_is": {
+  "pooled model": 0.9131,
+  "SHOT, learning rate 0.001": 0.7664
+ },
+ "cancer_a_tenth": {
+  "rahman100": {
+   "pooled model": 0.8901,
+   "SHOT, learning rate 0.001": 0.6406
+  },
+  "rahman400": {
+   "pooled model": 0.826,
+   "SHOT, learning rate 0.001": 0.568
+  },
+  "orchid": {
+   "pooled model": 0.8077,
+   "SHOT, learning rate 0.001": 0.8434
+  },
+  "alexandria400": {
+   "pooled model": 1.0,
+   "SHOT, learning rate 0.001": 0.1087
+  },
+  "ocdc": {
+   "pooled model": 0.9342,
+   "SHOT, learning rate 0.001": 0.9251
+  },
+  "orchid_osmf": {
+   "pooled model": 0.8285,
+   "SHOT, learning rate 0.001": 0.7364
+  },
+  "cptac": {
+   "pooled model": 0.9892,
+   "SHOT, learning rate 0.001": 0.6748
+  },
+  "alexandria 100x": {
+   "pooled model": 0.9801,
+   "SHOT, learning rate 0.001": 0.3268
+  },
+  "alexandria 400x": {
+   "pooled model": 0.9997,
+   "SHOT, learning rate 0.001": 0.2373
+  },
+  "sinai, normal against OSCC": {
+   "pooled model": 0.9107,
+   "SHOT, learning rate 0.001": 0.8829
+  },
+  "gumed, non-tumour against carcinoma": {
+   "pooled model": 0.8308,
+   "SHOT, learning rate 0.001": 0.323
+  }
+ },
+ "mean_cancer_a_tenth": {
+  "pooled model": 0.9088,
+  "SHOT, learning rate 0.001": 0.5697
+ }
+}

@@ -13,7 +13,7 @@ diagnoses"). Everything runs on your own machine; no picture leaves it.
 
 | | |
 |---|---|
-| Pictures | H&E, photographed through a microscope or exported as image tiles from a scanner: jpg, png, tif, bmp or gif, in one folder (sub-folders are read too). Fifty or more is sensible; fewer than twenty is refused. Scanner slide files stored as SVS or another tiled pyramidal TIFF are read too: up to 64 tissue tiles of each slide at random positions, of which 16 are used (`--tiles`). Other slide formats (ndpi, mrxs, DICOM) are not read. |
+| Pictures | H&E, photographed through a microscope or exported as image tiles from a scanner: jpg, png, tif, bmp or gif, in one folder (sub-folders are read too). Fifty or more is sensible; fewer than twenty is refused. Scanner slide files stored as SVS or another tiled pyramidal TIFF are read too: up to 64 tissue tiles of each slide at random positions, of which 16 are used (`--tiles`; for whole surgical slides see "Whole slides" below). Other slide formats (ndpi, mrxs, DICOM) are not read. |
 | Ten known non-cancer pictures | Ten or more pictures of that folder that you know hold no cancer. They fix the threshold, so they must be typical of **everything non-cancer you want the flag to stay quiet on**. See "Choosing the ten pictures". |
 | The scale, if you know it | Microns per pixel of your camera and objective. If you do not know it, the tool reads it from the pictures. |
 | A computer | Python 3.10 or later, about 8 GB of memory. A GPU or an Apple-silicon Mac helps: about 3 seconds a picture on a Mac mini (M-series), several times slower on a processor alone. |
@@ -80,6 +80,7 @@ own diagnoses with patients held out: what a laboratory could reach by labelling
 | Cancer against a pre-cancerous condition (OSMF) or normal, one Indian collection with several cameras | ORCHID | 0.90 to 0.92 by picture; 0.97 to 0.98 by patient on its one clean camera | 0.96 to 0.97 by picture |
 | **Cancer against benign tumours** | SinaiU-OMP, Gdańsk slides | **0.84 to 0.88** | 0.99 |
 | **Whole surgical slides, 16 tiles a slide, non-tumour against carcinoma** | Gdańsk slides | **0.90 by slide, 0.95 by case** | 0.97 |
+| The same slides with `--tiles 64 --slide-summary highest` (development: the setting was chosen on these slides) | Gdańsk slides | 0.96 by slide, 0.96 by case (`score_version2`) | 0.99 with the same tiles |
 
 Full tables: [`SCOREBOARD.md`](SCOREBOARD.md). How the tests were fixed beforehand: [`CONFIRMATION.md`](CONFIRMATION.md).
 
@@ -95,7 +96,14 @@ Full tables: [`SCOREBOARD.md`](SCOREBOARD.md). How the tests were fixed beforeha
    that range, and leaves out single pictures outside 0.03 to 1.7.
 4. **Whole slides.** A slide's label belongs to the case, and a few tiles need not show the tumour: on whole
    surgical specimens the method scored 0.90 by slide where a model trained inside scored 0.97. The command reads
-   slide files, but that caution applies to every score it gives for them.
+   slide files, but that caution applies to every score it gives for them. For whole specimens there is a second
+   setting, `--tiles 64 --slide-summary highest`: all 64 tiles are used and a slide is scored by its most
+   suspicious tile. On the Gdańsk slides it lifted `score_version2` from 0.88 to 0.96 by slide for non-tumour
+   slides against carcinoma, and from 0.84 to 0.94 with benign tumours as the other side; at the ten-slide
+   threshold 84 to 90 in 100 carcinoma slides were flagged, up from 64 to 74. On 48 TCGA frozen-section slides,
+   where 16 tiles already sufficed, it changed the scores by 0.01 at most. It is not the default because it was
+   chosen on the Gdańsk slides themselves and has not yet been confirmed on another collection
+   (`tiles_study.py`, `tiles_more.py`). It applies to folders of slide files only.
 5. **It gives no warning.** Three label-free readings of how the experts agree were tested on every scored
    collection, and none follows the accuracy actually reached (`self_check.py`). A folder on which the method does
    badly looks, from the scores alone, like one on which it does well.
@@ -144,3 +152,5 @@ of roughly ±0.08 around an AUROC of 0.9.
 - Run on 48 TCGA frozen-section slide files on disk (24 normal, 24 tumour; TCGA left out of the teachers), it gives
   0.977 for `score_frozen`, the figure the study obtained for TCGA held out, and 0.988 for `score_version2`
   (`fetch_tcga_sample.py` fetches the files).
+- With `--slide-summary highest`, its scoring path gives the scores of the whole-slide study on the stored tiles of
+  those 48 slides (largest difference 0); that option has not been run from slide files end to end.

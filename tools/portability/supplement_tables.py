@@ -156,19 +156,22 @@ def uda() -> str:
                ("T3A, M = 100", "T3A, M = 100"), ("T3A, no filter", "T3A, no filter"), ("Tent, online", "Tent, online"), ("Tent, offline", "Tent, offline"), ("SHOT", "SHOT"), ("DANN", "DANN")]
     rows_ab = [("one pooled model, then frozen self-teaching", "Pooled classifier + self-training (this study's step)"), ("combination", "Ensemble (this study)"),
                ("frozen method", "Ensemble + self-training (this study, pre-specified)"), ("version 2", "Ensemble + anchored self-training (this study)")]
+    sources = [(ub, k, label) for k, label in rows_ub]
+    extra = EV / "uda_baselines_extra.json"
+    if extra.exists():                                               # the row added after the comparison was read, placed under the row it repeats
+        at = next(i for i, (_, k, _) in enumerate(sources) if k == "SHOT") + 1
+        sources.insert(at, (load(extra.name), "SHOT, learning rate 0.001", "SHOT, learning rate 0.001 (added afterwards)"))
+    sources += [(ab, k, label) for k, label in rows_ab]
     out = []
-    for src, rows in ((ub, rows_ub), (ab, rows_ab)):
-        for key, label in rows:
-            cells = [label]
-            for block in ("as_it_is", "cancer_a_tenth"):
-                names = list(ub[block])
-                vals = [src[block][n][key] for n in names]
-                base = [ub[block][n]["pooled model"] for n in names]
-                low = min(range(len(vals)), key=vals.__getitem__)
-                cells += [f"{sum(vals) / len(vals):.3f}", f"{vals[low]:.3f} ({NAMES.get(names[low], names[low])})",
-                          "" if key == "pooled model" else f"{sum(v > b for v, b in zip(vals, base))} of {len(vals)}"]
-            out.append(cells)
-    return table(["Method", "Own prevalence: mean", "Lowest setting", "Settings above pooled", "Carcinoma 10%: mean", "Lowest setting", "Settings above pooled"], out)
+    for src, key, label in sources:
+        cells = [label]
+        for block in ("as_it_is", "cancer_a_tenth"):
+            names = list(ub[block])
+            vals = [src[block][n][key] for n in names]
+            base = [ub[block][n]["pooled model"] for n in names]
+            cells += [f"{sum(vals) / len(vals):.3f} ({min(vals):.3f})", "" if key == "pooled model" else f"{sum(v > b for v, b in zip(vals, base))} of {len(vals)}"]
+        out.append(cells)
+    return table(["Method", "Own prevalence: mean (lowest)", "Above pooled", "Carcinoma 10%: mean (lowest)", "Above pooled"], out)
 
 
 SUBGROUP_SETS = (("tcga", "TCGA-HNSC, by WSI (leave-one-dataset-out)", "frozen method"), ("cptac", "CPTAC-HNSCC, by WSI (held out)", "frozen method"),
@@ -215,5 +218,57 @@ def by_site() -> str:
     return table(["Dataset", "Oral cavity", "Larynx", "Oropharynx or hypopharynx"], rows)
 
 
-TABLES = {"UDA": uda, "WHO": who, "SUBGROUPS": subgroups, "BY_SITE": by_site, "ABLATION": ablation, "PREVALENCE": prevalence, "BENIGN": benign, "ZERO_SHOT": zero_shot, "SELF_CHECK": self_check, "RESOLUTION": resolution, "TOOL": tool, "GRADING": grading,
+TILE_QUESTIONS = (("non-tumour slides against carcinoma", "Non-neoplastic"), ("benign tumours against carcinoma", "Benign tumours"), ("all non-cancer slides against carcinoma", "All non-malignant"))
+TILE_SUMMARY = {"top 30%": "mean of top 30%", "top 10%": "mean of top 10%", "top 5 tiles": "mean of top 5", "highest tile": "maximum"}
+
+
+def tiles_grid() -> str:
+    """The twelve pairs of the tile study: the ensemble by WSI and by case on the three Gdańsk questions, and the rule."""
+    ts = load("tiles_study.json")
+    rows = []
+    for pair, res in ts["pairs"].items():
+        n, summary = pair.split(" tiles | ")
+        cells = [n, TILE_SUMMARY[summary]]
+        for q, _ in TILE_QUESTIONS:
+            c = res[q]["combination"]
+            cells.append(f"{c['by_slide']:.3f} / {c['by_case']:.3f}")
+        mean = f"{ts['mean_by_slide_combination'][pair]:.3f}"
+        mark = "tested setting" if pair == "16 tiles | top 30%" else "yes" if ts["qualifies"][pair] else "no"
+        if pair == ts["chosen_by_the_rule"]:
+            cells, mean, mark = [f"**{c}**" for c in cells], f"**{mean}**", "**yes: selected**"
+        rows.append(cells + [mean, mark])
+    return table(["Tiles", "Summary of tile scores"] + [f"{t}: by WSI / by case" for _, t in TILE_QUESTIONS] + ["Mean by WSI", "Meets the rule"], rows)
+
+
+def tiles_more() -> str:
+    """The tested and the selected pair beside a like-for-like in-domain reference (tiles_more.py): one table per question."""
+    tm = load("tiles_more.json")["gumed"]
+    methods = (("combination", "ensemble"), ("frozen self-teaching", "+ self-training"), ("version 2", "+ anchored self-training"), ("trained inside", "in-domain reference"))
+    iv = lambda v: f"{v[0]:.3f} [{v[1]:.3f}–{v[2]:.3f}]"
+    blocks = []
+    for q, title in TILE_QUESTIONS:
+        rows = []
+        for pair, label in (("16 tiles, top 30%", "16 tiles, top 30%"), ("64 tiles, highest tile", "64 tiles, maximum")):
+            for key, name in methods:
+                r = tm[q][pair][key]
+                gap = "" if key == "trained inside" else f"{r['minus_trained_inside_by_case'][0]:+.3f} [{r['minus_trained_inside_by_case'][1]:+.3f} to {r['minus_trained_inside_by_case'][2]:+.3f}]".replace("-", "−")
+                rows.append([f"{label}: {name}", iv(r["by_slide"]), iv(r["by_case"]), gap, f"{r['sensitivity_specificity_ten_slides'][0]:.2f} / {r['sensitivity_specificity_ten_slides'][1]:.2f}"])
+        n = tm[q]["64 tiles, highest tile"]
+        title = {"Benign tumours": "Benign-tumour"}.get(title, title)
+        blocks.append(f"*{title} WSIs against carcinoma ({n['slides'][0]} / {n['slides'][1]} WSIs; {n['cases'][0]} / {n['cases'][1]} cases).*\n\n" +
+                      table(["Setting and method", "AUROC by WSI", "AUROC by case", "Difference from in-domain, by case", "Sens. / spec."], rows))
+    return "\n\n".join(blocks)
+
+
+def tiles_tcga() -> str:
+    tm = load("tiles_more.json")["tcga_slide_files"]
+    rows = []
+    for pair, label in (("16 tiles, top 30%", "16, mean of top 30%"), ("64 tiles, highest tile", "64, maximum")):
+        for key, name in (("combination", "Ensemble"), ("frozen self-teaching", "Ensemble + self-training"), ("version 2", "Ensemble + anchored self-training")):
+            r = tm[pair][key]
+            rows.append([label, name, f"{r['by_slide']:.3f}", f"{r['sensitivity_specificity_ten_slides'][0]:.2f} / {r['sensitivity_specificity_ten_slides'][1]:.2f}"])
+    return table(["Tiles, summary", "Method", "AUROC by WSI", "Sensitivity / specificity"], rows)
+
+
+TABLES = {"UDA": uda, "WHO": who, "SUBGROUPS": subgroups, "BY_SITE": by_site, "TILES_GRID": tiles_grid, "TILES_MORE": tiles_more, "TILES_TCGA": tiles_tcga, "ABLATION": ablation, "PREVALENCE": prevalence, "BENIGN": benign, "ZERO_SHOT": zero_shot, "SELF_CHECK": self_check, "RESOLUTION": resolution, "TOOL": tool, "GRADING": grading,
           "ORCHID_PATIENT": orchid_patient, "VARIANTS": variants}

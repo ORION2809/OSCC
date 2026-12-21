@@ -165,6 +165,15 @@ draft is [docs/portability/MANUSCRIPT.md](docs/portability/MANUSCRIPT.md); its n
 files by `paper_numbers.py` and its figures drawn by `figures.py`; what is left before submission is in
 `docs/portability/MANUSCRIPT_TODO.md`.
 
+Added 21 December, afternoon. Whole slides: every Gdańsk slide now has 64 tiles (`store_gumed_more`), and a rule fixed
+beforehand chose 64 tiles with the highest tile (`tiles_study.py`; beside a model trained inside on the same tiles in
+`tiles_more.py`). It is development, and it is written into HISTAI's plan as one further analysis: `confirm_histai.py`
+already computes it, so the HISTAI steps above are unchanged. The tool has it as an option
+(`new_lab.py --tiles 64 --slide-summary highest`). Published label-free adaptation methods on the same pools:
+`uda_baselines.py` (settings checked in `docs/portability/evidence/reference_checks/verify_refs_D.md`). Age, sex and
+site of the tumour: `fetch_demographics.py`, `subgroups.py`. What another computer's arithmetic can move:
+`precision_check.py`. The manuscript has all of these (new section 3.5, tables S12 to S18).
+
 ```bash
 pip install -r tools/phone/requirements.txt -r tools/portability/requirements.txt
 python tools/phone/fetch_uni.py                         # stock UNI into work/

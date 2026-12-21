@@ -20,6 +20,35 @@ as one command on a new lab's folder ([`NEW_LAB.md`](NEW_LAB.md)), and a manuscr
 ([`MANUSCRIPT.md`](MANUSCRIPT.md), numbers in [`PAPER_NUMBERS.md`](PAPER_NUMBERS.md)). Nothing new was confirmed on
 untouched data: HISTAI's slides were still awaiting their owners' approval.
 
+**Added 21 December, afternoon** (all development or description; nothing confirmed on untouched data).
+
+- *Whole slides* (`tiles_study.py`, `tiles_more.py`; `CONFIRMATION.md` 16). The failure on the Gdańsk slides was
+  largely a matter of how little of a slide was looked at. Up to 64 tiles were read from every slide, and a rule
+  written before any of those figures existed chose 64 tiles with a slide scored by its highest tile. The
+  combination by slide went from 0.84 to 0.93 on all three questions, benign tumours included; version 2 reaches
+  0.96, 0.94 and 0.94 by slide, and at the ten-slide threshold it finds 84 to 90 in 100 cancers where it found 64
+  to 74. A model trained inside Gdańsk gains from the same tiles too (0.99), so the method is still 0.03 to 0.05
+  below it by case; for benign tumours that gap was 0.09. On 48 TCGA frozen-section slide files, where sixteen tiles
+  already worked, the new setting changes nothing that matters (within 0.01). The setting was chosen on the Gdańsk
+  slides themselves, so it counts as development until HISTAI: the same setting is written into HISTAI's plan as one
+  further analysis, defined before any of its slides is opened. The tool offers it as an option
+  (`--tiles 64 --slide-summary highest`), not as its default.
+- *Against published methods* (`uda_baselines.py`; settings checked against the papers and pushed before the run).
+  Five published ways of adapting a model to a new lab without labels (CORAL, T3A, Tent, SHOT, DANN) and test-time
+  normalisation, each applied to the one pooled model on the same pictures as the ablation. With every collection
+  as it is: pooled model 0.913; the best of them, T3A with no filter, 0.937; version 2 0.947. With cancer a tenth:
+  T3A with no filter falls to 0.891, T3A keeping twenty pictures a class reaches 0.921, version 2 0.920. So none of
+  them is ahead of version 2 in either case, one comes close in each, and it is a different setting each time,
+  which a lab cannot choose without labels. CORAL (0.863) and SHOT (0.806; 0.766 with its paper's lower learning
+  rate, tried afterwards) do worse than no adapting at all on these features.
+- *Who the patients are* (`subgroups.py`, `fetch_demographics.py`). Age and sex are published for TCGA, CPTAC and the
+  Gdańsk slides. The frozen method scores the same for women and men and under and over 60 in TCGA and CPTAC (0.97
+  to 1.00), and 0.967 on TCGA's mouth tumours alone. In Gdańsk it is lower for women (0.85 by case, men 0.98), on
+  seven carcinoma cases: a question for the pathologist, not a finding.
+- *How much depends on the computer* (`precision_check.py`). The tile-choosing step is all-or-nothing, so another
+  machine's arithmetic can move a few tiles. Fitting the pooled model on 64-bit instead of 32-bit numbers moved a
+  view's AUROC by 0.001 on average and 0.004 at most.
+
 
 **The method.** Every picture is cut into 224-pixel tiles at two physical scales, about 0.40 and 0.57
 um per pixel. Then, for a lab the model has never seen and without any label from it:
@@ -232,9 +261,12 @@ drawn from all non-cancer pictures give one that spares 94% of non-cancer pictur
   holds, by a fixed rule, 15 carcinoma cases, 40 benign-tumour cases (21 of them papillomas) and 244 non-tumour cases
   of mouth, throat and salivary gland with H&E slides: enough for one small confirmation, whose plan is written
   (`CONFIRMATION.md` 14), not enough to settle it.
-- **Whole surgical slides.** On Gdańsk the frozen method reaches 0.90 by slide on the main question, where the three
-  earlier kept-aside collections gave 0.97 to 0.995. By case it is 0.954 against 0.969. Sixteen tiles drawn at random
-  from a large specimen need not show the tumour; nothing was done about that.
+- **Whole surgical slides: mostly repaired in development, not confirmed** (21 December, afternoon; the paragraph near
+  the top of this section). On Gdańsk the frozen method reaches 0.90 by slide on the main question, where the three
+  earlier kept-aside collections gave 0.97 to 0.995; by case it is 0.954 against 0.969. With 64 tiles and the highest
+  tile it reaches 0.967 by slide (version 2: 0.963), and a model trained inside with the same tiles 0.989. The setting
+  was chosen on those slides; HISTAI's plan applies it once. The second judge for benign tumours has not been tried
+  with 64 tiles.
 - **A benign-only collection cannot teach this method.** DOLCHID (262 pictures of jaw cysts and ameloblastoma, no
   cancer) helped in none of the roles tried.
 - Two of the three kept-aside passes of the frozen method are narrow. Alexandria 100x passes by 0.007 and SinaiU-OMP by
@@ -1102,6 +1134,14 @@ python tools/portability/gumed_by_case.py                     # 2.19: the Gdańs
 python tools/portability/prevalence.py                        # section 0: every collection with cancer thinned
 python tools/portability/prevalence_dev.py                    # section 0: which self-teaching step holds up (prevalence_dev2.py: with two judges)
 python tools/portability/ablation.py                          # section 0: what each part is worth
+python tools/portability/uda_baselines.py check               # section 0: published adaptation methods; the code's checks first
+python tools/portability/uda_baselines.py                     # ... then the comparison (about 20 minutes); "extra" adds the second SHOT row
+python tools/portability/gumed_features.py more 4             # up to 48 further tiles of every Gdańsk slide (hours; light on their server)
+python tools/portability/tiles_study.py                       # section 0: whole slides, the rule's choice of tiles and summary
+python tools/portability/tiles_more.py                        # ... beside a model trained inside on the same tiles; TCGA slide files
+python tools/portability/fetch_demographics.py                # age and sex of the TCGA and CPTAC patients (public case records)
+python tools/portability/subgroups.py                         # section 0: by sex, age and site of the tumour
+python tools/portability/precision_check.py                   # section 0: what another computer's arithmetic can move
 python tools/portability/self_check.py                        # section 0 and 2.8: can the method tell how well it does?
 python tools/portability/new_lab_check.py scores              # 3.5: new_lab.py computes the frozen method
 python tools/portability/fetch_parallel.py sinai              # 3.5: then new_lab.py on work/portability/sinai (NEW_LAB.md) and new_lab_check.py evaluate
