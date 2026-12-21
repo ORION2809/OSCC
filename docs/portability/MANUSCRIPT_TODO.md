@@ -51,11 +51,14 @@ journals can be stricter than their publisher.
 
 An oral pathologist with a record in oral oncology pathology is available as co-author. What she is asked to do
 is in [`FOR_THE_PATHOLOGIST.md`](FOR_THE_PATHOLOGIST.md) (as a PDF: `for_the_pathologist.pdf`; the draft as a
-PDF: `MANUSCRIPT.pdf`): the two blinded reading sheets, a check of how the diagnoses were grouped, and a critical
-reading of the draft. Send her the two `*_review.pdf` files and the two `*_review_answers.csv` files, **not** the
-`*_review_key.csv` files. When her answers are back, `make_review_sheet.py`'s key files turn them into a result
-for section 3 of the draft and the sentence in the Limits that no pathologist has reviewed the disputed pictures
-goes. Ask her as well whether her institution has an agreement that covers open-access fees, and which journal
+PDF: `MANUSCRIPT.pdf`): three blinded reading sheets, a check of how the diagnoses were grouped, and a critical
+reading of the draft. Send her the three sheets (`rahman_review.pdf` and `orchid_review.pdf` in this folder;
+`gumed_tile_review.pdf`, which is not on GitHub because its pictures are the Gdańsk catalogue's: it is in
+`work/portability/out/` on the original computer and `python tools/portability/gumed_tile_sheet.py` rebuilds it) and
+the three `*_review_answers.csv` files, **not** the `*_review_key.csv` files. When her answers are back,
+`python tools/portability/score_review.py` turns them into a result (what it computes was written down before any
+sheet was read) for section 3 of the draft, and the sentence in the Limits that no pathologist has reviewed the
+disputed pictures goes. Ask her as well whether her institution has an agreement that covers open-access fees, and which journal
 she would choose.
 
 ## 2. What only the authors can supply

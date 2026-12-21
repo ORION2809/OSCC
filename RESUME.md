@@ -172,7 +172,9 @@ already computes it, so the HISTAI steps above are unchanged. The tool has it as
 (`new_lab.py --tiles 64 --slide-summary highest`). Published label-free adaptation methods on the same pools:
 `uda_baselines.py` (settings checked in `docs/portability/evidence/reference_checks/verify_refs_D.md`). Age, sex and
 site of the tumour: `fetch_demographics.py`, `subgroups.py`. What another computer's arithmetic can move:
-`precision_check.py`. The manuscript has all of these (new section 3.5, tables S12 to S18).
+`precision_check.py`. The manuscript has all of these (new section 3.5, tables S12 to S19).
+A third blinded sheet for the pathologist (the deciding field of 57 Gdańsk slides): `gumed_tile_sheet.py`, PDF in
+`work/portability/out/` (not on GitHub; the script rebuilds it). Her answers on all three sheets: `score_review.py`.
 
 ```bash
 pip install -r tools/phone/requirements.txt -r tools/portability/requirements.txt

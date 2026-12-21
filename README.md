@@ -11,7 +11,7 @@
 > anchored step that does not (development, not yet confirmed); what each part is worth (one pooled model 0.913, the experts combined 0.932, the full method 0.947);
 > no label-free reading tells a lab how well the method does there. One command runs it on a new lab's folder of pictures: [docs/portability/NEW_LAB.md](docs/portability/NEW_LAB.md).
 > Also since then, in development: on the Gdańsk whole slides, reading 64 tiles a slide and scoring a slide by its highest tile lifts the experts' combination from 0.84 to 0.93 by slide,
-> benign tumours included (the setting was chosen on those slides and awaits confirmation); and five published ways of adapting without labels, run on the same pictures, are level with
+> benign tumours included (the setting was chosen on those slides and awaits confirmation); and six published ways of adapting without labels, run on the same pictures, are level with
 > the method at best (the best of them 0.937 against 0.947, and 0.921 against 0.920 when cancer is a tenth, with a different setting each time).
 > A manuscript draft, every number traced to its evidence file: [docs/portability/MANUSCRIPT.md](docs/portability/MANUSCRIPT.md).
 > What was found, the method and what is still open: [docs/portability/PLAN.md](docs/portability/PLAN.md). To pick the work up, read [RESUME.md](RESUME.md).

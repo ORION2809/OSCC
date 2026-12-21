@@ -288,7 +288,10 @@ drawn from all non-cancer pictures give one that spares 94% of non-cancer pictur
   label reading predicts, but it does not prove it. Two blinded sheets are ready, with no labels
   shown: `docs/portability/rahman_review.pdf` (120 pictures) and `docs/portability/orchid_review.pdf`
   (60 pictures). Answers go into `rahman_review_answers.csv` and `orchid_review_answers.csv`; the keys
-  are the `*_review_key.csv` files, not for the reviewer.
+  are the `*_review_key.csv` files, not for the reviewer. A third sheet (21 December): the field that decided each of
+  57 Gdańsk slides under the whole-slide setting, in five groups (carcinoma called and not called, benign tumours and
+  non-tumour lesions called cancer, non-cancer not called), every tile checked against its stored features
+  (`gumed_tile_sheet.py`; its PDF stays off GitHub, see `MANUSCRIPT_TODO.md` 1a). `score_review.py` scores all three.
 - By picture, a model trained inside ORCHID is still 5 points better than the held-out one.
 - Small sets: 74 pictures per NDB set, 35 normal TCGA slides, 15 OCDC patients, 17 non-cancer
   patients on ORCHID's clean camera, 167 pictures without patient numbers in SinaiU-OMP. Figures this close to 1.0 cannot
