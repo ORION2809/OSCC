@@ -149,8 +149,21 @@ method closes more than half of it (`tools/portability/benign_aware.py`; plan, s
 its repaired recipe still needs a collection with benign tumours that has not been seen. One is waiting:
 access to HISTAI's slides (`histai/HISTAI-mixed` on Hugging Face) was requested on 19 December from the owner's
 account. When it is granted: the cases to use are already fixed in `features/portability/lists/histai_mixed_cases.json`
-(`tools/portability/histai_cases.py`), the plan and marks are in `CONFIRMATION.md` section 14, and what is left to write
-is a reader that takes 16 tiles per slide by range requests, as `gumed_features.py` does for Gdańsk.
+(`tools/portability/histai_cases.py`), the plan and marks are in `CONFIRMATION.md` sections 14 and 16, the reader is
+written and tested on another slide collection (`histai_features.py`, `tiff_slide.py`), and the scoring script is written
+and rehearsed on stand-in slides (`confirm_histai.py`). What is left: `python tools/portability/histai_features.py probe`,
+then `ORALPATH_ENCODERS=uni,phikon python tools/portability/histai_features.py`, then `confirm_histai.py`, once.
+Only `histai/HISTAI-metadata` (a pointer to the case list) had been granted on 21 December; the slides had not.
+
+Added 21 December. When cancer is rare among a lab's pictures the frozen self-teaching step falls below the experts'
+plain combination (`prevalence.py`); an anchored step that leans on the ten known non-cancer pictures does not
+(`adapt2.py`, chosen in `prevalence_dev.py`; `CONFIRMATION.md` section 15). It is "version 2": development only, to be
+confirmed on HISTAI. `ablation.py` says what each part is worth; `self_check.py` shows that no label-free reading
+tells how well the method does on a lab. `new_lab.py` is the whole method as one command for a new lab's folder of
+pictures ([docs/portability/NEW_LAB.md](docs/portability/NEW_LAB.md)); `new_lab_check.py` checks it. The manuscript
+draft is [docs/portability/MANUSCRIPT.md](docs/portability/MANUSCRIPT.md); its numbers are pulled from the evidence
+files by `paper_numbers.py` and its figures drawn by `figures.py`; what is left before submission is in
+`docs/portability/MANUSCRIPT_TODO.md`.
 
 ```bash
 pip install -r tools/phone/requirements.txt -r tools/portability/requirements.txt
@@ -179,6 +192,14 @@ python tools/portability/benign_aware.py develop    # benign tumours: round 1 on
 python tools/portability/benign_aware.py confirm    # the round 2 recipe on the Gdańsk slides
 python tools/portability/benign_aware.py safety     # the round 3 recipe on CPTAC and the rest of Alexandria
 python tools/portability/gumed_by_case.py           # the Gdańsk scores read by case
+python tools/portability/prevalence.py              # every collection with cancer thinned to a half ... a fiftieth
+python tools/portability/prevalence_dev.py          # which self-teaching step holds up (then prevalence_dev2.py: with two judges)
+python tools/portability/ablation.py                # one pooled model, single experts, plain average, combination, self-teaching
+python tools/portability/self_check.py              # can the method tell how well it does? (no)
+python tools/portability/new_lab_check.py scores    # new_lab.py computes the frozen method (CPTAC, slide for slide)
+python tools/portability/collection_counts.py       # counts for the manuscript's table of collections
+python tools/portability/paper_numbers.py           # docs/portability/PAPER_NUMBERS.md from the evidence files
+python tools/portability/figures.py                 # docs/portability/figures/ from the evidence files
 python tools/portability/sync_stores.py save        # after computing new features: copy them back, then commit
 ```
 

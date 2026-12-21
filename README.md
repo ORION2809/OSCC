@@ -1,4 +1,4 @@
-> **Current state (19 December 2026).** Version 1.0 of the app is frozen ([releases/v1.0/RESEARCH_GUIDE.md](releases/v1.0/RESEARCH_GUIDE.md)).
+> **Current state (21 December 2026).** Version 1.0 of the app is frozen ([releases/v1.0/RESEARCH_GUIDE.md](releases/v1.0/RESEARCH_GUIDE.md)).
 > Work since then is the portability study: a cancer detector that works on a lab it has never seen, with no labels from it.
 > Results: [docs/portability/SCOREBOARD.md](docs/portability/SCOREBOARD.md). The settings were then frozen and run once on each of three
 > collections kept aside: scanned slides of another consortium 0.995 (1.000 for a model trained on that collection), and two
@@ -7,6 +7,10 @@
 > seen benign tumours, set beside the unchanged method, lifts that last figure to 0.945 in a run with the recipe fixed beforehand
 > (gain 0.104, interval 0.059 to 0.158); the recipe then had to be repaired, and the repaired one is not yet confirmed on benign tumours.
 > Tumour grade carried to a fourth lab at 0.88 by patient: [docs/portability/CONFIRMATION.md](docs/portability/CONFIRMATION.md).
+> Since then: the self-teaching step breaks when cancer is rare among a lab's pictures (0.86 against 0.92 for the experts' plain combination at a tenth), and an
+> anchored step that does not (development, not yet confirmed); what each part is worth (one pooled model 0.913, the experts combined 0.932, the full method 0.947);
+> no label-free reading tells a lab how well the method does there. One command runs it on a new lab's folder of pictures: [docs/portability/NEW_LAB.md](docs/portability/NEW_LAB.md).
+> A manuscript draft, every number traced to its evidence file: [docs/portability/MANUSCRIPT.md](docs/portability/MANUSCRIPT.md).
 > What was found, the method and what is still open: [docs/portability/PLAN.md](docs/portability/PLAN.md). To pick the work up, read [RESUME.md](RESUME.md).
 > The sections below were written in July 2026 and mix plans with finished work. Where they differ from those documents,
 > those documents are right.

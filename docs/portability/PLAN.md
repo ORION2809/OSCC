@@ -10,7 +10,16 @@ systematically the wrong way round. Square brackets are 95% intervals. "Patient"
 in ORCHID. "Nuclei at 16 px" means the image was resampled until its nuclei are about 16 pixels
 across, then cut into 224-pixel tiles.
 
-## 0. Where it stands (19 December)
+## 0. Where it stands (21 December)
+
+**Added 21 December, in short** (details in the paragraphs marked 21 December below and in `CONFIRMATION.md` 15 and 16).
+The frozen method has a third weakness beside benign tumours and whole slides: its self-teaching step breaks when
+cancer is rare among a lab's pictures. An anchored step repairs that in development ("version 2"). An ablation says
+what each part is worth, a check shows that the method cannot tell a lab how well it is doing, the whole method runs
+as one command on a new lab's folder ([`NEW_LAB.md`](NEW_LAB.md)), and a manuscript draft exists
+([`MANUSCRIPT.md`](MANUSCRIPT.md), numbers in [`PAPER_NUMBERS.md`](PAPER_NUMBERS.md)). Nothing new was confirmed on
+untouched data: HISTAI's slides were still awaiting their owners' approval.
+
 
 **The method.** Every picture is cut into 224-pixel tiles at two physical scales, about 0.40 and 0.57
 um per pixel. Then, for a lab the model has never seen and without any label from it:
@@ -167,7 +176,48 @@ collections, carry nothing across (2.3). A 1.5-fold error costs nothing: OCDC sc
 documented scale and at the scale the tool misread (2.7). Two scales a factor 1.4 apart bracket the
 error of the scale estimate, which is one reason to expect the two-scale setting to be the sturdier.
 
+**When cancer is rare (21 December; `CONFIRMATION.md` 15).** Every result above was read on a collection as it is,
+a tenth to nine tenths of it cancer. With cancer thinned to a tenth of each collection (every non-cancer picture
+kept), the experts' combination is unchanged (0.932 as the collections are, 0.923 at a tenth) and the frozen
+self-teaching step falls below it (0.855; CPTAC 0.994 to 0.823, SinaiU-OMP 0.989 to 0.798, Gdańsk 0.898 to 0.563):
+with no cancer group for the mixture to find, it teaches itself from the highest-scoring non-cancer pictures
+(`prevalence.py`). An anchored step (`adapt2.py`) fixes the non-cancer group by the ten known non-cancer pictures,
+fits only the cancer group, and lets the lab's own classifier speak in proportion to the pictures it is sure of.
+Chosen by a rule written first among six candidates (`prevalence_dev.py`): 0.947 as the collections are, 0.922 at a
+tenth, 0.942 at a fiftieth, never more than 0.009 below the combination in any cell (the frozen step: 0.281). The
+same anchor on the two-judge recipe holds the benign questions at 0.83 to 0.92 at a tenth and a twentieth, where
+round 3 falls to 0.72 to 0.82, and gives up part of the gain where cancer is common (`prevalence_dev2.py`). All of
+this is development on collections already scored. A separate cloud session reached the same weakness and the same
+kind of repair on its own on 19 December; its files never reached GitHub.
+
+**What each part is worth (21 December; `ablation.py`, 14 scored settings).** One classifier on all teaching
+collections pooled 0.913 (0.909 with every collection standardised by itself); one expert alone 0.833 on average
+(0.601 for the worst, 0.951 for the best, which cannot be picked without labels); the experts' plain average 0.925;
+weighted by agreement 0.932; with the frozen self-teaching 0.947; with the anchored step 0.947. So keeping one expert
+per collection and averaging them is what carries (+0.092 over a single expert, +0.018 over the pooled model,
+between -0.018 on NDB fine and +0.109 on ORCHID); the agreement weights add 0.006 and self-teaching 0.016. With
+cancer at a tenth: pooled 0.909, combination 0.921, frozen 0.857, anchored 0.920.
+
+**The method cannot tell how well it is doing (21 December; `self_check.py`).** Three label-free readings of the
+experts' scores (their mean correlation, the share of their common direction, the separation of two groups in the
+combined score) against the AUROC actually reached on 17 scored settings, rule fixed first: rank correlations +0.40,
++0.24 and +0.48, none useful, and all three move more with the share of cancer than with accuracy. A lab has to
+check the scores against its own diagnoses (`new_lab_check.py evaluate`).
+
+**One command for a new lab (21 December; `new_lab.py`, [`NEW_LAB.md`](NEW_LAB.md)).** A folder of pictures and ten
+known non-cancer pictures in; one row per picture out, with the combination, the frozen score, the anchored score
+and a flag. Its scoring equals the frozen method slide for slide on CPTAC; run from SinaiU-OMP's original pictures
+it gives the stored 0.990 and 0.881. That run also showed what the ten pictures do when benign lesions are in the
+folder: ten normal pictures give a flag that catches 97% of the cancers and 61% to 82% of each benign lesion; ten
+drawn from all non-cancer pictures give one that spares 94% of non-cancer pictures and catches 44% of the cancers.
+
 **What still separates this from "solved".**
+
+- **Cancer rare among a lab's pictures: repaired in development, not confirmed.** The plan for HISTAI
+  (`CONFIRMATION.md` 16) tests the anchored step once, with the prediction written down that the frozen step scores
+  below its own combination there (HISTAI's cases are about one in twenty carcinoma).
+- **No warning where it fails** (the paragraph above). Nothing label-free was found; the tool says so instead of
+  showing a confidence.
 
 - **Carcinoma against benign tumours: more than half closed, not solved.** The frozen method is 12 to 15 points below
   a model trained inside (SinaiU-OMP 0.881, Gdańsk 0.841). With a second judge the gap is about 6 points in both
@@ -783,6 +833,7 @@ ten-slide threshold, a quarter of the salivary carcinomas, one in seven lymphoma
 | DOLCHID, a collection with benign jaw lesions and no cancer, as extra non-cancer pictures for the second judge or among the pooled judge's benign tumours | Worse or no better in every role (for example the second judge alone 0.914 to 0.885 on SinaiU-OMP) |
 | A label-free check of whether the second judge can be trusted in a new lab (does it rank the pictures the ensemble scores highest above those the ensemble is sure are not cancer) | Reads 0.98 on Rahman 400x, where the second judge is at its worst (0.66 alone) |
 | When the two judges flatly contradict each other, let the picture teach nothing | Safer on Gdańsk's main question, smaller benign gain (0.905 against 0.930); not chosen by the rule |
+| Reading how well the method does on a lab from the experts' agreement alone (`self_check.py`, 21 December, rule fixed first) | Rank correlation with the AUROC actually reached over 17 scored settings: +0.40 (mean correlation between experts), +0.24 (share of their common direction), +0.48 (separation of two groups in the combined score); none places the weakly served collections in its lowest third, and all fall when cancer is thinned |
 | A label-free flag for tissue the teachers have not seen: distance of a picture's tiles to the nearest teacher tiles in UNI's features (`unfamiliar.py`; tried once on SinaiU-OMP after its confirmation, design fixed first) | Does not single out the benign tumours: against the OSCC pictures 0.50 (ameloblastoma), 0.63 (pleomorphic adenoma), 0.30 (odontogenic keratocyst), 0.47 together. In every lab held out the cancer pictures are the less familiar ones, and SinaiU-OMP as a whole is no less familiar than any other new lab |
 
 ### 2.9 What this says about the groups ahead of us
@@ -923,6 +974,11 @@ the same as with all of them, on every held-out collection). Normal fields are s
 the decision threshold, and the app refuses to answer if the measurements fall outside the range the
 model was proven on. No cancer labels are needed.
 
+Built on 21 December as a command, not yet in the app: `tools/portability/new_lab.py`, described in
+[`NEW_LAB.md`](NEW_LAB.md). It refuses a folder with fewer than twenty pictures, fewer than ten known
+non-cancer pictures, or a middle scale outside 0.05 to 1.1 um per pixel. It cannot refuse on the ground
+that the material is unfamiliar: no label-free reading does that (2.8).
+
 ## 4. Stages and pass marks
 
 Effort is in weeks of part-time work on this Mac. Each stage leaves something usable.
@@ -1040,6 +1096,14 @@ python tools/portability/benign_aware.py develop              # 2.19: round 1 on
 python tools/portability/benign_aware.py confirm              # 2.19: the round 2 recipe on the Gdańsk slides
 python tools/portability/benign_aware.py safety               # 2.19: the round 3 recipe on CPTAC and the rest of Alexandria
 python tools/portability/gumed_by_case.py                     # 2.19: the Gdańsk scores read by case
+python tools/portability/prevalence.py                        # section 0: every collection with cancer thinned
+python tools/portability/prevalence_dev.py                    # section 0: which self-teaching step holds up (prevalence_dev2.py: with two judges)
+python tools/portability/ablation.py                          # section 0: what each part is worth
+python tools/portability/self_check.py                        # section 0 and 2.8: can the method tell how well it does?
+python tools/portability/new_lab_check.py scores              # 3.5: new_lab.py computes the frozen method
+python tools/portability/fetch_parallel.py sinai              # 3.5: then new_lab.py on work/portability/sinai (NEW_LAB.md) and new_lab_check.py evaluate
+python tools/portability/paper_numbers.py                     # the manuscript's numbers from the evidence files
+python tools/portability/figures.py                           # the manuscript's figures from the evidence files
 python tools/portability/scoreboard.py                        # section 0: writes SCOREBOARD.md (includes all of the above)
 python tools/portability/portable.py                          # section 0: the method on every held-out collection
 python tools/portability/zero_shot.py                         # 2.12
