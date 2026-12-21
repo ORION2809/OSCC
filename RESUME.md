@@ -211,6 +211,10 @@ Checked again the same day for the benign-tumour work, from a clean checkout of 
 files identical to the evidence. `benign_aware.py` sets itself to one thread for that: with several, a few figures on the
 largest set (ORCHID) moved by 0.001 to 0.002 from run to run.
 
+Checked on 21 December 2026, from a clean clone of the pushed commit after `sync_stores.py restore`: `new_lab_check.py scores`,
+`self_check.py`, `collection_counts.py`, `prevalence_dev.py`, `prevalence_dev2.py` and `ablation.py` give result files identical to
+the evidence; `paper_numbers.py` rewrites `PAPER_NUMBERS.md` unchanged and `figures.py` rewrites every figure unchanged.
+
 Raw pictures are deleted once their features exist; the fetch tools below bring them back.
 
 | Collection | How it gets here |
