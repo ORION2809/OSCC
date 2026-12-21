@@ -63,6 +63,8 @@ for _name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS
 
 import numpy as np  # noqa: E402
 
+from sklearn.metrics import roc_auc_score  # noqa: E402
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import leave_one_out as L  # noqa: E402
 import portable as P  # noqa: E402
@@ -153,13 +155,14 @@ def run_aware(views: list[dict], tests: list[dict], benign: list[dict], recipe: 
             scores.append(P.ranks(z))
             name = k if v == 0 else f"{k}#{v + 1}"
             names.append(name)
-            single[name] = round(float(L.auc_ci(y, z, g, n=1)[0]), 3)
+            single[name] = round(float(roc_auc_score(y, z)), 3) if len(np.unique(y)) == 2 else float("nan")
     s_mat = np.stack(scores, axis=1)
     w = P.agreement_weights(s_mat)
     ens = s_mat @ w
     own = [np.concatenate(parts, axis=1) for parts in zip(*[[bag.mean(0, keepdims=True) for bag in L.standardise([t], t, own=True)[1]] for t in tests])]
     final = P.adapt(own, ens, g)
-    out = {"n": [int((y == 0).sum()), int((y == 1).sum())], "single": single, "weights": {n: round(float(x), 2) for n, x in zip(names, w)}, "_scores": final, "_combined": ens}
+    out = {"n": [int((y == 0).sum()), int((y == 1).sum())], "single": single, "weights": {n: round(float(x), 2) for n, x in zip(names, w)}, "_scores": final, "_combined": ens,
+           "_average": s_mat.mean(1)}
     for name, sc in (("agreement", ens), ("adapted", final)):
         a, ci = L.auc_ci(y, sc, g)
         out[name] = {"auroc": round(a, 3), "ci": [round(x, 3) for x in ci]}

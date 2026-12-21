@@ -1,0 +1,102 @@
+
+rahman100 (own share of cancer 0.84)
+   own   plain average 0.881  agreement 0.883  frozen adaptation 0.894  anchored, at least 8 0.899  anchored, at least 15 0.899  anchored, at least 25 0.899  anchored, soft 0.899  smoothing 0.905  smoothing, then anchor 0.907
+   0.50  plain average 0.872  agreement 0.874  frozen adaptation 0.899  anchored, at least 8 0.887  anchored, at least 15 0.883  anchored, at least 25 0.883  anchored, soft 0.883  smoothing 0.878  smoothing, then anchor 0.882
+   0.25  plain average 0.858  agreement 0.862  frozen adaptation 0.829  anchored, at least 8 0.858  anchored, at least 15 0.855  anchored, at least 25 0.856  anchored, soft 0.859  smoothing 0.816  smoothing, then anchor 0.813
+   0.10  plain average 0.878  agreement 0.885  frozen adaptation 0.774  anchored, at least 8 0.883  anchored, at least 15 0.883  anchored, at least 25 0.885  anchored, soft 0.883  smoothing 0.725  smoothing, then anchor 0.725
+
+rahman400 (own share of cancer 0.72)
+   own   plain average 0.836  agreement 0.841  frozen adaptation 0.840  anchored, at least 8 0.844  anchored, at least 15 0.844  anchored, at least 25 0.844  anchored, soft 0.845  smoothing 0.864  smoothing, then anchor 0.859
+   0.50  plain average 0.841  agreement 0.847  frozen adaptation 0.846  anchored, at least 8 0.849  anchored, at least 15 0.849  anchored, at least 25 0.849  anchored, soft 0.849  smoothing 0.866  smoothing, then anchor 0.862
+   0.25  plain average 0.830  agreement 0.840  frozen adaptation 0.836  anchored, at least 8 0.840  anchored, at least 15 0.840  anchored, at least 25 0.840  anchored, soft 0.840  smoothing 0.828  smoothing, then anchor 0.828
+   0.10  plain average 0.829  agreement 0.838  frozen adaptation 0.831  anchored, at least 8 0.837  anchored, at least 15 0.837  anchored, at least 25 0.837  anchored, soft 0.837  smoothing 0.766  smoothing, then anchor 0.768
+   0.05  plain average 0.892  agreement 0.897  frozen adaptation 0.881  anchored, at least 8 0.896  anchored, at least 15 0.896  anchored, at least 25 0.896  anchored, soft 0.896  smoothing 0.800  smoothing, then anchor 0.805
+
+orchid (own share of cancer 0.88)
+   own   plain average 0.867  agreement 0.878  frozen adaptation 0.899  anchored, at least 8 0.912  anchored, at least 15 0.912  anchored, at least 25 0.912  anchored, soft 0.911  smoothing 0.957  smoothing, then anchor 0.970
+   0.50  plain average 0.880  agreement 0.893  frozen adaptation 0.952  anchored, at least 8 0.932  anchored, at least 15 0.932  anchored, at least 25 0.932  anchored, soft 0.929  smoothing 0.971  smoothing, then anchor 0.981
+   0.25  plain average 0.765  agreement 0.780  frozen adaptation 0.809  anchored, at least 8 0.780  anchored, at least 15 0.780  anchored, at least 25 0.780  anchored, soft 0.780  smoothing 0.912  smoothing, then anchor 0.913
+   0.10  plain average 0.857  agreement 0.869  frozen adaptation 0.885  anchored, at least 8 0.869  anchored, at least 15 0.869  anchored, at least 25 0.869  anchored, soft 0.869  smoothing 0.965  smoothing, then anchor 0.965
+   0.05  plain average 0.877  agreement 0.888  frozen adaptation 0.858  anchored, at least 8 0.888  anchored, at least 15 0.888  anchored, at least 25 0.888  anchored, soft 0.888  smoothing 0.942  smoothing, then anchor 0.936
+   0.02  plain average 0.852  agreement 0.850  frozen adaptation 0.845  anchored, at least 8 0.848  anchored, at least 15 0.848  anchored, at least 25 0.848  anchored, soft 0.849  smoothing 0.852  smoothing, then anchor 0.852
+
+tcga (own share of cancer 0.83)
+   own   plain average 0.979  agreement 0.983  frozen adaptation 0.981  anchored, at least 8 0.996  anchored, at least 15 0.996  anchored, at least 25 0.992  anchored, soft 0.995  smoothing 0.991  smoothing, then anchor 0.996
+   0.50  plain average 0.965  agreement 0.970  frozen adaptation 0.984  anchored, at least 8 0.990  anchored, at least 15 0.989  anchored, at least 25 0.981  anchored, soft 0.984  smoothing 0.990  smoothing, then anchor 0.989
+   0.25  plain average 0.966  agreement 0.969  frozen adaptation 0.976  anchored, at least 8 0.970  anchored, at least 15 0.969  anchored, at least 25 0.969  anchored, soft 0.971  smoothing 0.980  smoothing, then anchor 0.980
+
+ndbfine (own share of cancer 0.62)
+   own   plain average 0.948  agreement 0.949  frozen adaptation 0.956  anchored, at least 8 0.956  anchored, at least 15 0.956  anchored, at least 25 0.950  anchored, soft 0.953  smoothing 0.959  smoothing, then anchor 0.959
+   0.50  plain average 0.941  agreement 0.942  frozen adaptation 0.957  anchored, at least 8 0.951  anchored, at least 15 0.948  anchored, at least 25 0.942  anchored, soft 0.948  smoothing 0.954  smoothing, then anchor 0.953
+   0.25  plain average 0.944  agreement 0.942  frozen adaptation 0.949  anchored, at least 8 0.938  anchored, at least 15 0.942  anchored, at least 25 0.942  anchored, soft 0.941  smoothing 0.941  smoothing, then anchor 0.941
+
+ndbcoarse (own share of cancer 0.61)
+   own   plain average 0.906  agreement 0.917  frozen adaptation 0.939  anchored, at least 8 0.942  anchored, at least 15 0.942  anchored, at least 25 0.926  anchored, soft 0.934  smoothing 0.935  smoothing, then anchor 0.937
+   0.50  plain average 0.896  agreement 0.906  frozen adaptation 0.938  anchored, at least 8 0.940  anchored, at least 15 0.923  anchored, at least 25 0.906  anchored, soft 0.921  smoothing 0.923  smoothing, then anchor 0.928
+   0.25  plain average 0.873  agreement 0.885  frozen adaptation 0.866  anchored, at least 8 0.885  anchored, at least 15 0.885  anchored, at least 25 0.885  anchored, soft 0.885  smoothing 0.868  smoothing, then anchor 0.868
+
+alexandria400 (own share of cancer 0.11)
+   own   plain average 1.000  agreement 1.000  frozen adaptation 1.000  anchored, at least 8 1.000  anchored, at least 15 1.000  anchored, at least 25 1.000  anchored, soft 1.000  smoothing 1.000  smoothing, then anchor 1.000
+   0.10  plain average 1.000  agreement 1.000  frozen adaptation 1.000  anchored, at least 8 0.999  anchored, at least 15 0.999  anchored, at least 25 0.999  anchored, soft 1.000  smoothing 1.000  smoothing, then anchor 0.998
+   0.05  plain average 1.000  agreement 1.000  frozen adaptation 0.954  anchored, at least 8 1.000  anchored, at least 15 1.000  anchored, at least 25 1.000  anchored, soft 1.000  smoothing 1.000  smoothing, then anchor 1.000
+   0.02  plain average 1.000  agreement 1.000  frozen adaptation 0.874  anchored, at least 8 1.000  anchored, at least 15 1.000  anchored, at least 25 1.000  anchored, soft 1.000  smoothing 1.000  smoothing, then anchor 1.000
+
+ocdc (own share of cancer 0.36)
+   own   plain average 0.935  agreement 0.942  frozen adaptation 0.972  anchored, at least 8 0.964  anchored, at least 15 0.964  anchored, at least 25 0.964  anchored, soft 0.963  smoothing 0.944  smoothing, then anchor 0.968
+   0.25  plain average 0.933  agreement 0.942  frozen adaptation 0.965  anchored, at least 8 0.948  anchored, at least 15 0.948  anchored, at least 25 0.948  anchored, soft 0.948  smoothing 0.951  smoothing, then anchor 0.959
+   0.10  plain average 0.950  agreement 0.957  frozen adaptation 0.956  anchored, at least 8 0.957  anchored, at least 15 0.957  anchored, at least 25 0.957  anchored, soft 0.957  smoothing 0.961  smoothing, then anchor 0.954
+   0.05  plain average 0.976  agreement 0.976  frozen adaptation 0.925  anchored, at least 8 0.975  anchored, at least 15 0.975  anchored, at least 25 0.975  anchored, soft 0.975  smoothing 0.987  smoothing, then anchor 0.971
+   0.02  plain average 0.954  agreement 0.959  frozen adaptation 0.811  anchored, at least 8 0.959  anchored, at least 15 0.959  anchored, at least 25 0.959  anchored, soft 0.959  smoothing 0.935  smoothing, then anchor 0.935
+
+orchid_osmf (own share of cancer 0.77)
+   own   plain average 0.886  agreement 0.901  frozen adaptation 0.924  anchored, at least 8 0.924  anchored, at least 15 0.924  anchored, at least 25 0.924  anchored, soft 0.924  smoothing 0.961  smoothing, then anchor 0.965
+   0.50  plain average 0.891  agreement 0.905  frozen adaptation 0.929  anchored, at least 8 0.928  anchored, at least 15 0.928  anchored, at least 25 0.928  anchored, soft 0.927  smoothing 0.964  smoothing, then anchor 0.969
+   0.25  plain average 0.824  agreement 0.838  frozen adaptation 0.830  anchored, at least 8 0.838  anchored, at least 15 0.838  anchored, at least 25 0.838  anchored, soft 0.838  smoothing 0.908  smoothing, then anchor 0.908
+   0.10  plain average 0.853  agreement 0.862  frozen adaptation 0.849  anchored, at least 8 0.862  anchored, at least 15 0.862  anchored, at least 25 0.862  anchored, soft 0.862  smoothing 0.919  smoothing, then anchor 0.916
+   0.05  plain average 0.882  agreement 0.892  frozen adaptation 0.835  anchored, at least 8 0.892  anchored, at least 15 0.892  anchored, at least 25 0.892  anchored, soft 0.892  smoothing 0.918  smoothing, then anchor 0.918
+   0.02  plain average 0.891  agreement 0.896  frozen adaptation 0.781  anchored, at least 8 0.884  anchored, at least 15 0.884  anchored, at least 25 0.884  anchored, soft 0.887  smoothing 0.875  smoothing, then anchor 0.875
+
+cptac (own share of cancer 0.62)
+   own   plain average 0.988  agreement 0.990  frozen adaptation 0.994  anchored, at least 8 0.998  anchored, at least 15 0.998  anchored, at least 25 0.998  anchored, soft 0.997  smoothing 0.905  smoothing, then anchor 0.925
+   0.50  plain average 0.992  agreement 0.994  frozen adaptation 0.994  anchored, at least 8 0.998  anchored, at least 15 0.998  anchored, at least 25 0.998  anchored, soft 0.998  smoothing 0.928  smoothing, then anchor 0.945
+   0.25  plain average 0.995  agreement 0.995  frozen adaptation 0.978  anchored, at least 8 0.983  anchored, at least 15 0.982  anchored, at least 25 0.982  anchored, soft 0.990  smoothing 0.860  smoothing, then anchor 0.848
+   0.10  plain average 0.998  agreement 0.995  frozen adaptation 0.823  anchored, at least 8 0.995  anchored, at least 15 0.995  anchored, at least 25 0.995  anchored, soft 0.995  smoothing 0.731  smoothing, then anchor 0.731
+
+alexandria 100x (own share of cancer 0.50)
+   own   plain average 0.958  agreement 0.965  frozen adaptation 0.975  anchored, at least 8 0.975  anchored, at least 15 0.975  anchored, at least 25 0.975  anchored, soft 0.975  smoothing 0.984  smoothing, then anchor 0.985
+   0.25  plain average 0.960  agreement 0.967  frozen adaptation 0.962  anchored, at least 8 0.968  anchored, at least 15 0.968  anchored, at least 25 0.968  anchored, soft 0.968  smoothing 0.981  smoothing, then anchor 0.979
+   0.10  plain average 0.952  agreement 0.960  frozen adaptation 0.929  anchored, at least 8 0.960  anchored, at least 15 0.960  anchored, at least 25 0.960  anchored, soft 0.960  smoothing 0.969  smoothing, then anchor 0.965
+   0.05  plain average 0.946  agreement 0.956  frozen adaptation 0.890  anchored, at least 8 0.953  anchored, at least 15 0.953  anchored, at least 25 0.953  anchored, soft 0.954  smoothing 0.939  smoothing, then anchor 0.933
+   0.02  plain average 0.950  agreement 0.958  frozen adaptation 0.948  anchored, at least 8 0.958  anchored, at least 15 0.958  anchored, at least 25 0.958  anchored, soft 0.958  smoothing 0.930  smoothing, then anchor 0.930
+
+alexandria 400x (own share of cancer 0.45)
+   own   plain average 1.000  agreement 1.000  frozen adaptation 1.000  anchored, at least 8 1.000  anchored, at least 15 1.000  anchored, at least 25 1.000  anchored, soft 1.000  smoothing 1.000  smoothing, then anchor 1.000
+   0.25  plain average 1.000  agreement 1.000  frozen adaptation 1.000  anchored, at least 8 1.000  anchored, at least 15 1.000  anchored, at least 25 1.000  anchored, soft 1.000  smoothing 1.000  smoothing, then anchor 1.000
+   0.10  plain average 1.000  agreement 1.000  frozen adaptation 1.000  anchored, at least 8 1.000  anchored, at least 15 1.000  anchored, at least 25 1.000  anchored, soft 1.000  smoothing 1.000  smoothing, then anchor 0.999
+   0.05  plain average 1.000  agreement 1.000  frozen adaptation 0.979  anchored, at least 8 0.997  anchored, at least 15 0.997  anchored, at least 25 0.997  anchored, soft 0.999  smoothing 1.000  smoothing, then anchor 0.991
+   0.02  plain average 1.000  agreement 1.000  frozen adaptation 0.914  anchored, at least 8 1.000  anchored, at least 15 1.000  anchored, at least 25 1.000  anchored, soft 1.000  smoothing 1.000  smoothing, then anchor 0.999
+
+sinai, normal against OSCC (own share of cancer 0.57)
+   own   plain average 0.941  agreement 0.952  frozen adaptation 0.989  anchored, at least 8 0.989  anchored, at least 15 0.989  anchored, at least 25 0.989  anchored, soft 0.985  smoothing 0.997  smoothing, then anchor 0.998
+   0.50  plain average 0.945  agreement 0.958  frozen adaptation 0.993  anchored, at least 8 0.991  anchored, at least 15 0.991  anchored, at least 25 0.990  anchored, soft 0.987  smoothing 0.997  smoothing, then anchor 0.998
+   0.25  plain average 0.967  agreement 0.976  frozen adaptation 0.971  anchored, at least 8 0.980  anchored, at least 15 0.979  anchored, at least 25 0.976  anchored, soft 0.980  smoothing 0.995  smoothing, then anchor 0.994
+   0.10  plain average 0.955  agreement 0.943  frozen adaptation 0.798  anchored, at least 8 0.943  anchored, at least 15 0.943  anchored, at least 25 0.943  anchored, soft 0.943  smoothing 0.922  smoothing, then anchor 0.922
+
+gumed, non-tumour against carcinoma (own share of cancer 0.55)
+   own   plain average 0.831  agreement 0.843  frozen adaptation 0.898  anchored, at least 8 0.883  anchored, at least 15 0.883  anchored, at least 25 0.883  anchored, soft 0.879  smoothing 0.913  smoothing, then anchor 0.916
+   0.50  plain average 0.823  agreement 0.835  frozen adaptation 0.902  anchored, at least 8 0.893  anchored, at least 15 0.893  anchored, at least 25 0.893  anchored, soft 0.883  smoothing 0.899  smoothing, then anchor 0.912
+   0.25  plain average 0.838  agreement 0.846  frozen adaptation 0.779  anchored, at least 8 0.839  anchored, at least 15 0.842  anchored, at least 25 0.842  anchored, soft 0.842  smoothing 0.845  smoothing, then anchor 0.830
+   0.10  plain average 0.872  agreement 0.844  frozen adaptation 0.563  anchored, at least 8 0.838  anchored, at least 15 0.838  anchored, at least 25 0.839  anchored, soft 0.840  smoothing 0.664  smoothing, then anchor 0.655
+   0.05  plain average 0.827  agreement 0.790  frozen adaptation 0.526  anchored, at least 8 0.790  anchored, at least 15 0.790  anchored, at least 25 0.790  anchored, soft 0.790  smoothing 0.598  smoothing, then anchor 0.598
+
+                                             own    0.50    0.25    0.10    0.05    0.02     all   worst  rule
+plain average                              0.925   0.905   0.904   0.922   0.925   0.941   0.918  -0.016  
+agreement                                  0.932   0.912   0.911   0.923   0.925   0.944   0.923  +0.000  
+frozen adaptation                          0.947   0.939   0.904   0.855   0.856   0.862   0.901  -0.281  
+anchored, at least 8                       0.949   0.936   0.910   0.922   0.924   0.941   0.930  -0.013  no
+anchored, at least 15                      0.949   0.933   0.910   0.922   0.924   0.941   0.929  -0.013  no
+anchored, at least 25                      0.947   0.930   0.910   0.922   0.924   0.941   0.928  -0.013  no
+anchored, soft                             0.947   0.931   0.911   0.922   0.924   0.942   0.929  -0.009  yes
+smoothing                                  0.951   0.937   0.914   0.875   0.898   0.932   0.919  -0.264  no
+smoothing, then anchored at least 15       0.956   0.942   0.912   0.873   0.894   0.932   0.919  -0.264  no
+chosen: anchored, soft

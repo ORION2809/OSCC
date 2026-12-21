@@ -1,0 +1,537 @@
+{
+ "sinai, normal and benign against OSCC": {
+  "own_share": 0.33,
+  "cells": {
+   "own": {
+    "frozen method": 0.8815,
+    "first judge, version 2": 0.8663,
+    "two judges, round 3": 0.9395,
+    "two judges, anchored": 0.916
+   },
+   "0.25": {
+    "frozen method": 0.8747,
+    "first judge, version 2": 0.8642,
+    "two judges, round 3": 0.926,
+    "two judges, anchored": 0.914
+   },
+   "0.10": {
+    "frozen method": 0.7808,
+    "first judge, version 2": 0.8476,
+    "two judges, round 3": 0.816,
+    "two judges, anchored": 0.8961
+   },
+   "0.05": {
+    "frozen method": 0.7283,
+    "first judge, version 2": 0.8485,
+    "two judges, round 3": 0.7714,
+    "two judges, anchored": 0.9147
+   }
+  }
+ },
+ "gumed, benign tumours against carcinoma": {
+  "own_share": 0.473,
+  "cells": {
+   "own": {
+    "frozen method": 0.841,
+    "first judge, version 2": 0.8457,
+    "two judges, round 3": 0.9295,
+    "two judges, anchored": 0.8995
+   },
+   "0.25": {
+    "frozen method": 0.79,
+    "first judge, version 2": 0.8207,
+    "two judges, round 3": 0.8757,
+    "two judges, anchored": 0.8609
+   },
+   "0.10": {
+    "frozen method": 0.7189,
+    "first judge, version 2": 0.7946,
+    "two judges, round 3": 0.7839,
+    "two judges, anchored": 0.836
+   },
+   "0.05": {
+    "frozen method": 0.6799,
+    "first judge, version 2": 0.8043,
+    "two judges, round 3": 0.7154,
+    "two judges, anchored": 0.8277
+   }
+  }
+ },
+ "gumed, all non-cancer against carcinoma": {
+  "own_share": 0.339,
+  "cells": {
+   "own": {
+    "frozen method": 0.8549,
+    "first judge, version 2": 0.8405,
+    "two judges, round 3": 0.8946,
+    "two judges, anchored": 0.8605
+   },
+   "0.25": {
+    "frozen method": 0.8333,
+    "first judge, version 2": 0.8352,
+    "two judges, round 3": 0.8784,
+    "two judges, anchored": 0.8611
+   },
+   "0.10": {
+    "frozen method": 0.7453,
+    "first judge, version 2": 0.831,
+    "two judges, round 3": 0.7571,
+    "two judges, anchored": 0.8356
+   },
+   "0.05": {
+    "frozen method": 0.7069,
+    "first judge, version 2": 0.827,
+    "two judges, round 3": 0.7371,
+    "two judges, anchored": 0.8394
+   },
+   "0.02": {
+    "frozen method": 0.7088,
+    "first judge, version 2": 0.8335,
+    "two judges, round 3": 0.7655,
+    "two judges, anchored": 0.8719
+   }
+  }
+ },
+ "rahman100": {
+  "own_share": 0.837,
+  "cells": {
+   "own": {
+    "frozen method": 0.8945,
+    "first judge, version 2": 0.8945,
+    "two judges, round 3": 0.9056,
+    "two judges, anchored": 0.9107
+   },
+   "0.50": {
+    "frozen method": 0.8995,
+    "first judge, version 2": 0.887,
+    "two judges, round 3": 0.9168,
+    "two judges, anchored": 0.9032
+   },
+   "0.25": {
+    "frozen method": 0.8579,
+    "first judge, version 2": 0.8848,
+    "two judges, round 3": 0.8504,
+    "two judges, anchored": 0.8955
+   },
+   "0.10": {
+    "frozen method": 0.7803,
+    "first judge, version 2": 0.853,
+    "two judges, round 3": 0.8035,
+    "two judges, anchored": 0.8733
+   }
+  }
+ },
+ "rahman400": {
+  "own_share": 0.718,
+  "cells": {
+   "own": {
+    "frozen method": 0.8408,
+    "first judge, version 2": 0.8434,
+    "two judges, round 3": 0.8064,
+    "two judges, anchored": 0.8094
+   },
+   "0.50": {
+    "frozen method": 0.8467,
+    "first judge, version 2": 0.8492,
+    "two judges, round 3": 0.8115,
+    "two judges, anchored": 0.8013
+   },
+   "0.25": {
+    "frozen method": 0.8489,
+    "first judge, version 2": 0.8593,
+    "two judges, round 3": 0.8062,
+    "two judges, anchored": 0.797
+   },
+   "0.10": {
+    "frozen method": 0.8345,
+    "first judge, version 2": 0.8422,
+    "two judges, round 3": 0.8102,
+    "two judges, anchored": 0.7869
+   },
+   "0.05": {
+    "frozen method": 0.8758,
+    "first judge, version 2": 0.8917,
+    "two judges, round 3": 0.8481,
+    "two judges, anchored": 0.8333
+   }
+  }
+ },
+ "orchid": {
+  "own_share": 0.875,
+  "cells": {
+   "own": {
+    "frozen method": 0.8992,
+    "first judge, version 2": 0.9106,
+    "two judges, round 3": 0.9268,
+    "two judges, anchored": 0.9422
+   },
+   "0.50": {
+    "frozen method": 0.9521,
+    "first judge, version 2": 0.9418,
+    "two judges, round 3": 0.9603,
+    "two judges, anchored": 0.9431
+   },
+   "0.25": {
+    "frozen method": 0.9205,
+    "first judge, version 2": 0.8959,
+    "two judges, round 3": 0.9266,
+    "two judges, anchored": 0.8971
+   },
+   "0.10": {
+    "frozen method": 0.8893,
+    "first judge, version 2": 0.8817,
+    "two judges, round 3": 0.911,
+    "two judges, anchored": 0.8962
+   },
+   "0.05": {
+    "frozen method": 0.7927,
+    "first judge, version 2": 0.8742,
+    "two judges, round 3": 0.8465,
+    "two judges, anchored": 0.9184
+   },
+   "0.02": {
+    "frozen method": 0.8781,
+    "first judge, version 2": 0.9298,
+    "two judges, round 3": 0.9117,
+    "two judges, anchored": 0.9525
+   }
+  }
+ },
+ "tcga": {
+  "own_share": 0.829,
+  "cells": {
+   "own": {
+    "frozen method": 0.9769,
+    "first judge, version 2": 0.9937,
+    "two judges, round 3": 0.9674,
+    "two judges, anchored": 0.9944
+   },
+   "0.50": {
+    "frozen method": 0.9855,
+    "first judge, version 2": 0.9918,
+    "two judges, round 3": 0.98,
+    "two judges, anchored": 0.9816
+   },
+   "0.25": {
+    "frozen method": 0.9882,
+    "first judge, version 2": 0.9918,
+    "two judges, round 3": 0.972,
+    "two judges, anchored": 0.9853
+   }
+  }
+ },
+ "ndbfine": {
+  "own_share": 0.622,
+  "cells": {
+   "own": {
+    "frozen method": 0.9597,
+    "first judge, version 2": 0.9592,
+    "two judges, round 3": 0.9577,
+    "two judges, anchored": 0.957
+   },
+   "0.50": {
+    "frozen method": 0.9673,
+    "first judge, version 2": 0.9552,
+    "two judges, round 3": 0.9712,
+    "two judges, anchored": 0.9607
+   },
+   "0.25": {
+    "frozen method": 0.9564,
+    "first judge, version 2": 0.9531,
+    "two judges, round 3": 0.9514,
+    "two judges, anchored": 0.9617
+   }
+  }
+ },
+ "ndbcoarse": {
+  "own_share": 0.608,
+  "cells": {
+   "own": {
+    "frozen method": 0.9382,
+    "first judge, version 2": 0.9295,
+    "two judges, round 3": 0.9506,
+    "two judges, anchored": 0.9469
+   },
+   "0.50": {
+    "frozen method": 0.9414,
+    "first judge, version 2": 0.9275,
+    "two judges, round 3": 0.9564,
+    "two judges, anchored": 0.9512
+   },
+   "0.25": {
+    "frozen method": 0.8818,
+    "first judge, version 2": 0.8688,
+    "two judges, round 3": 0.8947,
+    "two judges, anchored": 0.8981
+   }
+  }
+ },
+ "alexandria400": {
+  "own_share": 0.114,
+  "cells": {
+   "own": {
+    "frozen method": 1.0,
+    "first judge, version 2": 1.0,
+    "two judges, round 3": 0.9863,
+    "two judges, anchored": 1.0
+   },
+   "0.10": {
+    "frozen method": 1.0,
+    "first judge, version 2": 1.0,
+    "two judges, round 3": 0.9893,
+    "two judges, anchored": 1.0
+   },
+   "0.05": {
+    "frozen method": 0.9681,
+    "first judge, version 2": 0.9977,
+    "two judges, round 3": 0.9224,
+    "two judges, anchored": 0.9993
+   },
+   "0.02": {
+    "frozen method": 0.79,
+    "first judge, version 2": 0.993,
+    "two judges, round 3": 0.9127,
+    "two judges, anchored": 0.9976
+   }
+  }
+ },
+ "ocdc": {
+  "own_share": 0.356,
+  "cells": {
+   "own": {
+    "frozen method": 0.9715,
+    "first judge, version 2": 0.9558,
+    "two judges, round 3": 0.9719,
+    "two judges, anchored": 0.9553
+   },
+   "0.25": {
+    "frozen method": 0.9661,
+    "first judge, version 2": 0.9506,
+    "two judges, round 3": 0.9521,
+    "two judges, anchored": 0.9573
+   },
+   "0.10": {
+    "frozen method": 0.9416,
+    "first judge, version 2": 0.941,
+    "two judges, round 3": 0.8837,
+    "two judges, anchored": 0.9486
+   },
+   "0.05": {
+    "frozen method": 0.7808,
+    "first judge, version 2": 0.9122,
+    "two judges, round 3": 0.7918,
+    "two judges, anchored": 0.9318
+   },
+   "0.02": {
+    "frozen method": 0.8743,
+    "first judge, version 2": 0.9742,
+    "two judges, round 3": 0.8789,
+    "two judges, anchored": 0.9841
+   }
+  }
+ },
+ "orchid_osmf": {
+  "own_share": 0.772,
+  "cells": {
+   "own": {
+    "frozen method": 0.924,
+    "first judge, version 2": 0.9215,
+    "two judges, round 3": 0.9035,
+    "two judges, anchored": 0.8854
+   },
+   "0.50": {
+    "frozen method": 0.9282,
+    "first judge, version 2": 0.9352,
+    "two judges, round 3": 0.8967,
+    "two judges, anchored": 0.8818
+   },
+   "0.25": {
+    "frozen method": 0.8906,
+    "first judge, version 2": 0.8969,
+    "two judges, round 3": 0.8365,
+    "two judges, anchored": 0.8419
+   },
+   "0.10": {
+    "frozen method": 0.8677,
+    "first judge, version 2": 0.9029,
+    "two judges, round 3": 0.8031,
+    "two judges, anchored": 0.8465
+   },
+   "0.05": {
+    "frozen method": 0.8489,
+    "first judge, version 2": 0.885,
+    "two judges, round 3": 0.8138,
+    "two judges, anchored": 0.8691
+   },
+   "0.02": {
+    "frozen method": 0.8831,
+    "first judge, version 2": 0.9215,
+    "two judges, round 3": 0.8415,
+    "two judges, anchored": 0.9292
+   }
+  }
+ },
+ "cptac": {
+  "own_share": 0.617,
+  "cells": {
+   "own": {
+    "frozen method": 0.9944,
+    "first judge, version 2": 0.9969,
+    "two judges, round 3": 0.9946,
+    "two judges, anchored": 0.9962
+   },
+   "0.50": {
+    "frozen method": 0.9955,
+    "first judge, version 2": 0.996,
+    "two judges, round 3": 0.9969,
+    "two judges, anchored": 0.994
+   },
+   "0.25": {
+    "frozen method": 0.9765,
+    "first judge, version 2": 0.9912,
+    "two judges, round 3": 0.9219,
+    "two judges, anchored": 0.9769
+   },
+   "0.10": {
+    "frozen method": 0.8617,
+    "first judge, version 2": 0.9987,
+    "two judges, round 3": 0.8133,
+    "two judges, anchored": 1.0
+   }
+  }
+ },
+ "alexandria 100x": {
+  "own_share": 0.498,
+  "cells": {
+   "own": {
+    "frozen method": 0.9757,
+    "first judge, version 2": 0.9724,
+    "two judges, round 3": 0.989,
+    "two judges, anchored": 0.9835
+   },
+   "0.25": {
+    "frozen method": 0.9673,
+    "first judge, version 2": 0.9776,
+    "two judges, round 3": 0.9859,
+    "two judges, anchored": 0.9864
+   },
+   "0.10": {
+    "frozen method": 0.9597,
+    "first judge, version 2": 0.9736,
+    "two judges, round 3": 0.9752,
+    "two judges, anchored": 0.9827
+   },
+   "0.05": {
+    "frozen method": 0.8806,
+    "first judge, version 2": 0.937,
+    "two judges, round 3": 0.9216,
+    "two judges, anchored": 0.9661
+   },
+   "0.02": {
+    "frozen method": 0.9087,
+    "first judge, version 2": 0.9454,
+    "two judges, round 3": 0.9492,
+    "two judges, anchored": 0.9701
+   }
+  }
+ },
+ "alexandria 400x": {
+  "own_share": 0.449,
+  "cells": {
+   "own": {
+    "frozen method": 1.0,
+    "first judge, version 2": 1.0,
+    "two judges, round 3": 1.0,
+    "two judges, anchored": 1.0
+   },
+   "0.25": {
+    "frozen method": 1.0,
+    "first judge, version 2": 1.0,
+    "two judges, round 3": 0.9976,
+    "two judges, anchored": 0.9998
+   },
+   "0.10": {
+    "frozen method": 0.9999,
+    "first judge, version 2": 0.9999,
+    "two judges, round 3": 0.9715,
+    "two judges, anchored": 0.9994
+   },
+   "0.05": {
+    "frozen method": 0.9772,
+    "first judge, version 2": 0.9997,
+    "two judges, round 3": 0.8906,
+    "two judges, anchored": 0.9991
+   },
+   "0.02": {
+    "frozen method": 0.8798,
+    "first judge, version 2": 0.9982,
+    "two judges, round 3": 0.8754,
+    "two judges, anchored": 0.9993
+   }
+  }
+ },
+ "sinai, normal against OSCC": {
+  "own_share": 0.575,
+  "cells": {
+   "own": {
+    "frozen method": 0.9889,
+    "first judge, version 2": 0.9817,
+    "two judges, round 3": 0.9879,
+    "two judges, anchored": 0.9903
+   },
+   "0.50": {
+    "frozen method": 0.9928,
+    "first judge, version 2": 0.9865,
+    "two judges, round 3": 0.9952,
+    "two judges, anchored": 0.9883
+   },
+   "0.25": {
+    "frozen method": 0.9586,
+    "first judge, version 2": 0.9564,
+    "two judges, round 3": 0.9648,
+    "two judges, anchored": 0.9597
+   },
+   "0.10": {
+    "frozen method": 0.8037,
+    "first judge, version 2": 0.9171,
+    "two judges, round 3": 0.852,
+    "two judges, anchored": 0.9488
+   }
+  }
+ },
+ "gumed, non-tumour against carcinoma": {
+  "own_share": 0.545,
+  "cells": {
+   "own": {
+    "frozen method": 0.8967,
+    "first judge, version 2": 0.8705,
+    "two judges, round 3": 0.8878,
+    "two judges, anchored": 0.8534
+   },
+   "0.50": {
+    "frozen method": 0.9076,
+    "first judge, version 2": 0.8863,
+    "two judges, round 3": 0.8978,
+    "two judges, anchored": 0.8529
+   },
+   "0.25": {
+    "frozen method": 0.76,
+    "first judge, version 2": 0.8425,
+    "two judges, round 3": 0.764,
+    "two judges, anchored": 0.8192
+   },
+   "0.10": {
+    "frozen method": 0.6487,
+    "first judge, version 2": 0.8221,
+    "two judges, round 3": 0.6686,
+    "two judges, anchored": 0.8057
+   },
+   "0.05": {
+    "frozen method": 0.5908,
+    "first judge, version 2": 0.8085,
+    "two judges, round 3": 0.6902,
+    "two judges, anchored": 0.8301
+   }
+  }
+ }
+}

@@ -1,0 +1,109 @@
+
+sinai, normal and benign against OSCC (own share of cancer 0.33)
+   own   frozen method 0.881  first judge, version 2 0.866  two judges, round 3 0.940  two judges, anchored 0.916
+   0.25  frozen method 0.875  first judge, version 2 0.864  two judges, round 3 0.926  two judges, anchored 0.914
+   0.10  frozen method 0.781  first judge, version 2 0.848  two judges, round 3 0.816  two judges, anchored 0.896
+   0.05  frozen method 0.728  first judge, version 2 0.849  two judges, round 3 0.771  two judges, anchored 0.915
+
+gumed, benign tumours against carcinoma (own share of cancer 0.47)
+   own   frozen method 0.841  first judge, version 2 0.846  two judges, round 3 0.929  two judges, anchored 0.899
+   0.25  frozen method 0.790  first judge, version 2 0.821  two judges, round 3 0.876  two judges, anchored 0.861
+   0.10  frozen method 0.719  first judge, version 2 0.795  two judges, round 3 0.784  two judges, anchored 0.836
+   0.05  frozen method 0.680  first judge, version 2 0.804  two judges, round 3 0.715  two judges, anchored 0.828
+
+gumed, all non-cancer against carcinoma (own share of cancer 0.34)
+   own   frozen method 0.855  first judge, version 2 0.841  two judges, round 3 0.895  two judges, anchored 0.861
+   0.25  frozen method 0.833  first judge, version 2 0.835  two judges, round 3 0.878  two judges, anchored 0.861
+   0.10  frozen method 0.745  first judge, version 2 0.831  two judges, round 3 0.757  two judges, anchored 0.836
+   0.05  frozen method 0.707  first judge, version 2 0.827  two judges, round 3 0.737  two judges, anchored 0.839
+   0.02  frozen method 0.709  first judge, version 2 0.834  two judges, round 3 0.765  two judges, anchored 0.872
+
+rahman100 (own share of cancer 0.84)
+   own   frozen method 0.894  first judge, version 2 0.894  two judges, round 3 0.906  two judges, anchored 0.911
+   0.50  frozen method 0.899  first judge, version 2 0.887  two judges, round 3 0.917  two judges, anchored 0.903
+   0.25  frozen method 0.858  first judge, version 2 0.885  two judges, round 3 0.850  two judges, anchored 0.895
+   0.10  frozen method 0.780  first judge, version 2 0.853  two judges, round 3 0.803  two judges, anchored 0.873
+
+rahman400 (own share of cancer 0.72)
+   own   frozen method 0.841  first judge, version 2 0.843  two judges, round 3 0.806  two judges, anchored 0.809
+   0.50  frozen method 0.847  first judge, version 2 0.849  two judges, round 3 0.811  two judges, anchored 0.801
+   0.25  frozen method 0.849  first judge, version 2 0.859  two judges, round 3 0.806  two judges, anchored 0.797
+   0.10  frozen method 0.835  first judge, version 2 0.842  two judges, round 3 0.810  two judges, anchored 0.787
+   0.05  frozen method 0.876  first judge, version 2 0.892  two judges, round 3 0.848  two judges, anchored 0.833
+
+orchid (own share of cancer 0.88)
+   own   frozen method 0.899  first judge, version 2 0.911  two judges, round 3 0.927  two judges, anchored 0.942
+   0.50  frozen method 0.952  first judge, version 2 0.942  two judges, round 3 0.960  two judges, anchored 0.943
+   0.25  frozen method 0.920  first judge, version 2 0.896  two judges, round 3 0.927  two judges, anchored 0.897
+   0.10  frozen method 0.889  first judge, version 2 0.882  two judges, round 3 0.911  two judges, anchored 0.896
+   0.05  frozen method 0.793  first judge, version 2 0.874  two judges, round 3 0.847  two judges, anchored 0.918
+   0.02  frozen method 0.878  first judge, version 2 0.930  two judges, round 3 0.912  two judges, anchored 0.953
+
+tcga (own share of cancer 0.83)
+   own   frozen method 0.977  first judge, version 2 0.994  two judges, round 3 0.967  two judges, anchored 0.994
+   0.50  frozen method 0.986  first judge, version 2 0.992  two judges, round 3 0.980  two judges, anchored 0.982
+   0.25  frozen method 0.988  first judge, version 2 0.992  two judges, round 3 0.972  two judges, anchored 0.985
+
+ndbfine (own share of cancer 0.62)
+   own   frozen method 0.960  first judge, version 2 0.959  two judges, round 3 0.958  two judges, anchored 0.957
+   0.50  frozen method 0.967  first judge, version 2 0.955  two judges, round 3 0.971  two judges, anchored 0.961
+   0.25  frozen method 0.956  first judge, version 2 0.953  two judges, round 3 0.951  two judges, anchored 0.962
+
+ndbcoarse (own share of cancer 0.61)
+   own   frozen method 0.938  first judge, version 2 0.929  two judges, round 3 0.951  two judges, anchored 0.947
+   0.50  frozen method 0.941  first judge, version 2 0.927  two judges, round 3 0.956  two judges, anchored 0.951
+   0.25  frozen method 0.882  first judge, version 2 0.869  two judges, round 3 0.895  two judges, anchored 0.898
+
+alexandria400 (own share of cancer 0.11)
+   own   frozen method 1.000  first judge, version 2 1.000  two judges, round 3 0.986  two judges, anchored 1.000
+   0.10  frozen method 1.000  first judge, version 2 1.000  two judges, round 3 0.989  two judges, anchored 1.000
+   0.05  frozen method 0.968  first judge, version 2 0.998  two judges, round 3 0.922  two judges, anchored 0.999
+   0.02  frozen method 0.790  first judge, version 2 0.993  two judges, round 3 0.913  two judges, anchored 0.998
+
+ocdc (own share of cancer 0.36)
+   own   frozen method 0.972  first judge, version 2 0.956  two judges, round 3 0.972  two judges, anchored 0.955
+   0.25  frozen method 0.966  first judge, version 2 0.951  two judges, round 3 0.952  two judges, anchored 0.957
+   0.10  frozen method 0.942  first judge, version 2 0.941  two judges, round 3 0.884  two judges, anchored 0.949
+   0.05  frozen method 0.781  first judge, version 2 0.912  two judges, round 3 0.792  two judges, anchored 0.932
+   0.02  frozen method 0.874  first judge, version 2 0.974  two judges, round 3 0.879  two judges, anchored 0.984
+
+orchid_osmf (own share of cancer 0.77)
+   own   frozen method 0.924  first judge, version 2 0.921  two judges, round 3 0.903  two judges, anchored 0.885
+   0.50  frozen method 0.928  first judge, version 2 0.935  two judges, round 3 0.897  two judges, anchored 0.882
+   0.25  frozen method 0.891  first judge, version 2 0.897  two judges, round 3 0.837  two judges, anchored 0.842
+   0.10  frozen method 0.868  first judge, version 2 0.903  two judges, round 3 0.803  two judges, anchored 0.847
+   0.05  frozen method 0.849  first judge, version 2 0.885  two judges, round 3 0.814  two judges, anchored 0.869
+   0.02  frozen method 0.883  first judge, version 2 0.921  two judges, round 3 0.842  two judges, anchored 0.929
+
+cptac (own share of cancer 0.62)
+   own   frozen method 0.994  first judge, version 2 0.997  two judges, round 3 0.995  two judges, anchored 0.996
+   0.50  frozen method 0.996  first judge, version 2 0.996  two judges, round 3 0.997  two judges, anchored 0.994
+   0.25  frozen method 0.977  first judge, version 2 0.991  two judges, round 3 0.922  two judges, anchored 0.977
+   0.10  frozen method 0.862  first judge, version 2 0.999  two judges, round 3 0.813  two judges, anchored 1.000
+
+alexandria 100x (own share of cancer 0.50)
+   own   frozen method 0.976  first judge, version 2 0.972  two judges, round 3 0.989  two judges, anchored 0.984
+   0.25  frozen method 0.967  first judge, version 2 0.978  two judges, round 3 0.986  two judges, anchored 0.986
+   0.10  frozen method 0.960  first judge, version 2 0.974  two judges, round 3 0.975  two judges, anchored 0.983
+   0.05  frozen method 0.881  first judge, version 2 0.937  two judges, round 3 0.922  two judges, anchored 0.966
+   0.02  frozen method 0.909  first judge, version 2 0.945  two judges, round 3 0.949  two judges, anchored 0.970
+
+alexandria 400x (own share of cancer 0.45)
+   own   frozen method 1.000  first judge, version 2 1.000  two judges, round 3 1.000  two judges, anchored 1.000
+   0.25  frozen method 1.000  first judge, version 2 1.000  two judges, round 3 0.998  two judges, anchored 1.000
+   0.10  frozen method 1.000  first judge, version 2 1.000  two judges, round 3 0.972  two judges, anchored 0.999
+   0.05  frozen method 0.977  first judge, version 2 1.000  two judges, round 3 0.891  two judges, anchored 0.999
+   0.02  frozen method 0.880  first judge, version 2 0.998  two judges, round 3 0.875  two judges, anchored 0.999
+
+sinai, normal against OSCC (own share of cancer 0.57)
+   own   frozen method 0.989  first judge, version 2 0.982  two judges, round 3 0.988  two judges, anchored 0.990
+   0.50  frozen method 0.993  first judge, version 2 0.987  two judges, round 3 0.995  two judges, anchored 0.988
+   0.25  frozen method 0.959  first judge, version 2 0.956  two judges, round 3 0.965  two judges, anchored 0.960
+   0.10  frozen method 0.804  first judge, version 2 0.917  two judges, round 3 0.852  two judges, anchored 0.949
+
+gumed, non-tumour against carcinoma (own share of cancer 0.55)
+   own   frozen method 0.897  first judge, version 2 0.871  two judges, round 3 0.888  two judges, anchored 0.853
+   0.50  frozen method 0.908  first judge, version 2 0.886  two judges, round 3 0.898  two judges, anchored 0.853
+   0.25  frozen method 0.760  first judge, version 2 0.843  two judges, round 3 0.764  two judges, anchored 0.819
+   0.10  frozen method 0.649  first judge, version 2 0.822  two judges, round 3 0.669  two judges, anchored 0.806
+   0.05  frozen method 0.591  first judge, version 2 0.808  two judges, round 3 0.690  two judges, anchored 0.830

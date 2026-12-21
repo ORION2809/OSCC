@@ -2,6 +2,7 @@
 
   python tools/portability/gumed_features.py list              # write the slide list from the public catalogue
   python tools/portability/gumed_features.py [parallel slides, default 5]
+  python tools/portability/gumed_features.py more [parallel slides, default 4]   # 48 further tiles per slide (not the other malignant tumours)
 
 The collection ("ZMDL-GUMED"): about 19,800 scanned slides of every organ, published one by one, each with a DOI,
 in the open research data catalogue of Gdańsk University of Technology (mostwiedzy.pl, "Bridge of Data" project),
@@ -41,6 +42,9 @@ From each tile, as for CPTAC:
   um57    the whole tile resized to 224: 0.556 um per pixel, the nearest this layout gives to the second (0.57)
 Requests are kept light for the catalogue's server: 5 slides at a time, one request each at any moment.
 Store: work/portability/out/store_gumed[__encoder]/ (index.json and part files), nothing but features.
+"more" continues each slide's random order of tissue cells where the first read stopped and stores up to 48 further tiles in
+store_gumed_more[__encoder]/, so that the first 16, 32 or 64 tiles of a slide can be compared (load_gumed(encoder, tiles=64)).
+It was added on 19 December after the first results: on whole surgical slides the tumour fills a minority of sixteen random tiles.
 ORALPATH_ENCODERS=uni,phikon computes a second encoder in the same pass.
 """
 from __future__ import annotations
@@ -320,8 +324,43 @@ def read(row: dict) -> dict:
         return {"error": f"{row['id']}: {type(exc).__name__}: {str(exc)[:90]}"}
 
 
-def load_gumed(encoder: str = "uni") -> tuple[list[dict], dict[str, list[np.ndarray]]]:
-    """Slide records and, per scale ("nd16", "nd11"), the tile features of every slide."""
+MORE_TILES, MORE_FETCH = 48, 120
+
+
+def more_path(encoder: str = "uni") -> Path:
+    return OUT / ("store_gumed_more" if encoder == "uni" else f"store_gumed_more__{encoder}")
+
+
+def read_more(row: dict) -> dict:
+    """Further tiles of a slide already in the store: the same random order of tissue cells, from where the first read stopped."""
+    try:
+        sl = Slide(row)
+        cells = sl.cells()
+        if len(cells) != row["tissue_cells"]:
+            return {"error": f"{row['id']}: the overview gives {len(cells)} tissue cells now, {row['tissue_cells']} at the first read"}
+        order = np.random.default_rng(zlib.crc32(row["id"].encode())).permutation(len(cells))
+        tiles, tried = [], 0
+        for k in order[row["tried"]:row["tried"] + MORE_FETCH]:
+            if len(tiles) >= MORE_TILES:
+                break
+            t = sl.tile(*cells[k])
+            tried += 1
+            if t.size == (TILE_PX, TILE_PX) and tissue_fraction(t) >= 0.5:
+                tiles.append(t)
+        sl.close()
+        tile_um = sl.mpp * sl.cell / TILE_PX
+        side = int(round(224 * STD_UM / tile_um))
+        lo = (TILE_PX - side) // 2
+        std = [t.crop((lo, lo, lo + side, lo + side)).resize((224, 224), Image.BICUBIC if side < 224 else Image.LANCZOS) for t in tiles]
+        wide = [t.resize((224, 224), Image.LANCZOS) for t in tiles]
+        return {"info": {"id": row["id"], "n_more": len(tiles), "tried_more": tried, "fetched_mb": round(sl.fetched / 1e6, 2)}, "std": std, "um57": wide}
+    except Exception as exc:
+        return {"error": f"{row['id']}: {type(exc).__name__}: {str(exc)[:90]}"}
+
+
+def load_gumed(encoder: str = "uni", tiles: int = 16) -> tuple[list[dict], dict[str, list[np.ndarray]]]:
+    """Slide records and, per scale ("nd16", "nd11"), the tile features of every slide. tiles > 16 adds the further tiles of
+    store_gumed_more (slides without further tiles keep their sixteen), cut to `tiles` in the order they were drawn."""
     store = store_path(encoder)
     index = json.loads((store / "index.json").read_text()) if (store / "index.json").exists() else []
     parts: dict[int, dict] = {}
@@ -332,12 +371,80 @@ def load_gumed(encoder: str = "uni") -> tuple[list[dict], dict[str, list[np.ndar
                 parts[r["part"]] = {k: z[k] for k in z.files}
         feats["nd16"].append(parts[r["part"]][f"std|{r['id']}"].astype(np.float32))
         feats["nd11"].append(parts[r["part"]][f"um57|{r['id']}"].astype(np.float32))
+    more = more_path(encoder)
+    if tiles > 16 and (more / "index.json").exists():
+        extra_index = {r["id"]: r for r in json.loads((more / "index.json").read_text())}
+        extra_parts: dict[int, dict] = {}
+        for i, r in enumerate(index):
+            e = extra_index.get(r["id"])
+            if e is None or e["n_more"] == 0:
+                continue
+            if e["part"] not in extra_parts:
+                with np.load(more / f"part_{e['part']:04d}.npz") as z:
+                    extra_parts[e["part"]] = {k: z[k] for k in z.files}
+            for scale, key in (("nd16", "std"), ("nd11", "um57")):
+                feats[scale][i] = np.concatenate([feats[scale][i], extra_parts[e["part"]][f"{key}|{r['id']}"].astype(np.float32)])[:tiles]
     return index, feats
+
+
+def main_more(workers: int) -> int:
+    base = json.loads((store_path(ENCODERS[0]) / "index.json").read_text())
+    rows = [r for r in base if r["cls"] != "other_cancer"]
+    stores = {e: more_path(e) for e in ENCODERS}
+    for st in stores.values():
+        st.mkdir(parents=True, exist_ok=True)
+    first = stores[ENCODERS[0]]
+    index = json.loads((first / "index.json").read_text()) if (first / "index.json").exists() else []
+    have = {r["id"] for r in index}
+    todo = [r for r in rows if r["id"] not in have]
+    print(f"gumed, further tiles ({', '.join(ENCODERS)}): {len(have)} slides done, {len(todo)} to read", flush=True)
+    if not todo:
+        return 0
+    import encoder as enc
+    from encoder import embed
+    models = {e: enc.load(e) for e in ENCODERS}
+    part = max([r["part"] for r in index], default=-1) + 1
+    buf: dict[str, dict[str, np.ndarray]] = {e: {} for e in ENCODERS}
+    new, done, t0 = [], 0, time.time()
+
+    def flush() -> None:
+        nonlocal part, buf, new, index
+        if not new:
+            return
+        index += [{**r, "part": part} for r in new]
+        for e, store in stores.items():
+            np.savez(store / f"part_{part:04d}.tmp.npz", **buf[e])
+            (store / f"part_{part:04d}.tmp.npz").replace(store / f"part_{part:04d}.npz")
+            (store / "index.json.tmp").write_text(json.dumps(index))
+            (store / "index.json.tmp").replace(store / "index.json")
+        part, buf, new = part + 1, {e: {} for e in ENCODERS}, []
+
+    with ThreadPoolExecutor(workers) as pool:
+        for fut in as_completed([pool.submit(read_more, r) for r in todo]):
+            res = fut.result()
+            done += 1
+            if "error" in res:
+                print("  skipped:", res["error"], flush=True)
+                continue
+            if res["std"]:
+                for name, model in models.items():
+                    e = embed(model, res["std"] + res["um57"])
+                    buf[name][f"std|{res['info']['id']}"] = e[:len(res["std"])].astype(np.float16)
+                    buf[name][f"um57|{res['info']['id']}"] = e[len(res["std"]):].astype(np.float16)
+            new.append(res["info"])
+            if len(new) >= 20:
+                flush()
+                print(f"  {done}/{len(todo)} slides read, {len(index)} done, {time.time() - t0:.0f}s", flush=True)
+    flush()
+    print(f"done: further tiles for {len(index)} slides", flush=True)
+    return 0
 
 
 def main() -> int:
     if sys.argv[1:] == ["list"]:
         return write_list()
+    if sys.argv[1:2] == ["more"]:
+        return main_more(int(sys.argv[2]) if len(sys.argv) > 2 else 4)
     workers = int(sys.argv[1]) if len(sys.argv) > 1 else 5
     rows = [r for r in json.loads(SLIDES.read_text()) if r.get("uuid") and r.get("mpp") and 0.1 < r["mpp"] < 0.7]
     if len(sys.argv) > 2:                                         # a first few slides only, to try the reader

@@ -1,0 +1,866 @@
+{
+ "rahman100": {
+  "own_share": 0.837,
+  "cells": {
+   "own": {
+    "plain average": 0.881,
+    "agreement": 0.8832,
+    "frozen adaptation": 0.8943,
+    "anchored, at least 8": 0.8993,
+    "anchored, at least 15": 0.8993,
+    "anchored, at least 25": 0.8993,
+    "anchored, soft": 0.8986,
+    "smoothing": 0.905,
+    "smoothing, then anchored at least 15": 0.907
+   },
+   "0.50": {
+    "plain average": 0.8716,
+    "agreement": 0.8741,
+    "frozen adaptation": 0.8991,
+    "anchored, at least 8": 0.8867,
+    "anchored, at least 15": 0.8834,
+    "anchored, at least 25": 0.8834,
+    "anchored, soft": 0.8833,
+    "smoothing": 0.8785,
+    "smoothing, then anchored at least 15": 0.8816
+   },
+   "0.25": {
+    "plain average": 0.8578,
+    "agreement": 0.862,
+    "frozen adaptation": 0.8291,
+    "anchored, at least 8": 0.8575,
+    "anchored, at least 15": 0.8554,
+    "anchored, at least 25": 0.8562,
+    "anchored, soft": 0.8588,
+    "smoothing": 0.8164,
+    "smoothing, then anchored at least 15": 0.8126
+   },
+   "0.10": {
+    "plain average": 0.8777,
+    "agreement": 0.8847,
+    "frozen adaptation": 0.7736,
+    "anchored, at least 8": 0.8828,
+    "anchored, at least 15": 0.8828,
+    "anchored, at least 25": 0.8847,
+    "anchored, soft": 0.8835,
+    "smoothing": 0.7247,
+    "smoothing, then anchored at least 15": 0.7247
+   }
+  }
+ },
+ "rahman400": {
+  "own_share": 0.718,
+  "cells": {
+   "own": {
+    "plain average": 0.8364,
+    "agreement": 0.8407,
+    "frozen adaptation": 0.8403,
+    "anchored, at least 8": 0.844,
+    "anchored, at least 15": 0.844,
+    "anchored, at least 25": 0.844,
+    "anchored, soft": 0.8445,
+    "smoothing": 0.8644,
+    "smoothing, then anchored at least 15": 0.8587
+   },
+   "0.50": {
+    "plain average": 0.8412,
+    "agreement": 0.8473,
+    "frozen adaptation": 0.8462,
+    "anchored, at least 8": 0.8488,
+    "anchored, at least 15": 0.8488,
+    "anchored, at least 25": 0.8488,
+    "anchored, soft": 0.8494,
+    "smoothing": 0.8659,
+    "smoothing, then anchored at least 15": 0.8623
+   },
+   "0.25": {
+    "plain average": 0.8304,
+    "agreement": 0.8397,
+    "frozen adaptation": 0.8359,
+    "anchored, at least 8": 0.8395,
+    "anchored, at least 15": 0.8395,
+    "anchored, at least 25": 0.8395,
+    "anchored, soft": 0.8397,
+    "smoothing": 0.8281,
+    "smoothing, then anchored at least 15": 0.8275
+   },
+   "0.10": {
+    "plain average": 0.8293,
+    "agreement": 0.8377,
+    "frozen adaptation": 0.8314,
+    "anchored, at least 8": 0.8369,
+    "anchored, at least 15": 0.8369,
+    "anchored, at least 25": 0.8369,
+    "anchored, soft": 0.8369,
+    "smoothing": 0.7659,
+    "smoothing, then anchored at least 15": 0.7679
+   },
+   "0.05": {
+    "plain average": 0.8922,
+    "agreement": 0.8968,
+    "frozen adaptation": 0.8807,
+    "anchored, at least 8": 0.8956,
+    "anchored, at least 15": 0.8956,
+    "anchored, at least 25": 0.8956,
+    "anchored, soft": 0.8965,
+    "smoothing": 0.8004,
+    "smoothing, then anchored at least 15": 0.8049
+   }
+  }
+ },
+ "orchid": {
+  "own_share": 0.875,
+  "cells": {
+   "own": {
+    "plain average": 0.8665,
+    "agreement": 0.8778,
+    "frozen adaptation": 0.8994,
+    "anchored, at least 8": 0.9117,
+    "anchored, at least 15": 0.9117,
+    "anchored, at least 25": 0.9117,
+    "anchored, soft": 0.9109,
+    "smoothing": 0.9572,
+    "smoothing, then anchored at least 15": 0.9703
+   },
+   "0.50": {
+    "plain average": 0.8796,
+    "agreement": 0.8929,
+    "frozen adaptation": 0.9515,
+    "anchored, at least 8": 0.9319,
+    "anchored, at least 15": 0.9319,
+    "anchored, at least 25": 0.9319,
+    "anchored, soft": 0.9295,
+    "smoothing": 0.9711,
+    "smoothing, then anchored at least 15": 0.9814
+   },
+   "0.25": {
+    "plain average": 0.7646,
+    "agreement": 0.7803,
+    "frozen adaptation": 0.8086,
+    "anchored, at least 8": 0.7803,
+    "anchored, at least 15": 0.7803,
+    "anchored, at least 25": 0.7803,
+    "anchored, soft": 0.7803,
+    "smoothing": 0.9119,
+    "smoothing, then anchored at least 15": 0.9134
+   },
+   "0.10": {
+    "plain average": 0.8567,
+    "agreement": 0.8685,
+    "frozen adaptation": 0.8853,
+    "anchored, at least 8": 0.8685,
+    "anchored, at least 15": 0.8685,
+    "anchored, at least 25": 0.8685,
+    "anchored, soft": 0.8685,
+    "smoothing": 0.9647,
+    "smoothing, then anchored at least 15": 0.9647
+   },
+   "0.05": {
+    "plain average": 0.8769,
+    "agreement": 0.8878,
+    "frozen adaptation": 0.8576,
+    "anchored, at least 8": 0.8878,
+    "anchored, at least 15": 0.8878,
+    "anchored, at least 25": 0.8878,
+    "anchored, soft": 0.8878,
+    "smoothing": 0.9421,
+    "smoothing, then anchored at least 15": 0.9362
+   },
+   "0.02": {
+    "plain average": 0.8521,
+    "agreement": 0.8502,
+    "frozen adaptation": 0.8448,
+    "anchored, at least 8": 0.8482,
+    "anchored, at least 15": 0.8482,
+    "anchored, at least 25": 0.8482,
+    "anchored, soft": 0.8488,
+    "smoothing": 0.8521,
+    "smoothing, then anchored at least 15": 0.8521
+   }
+  }
+ },
+ "tcga": {
+  "own_share": 0.829,
+  "cells": {
+   "own": {
+    "plain average": 0.9793,
+    "agreement": 0.9825,
+    "frozen adaptation": 0.9811,
+    "anchored, at least 8": 0.9959,
+    "anchored, at least 15": 0.9959,
+    "anchored, at least 25": 0.9919,
+    "anchored, soft": 0.9951,
+    "smoothing": 0.9911,
+    "smoothing, then anchored at least 15": 0.9961
+   },
+   "0.50": {
+    "plain average": 0.9649,
+    "agreement": 0.9699,
+    "frozen adaptation": 0.9836,
+    "anchored, at least 8": 0.9897,
+    "anchored, at least 15": 0.9885,
+    "anchored, at least 25": 0.9805,
+    "anchored, soft": 0.9842,
+    "smoothing": 0.9897,
+    "smoothing, then anchored at least 15": 0.9886
+   },
+   "0.25": {
+    "plain average": 0.9664,
+    "agreement": 0.9694,
+    "frozen adaptation": 0.9756,
+    "anchored, at least 8": 0.9702,
+    "anchored, at least 15": 0.9694,
+    "anchored, at least 25": 0.9694,
+    "anchored, soft": 0.9707,
+    "smoothing": 0.9796,
+    "smoothing, then anchored at least 15": 0.9796
+   }
+  }
+ },
+ "ndbfine": {
+  "own_share": 0.622,
+  "cells": {
+   "own": {
+    "plain average": 0.9481,
+    "agreement": 0.9488,
+    "frozen adaptation": 0.9563,
+    "anchored, at least 8": 0.9563,
+    "anchored, at least 15": 0.9563,
+    "anchored, at least 25": 0.9502,
+    "anchored, soft": 0.9534,
+    "smoothing": 0.9589,
+    "smoothing, then anchored at least 15": 0.9589
+   },
+   "0.50": {
+    "plain average": 0.9412,
+    "agreement": 0.9415,
+    "frozen adaptation": 0.9565,
+    "anchored, at least 8": 0.9507,
+    "anchored, at least 15": 0.9476,
+    "anchored, at least 25": 0.9415,
+    "anchored, soft": 0.9477,
+    "smoothing": 0.9539,
+    "smoothing, then anchored at least 15": 0.9532
+   },
+   "0.25": {
+    "plain average": 0.9438,
+    "agreement": 0.942,
+    "frozen adaptation": 0.9489,
+    "anchored, at least 8": 0.9383,
+    "anchored, at least 15": 0.942,
+    "anchored, at least 25": 0.942,
+    "anchored, soft": 0.9407,
+    "smoothing": 0.941,
+    "smoothing, then anchored at least 15": 0.941
+   }
+  }
+ },
+ "ndbcoarse": {
+  "own_share": 0.608,
+  "cells": {
+   "own": {
+    "plain average": 0.9063,
+    "agreement": 0.917,
+    "frozen adaptation": 0.9387,
+    "anchored, at least 8": 0.9422,
+    "anchored, at least 15": 0.9422,
+    "anchored, at least 25": 0.9258,
+    "anchored, soft": 0.9343,
+    "smoothing": 0.935,
+    "smoothing, then anchored at least 15": 0.9366
+   },
+   "0.50": {
+    "plain average": 0.8962,
+    "agreement": 0.9061,
+    "frozen adaptation": 0.9375,
+    "anchored, at least 8": 0.9396,
+    "anchored, at least 15": 0.9232,
+    "anchored, at least 25": 0.9061,
+    "anchored, soft": 0.9215,
+    "smoothing": 0.9228,
+    "smoothing, then anchored at least 15": 0.9277
+   },
+   "0.25": {
+    "plain average": 0.8725,
+    "agreement": 0.8854,
+    "frozen adaptation": 0.8661,
+    "anchored, at least 8": 0.8854,
+    "anchored, at least 15": 0.8854,
+    "anchored, at least 25": 0.8854,
+    "anchored, soft": 0.8854,
+    "smoothing": 0.8681,
+    "smoothing, then anchored at least 15": 0.8681
+   }
+  }
+ },
+ "alexandria400": {
+  "own_share": 0.114,
+  "cells": {
+   "own": {
+    "plain average": 1.0,
+    "agreement": 1.0,
+    "frozen adaptation": 1.0,
+    "anchored, at least 8": 1.0,
+    "anchored, at least 15": 1.0,
+    "anchored, at least 25": 1.0,
+    "anchored, soft": 1.0,
+    "smoothing": 1.0,
+    "smoothing, then anchored at least 15": 1.0
+   },
+   "0.10": {
+    "plain average": 1.0,
+    "agreement": 1.0,
+    "frozen adaptation": 1.0,
+    "anchored, at least 8": 0.9992,
+    "anchored, at least 15": 0.9992,
+    "anchored, at least 25": 0.9992,
+    "anchored, soft": 0.9996,
+    "smoothing": 1.0,
+    "smoothing, then anchored at least 15": 0.9978
+   },
+   "0.05": {
+    "plain average": 1.0,
+    "agreement": 1.0,
+    "frozen adaptation": 0.9542,
+    "anchored, at least 8": 1.0,
+    "anchored, at least 15": 1.0,
+    "anchored, at least 25": 1.0,
+    "anchored, soft": 1.0,
+    "smoothing": 1.0,
+    "smoothing, then anchored at least 15": 1.0
+   },
+   "0.02": {
+    "plain average": 1.0,
+    "agreement": 1.0,
+    "frozen adaptation": 0.8744,
+    "anchored, at least 8": 1.0,
+    "anchored, at least 15": 1.0,
+    "anchored, at least 25": 1.0,
+    "anchored, soft": 1.0,
+    "smoothing": 0.9999,
+    "smoothing, then anchored at least 15": 0.9999
+   }
+  }
+ },
+ "ocdc": {
+  "own_share": 0.356,
+  "cells": {
+   "own": {
+    "plain average": 0.9346,
+    "agreement": 0.9415,
+    "frozen adaptation": 0.9716,
+    "anchored, at least 8": 0.9641,
+    "anchored, at least 15": 0.9641,
+    "anchored, at least 25": 0.9641,
+    "anchored, soft": 0.9629,
+    "smoothing": 0.9441,
+    "smoothing, then anchored at least 15": 0.9681
+   },
+   "0.25": {
+    "plain average": 0.9333,
+    "agreement": 0.9424,
+    "frozen adaptation": 0.9654,
+    "anchored, at least 8": 0.9484,
+    "anchored, at least 15": 0.9484,
+    "anchored, at least 25": 0.9484,
+    "anchored, soft": 0.9479,
+    "smoothing": 0.9511,
+    "smoothing, then anchored at least 15": 0.9591
+   },
+   "0.10": {
+    "plain average": 0.9497,
+    "agreement": 0.9566,
+    "frozen adaptation": 0.9564,
+    "anchored, at least 8": 0.9567,
+    "anchored, at least 15": 0.9567,
+    "anchored, at least 25": 0.9567,
+    "anchored, soft": 0.9565,
+    "smoothing": 0.9613,
+    "smoothing, then anchored at least 15": 0.9542
+   },
+   "0.05": {
+    "plain average": 0.9757,
+    "agreement": 0.9762,
+    "frozen adaptation": 0.9247,
+    "anchored, at least 8": 0.9749,
+    "anchored, at least 15": 0.9749,
+    "anchored, at least 25": 0.9749,
+    "anchored, soft": 0.9745,
+    "smoothing": 0.9874,
+    "smoothing, then anchored at least 15": 0.9707
+   },
+   "0.02": {
+    "plain average": 0.9544,
+    "agreement": 0.9589,
+    "frozen adaptation": 0.811,
+    "anchored, at least 8": 0.9589,
+    "anchored, at least 15": 0.9589,
+    "anchored, at least 25": 0.9589,
+    "anchored, soft": 0.9589,
+    "smoothing": 0.9351,
+    "smoothing, then anchored at least 15": 0.9351
+   }
+  }
+ },
+ "orchid_osmf": {
+  "own_share": 0.772,
+  "cells": {
+   "own": {
+    "plain average": 0.886,
+    "agreement": 0.9009,
+    "frozen adaptation": 0.9243,
+    "anchored, at least 8": 0.9242,
+    "anchored, at least 15": 0.9242,
+    "anchored, at least 25": 0.9242,
+    "anchored, soft": 0.9238,
+    "smoothing": 0.9614,
+    "smoothing, then anchored at least 15": 0.9651
+   },
+   "0.50": {
+    "plain average": 0.8911,
+    "agreement": 0.9046,
+    "frozen adaptation": 0.929,
+    "anchored, at least 8": 0.9277,
+    "anchored, at least 15": 0.9277,
+    "anchored, at least 25": 0.9277,
+    "anchored, soft": 0.9267,
+    "smoothing": 0.9641,
+    "smoothing, then anchored at least 15": 0.9693
+   },
+   "0.25": {
+    "plain average": 0.8235,
+    "agreement": 0.8384,
+    "frozen adaptation": 0.8301,
+    "anchored, at least 8": 0.8381,
+    "anchored, at least 15": 0.8381,
+    "anchored, at least 25": 0.8381,
+    "anchored, soft": 0.8381,
+    "smoothing": 0.9084,
+    "smoothing, then anchored at least 15": 0.9084
+   },
+   "0.10": {
+    "plain average": 0.8529,
+    "agreement": 0.8619,
+    "frozen adaptation": 0.849,
+    "anchored, at least 8": 0.8619,
+    "anchored, at least 15": 0.8619,
+    "anchored, at least 25": 0.8619,
+    "anchored, soft": 0.8619,
+    "smoothing": 0.9194,
+    "smoothing, then anchored at least 15": 0.9164
+   },
+   "0.05": {
+    "plain average": 0.8822,
+    "agreement": 0.8923,
+    "frozen adaptation": 0.8347,
+    "anchored, at least 8": 0.8923,
+    "anchored, at least 15": 0.8923,
+    "anchored, at least 25": 0.8923,
+    "anchored, soft": 0.8923,
+    "smoothing": 0.918,
+    "smoothing, then anchored at least 15": 0.918
+   },
+   "0.02": {
+    "plain average": 0.8908,
+    "agreement": 0.8962,
+    "frozen adaptation": 0.7808,
+    "anchored, at least 8": 0.8836,
+    "anchored, at least 15": 0.8836,
+    "anchored, at least 25": 0.8836,
+    "anchored, soft": 0.8871,
+    "smoothing": 0.8749,
+    "smoothing, then anchored at least 15": 0.8749
+   }
+  }
+ },
+ "cptac": {
+  "own_share": 0.617,
+  "cells": {
+   "own": {
+    "plain average": 0.9881,
+    "agreement": 0.9899,
+    "frozen adaptation": 0.9944,
+    "anchored, at least 8": 0.9978,
+    "anchored, at least 15": 0.9978,
+    "anchored, at least 25": 0.9978,
+    "anchored, soft": 0.9973,
+    "smoothing": 0.9048,
+    "smoothing, then anchored at least 15": 0.9255
+   },
+   "0.50": {
+    "plain average": 0.9918,
+    "agreement": 0.9941,
+    "frozen adaptation": 0.9936,
+    "anchored, at least 8": 0.9978,
+    "anchored, at least 15": 0.9978,
+    "anchored, at least 25": 0.9978,
+    "anchored, soft": 0.9976,
+    "smoothing": 0.9281,
+    "smoothing, then anchored at least 15": 0.9454
+   },
+   "0.25": {
+    "plain average": 0.9948,
+    "agreement": 0.995,
+    "frozen adaptation": 0.9781,
+    "anchored, at least 8": 0.9825,
+    "anchored, at least 15": 0.982,
+    "anchored, at least 25": 0.9824,
+    "anchored, soft": 0.99,
+    "smoothing": 0.86,
+    "smoothing, then anchored at least 15": 0.8475
+   },
+   "0.10": {
+    "plain average": 0.9982,
+    "agreement": 0.9953,
+    "frozen adaptation": 0.8229,
+    "anchored, at least 8": 0.9947,
+    "anchored, at least 15": 0.9953,
+    "anchored, at least 25": 0.9953,
+    "anchored, soft": 0.9954,
+    "smoothing": 0.7314,
+    "smoothing, then anchored at least 15": 0.7314
+   }
+  }
+ },
+ "alexandria 100x": {
+  "own_share": 0.498,
+  "cells": {
+   "own": {
+    "plain average": 0.9583,
+    "agreement": 0.9652,
+    "frozen adaptation": 0.975,
+    "anchored, at least 8": 0.9747,
+    "anchored, at least 15": 0.9747,
+    "anchored, at least 25": 0.9747,
+    "anchored, soft": 0.9747,
+    "smoothing": 0.9841,
+    "smoothing, then anchored at least 15": 0.9852
+   },
+   "0.25": {
+    "plain average": 0.9596,
+    "agreement": 0.9667,
+    "frozen adaptation": 0.9624,
+    "anchored, at least 8": 0.9679,
+    "anchored, at least 15": 0.9679,
+    "anchored, at least 25": 0.9679,
+    "anchored, soft": 0.9678,
+    "smoothing": 0.9808,
+    "smoothing, then anchored at least 15": 0.9786
+   },
+   "0.10": {
+    "plain average": 0.9518,
+    "agreement": 0.9603,
+    "frozen adaptation": 0.9287,
+    "anchored, at least 8": 0.9603,
+    "anchored, at least 15": 0.9603,
+    "anchored, at least 25": 0.9603,
+    "anchored, soft": 0.9603,
+    "smoothing": 0.9685,
+    "smoothing, then anchored at least 15": 0.9654
+   },
+   "0.05": {
+    "plain average": 0.9461,
+    "agreement": 0.9559,
+    "frozen adaptation": 0.8903,
+    "anchored, at least 8": 0.9533,
+    "anchored, at least 15": 0.9533,
+    "anchored, at least 25": 0.9533,
+    "anchored, soft": 0.9539,
+    "smoothing": 0.9389,
+    "smoothing, then anchored at least 15": 0.933
+   },
+   "0.02": {
+    "plain average": 0.95,
+    "agreement": 0.958,
+    "frozen adaptation": 0.9479,
+    "anchored, at least 8": 0.958,
+    "anchored, at least 15": 0.958,
+    "anchored, at least 25": 0.958,
+    "anchored, soft": 0.958,
+    "smoothing": 0.93,
+    "smoothing, then anchored at least 15": 0.93
+   }
+  }
+ },
+ "alexandria 400x": {
+  "own_share": 0.449,
+  "cells": {
+   "own": {
+    "plain average": 1.0,
+    "agreement": 1.0,
+    "frozen adaptation": 1.0,
+    "anchored, at least 8": 1.0,
+    "anchored, at least 15": 1.0,
+    "anchored, at least 25": 1.0,
+    "anchored, soft": 1.0,
+    "smoothing": 1.0,
+    "smoothing, then anchored at least 15": 1.0
+   },
+   "0.25": {
+    "plain average": 1.0,
+    "agreement": 1.0,
+    "frozen adaptation": 1.0,
+    "anchored, at least 8": 1.0,
+    "anchored, at least 15": 1.0,
+    "anchored, at least 25": 1.0,
+    "anchored, soft": 1.0,
+    "smoothing": 1.0,
+    "smoothing, then anchored at least 15": 1.0
+   },
+   "0.10": {
+    "plain average": 1.0,
+    "agreement": 1.0,
+    "frozen adaptation": 1.0,
+    "anchored, at least 8": 1.0,
+    "anchored, at least 15": 1.0,
+    "anchored, at least 25": 1.0,
+    "anchored, soft": 1.0,
+    "smoothing": 1.0,
+    "smoothing, then anchored at least 15": 0.9993
+   },
+   "0.05": {
+    "plain average": 0.9999,
+    "agreement": 1.0,
+    "frozen adaptation": 0.9788,
+    "anchored, at least 8": 0.9969,
+    "anchored, at least 15": 0.9969,
+    "anchored, at least 25": 0.9969,
+    "anchored, soft": 0.9986,
+    "smoothing": 1.0,
+    "smoothing, then anchored at least 15": 0.9908
+   },
+   "0.02": {
+    "plain average": 0.9999,
+    "agreement": 0.9999,
+    "frozen adaptation": 0.9139,
+    "anchored, at least 8": 0.9996,
+    "anchored, at least 15": 0.9996,
+    "anchored, at least 25": 0.9996,
+    "anchored, soft": 0.9997,
+    "smoothing": 1.0,
+    "smoothing, then anchored at least 15": 0.999
+   }
+  }
+ },
+ "sinai, normal against OSCC": {
+  "own_share": 0.575,
+  "cells": {
+   "own": {
+    "plain average": 0.9405,
+    "agreement": 0.9524,
+    "frozen adaptation": 0.9891,
+    "anchored, at least 8": 0.9885,
+    "anchored, at least 15": 0.9885,
+    "anchored, at least 25": 0.9885,
+    "anchored, soft": 0.9845,
+    "smoothing": 0.9974,
+    "smoothing, then anchored at least 15": 0.9981
+   },
+   "0.50": {
+    "plain average": 0.945,
+    "agreement": 0.9579,
+    "frozen adaptation": 0.9926,
+    "anchored, at least 8": 0.9913,
+    "anchored, at least 15": 0.9913,
+    "anchored, at least 25": 0.9897,
+    "anchored, soft": 0.9867,
+    "smoothing": 0.9973,
+    "smoothing, then anchored at least 15": 0.9978
+   },
+   "0.25": {
+    "plain average": 0.9672,
+    "agreement": 0.9758,
+    "frozen adaptation": 0.9708,
+    "anchored, at least 8": 0.9801,
+    "anchored, at least 15": 0.9789,
+    "anchored, at least 25": 0.9759,
+    "anchored, soft": 0.9797,
+    "smoothing": 0.9953,
+    "smoothing, then anchored at least 15": 0.9937
+   },
+   "0.10": {
+    "plain average": 0.9554,
+    "agreement": 0.9425,
+    "frozen adaptation": 0.7985,
+    "anchored, at least 8": 0.9425,
+    "anchored, at least 15": 0.9425,
+    "anchored, at least 25": 0.9425,
+    "anchored, soft": 0.9425,
+    "smoothing": 0.922,
+    "smoothing, then anchored at least 15": 0.922
+   }
+  }
+ },
+ "gumed, non-tumour against carcinoma": {
+  "own_share": 0.545,
+  "cells": {
+   "own": {
+    "plain average": 0.8306,
+    "agreement": 0.8429,
+    "frozen adaptation": 0.8985,
+    "anchored, at least 8": 0.8827,
+    "anchored, at least 15": 0.8827,
+    "anchored, at least 25": 0.8827,
+    "anchored, soft": 0.8789,
+    "smoothing": 0.9129,
+    "smoothing, then anchored at least 15": 0.9163
+   },
+   "0.50": {
+    "plain average": 0.8227,
+    "agreement": 0.8348,
+    "frozen adaptation": 0.9019,
+    "anchored, at least 8": 0.8929,
+    "anchored, at least 15": 0.8929,
+    "anchored, at least 25": 0.8929,
+    "anchored, soft": 0.8835,
+    "smoothing": 0.8991,
+    "smoothing, then anchored at least 15": 0.9117
+   },
+   "0.25": {
+    "plain average": 0.8382,
+    "agreement": 0.846,
+    "frozen adaptation": 0.7788,
+    "anchored, at least 8": 0.8394,
+    "anchored, at least 15": 0.8415,
+    "anchored, at least 25": 0.8415,
+    "anchored, soft": 0.8424,
+    "smoothing": 0.8449,
+    "smoothing, then anchored at least 15": 0.8301
+   },
+   "0.10": {
+    "plain average": 0.8719,
+    "agreement": 0.8437,
+    "frozen adaptation": 0.5629,
+    "anchored, at least 8": 0.8382,
+    "anchored, at least 15": 0.8382,
+    "anchored, at least 25": 0.839,
+    "anchored, soft": 0.8397,
+    "smoothing": 0.6641,
+    "smoothing, then anchored at least 15": 0.6553
+   },
+   "0.05": {
+    "plain average": 0.8265,
+    "agreement": 0.7898,
+    "frozen adaptation": 0.5261,
+    "anchored, at least 8": 0.7898,
+    "anchored, at least 15": 0.7898,
+    "anchored, at least 25": 0.7898,
+    "anchored, soft": 0.7898,
+    "smoothing": 0.5983,
+    "smoothing, then anchored at least 15": 0.5983
+   }
+  }
+ },
+ "summary": {
+  "mean_over_all_cells": {
+   "plain average": 0.9184419354838709,
+   "agreement": 0.9229403225806452,
+   "frozen adaptation": 0.9005306451612901,
+   "anchored, at least 8": 0.9297854838709678,
+   "anchored, at least 15": 0.9294274193548387,
+   "anchored, at least 25": 0.9284854838709679,
+   "anchored, soft": 0.9290516129032259,
+   "smoothing": 0.9188951612903226,
+   "smoothing, then anchored at least 15": 0.9194596774193547
+  },
+  "mean_at_own_shares": {
+   "plain average": 0.9254071428571428,
+   "agreement": 0.9316285714285716,
+   "frozen adaptation": 0.947357142857143,
+   "anchored, at least 8": 0.9486714285714287,
+   "anchored, at least 15": 0.9486714285714287,
+   "anchored, at least 25": 0.9467785714285715,
+   "anchored, soft": 0.9470642857142858,
+   "smoothing": 0.9511642857142857,
+   "smoothing, then anchored at least 15": 0.9561357142857142
+  },
+  "largest_loss_against_agreement_in_one_cell": {
+   "plain average": -0.015700000000000047,
+   "agreement": 0.0,
+   "frozen adaptation": -0.28080000000000005,
+   "anchored, at least 8": -0.012599999999999945,
+   "anchored, at least 15": -0.013000000000000012,
+   "anchored, at least 25": -0.012599999999999945,
+   "anchored, soft": -0.009099999999999997,
+   "smoothing": -0.2638999999999999,
+   "smoothing, then anchored at least 15": -0.2638999999999999
+  },
+  "mean_by_share": {
+   "own": {
+    "plain average": 0.9254071428571428,
+    "agreement": 0.9316285714285716,
+    "frozen adaptation": 0.947357142857143,
+    "anchored, at least 8": 0.9486714285714287,
+    "anchored, at least 15": 0.9486714285714287,
+    "anchored, at least 25": 0.9467785714285715,
+    "anchored, soft": 0.9470642857142858,
+    "smoothing": 0.9511642857142857,
+    "smoothing, then anchored at least 15": 0.9561357142857142
+   },
+   "0.50": {
+    "plain average": 0.90453,
+    "agreement": 0.9123199999999999,
+    "frozen adaptation": 0.9391499999999999,
+    "anchored, at least 8": 0.9357099999999999,
+    "anchored, at least 15": 0.9333100000000002,
+    "anchored, at least 25": 0.93003,
+    "anchored, soft": 0.93101,
+    "smoothing": 0.9370499999999999,
+    "smoothing, then anchored at least 15": 0.9419000000000001
+   },
+   "0.25": {
+    "plain average": 0.9040076923076923,
+    "agreement": 0.9110076923076922,
+    "frozen adaptation": 0.9038307692307694,
+    "anchored, at least 8": 0.9098153846153847,
+    "anchored, at least 15": 0.9099076923076923,
+    "anchored, at least 25": 0.9097692307692308,
+    "anchored, soft": 0.9108846153846154,
+    "smoothing": 0.9142769230769231,
+    "smoothing, then anchored at least 15": 0.9122769230769231
+   },
+   "0.10": {
+    "plain average": 0.9221454545454545,
+    "agreement": 0.9228363636363638,
+    "frozen adaptation": 0.8553363636363636,
+    "anchored, at least 8": 0.9219727272727275,
+    "anchored, at least 15": 0.9220272727272728,
+    "anchored, at least 25": 0.9222727272727274,
+    "anchored, soft": 0.9222545454545457,
+    "smoothing": 0.8747272727272727,
+    "smoothing, then anchored at least 15": 0.8726454545454547
+   },
+   "0.05": {
+    "plain average": 0.9249375,
+    "agreement": 0.92485,
+    "frozen adaptation": 0.8558875000000001,
+    "anchored, at least 8": 0.9238249999999999,
+    "anchored, at least 15": 0.9238249999999999,
+    "anchored, at least 25": 0.9238249999999999,
+    "anchored, soft": 0.924175,
+    "smoothing": 0.8981375,
+    "smoothing, then anchored at least 15": 0.8939874999999999
+   },
+   "0.02": {
+    "plain average": 0.9412000000000001,
+    "agreement": 0.9438666666666666,
+    "frozen adaptation": 0.8621333333333333,
+    "anchored, at least 8": 0.9413833333333333,
+    "anchored, at least 15": 0.9413833333333333,
+    "anchored, at least 25": 0.9413833333333333,
+    "anchored, soft": 0.9420833333333333,
+    "smoothing": 0.9319999999999999,
+    "smoothing, then anchored at least 15": 0.9318333333333332
+   }
+  },
+  "passes_the_rule": {
+   "anchored, at least 8": false,
+   "anchored, at least 15": false,
+   "anchored, at least 25": false,
+   "anchored, soft": true,
+   "smoothing": false,
+   "smoothing, then anchored at least 15": false
+  },
+  "chosen": "anchored, soft"
+ }
+}
