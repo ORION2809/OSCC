@@ -101,6 +101,42 @@ def decision(z: np.ndarray, y: np.ndarray, k: int = 10, repeats: int = 200, seed
     return tuple(float(v) for v in np.mean(res, axis=0))
 
 
+LATER = "## Since the scoreboard: what each part is worth, and rare cancer (development, 21 December)"
+
+
+def later_sections() -> list[str]:
+    """Blocks written from saved result files alone (ablation.py, prevalence_dev.py, self_check.py). `python scoreboard.py later`
+    rewrites only these blocks at the end of SCOREBOARD.md and leaves every earlier line as it is."""
+    ab, pv, sc = saved("ablation.json"), saved("prevalence_dev.json"), saved("self_check.json")
+    if not (ab and pv):
+        return []
+    rows = [("One classifier on all teaching collections pooled", "one pooled model, pooled standardisation"), ("The pooled classifier, then the frozen self-teaching", "one pooled model, then frozen self-teaching"),
+            ("One expert alone (mean over the experts)", "single experts, mean"), ("All experts, plain average", "plain average"), ("All experts, weighted by agreement (the combination)", "combination"),
+            ("The combination, then the frozen self-teaching (the frozen method)", "frozen method"), ("The combination, then the anchored self-teaching (version 2)", "version 2")]
+    text = ["", LATER, "",
+            "Nothing in this block is a confirmation: every collection in it had been scored before. Ten non-cancer pictures are drawn as the lab's known",
+            "non-cancer pictures and every figure is read on the other pictures.", "",
+            f"Mean AUROC over the {len(ab['as_it_is'])} scored settings (`ablation.py`):", "",
+            f"| | The collections as they are | Cancer thinned to a tenth ({len(ab['cancer_a_tenth'])} settings) |", "|---|---|---|"]
+    for label, key in rows:
+        if key in ab["mean_as_it_is"]:
+            text.append(f"| {label} | {ab['mean_as_it_is'][key]:.3f} | {ab['mean_cancer_a_tenth'][key]:.3f} |")
+    m = pv["summary"]["mean_by_share"]
+    names = {"own": "as it is", "0.50": "a half", "0.25": "a quarter", "0.10": "a tenth", "0.05": "a twentieth", "0.02": "a fiftieth"}
+    text += ["", "Cancer made rarer among a collection's pictures, every non-cancer picture kept (`prevalence_dev.py`; means over the collections that have enough cancer pictures for the share):", "",
+             "| Share of cancer | " + " | ".join(names[k] for k in m) + " |", "|---|" + "---|" * len(m)]
+    for label, key in (("The combination, no self-teaching", "agreement"), ("The frozen self-teaching step", "frozen adaptation"), ("The anchored step (version 2)", "anchored, soft")):
+        text.append(f"| {label} | " + " | ".join(f"{m[k][key]:.3f}" for k in m) + " |")
+    w = pv["summary"]["largest_loss_against_agreement_in_one_cell"]
+    text += ["", f"Largest loss against the combination in any one collection and share: frozen step {w['frozen adaptation']:+.3f}, anchored step {w['anchored, soft']:+.3f}. "
+             "The anchored step was chosen by a rule written before the comparison; it is to be tested once on a collection that had no part in it (`CONFIRMATION.md` 16)."]
+    if sc:
+        r = sc["summary"]
+        text += ["", f"Can the method tell, without labels, how well it does on a lab (`self_check.py`, {len(sc['collections'])} scored settings, rule fixed first)? Rank correlation with the AUROC actually reached: "
+                 + "; ".join(f"{k} {v['spearman_with_auroc']:+.2f}" for k, v in r.items()) + ". None is useful: the method gives no warning where it fails."]
+    return text
+
+
 def saved(name: str) -> dict | None:
     for f in (OUT / name, REPO / "docs" / "portability" / "evidence" / name):
         if f.exists():
@@ -312,11 +348,20 @@ def main() -> int:
                          f"Inside one site the chosen candidate gives {span(x['poorly_against_well_inside_mouth'])} (mouth) and {span(x['poorly_against_well_inside_larynx'])} (larynx); "
                          f"at equal grade its score leans towards the larynx ({span(x['larynx_against_mouth_among_well'])} among the well differentiated)."]
             record["grading_confirmation"] = conf
+    text += later_sections()
     (REPO / "docs" / "portability" / "SCOREBOARD.md").write_text("\n".join(text) + "\n")
     (OUT / "scoreboard.json").write_text(json.dumps(record, indent=1))
     print("\n".join(text))
     return 0
 
 
+def later_only() -> int:
+    page = REPO / "docs" / "portability" / "SCOREBOARD.md"
+    body = page.read_text().split("\n" + LATER)[0].rstrip("\n")
+    page.write_text(body + "\n" + "\n".join(later_sections()) + "\n")
+    print("\n".join(later_sections()))
+    return 0
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(later_only() if sys.argv[1:] == ["later"] else main())

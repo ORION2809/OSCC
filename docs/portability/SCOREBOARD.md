@@ -128,3 +128,32 @@ the three labs), and the chosen candidate was run once on CPTAC-HNSCC, kept asid
 CPTAC: 20 well and 11 poorly differentiated patients. Mark: 0.70 or more with an interval that excludes 0.5; supported. A model trained inside CPTAC, patients held out: 0.77 [0.58-0.94] at 0.40 and 0.76 [0.58-0.93] at 0.57.
 
 Added after the run, not part of the plan. Grade and tumour site are tied in CPTAC (well / poorly: mouth 13 / 2, larynx 7 / 8). Inside one site the chosen candidate gives 0.81 [0.46-1.00] (mouth) and 0.79 [0.50-0.98] (larynx); at equal grade its score leans towards the larynx (0.69 [0.39-0.94] among the well differentiated).
+
+## Since the scoreboard: what each part is worth, and rare cancer (development, 21 December)
+
+Nothing in this block is a confirmation: every collection in it had been scored before. Ten non-cancer pictures are drawn as the lab's known
+non-cancer pictures and every figure is read on the other pictures.
+
+Mean AUROC over the 14 scored settings (`ablation.py`):
+
+| | The collections as they are | Cancer thinned to a tenth (11 settings) |
+|---|---|---|
+| One classifier on all teaching collections pooled | 0.913 | 0.909 |
+| The pooled classifier, then the frozen self-teaching | 0.934 | 0.853 |
+| One expert alone (mean over the experts) | 0.833 | 0.828 |
+| All experts, plain average | 0.925 | 0.920 |
+| All experts, weighted by agreement (the combination) | 0.932 | 0.921 |
+| The combination, then the frozen self-teaching (the frozen method) | 0.947 | 0.857 |
+| The combination, then the anchored self-teaching (version 2) | 0.947 | 0.920 |
+
+Cancer made rarer among a collection's pictures, every non-cancer picture kept (`prevalence_dev.py`; means over the collections that have enough cancer pictures for the share):
+
+| Share of cancer | as it is | a half | a quarter | a tenth | a twentieth | a fiftieth |
+|---|---|---|---|---|---|---|
+| The combination, no self-teaching | 0.932 | 0.912 | 0.911 | 0.923 | 0.925 | 0.944 |
+| The frozen self-teaching step | 0.947 | 0.939 | 0.904 | 0.855 | 0.856 | 0.862 |
+| The anchored step (version 2) | 0.947 | 0.931 | 0.911 | 0.922 | 0.924 | 0.942 |
+
+Largest loss against the combination in any one collection and share: frozen step -0.281, anchored step -0.009. The anchored step was chosen by a rule written before the comparison; it is to be tested once on a collection that had no part in it (`CONFIRMATION.md` 16).
+
+Can the method tell, without labels, how well it does on a lab (`self_check.py`, 17 scored settings, rule fixed first)? Rank correlation with the AUROC actually reached: agreement +0.40; leading +0.24; two groups +0.48. None is useful: the method gives no warning where it fails.
