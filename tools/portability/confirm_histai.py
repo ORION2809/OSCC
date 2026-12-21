@@ -69,28 +69,27 @@ def by_case(y: np.ndarray, z: np.ndarray, g: np.ndarray, keep: np.ndarray) -> tu
 def figures(y: np.ndarray, g: np.ndarray, scores: dict[str, list[np.ndarray]], kept: list[np.ndarray]) -> dict:
     """Mean over the drawings of AUROC by slide and by case, for every method; intervals and differences with cases resampled."""
     out: dict = {}
-    cases_all = np.unique(g)
-    case_tables = {m: [by_case(y, scores[m][d], g, kept[d]) for d in range(len(kept))] for m in scores}
+    code = np.unique(g, return_inverse=True)[1]                                  # every case as a whole number, so that resampling is quick
+    n_cases = int(code.max()) + 1
+    case_tables = {m: [by_case(y, scores[m][d], code, kept[d]) for d in range(len(kept))] for m in scores}
 
-    def mean_auc(m: str, pick: np.ndarray | None, level: str) -> float:
+    def mean_auc(m: str, times: np.ndarray | None, level: str) -> float:
+        """times: how often each case was drawn in a resample (None: every case once)."""
         vals = []
         for d in range(len(kept)):
             if level == "slide":
-                k = kept[d] if pick is None else kept[d] & pick
-                if len(np.unique(y[k])) == 2:
-                    vals.append(roc_auc_score(y[k], scores[m][d][k]))
+                if len(np.unique(y[kept[d]])) == 2:
+                    vals.append(roc_auc_score(y[kept[d]], scores[m][d][kept[d]]))
             else:
                 yc, zc, cs = case_tables[m][d]
-                if pick is not None:
-                    sel = np.isin(cs, pick)
-                    w = np.array([np.sum(pick == c) for c in cs[sel]])          # a case drawn twice in the resample counts twice
-                    yc, zc = np.repeat(yc[sel], w), np.repeat(zc[sel], w)
+                if times is not None:                                              # a case drawn twice in the resample counts twice
+                    yc, zc = np.repeat(yc, times[cs]), np.repeat(zc, times[cs])
                 if len(np.unique(yc)) == 2:
                     vals.append(roc_auc_score(yc, zc))
         return float(np.mean(vals)) if vals else float("nan")
 
     rng = np.random.default_rng(0)
-    boots = [rng.choice(cases_all, size=len(cases_all), replace=True) for _ in range(RESAMPLES)]
+    boots = [np.bincount(rng.integers(0, n_cases, n_cases), minlength=n_cases) for _ in range(RESAMPLES)]
     res = {m: np.array([mean_auc(m, b, "case") for b in boots]) for m in scores}
     for m in scores:
         ok = ~np.isnan(res[m])
@@ -109,7 +108,7 @@ def main() -> int:
     full = [histai(e, s) for e, s in KEYS]
     assert all((f["id"] == full[0]["id"]).all() for f in full), "the encoders' stores do not hold the same slides in the same order"
     out: dict = {"slides": {c: int((full[0]["cls"] == c).sum()) for c in ("scc", "benign_tumour", "non_tumour")}, "cases": {c: int(len(np.unique(full[0]["group"][full[0]["cls"] == c]))) for c in ("scc", "benign_tumour", "non_tumour")},
-                 "scale_from": {k: int((full[0]["scale_from"] == k).sum()) for k in np.unique(full[0]["scale_from"])}, "tiles_used": TILES, "drawings": DRAWINGS,
+                 "scale_from": {str(k): int((full[0]["scale_from"] == k).sum()) for k in np.unique(full[0]["scale_from"])}, "tiles_used": TILES, "drawings": DRAWINGS,
                  "teachers": [k for k in views[0] if k not in L.TEST_ONLY], "benign_teachers": list(benign)}
     print("HISTAI:", out["slides"], "slides;", out["cases"], "cases; scale from", out["scale_from"])
     for q, neg in QUESTIONS.items():
