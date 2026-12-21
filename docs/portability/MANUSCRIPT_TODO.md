@@ -78,6 +78,28 @@ still open each one once.
 | 26 | Olsson et al. 2022 | Confirmed: 44 errors on 179 biopsies, of which 108 were benign mimics and 71 rare cancer subtypes |
 | 27 to 30 | Kanavati & Tsuneki 2021; Arazo 2020; Lipton 2018; Jaffe et al. 2016 | Confirmed (27 is cited in its journal version; 30 is the five-author AISTATS paper) |
 
+## 4a. Form (state on 21 December)
+
+The draft is now in journal form: standard terms, a structured abstract of about 300 words, a main text of about
+5,000 words without tables, 31 references, five figures, four tables, and a supplement
+([`SUPPLEMENT.md`](SUPPLEMENT.md): formal methods, all settings and software versions, the dated record of what was
+fixed before each test, eleven supplementary tables, the completed TRIPOD+AI checklist). Edit the sources, not the
+built files: `MANUSCRIPT.src.md`, `SUPPLEMENT.src.md` and `references.json`, then run
+`python tools/portability/build_manuscript.py`, which numbers the references and writes `MANUSCRIPT.md`,
+`SUPPLEMENT.md` and both PDFs (the PDFs leave out the `[N..]` tags).
+
+Still to do for form:
+
+- Fit the chosen journal's limits. Several journals allow 3,000 to 3,500 words; sections 3.1 (detail of the three
+  artefacts), 3.8 (second paragraph), 3.9 and 3.10 are the first candidates to move into the supplement.
+- Transfer the TRIPOD+AI table (supplement, S3) into the journal's official form with page numbers.
+- The two supplementary references (S1, S2) were cited from memory and are not yet checked against their sources.
+- A participant flow diagram (TRIPOD+AI item 20a) is not drawn; Table 1 and section 2.2 give the counts.
+- Demographic characteristics are reported as unavailable. The Gdańsk catalogue and NDB-UFES do carry age and
+  sex; a table of them would answer TRIPOD+AI items 20b and 23a better than the present statement.
+- The pre-cancer question (leukoplakia with dysplasia against OSCC in NDB-UFES) was measured only with an early
+  setting and is not in the draft; it should be re-run with the final setting or left out knowingly.
+
 ## 5. Checks before sending
 
 - Run `python tools/portability/paper_numbers.py` and `python tools/portability/figures.py` once more and confirm that
