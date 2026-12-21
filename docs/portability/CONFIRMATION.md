@@ -1039,5 +1039,15 @@ Added, fixed now:
   taken from the magnification the collection states: 0.5 um per pixel for its 20x slides and 0.25 for those whose file name says 40x.
   Which slides took their scale from the file and which from the name is reported.
 
+- **The further tiles: the rule** (added 21 December, 10:27, before the further tiles of the Gdańsk slides had finished reading and
+  before any figure with more than sixteen tiles was computed on any collection). `tools/portability/tiles_study.py` compares, on
+  the Gdańsk slides, 16, 32 and 64 tiles a slide with four summaries of an expert's tile scores (top 30%, top 10%, top 5 tiles,
+  highest tile). Its rule: take the pair with the highest mean over the three Gdańsk questions of the combination's AUROC by slide,
+  provided that on no question it is more than 0.01 below the frozen pair (16 tiles, top 30%) by case and that its mean by slide is
+  at least 0.01 above the frozen pair's; otherwise the frozen pair stays. Whatever pair that rule returns is applied to HISTAI as
+  one further analysis of the same run: the combination and version 2 with that pair, by case and by slide, beside the planned
+  sixteen-tile figures. It carries no mark of its own; the marks above stay on sixteen tiles. If the rule keeps the frozen pair,
+  no further-tile analysis is made.
+
 What this can settle is as limited as section 14 says: fifteen carcinoma cases. It is still the first test of version 2 on pictures
 that had no part in it, and its pools are poor in cancer by themselves, which is the condition version 2 was built for.
