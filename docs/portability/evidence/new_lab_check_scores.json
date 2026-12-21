@@ -1,0 +1,43 @@
+{
+ "collection": "CPTAC-HNSCC",
+ "slides": [
+  69,
+  111
+ ],
+ "largest_difference_between_the_tool_and_the_frozen_method": 0.0,
+ "frozen_method_auroc_as_confirmed": 0.995,
+ "known_non_cancer_slides_handed_over": 10,
+ "combination": {
+  "auroc_all_slides": 0.99,
+  "auroc_without_the_ten": 0.991,
+  "sensitivity": 0.955,
+  "specificity": 0.949
+ },
+ "frozen": {
+  "auroc_all_slides": 0.995,
+  "auroc_without_the_ten": 0.995,
+  "sensitivity": 0.955,
+  "specificity": 0.983
+ },
+ "version2": {
+  "auroc_all_slides": 0.997,
+  "auroc_without_the_ten": 0.998,
+  "sensitivity": 0.982,
+  "specificity": 0.983
+ },
+ "self_teaching_version2": {
+  "surely_cancer": [
+   79,
+   85
+  ],
+  "surely_not": [
+   60,
+   68
+  ],
+  "weight": [
+   0.38,
+   0.386
+  ]
+ },
+ "passed": true
+}

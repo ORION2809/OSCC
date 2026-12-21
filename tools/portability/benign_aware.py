@@ -164,6 +164,8 @@ def run_aware(views: list[dict], tests: list[dict], benign: list[dict], recipe: 
     out = {"n": [int((y == 0).sum()), int((y == 1).sum())], "single": single, "weights": {n: round(float(x), 2) for n, x in zip(names, w)}, "_scores": final, "_combined": ens,
            "_average": s_mat.mean(1)}
     for name, sc in (("agreement", ens), ("adapted", final)):
+        if len(np.unique(y)) < 2:                                    # a lab without labels (new_lab.py): scores only
+            continue
         a, ci = L.auc_ci(y, sc, g)
         out[name] = {"auroc": round(a, 3), "ci": [round(x, 3) for x in ci]}
     return out

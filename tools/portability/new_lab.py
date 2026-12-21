@@ -1,0 +1,341 @@
+"""The method on a new lab's own pictures, in one command. No cancer label is asked for.
+
+  python tools/portability/new_lab.py <folder of pictures> --normal <text file or sub-folder>
+         [--um 0.25 | --um-table scales.csv | --mixed] [--case '<regular expression>'] [--out <folder>]
+         [--method version2|frozen|combination] [--force]
+
+What the lab hands over
+  the folder     H&E pictures of its usual material (jpg, png, tif, bmp, gif; sub-folders are read too). Fifty or more
+                 is sensible; fewer than twenty is refused.
+  --normal       ten or more of those pictures that are known to hold no cancer: a text file with one file name per
+                 line, or the name of a sub-folder that holds them. They fix what "not cancer" looks like on this
+                 microscope and set the decision threshold. Nothing else is labelled.
+  --um           microns per pixel of the pictures, if the lab knows it (one objective, one camera setting).
+  --um-table     a CSV file "file name,microns per pixel" when it differs by picture.
+                 With neither, the scale tool reads the scale from the pictures themselves: one value per image size,
+                 or with --mixed one per picture (for folders that mix objectives at one image size).
+  --case         a regular expression whose first group, found in the file path, names the patient or slide, so that
+                 one patient's pictures stay together when the method teaches itself. Without it every picture counts
+                 as its own patient.
+What comes back (in --out, default <folder>/oralpath)
+  scores.csv     one row per picture: file, case, microns per pixel, tiles used, the three scores, and for the chosen
+                 method whether the picture is above the threshold ("flagged": looks like cancer to the method)
+  report.json    what was read, the threshold, the experts' weights, what the self-teaching step did, and every warning
+The three scores (higher = more like cancer; each is a ranking of this folder's pictures, not a probability)
+  combination    one expert per teaching collection, encoder and scale (32), combined by how they agree on this folder
+  frozen         the combination followed by the self-teaching step as frozen on 18 December (docs/portability/
+                 CONFIRMATION.md): the method that was confirmed on the collections kept aside. It breaks when cancer
+                 is rare in the folder (a tenth of the pictures or fewer), CONFIRMATION.md section 15
+  version2       the combination followed by the anchored self-teaching step (adapt2.py), which leans on the known
+                 non-cancer pictures and does not break when cancer is rare. Chosen in development; default here
+Threshold: the mean of the known non-cancer pictures' scores plus 1.2816 standard deviations, so that about nine in ten
+pictures like them fall below it (the rule of scoreboard.py).
+
+What it was proven on, and where it is known to fall short, is in docs/portability/NEW_LAB.md. In short: cancer against
+normal or non-tumour tissue carried to labs never seen (0.92 to 1.00); benign tumours are still called cancer too often;
+pictures coarser than about 0.6 microns per pixel and whole slides read from 16 tiles score lower. Research use only.
+
+The teachers' features must be on disk: python tools/portability/sync_stores.py restore
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import os
+import re
+import sys
+import time
+import warnings
+import zlib
+from pathlib import Path
+
+for _name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_name, "1")                           # the same arithmetic on every run (CONFIRMATION.md, section 10)
+
+import numpy as np  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+warnings.filterwarnings("ignore")
+KEYS = [("uni", "nd16"), ("uni", "nd11"), ("phikon", "nd16"), ("phikon", "nd11")]      # the frozen setting (confirm_cptac.py)
+EXTENSIONS = (".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp", ".gif")
+METHODS = ("combination", "frozen", "version2")
+LEAST_PICTURES, LEAST_NORMALS = 20, 10
+PROVEN_UM = (0.05, 1.1)          # the pictures of the collections the method was tested on lie between these (microns per pixel)
+COARSE_UM = 0.6                  # coarser than this, tiles are enlarged pictures; the held-out collections there scored 0.89 to 0.98
+CHUNK = 40
+
+
+def list_pictures(folder: Path, out: Path) -> list[str]:
+    files = [p for p in sorted(folder.rglob("*")) if p.suffix.lower() in EXTENSIONS and p.is_file() and out not in p.parents and not p.name.startswith(".")]
+    return [str(p.relative_to(folder)) for p in files]
+
+
+def known_normals(arg: str, folder: Path, names: list[str]) -> list[str]:
+    """--normal: a sub-folder (every picture in it) or a text file with one file name per line."""
+    for d in (Path(arg), folder / arg):
+        if d.is_dir():
+            inside = [n for n in names if d.resolve() in (folder / n).resolve().parents]
+            if inside:
+                return inside
+    if not Path(arg).is_file():
+        raise SystemExit(f"--normal: {arg} is neither a text file nor a sub-folder with pictures in it")
+    listed = [line.strip() for line in Path(arg).read_text().splitlines() if line.strip() and not line.startswith("#")]
+    by_base: dict[str, list[str]] = {}
+    for n in names:
+        by_base.setdefault(Path(n).name, []).append(n)
+    found, missing = [], []
+    for item in listed:
+        if item in names:
+            found.append(item)
+        elif len(by_base.get(Path(item).name, [])) == 1:
+            found.append(by_base[Path(item).name][0])
+        else:
+            missing.append(item)
+    if missing:
+        raise SystemExit(f"--normal lists {len(missing)} file(s) that are not in the folder, or whose name occurs more than once there: {missing[:5]}")
+    return sorted(set(found))
+
+
+def measure_scales(folder: Path, names: list[str], out: Path) -> dict[str, float | None]:
+    """The scale tool, one reading per picture (None where a picture is too small or too empty to read). Kept in scale_read.json."""
+    cache_file = out / "scale_read.json"
+    cache = json.loads(cache_file.read_text()) if cache_file.exists() else {}
+    todo = [n for n in names if n not in cache]
+    if todo:
+        import random
+
+        from PIL import Image
+
+        from encoder import embed, load_uni
+        from paths import OUT, UNI_WEIGHTS
+        from scale_regressor import crop_at
+        from scale_tool import PROBE_FACTORS, ScaleReader, rahman_bank, tcga_bank
+        rx, ry, _ = rahman_bank()
+        if (OUT / "store_tcga" / "index.json").exists():
+            tx, ty, _ = tcga_bank()
+            rx, ry = np.concatenate([rx, tx]), np.concatenate([ry, ty])
+        reader = ScaleReader(rx, ry)
+        model = load_uni(UNI_WEIGHTS)
+        t0 = time.time()
+        for i, n in enumerate(todo):
+            rng = random.Random(zlib.crc32(n.encode()))          # the same tiles whatever the order of the pictures
+            try:
+                img = Image.open(folder / n).convert("RGB")
+            except Exception:
+                cache[n] = None
+                continue
+            tiles, factors = [], []
+            for f in PROBE_FACTORS:
+                for _ in range(3):
+                    t = crop_at(img, f, rng)
+                    if t is not None:
+                        tiles.append(t)
+                        factors.append(f)
+            cache[n] = round(reader.picture(embed(model, tiles), np.array(factors)), 4) if len(tiles) >= 4 else None
+            if (i + 1) % 50 == 0 or i + 1 == len(todo):
+                cache_file.write_text(json.dumps(cache))
+                print(f"   scale read on {i + 1} of {len(todo)} pictures, {time.time() - t0:.0f}s", flush=True)
+        del model
+    return {n: cache.get(n) for n in names}
+
+
+def scales(args: argparse.Namespace, folder: Path, names: list[str], out: Path, notes: list[str]) -> tuple[dict[str, float], dict]:
+    """Microns per pixel of every picture, and a note on where it came from."""
+    if args.um:
+        return {n: float(args.um) for n in names}, {"from": "stated by the lab", "um_per_pixel": float(args.um)}
+    if args.um_table:
+        rows = {r[0].strip(): float(r[1]) for r in csv.reader(Path(args.um_table).open(encoding="utf-8-sig")) if len(r) >= 2 and re.match(r"^[0-9.]+$", r[1].strip())}
+        missing = [n for n in names if n not in rows]
+        if missing:
+            raise SystemExit(f"--um-table has no row for {len(missing)} picture(s), such as {missing[:3]}")
+        return {n: rows[n] for n in names}, {"from": "table given by the lab"}
+    from PIL import Image
+    read = measure_scales(folder, names, out)
+    sizes = {}
+    for n in names:
+        with Image.open(folder / n) as im:
+            sizes[n] = f"{im.size[0]}x{im.size[1]}"
+    um, groups = {}, {}
+    for size in sorted(set(sizes.values())):
+        mine = [n for n in names if sizes[n] == size]
+        vals = np.array([read[n] for n in mine if read[n]])
+        if not len(vals):
+            notes.append(f"no picture of size {size} could be read for scale ({len(mine)} files): left out")
+            continue
+        med, p25, p75 = float(np.median(vals)), float(np.percentile(vals, 25)), float(np.percentile(vals, 75))
+        groups[size] = {"pictures": len(mine), "read": int(len(vals)), "um_per_pixel": round(med, 4), "middle_half": [round(p25, 4), round(p75, 4)]}
+        if not args.mixed and len(vals) >= 8 and p75 / p25 > 1.6:
+            notes.append(f"pictures of size {size} read from {p25:.2f} to {p75:.2f} microns per pixel (middle half): they may be taken with more than one objective. "
+                         "If so, run again with --mixed, or give the scales with --um-table")
+        for n in mine:
+            um[n] = float(read[n]) if (args.mixed and read[n]) else med
+    return um, {"from": "read from the pictures by the scale tool, " + ("one value per picture" if args.mixed else "one value per image size"), "by_image_size": groups}
+
+
+def features(folder: Path, names: list[str], um: dict[str, float], out: Path) -> tuple[list[str], dict[tuple[str, str], list[np.ndarray]]]:
+    """Tile features of every picture for the two encoders at the two scales; kept in <out>/features so a second run is quick."""
+    from stream_features import PRESETS, embed_images
+    store = out / "features"
+    store.mkdir(parents=True, exist_ok=True)
+    index_file = store / "index.json"
+    index = json.loads(index_file.read_text()) if index_file.exists() else []
+    index = [r for r in index if r["name"] in um and abs(r["um"] - um[r["name"]]) < 1e-6]         # a picture whose scale changed is read again
+    have = {r["name"] for r in index}
+    todo = [n for n in names if n not in have]
+    if todo:
+        import encoder as enc
+        models = {e: enc.load(e) for e in ("uni", "phikon")}
+        part = max([r["part"] for r in index], default=-1) + 1
+        t0 = time.time()
+        for i in range(0, len(todo), CHUNK):
+            chunk = todo[i:i + CHUNK]
+            feats, recs = embed_images(models, [({"name": n, "group": "new_lab", "um": um[n]}, folder / n) for n in chunk], {}, PRESETS["dense"])
+            np.savez(store / f"part_{part:04d}.tmp.npz", **{f"{e}|{k}": v for e in feats for k, v in feats[e].items()})
+            (store / f"part_{part:04d}.tmp.npz").replace(store / f"part_{part:04d}.npz")
+            index += [{"name": r["name"], "um": r["um"], "part": part, "sharp": r["sharp"], "mean_rgb": r["mean_rgb"]} for r in recs]
+            (store / "index.json.tmp").write_text(json.dumps(index))
+            (store / "index.json.tmp").replace(index_file)
+            part += 1
+            print(f"   features of {min(i + CHUNK, len(todo))} of {len(todo)} pictures, {time.time() - t0:.0f}s", flush=True)
+        del models
+    by_name = {r["name"]: r for r in index}
+    kept = [n for n in names if n in by_name]
+    parts: dict[int, dict] = {}
+    bags: dict[tuple[str, str], list[np.ndarray]] = {k: [] for k in KEYS}
+    for n in kept:
+        p = by_name[n]["part"]
+        if p not in parts:
+            with np.load(store / f"part_{p:04d}.npz") as z:
+                parts[p] = {k: z[k] for k in z.files}
+        for e, s in KEYS:
+            bags[(e, s)].append(parts[p][f"{e}|{s}|{n}"].astype(np.float32))
+    return kept, bags
+
+
+def score(bags: dict[tuple[str, str], list[np.ndarray]], groups: np.ndarray, normals: np.ndarray, without: tuple[str, ...] = ()) -> dict:
+    """The three scores. `without`: teaching collections to leave out (only for checks on a collection that is itself a teacher)."""
+    import adapt2 as A
+    import benign_aware as B
+    import leave_one_out as L
+    views = L.align([L.load_collections(e, 2, s) for e, s in KEYS])
+    views = [{k: v for k, v in view.items() if k not in without} for view in views]
+    n = len(groups)
+    tests = [{"bags": bags[k], "y": np.full(n, -1), "group": groups, "stratum": np.array(["one"] * n), "id": np.arange(n)} for k in KEYS]
+    r = B.run_aware(views, tests, [{}] * len(KEYS), "frozen")          # the frozen method itself; with no labels it returns scores only
+    own = B.own_features(tests)
+    learned: dict = {}
+    version2 = A.safe_adapt(own, r["_combined"], groups, normals, soft=25.0, notes=learned)
+    return {"combination": np.asarray(r["_combined"], float), "frozen": np.asarray(r["_scores"], float), "version2": np.asarray(version2, float),
+            "weights": r["weights"], "teachers": [k for k in views[0] if k not in L.TEST_ONLY], "self_teaching": learned}
+
+
+def threshold(z: np.ndarray, normals: np.ndarray) -> float:
+    return float(z[normals].mean() + 1.2816 * z[normals].std(ddof=1))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="The method on a new lab's own pictures. No cancer label is asked for.", epilog="See docs/portability/NEW_LAB.md")
+    ap.add_argument("folder")
+    ap.add_argument("--normal", required=True, help="ten or more pictures known to hold no cancer: a text file (one file name per line) or a sub-folder")
+    ap.add_argument("--um", type=float, help="microns per pixel of the pictures, if known")
+    ap.add_argument("--um-table", help='CSV "file name,microns per pixel"')
+    ap.add_argument("--mixed", action="store_true", help="read the scale of every picture by itself (mixed objectives)")
+    ap.add_argument("--case", help="regular expression; its first group names the patient or slide of a picture")
+    ap.add_argument("--out", help="where the results go (default: <folder>/oralpath)")
+    ap.add_argument("--method", choices=METHODS, default="version2", help="the score that decides the flag (all three are written)")
+    ap.add_argument("--without", default="", help="teaching collections to leave out, comma-separated (for checks only)")
+    ap.add_argument("--force", action="store_true", help="go on where the tool would refuse (too few pictures, scale outside the tested range)")
+    args = ap.parse_args()
+    folder = Path(args.folder).resolve()
+    out = Path(args.out).resolve() if args.out else folder / "oralpath"
+    out.mkdir(parents=True, exist_ok=True)
+    notes: list[str] = []
+    refuse: list[str] = []
+
+    names = list_pictures(folder, out)
+    print(f"{len(names)} pictures in {folder.name}")
+    if len(names) < LEAST_PICTURES:
+        refuse.append(f"{len(names)} pictures: fewer than {LEAST_PICTURES}, too few to combine the experts on and to teach from")
+    normal_names = known_normals(args.normal, folder, names)
+    if len(normal_names) < LEAST_NORMALS:
+        refuse.append(f"{len(normal_names)} known non-cancer pictures: {LEAST_NORMALS} are needed to place the threshold")
+    um, scale_note = scales(args, folder, names, out, notes)
+    names = [n for n in names if n in um]
+    if not names:
+        raise SystemExit("no picture with a readable scale")
+    vals = np.array([um[n] for n in names])
+    outside = [n for n in names if not PROVEN_UM[0] <= um[n] <= PROVEN_UM[1]]
+    if outside:
+        refuse.append(f"{len(outside)} picture(s) at a scale outside {PROVEN_UM[0]} to {PROVEN_UM[1]} microns per pixel, where the method was never tested (such as {outside[0]}: {um[outside[0]]:.3f})")
+    if (vals > COARSE_UM).mean() > 0.5:
+        notes.append(f"most pictures are coarser than {COARSE_UM} microns per pixel (low magnification): the held-out collections of that kind scored 0.89 to 0.98, lower than finer ones")
+    print(f"scale: {scale_note['from']}; median {np.median(vals):.3f} microns per pixel (from {vals.min():.3f} to {vals.max():.3f})")
+    if refuse and not args.force:
+        print("\nNot run:")
+        for r in refuse:
+            print("  -", r)
+        print("(--force goes on regardless)")
+        (out / "report.json").write_text(json.dumps({"run": False, "refused_because": refuse, "notes": notes, "scale": scale_note}, indent=1))
+        return 2
+    notes += [f"forced past: {r}" for r in refuse]
+
+    kept, bags = features(folder, names, um, out)
+    if len(kept) < len(names):
+        notes.append(f"{len(names) - len(kept)} picture(s) could not be opened and are left out")
+    n_tiles = np.array([len(b) for b in bags[KEYS[0]]])
+    pos = {n: i for i, n in enumerate(kept)}
+    normals = np.array(sorted(pos[n] for n in normal_names if n in pos))
+    if len(normals) < (3 if args.force else LEAST_NORMALS):
+        raise SystemExit(f"only {len(normals)} of the known non-cancer pictures could be read: {LEAST_NORMALS} are needed to place the threshold")
+    is_normal = np.zeros(len(kept), bool)
+    is_normal[normals] = True
+    if args.case:
+        rx = re.compile(args.case)
+        found = [rx.search(n) for n in kept]
+        if sum(m is None for m in found):
+            notes.append(f"--case did not match {sum(m is None for m in found)} file name(s): each of those counts as its own patient")
+        groups = np.array([m.group(1) if m else n for m, n in zip(found, kept)])
+    else:
+        groups = np.array(kept)
+    print(f"{len(kept)} pictures with features ({int(np.median(n_tiles))} tiles a picture in the middle), {len(np.unique(groups))} patients or slides, {len(normals)} known non-cancer pictures")
+
+    s = score(bags, groups, normals, tuple(w for w in args.without.split(",") if w))
+    thr = {m: threshold(s[m], normals) for m in METHODS}
+    flagged = {m: s[m] > thr[m] for m in METHODS}
+    learned = s["self_teaching"]
+    rest = np.setdiff1d(np.arange(len(kept)), normals)
+    if learned.get("surely_cancer", [0])[0] < 3:
+        notes.append("no group of pictures stands clear of the known non-cancer ones: either this folder holds little or no cancer, or the method does not see it here. "
+                     "The version2 score is then the experts' combination, unchanged")
+    negative = [k for k, w in s["weights"].items() if w < 0]
+    if len(negative) > len(s["weights"]) / 4:
+        notes.append(f"{len(negative)} of {len(s['weights'])} experts disagree with the rest on this folder (negative weight): the material may be unlike anything they were taught on")
+
+    with (out / "scores.csv").open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["file", "case", "microns_per_pixel", "tiles", "known_non_cancer", "score_combination", "score_frozen", "score_version2", f"flagged_by_{args.method}"])
+        for i in np.argsort(-s[args.method]):
+            w.writerow([kept[i], groups[i], round(um[kept[i]], 4), int(n_tiles[i]), int(is_normal[i]), round(float(s["combination"][i]), 4), round(float(s["frozen"][i]), 4),
+                        round(float(s["version2"][i]), 4), int(flagged[args.method][i])])
+    report = {"run": True, "folder": folder.name, "pictures": len(kept), "patients_or_slides": int(len(np.unique(groups))), "known_non_cancer": int(len(normals)), "scale": scale_note,
+              "microns_per_pixel": {"median": round(float(np.median(vals)), 4), "lowest": round(float(vals.min()), 4), "highest": round(float(vals.max()), 4)},
+              "method_for_the_flag": args.method, "threshold": {m: round(thr[m], 4) for m in METHODS},
+              "flagged": {m: {"pictures": int(flagged[m][rest].sum()), "of": int(len(rest)), "known_non_cancer_above_threshold": int(flagged[m][normals].sum())} for m in METHODS},
+              "self_teaching_version2": learned, "teachers": s["teachers"], "experts": len(s["weights"]), "weights": s["weights"], "notes": notes}
+    (out / "report.json").write_text(json.dumps(report, indent=1))
+    print(f"\nflagged by {args.method} (looks like cancer to the method): {report['flagged'][args.method]['pictures']} of {len(rest)} pictures that were not handed over as non-cancer")
+    for m in METHODS:
+        if m != args.method:
+            print(f"   by {m}: {report['flagged'][m]['pictures']}")
+    if learned:
+        print(f"self-teaching (version2): surely cancer {learned.get('surely_cancer')}, surely not {learned.get('surely_not')}, say of the folder's own classifier {learned.get('weight')}")
+    for note in notes:
+        print("note:", note)
+    print(f"\nwritten: {out / 'scores.csv'} and {out / 'report.json'}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

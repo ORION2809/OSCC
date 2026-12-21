@@ -65,19 +65,26 @@ def own_matrix(bags: list[np.ndarray]) -> np.ndarray:
     return (x - x.mean(0)) / (x.std(0) + 1e-6)
 
 
-def safe_adapt(bags: list[np.ndarray], score: np.ndarray, groups: np.ndarray, normals: np.ndarray, rounds: int = 2, least: int = 15, soft: float = 0.0) -> np.ndarray:
-    """bags: the new lab's own features per picture (as portable.adapt takes them). normals: positions of the known non-cancer pictures."""
+def safe_adapt(bags: list[np.ndarray], score: np.ndarray, groups: np.ndarray, normals: np.ndarray, rounds: int = 2, least: int = 15, soft: float = 0.0,
+               notes: dict | None = None) -> np.ndarray:
+    """bags: the new lab's own features per picture (as portable.adapt takes them). normals: positions of the known non-cancer pictures.
+    notes, if given, is filled with what each round did (how many pictures were surely cancer and surely not, the classifier's say)."""
     x = own_matrix(bags)
     cur = ranks(score)
     for _ in range(rounds):
         pseudo = anchored_sure(cur, normals)
         pseudo[normals] = 0
         n_pos = int((pseudo == 1).sum())
+        if notes is not None:
+            notes.setdefault("surely_cancer", []).append(n_pos)
+            notes.setdefault("surely_not", []).append(int((pseudo == 0).sum()))
         if soft <= 0 and (n_pos < least or (pseudo == 0).sum() < least):
             break
         if n_pos < 3:
             break
         w = 0.5 if soft <= 0 else 0.5 * n_pos / (n_pos + soft)
+        if notes is not None:
+            notes.setdefault("weight", []).append(round(float(w), 3))
         cur = w * ranks(crossfit(x, pseudo, groups, cur)) + (1 - w) * ranks(cur)
     return cur
 
