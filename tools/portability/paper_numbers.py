@@ -24,10 +24,12 @@ def load(name: str):
 
 
 def section(title: str) -> None:
-    rows.append(f"\n## {title}\n\n| Item | What | Value | Evidence file and field |\n|---|---|---|---|")
+    count["title"] = title                                           # written with its first item, so that a section without items leaves no heading
 
 
 def item(what: str, value, source: str) -> None:
+    if count.get("title"):
+        rows.append(f"\n## {count.pop('title')}\n\n| Item | What | Value | Evidence file and field |\n|---|---|---|---|")
     count["n"] += 1
     rows.append(f"| N{count['n']} | {what} | {value} | `{source}` |")
 
@@ -317,8 +319,46 @@ def main() -> int:
     item("Resolution tool, TCGA tiles of hospitals held out of the bank: typical error factor; single tiles within 25%", f"{h['typical_error_factor']:.2f}; {h['within_25']:.0%}", "scale_tool_check.json: tcga_hospitals_held_out")
 
     section("The one-command tool: further runs")
+    further = ["tcga_slide_files_ten_normal_16_tiles"]               # a fixed list: sections added below keep their item numbers
+    for tag in further:
+        if tag in files:
+            tool_run(files[tag])
+
+    section("Numerical precision (the pooled classifier fitted on the same tiles as 32-bit and as 64-bit numbers)")
+    pc = load("precision_check.json")
+    views = sum(len(v) for k, v in pc.items() if k != "summary")
+    item(f"Rank correlation of the two sets of picture scores, lowest of {views} views in {len(pc) - 1} collections", f"{pc['summary']['lowest_rank_correlation']:.4f}", "precision_check.json: summary.lowest_rank_correlation")
+    item("Change of AUROC in one view: mean / largest", f"{pc['summary']['mean_change_of_auroc_in_a_view']:.4f} / {pc['summary']['largest_change_of_auroc_in_a_view']:.4f}", "precision_check.json: summary")
+
+    section("Published label-free adaptation methods on the same pools and pictures as the ablation (added 21 December)")
+    if (EV / "uda_baselines.json").exists():
+        ub = load("uda_baselines.json")
+        same = all(abs(ub[b][n]["pooled model"] - ab[b][n]["one pooled model, pooled standardisation"]) < 1e-9 for b in ("as_it_is", "cancer_a_tenth") for n in ub[b])
+        item(f"The pooled-model row equals the ablation's in every collection ({len(ub['as_it_is'])} as they are, {len(ub['cancer_a_tenth'])} with cancer a tenth): same pools, same known pictures",
+             "yes" if same else "NO", "uda_baselines.json against ablation.json: pooled model")
+        ours = (("combination", "the combination"), ("frozen method", "the frozen method"), ("version 2", "version 2"))
+        for block, mean_key, label in (("as_it_is", "mean_as_it_is", "as they are"), ("cancer_a_tenth", "mean_cancer_a_tenth", "cancer a tenth")):
+            names = list(ub[block])
+            for m in ub[mean_key]:
+                vals = [ub[block][n][m] for n in names]
+                low = min(names, key=lambda n: ub[block][n][m])
+                above = sum(ub[block][n][m] > ub[block][n]["pooled model"] for n in names)
+                item(f"{m}, {label}: mean over {len(names)} collections; lowest collection; collections above the pooled model",
+                     f"{ub[mean_key][m]:.3f}; {ub[block][low][m]:.3f} ({low}); {'-' if m == 'pooled model' else above}", f"uda_baselines.json: {mean_key}.{m}, {block}")
+            published = [m for m in ub[mean_key] if m != "pooled model"]
+            best = max(published, key=lambda m: ub[mean_key][m])
+            item(f"Highest mean among the published methods, {label}", f"{best}: {ub[mean_key][best]:.3f}", f"uda_baselines.json: {mean_key}")
+            for key, name in ours:
+                d = [ab[block][n][key] - ub[block][n][best] for n in names]
+                item(f"{name} minus that method, {label}: mean; lowest / highest by collection; collections in which {name} is higher",
+                     f"{np.mean(d):+.3f}; {min(d):+.3f} / {max(d):+.3f}; {sum(x > 0 for x in d)} of {len(d)}", f"ablation.json: {block}.{key}; uda_baselines.json: {block}.{best}")
+            for m in published:
+                d = [ub[block][n][m] - ub[block][n]["pooled model"] for n in names]
+                item(f"{m} minus the pooled model, {label}: lowest / highest by collection", f"{min(d):+.3f} ({names[int(np.argmin(d))]}) / {max(d):+.3f} ({names[int(np.argmax(d))]})", f"uda_baselines.json: {block}")
+
+    section("The one-command tool: runs added later")
     for tag in sorted(files):
-        if tag not in first and tag not in later:
+        if tag not in first and tag not in later and tag not in further:
             tool_run(files[tag])
 
     out = REPO / "docs" / "portability" / "PAPER_NUMBERS.md"

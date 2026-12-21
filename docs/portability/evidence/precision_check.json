@@ -1,0 +1,177 @@
+{
+ "cptac": [
+  {
+   "view": "uni nd16",
+   "rank_correlation_of_picture_scores": 0.9992,
+   "auroc_32_bit": 0.982,
+   "auroc_64_bit": 0.98,
+   "largest_change_of_a_weight": 0.0201,
+   "largest_weight": 0.3076
+  },
+  {
+   "view": "uni nd11",
+   "rank_correlation_of_picture_scores": 0.9998,
+   "auroc_32_bit": 0.979,
+   "auroc_64_bit": 0.979,
+   "largest_change_of_a_weight": 0.0093,
+   "largest_weight": 0.26
+  },
+  {
+   "view": "phikon nd16",
+   "rank_correlation_of_picture_scores": 0.9998,
+   "auroc_32_bit": 0.9881,
+   "auroc_64_bit": 0.9882,
+   "largest_change_of_a_weight": 0.0067,
+   "largest_weight": 0.2894
+  },
+  {
+   "view": "phikon nd11",
+   "rank_correlation_of_picture_scores": 0.9985,
+   "auroc_32_bit": 0.979,
+   "auroc_64_bit": 0.9802,
+   "largest_change_of_a_weight": 0.0178,
+   "largest_weight": 0.2626
+  }
+ ],
+ "sinai, normal against OSCC": [
+  {
+   "view": "uni nd16",
+   "rank_correlation_of_picture_scores": 0.9994,
+   "auroc_32_bit": 0.8872,
+   "auroc_64_bit": 0.8907,
+   "largest_change_of_a_weight": 0.0201,
+   "largest_weight": 0.3076
+  },
+  {
+   "view": "uni nd11",
+   "rank_correlation_of_picture_scores": 0.9998,
+   "auroc_32_bit": 0.9381,
+   "auroc_64_bit": 0.9379,
+   "largest_change_of_a_weight": 0.0093,
+   "largest_weight": 0.26
+  },
+  {
+   "view": "phikon nd16",
+   "rank_correlation_of_picture_scores": 0.9999,
+   "auroc_32_bit": 0.8408,
+   "auroc_64_bit": 0.8407,
+   "largest_change_of_a_weight": 0.0067,
+   "largest_weight": 0.2894
+  },
+  {
+   "view": "phikon nd11",
+   "rank_correlation_of_picture_scores": 0.9991,
+   "auroc_32_bit": 0.8319,
+   "auroc_64_bit": 0.8319,
+   "largest_change_of_a_weight": 0.0178,
+   "largest_weight": 0.2626
+  }
+ ],
+ "gumed, non-tumour against carcinoma": [
+  {
+   "view": "uni nd16",
+   "rank_correlation_of_picture_scores": 0.9993,
+   "auroc_32_bit": 0.8262,
+   "auroc_64_bit": 0.8282,
+   "largest_change_of_a_weight": 0.0201,
+   "largest_weight": 0.3076
+  },
+  {
+   "view": "uni nd11",
+   "rank_correlation_of_picture_scores": 0.9998,
+   "auroc_32_bit": 0.8825,
+   "auroc_64_bit": 0.8823,
+   "largest_change_of_a_weight": 0.0093,
+   "largest_weight": 0.26
+  },
+  {
+   "view": "phikon nd16",
+   "rank_correlation_of_picture_scores": 0.9999,
+   "auroc_32_bit": 0.7934,
+   "auroc_64_bit": 0.7939,
+   "largest_change_of_a_weight": 0.0067,
+   "largest_weight": 0.2894
+  },
+  {
+   "view": "phikon nd11",
+   "rank_correlation_of_picture_scores": 0.9987,
+   "auroc_32_bit": 0.818,
+   "auroc_64_bit": 0.8212,
+   "largest_change_of_a_weight": 0.0178,
+   "largest_weight": 0.2626
+  }
+ ],
+ "orchid": [
+  {
+   "view": "uni nd16",
+   "rank_correlation_of_picture_scores": 0.9998,
+   "auroc_32_bit": 0.7307,
+   "auroc_64_bit": 0.7301,
+   "largest_change_of_a_weight": 0.0065,
+   "largest_weight": 0.2572
+  },
+  {
+   "view": "uni nd11",
+   "rank_correlation_of_picture_scores": 1.0,
+   "auroc_32_bit": 0.7987,
+   "auroc_64_bit": 0.7987,
+   "largest_change_of_a_weight": 0.0,
+   "largest_weight": 0.2179
+  },
+  {
+   "view": "phikon nd16",
+   "rank_correlation_of_picture_scores": 0.9999,
+   "auroc_32_bit": 0.6737,
+   "auroc_64_bit": 0.6742,
+   "largest_change_of_a_weight": 0.0037,
+   "largest_weight": 0.2542
+  },
+  {
+   "view": "phikon nd11",
+   "rank_correlation_of_picture_scores": 0.9999,
+   "auroc_32_bit": 0.6947,
+   "auroc_64_bit": 0.6967,
+   "largest_change_of_a_weight": 0.0039,
+   "largest_weight": 0.2404
+  }
+ ],
+ "ndbfine": [
+  {
+   "view": "uni nd16",
+   "rank_correlation_of_picture_scores": 0.9993,
+   "auroc_32_bit": 0.9449,
+   "auroc_64_bit": 0.9488,
+   "largest_change_of_a_weight": 0.0189,
+   "largest_weight": 0.3091
+  },
+  {
+   "view": "uni nd11",
+   "rank_correlation_of_picture_scores": 0.9993,
+   "auroc_32_bit": 0.9596,
+   "auroc_64_bit": 0.9604,
+   "largest_change_of_a_weight": 0.0089,
+   "largest_weight": 0.2463
+  },
+  {
+   "view": "phikon nd16",
+   "rank_correlation_of_picture_scores": 0.9997,
+   "auroc_32_bit": 0.9472,
+   "auroc_64_bit": 0.948,
+   "largest_change_of_a_weight": 0.0076,
+   "largest_weight": 0.3091
+  },
+  {
+   "view": "phikon nd11",
+   "rank_correlation_of_picture_scores": 0.9999,
+   "auroc_32_bit": 0.972,
+   "auroc_64_bit": 0.9728,
+   "largest_change_of_a_weight": 0.0051,
+   "largest_weight": 0.2554
+  }
+ ],
+ "summary": {
+  "lowest_rank_correlation": 0.9985,
+  "largest_change_of_auroc_in_a_view": 0.0039,
+  "mean_change_of_auroc_in_a_view": 0.0011
+ }
+}

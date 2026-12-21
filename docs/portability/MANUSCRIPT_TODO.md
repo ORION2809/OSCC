@@ -128,7 +128,10 @@ Still to do for form:
 - Fit the chosen journal's limits. Several journals allow 3,000 to 3,500 words; sections 3.1 (detail of the three
   artefacts), 3.8 (second paragraph), 3.9 and 3.10 are the first candidates to move into the supplement.
 - Transfer the TRIPOD+AI table (supplement, S3) into the journal's official form with page numbers.
-- The two supplementary references (S1, S2) were cited from memory and are not yet checked against their sources.
+- The two supplementary references were checked against their DOI registry records on 21 December. S2 (PLIP)
+  agrees in every field. S1 (Reinhard et al.) agrees except that the record gives issue 4 where the draft had 5
+  (now 4) and spells the second author "Adhikhmin"; the draft keeps "Ashikhmin". Look at the article's first
+  page once for the issue number and the spelling.
 - A participant flow diagram (TRIPOD+AI item 20a) is not drawn; Table 1 and section 2.2 give the counts.
 - Demographic characteristics are reported as unavailable. The Gdańsk catalogue and NDB-UFES do carry age and
   sex; a table of them would answer TRIPOD+AI items 20b and 23a better than the present statement.

@@ -118,7 +118,11 @@ the two benign questions.
 Software: Python 3.12.16, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0, PyTorch 2.15.0, timm 1.0.27,
 transformers 5.12.1, Pillow 13.0.0, tifffile 2026.12.12; figures with matplotlib 3.11.2. All analyses ran on one
 desktop computer (Apple M4, 16 GB memory). The scripts whose results depend on the order of floating-point operations fix the numerical
-libraries to a single thread, and the result files were reproduced exactly from a clean copy of the repository. Feature extraction takes about 3 seconds per photomicrograph and about 20 seconds per WSI file (64
+libraries to a single thread, and the result files were reproduced exactly from a clean copy of the repository. On
+other hardware or numerical libraries small differences are to be expected, because the selection of tiles between
+rounds is discrete: refitting the pooled classifier on the same tiles in double instead of single precision left
+the rank correlation of the image scores at 0.9985 or above and changed the AUROC of a single encoder and
+resolution by 0.001 on average and 0.004 at most (five test settings) [N363, N364]. Feature extraction takes about 3 seconds per photomicrograph and about 20 seconds per WSI file (64
 tiles); scoring a dataset takes under a minute.
 
 ### S1.8 Dated record of what was fixed before each test
@@ -292,8 +296,7 @@ transferred to the journal's form with page numbers.
 ## S4. Supplementary references
 
 S1. Reinhard E, Ashikhmin M, Gooch B, Shirley P. Color transfer between images. *IEEE Comput Graph Appl.*
-2001;21(5):34-41. doi:10.1109/38.946629. [Cited from memory: to be checked against the source.]
+2001;21(4):34-41. doi:10.1109/38.946629
 
-S2. Huang Z, Bianchi F, Yuksekgonul M, Montine TJ, Zou J. A visual-language foundation model for pathology image
-analysis using medical Twitter. *Nat Med.* 2023;29(9):2307-2316. doi:10.1038/s41591-023-02504-3. [Cited from
-memory: to be checked against the source.]
+S2. Huang Z, Bianchi F, Yuksekgonul M, Montine TJ, Zou J. A visual–language foundation model for pathology image
+analysis using medical Twitter. *Nat Med.* 2023;29(9):2307-2316. doi:10.1038/s41591-023-02504-3

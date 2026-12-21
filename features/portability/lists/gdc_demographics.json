@@ -1,0 +1,3167 @@
+{
+"C3L-00977": {
+"sex": "male",
+"age": 56,
+"project": "CPTAC-3"
+},
+"C3L-00987": {
+"sex": "male",
+"age": 61,
+"project": "CPTAC-3"
+},
+"C3L-00994": {
+"sex": "male",
+"age": 50,
+"project": "CPTAC-3"
+},
+"C3L-00995": {
+"sex": "male",
+"age": 56,
+"project": "CPTAC-3"
+},
+"C3L-00997": {
+"sex": "male",
+"age": 47,
+"project": "CPTAC-3"
+},
+"C3L-00999": {
+"sex": "male",
+"age": 56,
+"project": "CPTAC-3"
+},
+"C3L-01138": {
+"sex": "male",
+"age": 62,
+"project": "CPTAC-3"
+},
+"C3L-01237": {
+"sex": "male",
+"age": 57,
+"project": "CPTAC-3"
+},
+"C3L-02617": {
+"sex": "male",
+"age": 64,
+"project": "CPTAC-3"
+},
+"C3L-02621": {
+"sex": "male",
+"age": 68,
+"project": "CPTAC-3"
+},
+"C3L-02651": {
+"sex": "male",
+"age": 81,
+"project": "CPTAC-3"
+},
+"C3L-03378": {
+"sex": "male",
+"age": 54,
+"project": "CPTAC-3"
+},
+"C3L-04025": {
+"sex": "male",
+"age": 69,
+"project": "CPTAC-3"
+},
+"C3L-04354": {
+"sex": "male",
+"age": 60,
+"project": "CPTAC-3"
+},
+"C3L-04791": {
+"sex": "male",
+"age": 81,
+"project": "CPTAC-3"
+},
+"C3L-04844": {
+"sex": "female",
+"age": 60,
+"project": "CPTAC-3"
+},
+"C3L-04849": {
+"sex": "male",
+"age": 63,
+"project": "CPTAC-3"
+},
+"C3N-00204": {
+"sex": "female",
+"age": 63,
+"project": "CPTAC-3"
+},
+"C3N-00295": {
+"sex": "female",
+"age": 54,
+"project": "CPTAC-3"
+},
+"C3N-00297": {
+"sex": "male",
+"age": 69,
+"project": "CPTAC-3"
+},
+"C3N-00299": {
+"sex": "male",
+"age": 54,
+"project": "CPTAC-3"
+},
+"C3N-00306": {
+"sex": "male",
+"age": 50,
+"project": "CPTAC-3"
+},
+"C3N-00307": {
+"sex": "male",
+"age": 70,
+"project": "CPTAC-3"
+},
+"C3N-00498": {
+"sex": "male",
+"age": 63,
+"project": "CPTAC-3"
+},
+"C3N-00519": {
+"sex": "male",
+"age": 67,
+"project": "CPTAC-3"
+},
+"C3N-00822": {
+"sex": "female",
+"age": 53,
+"project": "CPTAC-3"
+},
+"C3N-00825": {
+"sex": "male",
+"age": 53,
+"project": "CPTAC-3"
+},
+"C3N-00828": {
+"sex": "male",
+"age": 67,
+"project": "CPTAC-3"
+},
+"C3N-00829": {
+"sex": "male",
+"age": 53,
+"project": "CPTAC-3"
+},
+"C3N-00846": {
+"sex": "male",
+"age": 67,
+"project": "CPTAC-3"
+},
+"C3N-00857": {
+"sex": "male",
+"age": 64,
+"project": "CPTAC-3"
+},
+"C3N-00871": {
+"sex": "male",
+"age": 58,
+"project": "CPTAC-3"
+},
+"C3N-01337": {
+"sex": "male",
+"age": 52,
+"project": "CPTAC-3"
+},
+"C3N-01338": {
+"sex": "male",
+"age": 50,
+"project": "CPTAC-3"
+},
+"C3N-01339": {
+"sex": "female",
+"age": 68,
+"project": "CPTAC-3"
+},
+"C3N-01340": {
+"sex": "male",
+"age": 72,
+"project": "CPTAC-3"
+},
+"C3N-01620": {
+"sex": "male",
+"age": 56,
+"project": "CPTAC-3"
+},
+"C3N-01643": {
+"sex": "male",
+"age": 68,
+"project": "CPTAC-3"
+},
+"C3N-01645": {
+"sex": "male",
+"age": 71,
+"project": "CPTAC-3"
+},
+"C3N-01752": {
+"sex": "male",
+"age": 73,
+"project": "CPTAC-3"
+},
+"C3N-01754": {
+"sex": "male",
+"age": 64,
+"project": "CPTAC-3"
+},
+"C3N-01755": {
+"sex": "male",
+"age": 68,
+"project": "CPTAC-3"
+},
+"C3N-01756": {
+"sex": "male",
+"age": 62,
+"project": "CPTAC-3"
+},
+"C3N-01757": {
+"sex": "male",
+"age": 64,
+"project": "CPTAC-3"
+},
+"C3N-01758": {
+"sex": "male",
+"age": 59,
+"project": "CPTAC-3"
+},
+"C3N-01858": {
+"sex": "male",
+"age": 62,
+"project": "CPTAC-3"
+},
+"C3N-01859": {
+"sex": "male",
+"age": 67,
+"project": "CPTAC-3"
+},
+"C3N-01943": {
+"sex": "male",
+"age": 63,
+"project": "CPTAC-3"
+},
+"C3N-01944": {
+"sex": "male",
+"age": 65,
+"project": "CPTAC-3"
+},
+"C3N-01945": {
+"sex": "male",
+"age": 61,
+"project": "CPTAC-3"
+},
+"C3N-01946": {
+"sex": "male",
+"age": 64,
+"project": "CPTAC-3"
+},
+"C3N-01947": {
+"sex": "male",
+"age": 49,
+"project": "CPTAC-3"
+},
+"C3N-01948": {
+"sex": "female",
+"age": 55,
+"project": "CPTAC-3"
+},
+"C3N-02275": {
+"sex": "male",
+"age": 69,
+"project": "CPTAC-3"
+},
+"C3N-02279": {
+"sex": "male",
+"age": 59,
+"project": "CPTAC-3"
+},
+"C3N-02333": {
+"sex": "male",
+"age": 61,
+"project": "CPTAC-3"
+},
+"C3N-02693": {
+"sex": "male",
+"age": 42,
+"project": "CPTAC-3"
+},
+"C3N-02694": {
+"sex": "male",
+"age": 57,
+"project": "CPTAC-3"
+},
+"C3N-02695": {
+"sex": "male",
+"age": 45,
+"project": "CPTAC-3"
+},
+"C3N-02700": {
+"sex": "female",
+"age": 80,
+"project": "CPTAC-3"
+},
+"C3N-02713": {
+"sex": "male",
+"age": 64,
+"project": "CPTAC-3"
+},
+"C3N-02714": {
+"sex": "male",
+"age": 23,
+"project": "CPTAC-3"
+},
+"C3N-02716": {
+"sex": "male",
+"age": 76,
+"project": "CPTAC-3"
+},
+"C3N-02727": {
+"sex": "male",
+"age": 49,
+"project": "CPTAC-3"
+},
+"C3N-02730": {
+"sex": "male",
+"age": 40,
+"project": "CPTAC-3"
+},
+"C3N-02925": {
+"sex": "female",
+"age": 68,
+"project": "CPTAC-3"
+},
+"C3N-03008": {
+"sex": "female",
+"age": 65,
+"project": "CPTAC-3"
+},
+"C3N-03009": {
+"sex": "male",
+"age": 58,
+"project": "CPTAC-3"
+},
+"C3N-03011": {
+"sex": "male",
+"age": 62,
+"project": "CPTAC-3"
+},
+"C3N-03012": {
+"sex": "male",
+"age": 71,
+"project": "CPTAC-3"
+},
+"C3N-03013": {
+"sex": "male",
+"age": 59,
+"project": "CPTAC-3"
+},
+"C3N-03015": {
+"sex": "male",
+"age": 61,
+"project": "CPTAC-3"
+},
+"C3N-03027": {
+"sex": "male",
+"age": 65,
+"project": "CPTAC-3"
+},
+"C3N-03028": {
+"sex": "male",
+"age": 59,
+"project": "CPTAC-3"
+},
+"C3N-03042": {
+"sex": "female",
+"age": 67,
+"project": "CPTAC-3"
+},
+"C3N-03045": {
+"sex": "male",
+"age": 77,
+"project": "CPTAC-3"
+},
+"C3N-03226": {
+"sex": "male",
+"age": 54,
+"project": "CPTAC-3"
+},
+"C3N-03433": {
+"sex": "male",
+"age": 76,
+"project": "CPTAC-3"
+},
+"C3N-03456": {
+"sex": "male",
+"age": 64,
+"project": "CPTAC-3"
+},
+"C3N-03457": {
+"sex": "male",
+"age": 71,
+"project": "CPTAC-3"
+},
+"C3N-03458": {
+"sex": "male",
+"age": 70,
+"project": "CPTAC-3"
+},
+"C3N-03487": {
+"sex": "female",
+"age": 53,
+"project": "CPTAC-3"
+},
+"C3N-03488": {
+"sex": "male",
+"age": 64,
+"project": "CPTAC-3"
+},
+"C3N-03490": {
+"sex": "male",
+"age": 64,
+"project": "CPTAC-3"
+},
+"C3N-03612": {
+"sex": "male",
+"age": 51,
+"project": "CPTAC-3"
+},
+"C3N-03619": {
+"sex": "male",
+"age": 59,
+"project": "CPTAC-3"
+},
+"C3N-03620": {
+"sex": "male",
+"age": 61,
+"project": "CPTAC-3"
+},
+"C3N-03664": {
+"sex": "male",
+"age": 58,
+"project": "CPTAC-3"
+},
+"C3N-03781": {
+"sex": "male",
+"age": 68,
+"project": "CPTAC-3"
+},
+"C3N-03782": {
+"sex": "female",
+"age": 50,
+"project": "CPTAC-3"
+},
+"C3N-03783": {
+"sex": "male",
+"age": 67,
+"project": "CPTAC-3"
+},
+"C3N-03785": {
+"sex": "male",
+"age": 66,
+"project": "CPTAC-3"
+},
+"C3N-03837": {
+"sex": "male",
+"age": 54,
+"project": "CPTAC-3"
+},
+"C3N-03841": {
+"sex": "male",
+"age": 59,
+"project": "CPTAC-3"
+},
+"C3N-03849": {
+"sex": "male",
+"age": 55,
+"project": "CPTAC-3"
+},
+"C3N-03876": {
+"sex": "male",
+"age": 65,
+"project": "CPTAC-3"
+},
+"C3N-03878": {
+"sex": "male",
+"age": 52,
+"project": "CPTAC-3"
+},
+"C3N-03888": {
+"sex": "male",
+"age": 58,
+"project": "CPTAC-3"
+},
+"C3N-03889": {
+"sex": "male",
+"age": 53,
+"project": "CPTAC-3"
+},
+"C3N-03928": {
+"sex": "female",
+"age": 60,
+"project": "CPTAC-3"
+},
+"C3N-03933": {
+"sex": "female",
+"age": 70,
+"project": "CPTAC-3"
+},
+"C3N-04152": {
+"sex": "male",
+"age": 53,
+"project": "CPTAC-3"
+},
+"C3N-04273": {
+"sex": "male",
+"age": 73,
+"project": "CPTAC-3"
+},
+"C3N-04275": {
+"sex": "male",
+"age": 61,
+"project": "CPTAC-3"
+},
+"C3N-04276": {
+"sex": "male",
+"age": 68,
+"project": "CPTAC-3"
+},
+"C3N-04277": {
+"sex": "male",
+"age": 72,
+"project": "CPTAC-3"
+},
+"C3N-04278": {
+"sex": "male",
+"age": 71,
+"project": "CPTAC-3"
+},
+"C3N-04279": {
+"sex": "male",
+"age": 65,
+"project": "CPTAC-3"
+},
+"C3N-04280": {
+"sex": "male",
+"age": 66,
+"project": "CPTAC-3"
+},
+"C3N-04611": {
+"sex": "male",
+"age": 55,
+"project": "CPTAC-3"
+},
+"TCGA-4P-AA8J": {
+"sex": "male",
+"age": 66,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-4074": {
+"sex": "male",
+"age": 69,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-4075": {
+"sex": "male",
+"age": 49,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-4076": {
+"sex": "male",
+"age": 39,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-4077": {
+"sex": "female",
+"age": 45,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-4078": {
+"sex": "male",
+"age": 83,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-5149": {
+"sex": "male",
+"age": 47,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-5151": {
+"sex": "male",
+"age": 72,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-5152": {
+"sex": "male",
+"age": 56,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-5153": {
+"sex": "male",
+"age": 51,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-5555": {
+"sex": "male",
+"age": 54,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-5556": {
+"sex": "female",
+"age": 58,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-5557": {
+"sex": "female",
+"age": 41,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-5558": {
+"sex": "male",
+"age": 65,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-5559": {
+"sex": "male",
+"age": 71,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-6868": {
+"sex": "male",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-6869": {
+"sex": "male",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-6870": {
+"sex": "female",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-6871": {
+"sex": "male",
+"age": 75,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-6872": {
+"sex": "male",
+"age": 47,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-6873": {
+"sex": "male",
+"age": 28,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-7269": {
+"sex": "male",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-A4IF": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-A4IG": {
+"sex": "male",
+"age": 77,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-A4IH": {
+"sex": "male",
+"age": 57,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-A4II": {
+"sex": "male",
+"age": 46,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-A6D8": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-A6DA": {
+"sex": "female",
+"age": 41,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-A6DB": {
+"sex": "female",
+"age": 24,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-A6DD": {
+"sex": "male",
+"age": 44,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-A6DE": {
+"sex": "female",
+"age": 70,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-A6DF": {
+"sex": "female",
+"age": 80,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-A6DG": {
+"sex": "male",
+"age": 49,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-A6DI": {
+"sex": "male",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-A6DJ": {
+"sex": "male",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-A6DL": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-BA-A8YP": {
+"sex": "male",
+"age": 50,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-4217": {
+"sex": "male",
+"age": 68,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-4223": {
+"sex": "male",
+"age": 48,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-4224": {
+"sex": "male",
+"age": 52,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-4225": {
+"sex": "male",
+"age": 73,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-4227": {
+"sex": "male",
+"age": 66,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-4228": {
+"sex": "male",
+"age": 50,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-7861": {
+"sex": "male",
+"age": 56,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-7862": {
+"sex": "male",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-7863": {
+"sex": "female",
+"age": 43,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-7864": {
+"sex": "male",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-7866": {
+"sex": "male",
+"age": 40,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-7870": {
+"sex": "male",
+"age": 58,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-7871": {
+"sex": "female",
+"age": 64,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-7872": {
+"sex": "male",
+"age": 63,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-8596": {
+"sex": "female",
+"age": 69,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-8601": {
+"sex": "male",
+"age": 84,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-A5HU": {
+"sex": "male",
+"age": 47,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-A5HY": {
+"sex": "male",
+"age": 64,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-A5HZ": {
+"sex": "male",
+"age": 65,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-A6UM": {
+"sex": "male",
+"age": 52,
+"project": "TCGA-HNSC"
+},
+"TCGA-BB-A6UO": {
+"sex": "female",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-C9-A47Z": {
+"sex": "female",
+"age": 72,
+"project": "TCGA-HNSC"
+},
+"TCGA-C9-A480": {
+"sex": "female",
+"age": 45,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4722": {
+"sex": "female",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4723": {
+"sex": "male",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4725": {
+"sex": "male",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4726": {
+"sex": "male",
+"age": 68,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4727": {
+"sex": "male",
+"age": 56,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4728": {
+"sex": "male",
+"age": 56,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4729": {
+"sex": "male",
+"age": 73,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4730": {
+"sex": "male",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4731": {
+"sex": "female",
+"age": 63,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4733": {
+"sex": "male",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4734": {
+"sex": "male",
+"age": 70,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4735": {
+"sex": "male",
+"age": 52,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4736": {
+"sex": "female",
+"age": 70,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4737": {
+"sex": "male",
+"age": 19,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4738": {
+"sex": "male",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4739": {
+"sex": "male",
+"age": 71,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4740": {
+"sex": "female",
+"age": 79,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4741": {
+"sex": "male",
+"age": 75,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-4742": {
+"sex": "female",
+"age": 48,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-5355": {
+"sex": "male",
+"age": 64,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-5356": {
+"sex": "male",
+"age": 56,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-5358": {
+"sex": "male",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-5359": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-5360": {
+"sex": "male",
+"age": 68,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-5361": {
+"sex": "male",
+"age": 80,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-5363": {
+"sex": "male",
+"age": 48,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-5364": {
+"sex": "male",
+"age": 55,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-5365": {
+"sex": "male",
+"age": 38,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-5366": {
+"sex": "male",
+"age": 51,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-5367": {
+"sex": "female",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-5369": {
+"sex": "female",
+"age": 89,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-5370": {
+"sex": "male",
+"age": 78,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-5373": {
+"sex": "female",
+"age": 55,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-5374": {
+"sex": "female",
+"age": 56,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6010": {
+"sex": "male",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6011": {
+"sex": "male",
+"age": 57,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6012": {
+"sex": "male",
+"age": 66,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6013": {
+"sex": "male",
+"age": 56,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6016": {
+"sex": "male",
+"age": 64,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6017": {
+"sex": "male",
+"age": 55,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6018": {
+"sex": "female",
+"age": 85,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6019": {
+"sex": "male",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6020": {
+"sex": "male",
+"age": 58,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6021": {
+"sex": "female",
+"age": 63,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6022": {
+"sex": "male",
+"age": 49,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6023": {
+"sex": "male",
+"age": 73,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6024": {
+"sex": "male",
+"age": 66,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6988": {
+"sex": "male",
+"age": 47,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6989": {
+"sex": "male",
+"age": 64,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6992": {
+"sex": "male",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6994": {
+"sex": "male",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6995": {
+"sex": "male",
+"age": 78,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6996": {
+"sex": "female",
+"age": 58,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6997": {
+"sex": "male",
+"age": 66,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-6998": {
+"sex": "male",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A497": {
+"sex": "male",
+"age": 63,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A498": {
+"sex": "female",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A499": {
+"sex": "female",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A49A": {
+"sex": "male",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A49B": {
+"sex": "male",
+"age": 71,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A49C": {
+"sex": "male",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A63T": {
+"sex": "male",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A63U": {
+"sex": "male",
+"age": 50,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A63V": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A63W": {
+"sex": "female",
+"age": 48,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A63Y": {
+"sex": "male",
+"age": 46,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A640": {
+"sex": "female",
+"age": 40,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A641": {
+"sex": "male",
+"age": 47,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A642": {
+"sex": "male",
+"age": 57,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A6UY": {
+"sex": "male",
+"age": 57,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A6V1": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A6V3": {
+"sex": "male",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A6V6": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-CN-A6V7": {
+"sex": "male",
+"age": 40,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-5323": {
+"sex": "male",
+"age": 82,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-5324": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-5325": {
+"sex": "male",
+"age": 65,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-5326": {
+"sex": "male",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-5327": {
+"sex": "female",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-5329": {
+"sex": "female",
+"age": 46,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-5330": {
+"sex": "female",
+"age": 69,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-5331": {
+"sex": "female",
+"age": 73,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-5332": {
+"sex": "male",
+"age": 87,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-5333": {
+"sex": "male",
+"age": 74,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-5334": {
+"sex": "male",
+"age": 87,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-6218": {
+"sex": "female",
+"age": 52,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-6219": {
+"sex": "female",
+"age": 50,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-6220": {
+"sex": "male",
+"age": 69,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-6221": {
+"sex": "male",
+"age": 79,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-6222": {
+"sex": "male",
+"age": 63,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-6223": {
+"sex": "male",
+"age": 69,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-6224": {
+"sex": "male",
+"age": 52,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-6225": {
+"sex": "male",
+"age": 65,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-6227": {
+"sex": "male",
+"age": 77,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-6228": {
+"sex": "female",
+"age": 71,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-6229": {
+"sex": "male",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-7063": {
+"sex": "female",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-7064": {
+"sex": "female",
+"age": 83,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-7065": {
+"sex": "male",
+"age": 40,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-7067": {
+"sex": "female",
+"age": 75,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-7068": {
+"sex": "female",
+"age": 80,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-7069": {
+"sex": "female",
+"age": 77,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-7071": {
+"sex": "female",
+"age": 76,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-7072": {
+"sex": "male",
+"age": 51,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-A4C6": {
+"sex": "male",
+"age": 63,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-A4C7": {
+"sex": "male",
+"age": 88,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-A4C9": {
+"sex": "male",
+"age": 56,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-A4CA": {
+"sex": "male",
+"age": null,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-A4CB": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-A4CD": {
+"sex": "male",
+"age": 69,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-A4CE": {
+"sex": "female",
+"age": 76,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-A4CG": {
+"sex": "female",
+"age": 78,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-A4CH": {
+"sex": "male",
+"age": 58,
+"project": "TCGA-HNSC"
+},
+"TCGA-CQ-A4CI": {
+"sex": "male",
+"age": 73,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-6467": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-6470": {
+"sex": "male",
+"age": 38,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-6471": {
+"sex": "male",
+"age": 58,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-6472": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-6473": {
+"sex": "male",
+"age": 68,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-6474": {
+"sex": "male",
+"age": 51,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-6477": {
+"sex": "female",
+"age": 56,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-6478": {
+"sex": "female",
+"age": 66,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-6480": {
+"sex": "male",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-6481": {
+"sex": "male",
+"age": 47,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-6482": {
+"sex": "male",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-6484": {
+"sex": "female",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-6487": {
+"sex": "male",
+"age": 50,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-6488": {
+"sex": "female",
+"age": 68,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-6491": {
+"sex": "male",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-6492": {
+"sex": "male",
+"age": 78,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-6493": {
+"sex": "male",
+"age": 69,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7364": {
+"sex": "male",
+"age": 66,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7365": {
+"sex": "male",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7367": {
+"sex": "male",
+"age": 52,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7368": {
+"sex": "male",
+"age": 54,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7369": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7370": {
+"sex": "female",
+"age": 72,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7371": {
+"sex": "female",
+"age": 45,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7372": {
+"sex": "male",
+"age": 45,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7373": {
+"sex": "male",
+"age": 66,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7374": {
+"sex": "female",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7376": {
+"sex": "male",
+"age": 83,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7377": {
+"sex": "male",
+"age": 58,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7379": {
+"sex": "female",
+"age": 78,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7380": {
+"sex": "male",
+"age": 58,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7382": {
+"sex": "male",
+"age": 49,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7383": {
+"sex": "female",
+"age": 79,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7385": {
+"sex": "male",
+"age": 42,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7386": {
+"sex": "male",
+"age": 69,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7388": {
+"sex": "female",
+"age": 70,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7389": {
+"sex": "male",
+"age": 55,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7390": {
+"sex": "male",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7391": {
+"sex": "female",
+"age": 36,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7392": {
+"sex": "female",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7393": {
+"sex": "male",
+"age": 26,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7394": {
+"sex": "male",
+"age": 70,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7395": {
+"sex": "female",
+"age": 80,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7397": {
+"sex": "male",
+"age": 44,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7398": {
+"sex": "female",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7399": {
+"sex": "female",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7401": {
+"sex": "male",
+"age": 64,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7402": {
+"sex": "male",
+"age": 68,
+"project": "TCGA-HNSC"
+},
+"TCGA-CR-7404": {
+"sex": "male",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5430": {
+"sex": "male",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5431": {
+"sex": "male",
+"age": 73,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5432": {
+"sex": "male",
+"age": 68,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5434": {
+"sex": "male",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5435": {
+"sex": "male",
+"age": 57,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5436": {
+"sex": "male",
+"age": 65,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5439": {
+"sex": "male",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5440": {
+"sex": "male",
+"age": 52,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5441": {
+"sex": "male",
+"age": 58,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5442": {
+"sex": "female",
+"age": 76,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5443": {
+"sex": "male",
+"age": 63,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5444": {
+"sex": "male",
+"age": 64,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5966": {
+"sex": "female",
+"age": 63,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5970": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5971": {
+"sex": "male",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5973": {
+"sex": "female",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5976": {
+"sex": "male",
+"age": 50,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5977": {
+"sex": "male",
+"age": 66,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5978": {
+"sex": "female",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-5979": {
+"sex": "male",
+"age": 26,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6003": {
+"sex": "female",
+"age": 50,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6433": {
+"sex": "male",
+"age": 57,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6436": {
+"sex": "male",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6441": {
+"sex": "male",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6933": {
+"sex": "male",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6934": {
+"sex": "female",
+"age": 66,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6935": {
+"sex": "male",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6936": {
+"sex": "male",
+"age": 68,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6937": {
+"sex": "male",
+"age": 71,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6938": {
+"sex": "male",
+"age": 87,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6939": {
+"sex": "male",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6940": {
+"sex": "female",
+"age": 80,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6941": {
+"sex": "male",
+"age": 51,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6942": {
+"sex": "female",
+"age": 73,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6943": {
+"sex": "male",
+"age": 74,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6945": {
+"sex": "male",
+"age": 41,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6948": {
+"sex": "female",
+"age": 79,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6950": {
+"sex": "male",
+"age": 64,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6951": {
+"sex": "male",
+"age": 57,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6952": {
+"sex": "female",
+"age": 65,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6953": {
+"sex": "female",
+"age": 80,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6954": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6955": {
+"sex": "female",
+"age": 74,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6956": {
+"sex": "male",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6959": {
+"sex": "male",
+"age": 48,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6960": {
+"sex": "male",
+"age": 49,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6961": {
+"sex": "male",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-6962": {
+"sex": "male",
+"age": 65,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7089": {
+"sex": "male",
+"age": 74,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7090": {
+"sex": "male",
+"age": 39,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7091": {
+"sex": "male",
+"age": 54,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7095": {
+"sex": "female",
+"age": 87,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7097": {
+"sex": "male",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7099": {
+"sex": "female",
+"age": 85,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7100": {
+"sex": "male",
+"age": 66,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7101": {
+"sex": "male",
+"age": 80,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7102": {
+"sex": "female",
+"age": 76,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7103": {
+"sex": "male",
+"age": 49,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7104": {
+"sex": "female",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7177": {
+"sex": "female",
+"age": 82,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7178": {
+"sex": "female",
+"age": 64,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7180": {
+"sex": "male",
+"age": 34,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7183": {
+"sex": "male",
+"age": 52,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7235": {
+"sex": "male",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7236": {
+"sex": "female",
+"age": 77,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7238": {
+"sex": "female",
+"age": 69,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7242": {
+"sex": "female",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7243": {
+"sex": "male",
+"age": 50,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7245": {
+"sex": "male",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7247": {
+"sex": "male",
+"age": 55,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7248": {
+"sex": "female",
+"age": 63,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7250": {
+"sex": "male",
+"age": 64,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7252": {
+"sex": "female",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7253": {
+"sex": "male",
+"age": 58,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7254": {
+"sex": "male",
+"age": 55,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7255": {
+"sex": "female",
+"age": 32,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7261": {
+"sex": "male",
+"age": 57,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7263": {
+"sex": "male",
+"age": 64,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7406": {
+"sex": "male",
+"age": 49,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7407": {
+"sex": "female",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7409": {
+"sex": "male",
+"age": 43,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7410": {
+"sex": "male",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7411": {
+"sex": "female",
+"age": 64,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7413": {
+"sex": "female",
+"age": 74,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7414": {
+"sex": "male",
+"age": 78,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7415": {
+"sex": "male",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7416": {
+"sex": "female",
+"age": 29,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7418": {
+"sex": "male",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7421": {
+"sex": "male",
+"age": 76,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7422": {
+"sex": "female",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7423": {
+"sex": "male",
+"age": 65,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7424": {
+"sex": "male",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7425": {
+"sex": "female",
+"age": 77,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7427": {
+"sex": "female",
+"age": 73,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7428": {
+"sex": "male",
+"age": 47,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7429": {
+"sex": "male",
+"age": 55,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7430": {
+"sex": "male",
+"age": 56,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7432": {
+"sex": "male",
+"age": 79,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7433": {
+"sex": "male",
+"age": 49,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7434": {
+"sex": "male",
+"age": 64,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7435": {
+"sex": "female",
+"age": 57,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7437": {
+"sex": "male",
+"age": 77,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7438": {
+"sex": "female",
+"age": 87,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7440": {
+"sex": "male",
+"age": 38,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7446": {
+"sex": "male",
+"age": 66,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-7568": {
+"sex": "female",
+"age": 48,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A45O": {
+"sex": "male",
+"age": 57,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A45P": {
+"sex": "female",
+"age": 82,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A45Q": {
+"sex": "female",
+"age": 69,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A45R": {
+"sex": "male",
+"age": 46,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A45T": {
+"sex": "female",
+"age": 64,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A45U": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A45V": {
+"sex": "female",
+"age": 87,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A45W": {
+"sex": "male",
+"age": 75,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A45X": {
+"sex": "male",
+"age": 47,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A45Y": {
+"sex": "male",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A45Z": {
+"sex": "male",
+"age": 75,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A460": {
+"sex": "male",
+"age": 72,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A461": {
+"sex": "male",
+"age": 65,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A463": {
+"sex": "female",
+"age": 82,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A464": {
+"sex": "male",
+"age": 48,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A465": {
+"sex": "male",
+"age": 24,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A468": {
+"sex": "male",
+"age": 42,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A6JD": {
+"sex": "female",
+"age": 82,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A6JE": {
+"sex": "male",
+"age": 78,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A6JM": {
+"sex": "male",
+"age": 85,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A6JN": {
+"sex": "male",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A6JO": {
+"sex": "male",
+"age": 69,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A6JT": {
+"sex": "male",
+"age": 65,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A6JU": {
+"sex": "female",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A6JY": {
+"sex": "male",
+"age": 69,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A6JZ": {
+"sex": "male",
+"age": 68,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A6K0": {
+"sex": "male",
+"age": 58,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A6K1": {
+"sex": "male",
+"age": 65,
+"project": "TCGA-HNSC"
+},
+"TCGA-CV-A6K2": {
+"sex": "male",
+"age": 79,
+"project": "TCGA-HNSC"
+},
+"TCGA-CX-7082": {
+"sex": "male",
+"age": 82,
+"project": "TCGA-HNSC"
+},
+"TCGA-CX-7085": {
+"sex": "female",
+"age": 77,
+"project": "TCGA-HNSC"
+},
+"TCGA-CX-7086": {
+"sex": "male",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-CX-7219": {
+"sex": "male",
+"age": 47,
+"project": "TCGA-HNSC"
+},
+"TCGA-CX-A4AQ": {
+"sex": "male",
+"age": 56,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-6515": {
+"sex": "female",
+"age": 82,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-6516": {
+"sex": "male",
+"age": 69,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-6517": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-6823": {
+"sex": "male",
+"age": 50,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-6824": {
+"sex": "male",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-6825": {
+"sex": "male",
+"age": 73,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-6826": {
+"sex": "female",
+"age": 64,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-6827": {
+"sex": "female",
+"age": 55,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-8568": {
+"sex": "male",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-8569": {
+"sex": "male",
+"age": 52,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-A4Z9": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-A4ZB": {
+"sex": "male",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-A6EK": {
+"sex": "male",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-A6EM": {
+"sex": "female",
+"age": 65,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-A6EN": {
+"sex": "male",
+"age": 71,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-A6EO": {
+"sex": "male",
+"age": 44,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-A6EP": {
+"sex": "male",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-A6EQ": {
+"sex": "male",
+"age": 57,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-A6ES": {
+"sex": "male",
+"age": 50,
+"project": "TCGA-HNSC"
+},
+"TCGA-D6-A74Q": {
+"sex": "male",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-DQ-5624": {
+"sex": "female",
+"age": 43,
+"project": "TCGA-HNSC"
+},
+"TCGA-DQ-5625": {
+"sex": "female",
+"age": 52,
+"project": "TCGA-HNSC"
+},
+"TCGA-DQ-5629": {
+"sex": "male",
+"age": 64,
+"project": "TCGA-HNSC"
+},
+"TCGA-DQ-5630": {
+"sex": "male",
+"age": 73,
+"project": "TCGA-HNSC"
+},
+"TCGA-DQ-5631": {
+"sex": "male",
+"age": 52,
+"project": "TCGA-HNSC"
+},
+"TCGA-DQ-7588": {
+"sex": "male",
+"age": 65,
+"project": "TCGA-HNSC"
+},
+"TCGA-DQ-7589": {
+"sex": "male",
+"age": 70,
+"project": "TCGA-HNSC"
+},
+"TCGA-DQ-7590": {
+"sex": "male",
+"age": 51,
+"project": "TCGA-HNSC"
+},
+"TCGA-DQ-7591": {
+"sex": "male",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-DQ-7592": {
+"sex": "male",
+"age": 57,
+"project": "TCGA-HNSC"
+},
+"TCGA-DQ-7593": {
+"sex": "male",
+"age": 58,
+"project": "TCGA-HNSC"
+},
+"TCGA-DQ-7594": {
+"sex": "male",
+"age": 47,
+"project": "TCGA-HNSC"
+},
+"TCGA-DQ-7595": {
+"sex": "male",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-DQ-7596": {
+"sex": "male",
+"age": 48,
+"project": "TCGA-HNSC"
+},
+"TCGA-F7-7848": {
+"sex": "male",
+"age": 47,
+"project": "TCGA-HNSC"
+},
+"TCGA-F7-8298": {
+"sex": "male",
+"age": 58,
+"project": "TCGA-HNSC"
+},
+"TCGA-F7-8489": {
+"sex": "male",
+"age": 48,
+"project": "TCGA-HNSC"
+},
+"TCGA-F7-A50G": {
+"sex": "male",
+"age": 66,
+"project": "TCGA-HNSC"
+},
+"TCGA-F7-A50I": {
+"sex": "male",
+"age": 72,
+"project": "TCGA-HNSC"
+},
+"TCGA-F7-A50J": {
+"sex": "female",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-F7-A61S": {
+"sex": "male",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-F7-A61V": {
+"sex": "male",
+"age": 54,
+"project": "TCGA-HNSC"
+},
+"TCGA-F7-A61W": {
+"sex": "male",
+"age": 51,
+"project": "TCGA-HNSC"
+},
+"TCGA-F7-A620": {
+"sex": "male",
+"age": 47,
+"project": "TCGA-HNSC"
+},
+"TCGA-F7-A622": {
+"sex": "male",
+"age": 75,
+"project": "TCGA-HNSC"
+},
+"TCGA-F7-A623": {
+"sex": "male",
+"age": 70,
+"project": "TCGA-HNSC"
+},
+"TCGA-F7-A624": {
+"sex": "male",
+"age": 73,
+"project": "TCGA-HNSC"
+},
+"TCGA-H7-7774": {
+"sex": "female",
+"age": 75,
+"project": "TCGA-HNSC"
+},
+"TCGA-H7-8501": {
+"sex": "male",
+"age": 54,
+"project": "TCGA-HNSC"
+},
+"TCGA-H7-8502": {
+"sex": "male",
+"age": 50,
+"project": "TCGA-HNSC"
+},
+"TCGA-H7-A6C4": {
+"sex": "female",
+"age": 35,
+"project": "TCGA-HNSC"
+},
+"TCGA-H7-A6C5": {
+"sex": "male",
+"age": 65,
+"project": "TCGA-HNSC"
+},
+"TCGA-H7-A76A": {
+"sex": "male",
+"age": 57,
+"project": "TCGA-HNSC"
+},
+"TCGA-HD-7229": {
+"sex": "male",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-HD-7753": {
+"sex": "male",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-HD-7754": {
+"sex": "male",
+"age": 69,
+"project": "TCGA-HNSC"
+},
+"TCGA-HD-7831": {
+"sex": "male",
+"age": 74,
+"project": "TCGA-HNSC"
+},
+"TCGA-HD-7832": {
+"sex": "male",
+"age": 52,
+"project": "TCGA-HNSC"
+},
+"TCGA-HD-7917": {
+"sex": "male",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-HD-8224": {
+"sex": "male",
+"age": 63,
+"project": "TCGA-HNSC"
+},
+"TCGA-HD-8314": {
+"sex": "male",
+"age": 58,
+"project": "TCGA-HNSC"
+},
+"TCGA-HD-8634": {
+"sex": "female",
+"age": 51,
+"project": "TCGA-HNSC"
+},
+"TCGA-HD-8635": {
+"sex": "female",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-HD-A4C1": {
+"sex": "female",
+"age": 41,
+"project": "TCGA-HNSC"
+},
+"TCGA-HD-A633": {
+"sex": "male",
+"age": 74,
+"project": "TCGA-HNSC"
+},
+"TCGA-HD-A634": {
+"sex": "male",
+"age": 56,
+"project": "TCGA-HNSC"
+},
+"TCGA-HD-A6HZ": {
+"sex": "female",
+"age": 79,
+"project": "TCGA-HNSC"
+},
+"TCGA-HD-A6I0": {
+"sex": "male",
+"age": 56,
+"project": "TCGA-HNSC"
+},
+"TCGA-HL-7533": {
+"sex": "male",
+"age": 65,
+"project": "TCGA-HNSC"
+},
+"TCGA-IQ-7630": {
+"sex": "male",
+"age": 49,
+"project": "TCGA-HNSC"
+},
+"TCGA-IQ-7631": {
+"sex": "female",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-IQ-7632": {
+"sex": "female",
+"age": 68,
+"project": "TCGA-HNSC"
+},
+"TCGA-IQ-A61E": {
+"sex": "female",
+"age": 55,
+"project": "TCGA-HNSC"
+},
+"TCGA-IQ-A61G": {
+"sex": "male",
+"age": 57,
+"project": "TCGA-HNSC"
+},
+"TCGA-IQ-A61H": {
+"sex": "male",
+"age": 76,
+"project": "TCGA-HNSC"
+},
+"TCGA-IQ-A61I": {
+"sex": "male",
+"age": 63,
+"project": "TCGA-HNSC"
+},
+"TCGA-IQ-A61J": {
+"sex": "male",
+"age": 54,
+"project": "TCGA-HNSC"
+},
+"TCGA-IQ-A61K": {
+"sex": "female",
+"age": 70,
+"project": "TCGA-HNSC"
+},
+"TCGA-IQ-A61L": {
+"sex": "female",
+"age": 72,
+"project": "TCGA-HNSC"
+},
+"TCGA-IQ-A61O": {
+"sex": "male",
+"age": 43,
+"project": "TCGA-HNSC"
+},
+"TCGA-IQ-A6SG": {
+"sex": "female",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-IQ-A6SH": {
+"sex": "male",
+"age": 55,
+"project": "TCGA-HNSC"
+},
+"TCGA-KU-A66S": {
+"sex": "female",
+"age": 69,
+"project": "TCGA-HNSC"
+},
+"TCGA-KU-A66T": {
+"sex": "female",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-KU-A6H7": {
+"sex": "female",
+"age": 55,
+"project": "TCGA-HNSC"
+},
+"TCGA-KU-A6H8": {
+"sex": "male",
+"age": 41,
+"project": "TCGA-HNSC"
+},
+"TCGA-MT-A51W": {
+"sex": "female",
+"age": 52,
+"project": "TCGA-HNSC"
+},
+"TCGA-MT-A51X": {
+"sex": "male",
+"age": 30,
+"project": "TCGA-HNSC"
+},
+"TCGA-MT-A67A": {
+"sex": "female",
+"age": 85,
+"project": "TCGA-HNSC"
+},
+"TCGA-MT-A67D": {
+"sex": "male",
+"age": 55,
+"project": "TCGA-HNSC"
+},
+"TCGA-MT-A67F": {
+"sex": "female",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-MT-A67G": {
+"sex": "female",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-MT-A7BN": {
+"sex": "male",
+"age": 74,
+"project": "TCGA-HNSC"
+},
+"TCGA-MZ-A5BI": {
+"sex": "male",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-MZ-A6I9": {
+"sex": "male",
+"age": 68,
+"project": "TCGA-HNSC"
+},
+"TCGA-MZ-A7D7": {
+"sex": "male",
+"age": 51,
+"project": "TCGA-HNSC"
+},
+"TCGA-P3-A5Q5": {
+"sex": "male",
+"age": 54,
+"project": "TCGA-HNSC"
+},
+"TCGA-P3-A5Q6": {
+"sex": "male",
+"age": 49,
+"project": "TCGA-HNSC"
+},
+"TCGA-P3-A5QA": {
+"sex": "male",
+"age": 41,
+"project": "TCGA-HNSC"
+},
+"TCGA-P3-A5QE": {
+"sex": "male",
+"age": 49,
+"project": "TCGA-HNSC"
+},
+"TCGA-P3-A5QF": {
+"sex": "male",
+"age": 49,
+"project": "TCGA-HNSC"
+},
+"TCGA-P3-A6SW": {
+"sex": "male",
+"age": 50,
+"project": "TCGA-HNSC"
+},
+"TCGA-P3-A6SX": {
+"sex": "male",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-P3-A6T0": {
+"sex": "female",
+"age": 47,
+"project": "TCGA-HNSC"
+},
+"TCGA-P3-A6T2": {
+"sex": "male",
+"age": 45,
+"project": "TCGA-HNSC"
+},
+"TCGA-P3-A6T3": {
+"sex": "male",
+"age": 49,
+"project": "TCGA-HNSC"
+},
+"TCGA-P3-A6T4": {
+"sex": "male",
+"age": 54,
+"project": "TCGA-HNSC"
+},
+"TCGA-P3-A6T5": {
+"sex": "female",
+"age": 79,
+"project": "TCGA-HNSC"
+},
+"TCGA-P3-A6T6": {
+"sex": "male",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-P3-A6T7": {
+"sex": "male",
+"age": 55,
+"project": "TCGA-HNSC"
+},
+"TCGA-P3-A6T8": {
+"sex": "male",
+"age": 54,
+"project": "TCGA-HNSC"
+},
+"TCGA-QK-A64Z": {
+"sex": "female",
+"age": 79,
+"project": "TCGA-HNSC"
+},
+"TCGA-QK-A652": {
+"sex": "male",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-QK-A6IF": {
+"sex": "male",
+"age": 61,
+"project": "TCGA-HNSC"
+},
+"TCGA-QK-A6IG": {
+"sex": "male",
+"age": 69,
+"project": "TCGA-HNSC"
+},
+"TCGA-QK-A6IH": {
+"sex": "female",
+"age": 65,
+"project": "TCGA-HNSC"
+},
+"TCGA-QK-A6II": {
+"sex": "male",
+"age": 52,
+"project": "TCGA-HNSC"
+},
+"TCGA-QK-A6IJ": {
+"sex": "male",
+"age": 71,
+"project": "TCGA-HNSC"
+},
+"TCGA-QK-A6V9": {
+"sex": "male",
+"age": 56,
+"project": "TCGA-HNSC"
+},
+"TCGA-QK-A6VB": {
+"sex": "male",
+"age": 66,
+"project": "TCGA-HNSC"
+},
+"TCGA-QK-A6VC": {
+"sex": "female",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-QK-A8Z7": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-QK-A8Z8": {
+"sex": "female",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-QK-A8Z9": {
+"sex": "male",
+"age": 56,
+"project": "TCGA-HNSC"
+},
+"TCGA-QK-A8ZA": {
+"sex": "male",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-QK-A8ZB": {
+"sex": "male",
+"age": 68,
+"project": "TCGA-HNSC"
+},
+"TCGA-QK-AA3J": {
+"sex": "male",
+"age": 69,
+"project": "TCGA-HNSC"
+},
+"TCGA-QK-AA3K": {
+"sex": "male",
+"age": 60,
+"project": "TCGA-HNSC"
+},
+"TCGA-RS-A6TO": {
+"sex": "female",
+"age": 82,
+"project": "TCGA-HNSC"
+},
+"TCGA-RS-A6TP": {
+"sex": "male",
+"age": 58,
+"project": "TCGA-HNSC"
+},
+"TCGA-T2-A6WX": {
+"sex": "female",
+"age": 73,
+"project": "TCGA-HNSC"
+},
+"TCGA-T2-A6WZ": {
+"sex": "male",
+"age": 53,
+"project": "TCGA-HNSC"
+},
+"TCGA-T2-A6X0": {
+"sex": "male",
+"age": 49,
+"project": "TCGA-HNSC"
+},
+"TCGA-T2-A6X2": {
+"sex": "male",
+"age": 82,
+"project": "TCGA-HNSC"
+},
+"TCGA-T3-A92M": {
+"sex": "male",
+"age": 52,
+"project": "TCGA-HNSC"
+},
+"TCGA-T3-A92N": {
+"sex": "male",
+"age": 79,
+"project": "TCGA-HNSC"
+},
+"TCGA-TN-A7HI": {
+"sex": "male",
+"age": 56,
+"project": "TCGA-HNSC"
+},
+"TCGA-TN-A7HJ": {
+"sex": "male",
+"age": 51,
+"project": "TCGA-HNSC"
+},
+"TCGA-TN-A7HL": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A718": {
+"sex": "male",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A719": {
+"sex": "male",
+"age": 54,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A71A": {
+"sex": "male",
+"age": 67,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A71B": {
+"sex": "male",
+"age": 50,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A71D": {
+"sex": "female",
+"age": 54,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A71E": {
+"sex": "male",
+"age": 63,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A7J9": {
+"sex": "male",
+"age": 75,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A7JA": {
+"sex": "female",
+"age": 66,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A7JC": {
+"sex": "male",
+"age": 42,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A7JD": {
+"sex": "male",
+"age": 71,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A7JF": {
+"sex": "male",
+"age": 80,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A7JH": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A7JJ": {
+"sex": "male",
+"age": 68,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A7JK": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A7JO": {
+"sex": "female",
+"age": 79,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A7JS": {
+"sex": "male",
+"age": 59,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A7JT": {
+"sex": "female",
+"age": 72,
+"project": "TCGA-HNSC"
+},
+"TCGA-UF-A7JV": {
+"sex": "female",
+"age": 62,
+"project": "TCGA-HNSC"
+},
+"TCGA-UP-A6WW": {
+"sex": "male",
+"age": 58,
+"project": "TCGA-HNSC"
+},
+"TCGA-WA-A7GZ": {
+"sex": "male",
+"age": 58,
+"project": "TCGA-HNSC"
+},
+"TCGA-WA-A7H4": {
+"sex": "male",
+"age": 69,
+"project": "TCGA-HNSC"
+}
+}
