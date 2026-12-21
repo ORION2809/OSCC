@@ -1,0 +1,90 @@
+
+rahman100: 85 not cancer, 436 cancer
+   cancer share as it is (0.84) average 0.881  agreement 0.883  adapted 0.893 (lowest drawing 0.893)  two judges 0.905 (lowest 0.905)   sens/spec frozen 0.77/0.85, two judges 0.81/0.84
+   cancer share 0.50           average 0.875  agreement 0.878  adapted 0.905 (lowest drawing 0.868)  two judges 0.918 (lowest 0.887)   sens/spec frozen 0.78/0.85, two judges 0.80/0.84
+   cancer share 0.25           average 0.864  agreement 0.867  adapted 0.847 (lowest drawing 0.764)  two judges 0.846 (lowest 0.770)   sens/spec frozen 0.65/0.84, two judges 0.57/0.84
+   cancer share 0.10           average 0.897  agreement 0.898  adapted 0.838 (lowest drawing 0.739)  two judges 0.833 (lowest 0.732)   sens/spec frozen 0.56/0.84, two judges 0.49/0.85
+
+rahman400: 190 not cancer, 483 cancer
+   cancer share as it is (0.72) average 0.837  agreement 0.841  adapted 0.841 (lowest drawing 0.841)  two judges 0.807 (lowest 0.807)   sens/spec frozen 0.66/0.84, two judges 0.60/0.83
+   cancer share 0.50           average 0.837  agreement 0.843  adapted 0.841 (lowest drawing 0.823)  two judges 0.807 (lowest 0.791)   sens/spec frozen 0.65/0.84, two judges 0.58/0.84
+   cancer share 0.25           average 0.839  agreement 0.847  adapted 0.847 (lowest drawing 0.812)  two judges 0.813 (lowest 0.784)   sens/spec frozen 0.62/0.84, two judges 0.56/0.84
+   cancer share 0.10           average 0.831  agreement 0.839  adapted 0.817 (lowest drawing 0.712)  two judges 0.775 (lowest 0.659)   sens/spec frozen 0.56/0.85, two judges 0.48/0.85
+   cancer share 0.05           average 0.871  agreement 0.877  adapted 0.856 (lowest drawing 0.785)  two judges 0.820 (lowest 0.739)   sens/spec frozen 0.61/0.85, two judges 0.51/0.85
+
+orchid: 280 not cancer, 1964 cancer
+   cancer share as it is (0.88) average 0.866  agreement 0.878  adapted 0.899 (lowest drawing 0.899)  two judges 0.927 (lowest 0.927)   sens/spec frozen 0.78/0.85, two judges 0.84/0.84
+   cancer share 0.50           average 0.861  agreement 0.877  adapted 0.936 (lowest drawing 0.882)  two judges 0.964 (lowest 0.923)   sens/spec frozen 0.84/0.85, two judges 0.90/0.85
+   cancer share 0.25           average 0.877  agreement 0.896  adapted 0.912 (lowest drawing 0.809)  two judges 0.923 (lowest 0.844)   sens/spec frozen 0.77/0.86, two judges 0.79/0.86
+   cancer share 0.10           average 0.869  agreement 0.878  adapted 0.855 (lowest drawing 0.726)  two judges 0.889 (lowest 0.803)   sens/spec frozen 0.58/0.86, two judges 0.68/0.86
+   cancer share 0.05           average 0.865  agreement 0.870  adapted 0.830 (lowest drawing 0.388)  two judges 0.858 (lowest 0.398)   sens/spec frozen 0.60/0.86, two judges 0.69/0.86
+   cancer share 0.02           average 0.869  agreement 0.864  adapted 0.873 (lowest drawing 0.677)  two judges 0.873 (lowest 0.692)   sens/spec frozen 0.60/0.86, two judges 0.61/0.86
+
+tcga: 35 not cancer, 170 cancer
+   cancer share as it is (0.83) average 0.974  agreement 0.978  adapted 0.977 (lowest drawing 0.977)  two judges 0.967 (lowest 0.967)   sens/spec frozen 0.94/0.86, two judges 0.92/0.88
+   cancer share 0.50           average 0.976  agreement 0.980  adapted 0.990 (lowest drawing 0.979)  two judges 0.987 (lowest 0.979)   sens/spec frozen 0.97/0.86, two judges 0.96/0.86
+   cancer share 0.25           average 0.974  agreement 0.975  adapted 0.970 (lowest drawing 0.929)  two judges 0.966 (lowest 0.955)   sens/spec frozen 0.92/0.86, two judges 0.91/0.86
+
+ndbfine: 28 not cancer, 46 cancer
+   cancer share as it is (0.62) average 0.949  agreement 0.950  adapted 0.959 (lowest drawing 0.959)  two judges 0.957 (lowest 0.957)   sens/spec frozen 0.90/0.87, two judges 0.91/0.88
+   cancer share 0.50           average 0.942  agreement 0.943  adapted 0.958 (lowest drawing 0.949)  two judges 0.961 (lowest 0.941)   sens/spec frozen 0.89/0.86, two judges 0.91/0.86
+   cancer share 0.25           average 0.944  agreement 0.943  adapted 0.945 (lowest drawing 0.849)  two judges 0.930 (lowest 0.802)   sens/spec frozen 0.86/0.86, two judges 0.85/0.86
+
+ndbcoarse: 29 not cancer, 45 cancer
+   cancer share as it is (0.61) average 0.901  agreement 0.912  adapted 0.939 (lowest drawing 0.939)  two judges 0.954 (lowest 0.954)   sens/spec frozen 0.88/0.88, two judges 0.89/0.84
+   cancer share 0.50           average 0.903  agreement 0.913  adapted 0.948 (lowest drawing 0.895)  two judges 0.953 (lowest 0.936)   sens/spec frozen 0.88/0.86, two judges 0.89/0.84
+   cancer share 0.25           average 0.878  agreement 0.886  adapted 0.869 (lowest drawing 0.776)  two judges 0.878 (lowest 0.769)   sens/spec frozen 0.73/0.86, two judges 0.76/0.85
+
+alexandria400: 480 not cancer, 62 cancer
+   cancer share as it is (0.11) average 1.000  agreement 1.000  adapted 1.000 (lowest drawing 1.000)  two judges 0.986 (lowest 0.986)   sens/spec frozen 0.99/0.86, two judges 0.94/0.85
+   cancer share 0.10           average 1.000  agreement 1.000  adapted 1.000 (lowest drawing 1.000)  two judges 0.988 (lowest 0.986)   sens/spec frozen 0.99/0.86, two judges 0.94/0.84
+   cancer share 0.05           average 1.000  agreement 1.000  adapted 0.959 (lowest drawing 0.892)  two judges 0.904 (lowest 0.886)   sens/spec frozen 0.82/0.86, two judges 0.65/0.85
+   cancer share 0.02           average 1.000  agreement 1.000  adapted 0.900 (lowest drawing 0.708)  two judges 0.894 (lowest 0.831)   sens/spec frozen 0.63/0.86, two judges 0.62/0.86
+
+ocdc: 569 not cancer, 314 cancer
+   cancer share as it is (0.36) average 0.935  agreement 0.942  adapted 0.972 (lowest drawing 0.972)  two judges 0.972 (lowest 0.972)   sens/spec frozen 0.93/0.86, two judges 0.92/0.86
+   cancer share 0.25           average 0.938  agreement 0.944  adapted 0.970 (lowest drawing 0.949)  two judges 0.957 (lowest 0.934)   sens/spec frozen 0.92/0.86, two judges 0.88/0.86
+   cancer share 0.10           average 0.942  agreement 0.946  adapted 0.938 (lowest drawing 0.787)  two judges 0.912 (lowest 0.738)   sens/spec frozen 0.82/0.86, two judges 0.75/0.85
+   cancer share 0.05           average 0.947  agreement 0.953  adapted 0.878 (lowest drawing 0.767)  two judges 0.872 (lowest 0.784)   sens/spec frozen 0.58/0.86, two judges 0.56/0.85
+   cancer share 0.02           average 0.956  agreement 0.958  adapted 0.828 (lowest drawing 0.697)  two judges 0.829 (lowest 0.605)   sens/spec frozen 0.43/0.86, two judges 0.44/0.85
+
+orchid_osmf: 579 not cancer, 1964 cancer
+   cancer share as it is (0.77) average 0.886  agreement 0.901  adapted 0.924 (lowest drawing 0.924)  two judges 0.904 (lowest 0.904)   sens/spec frozen 0.80/0.86, two judges 0.76/0.87
+   cancer share 0.50           average 0.885  agreement 0.900  adapted 0.921 (lowest drawing 0.876)  two judges 0.900 (lowest 0.854)   sens/spec frozen 0.78/0.87, two judges 0.73/0.87
+   cancer share 0.25           average 0.885  agreement 0.900  adapted 0.893 (lowest drawing 0.838)  two judges 0.833 (lowest 0.744)   sens/spec frozen 0.67/0.87, two judges 0.54/0.86
+   cancer share 0.10           average 0.869  agreement 0.879  adapted 0.844 (lowest drawing 0.750)  two judges 0.784 (lowest 0.634)   sens/spec frozen 0.51/0.87, two judges 0.41/0.87
+   cancer share 0.05           average 0.877  agreement 0.886  adapted 0.832 (lowest drawing 0.625)  two judges 0.772 (lowest 0.595)   sens/spec frozen 0.47/0.88, two judges 0.37/0.87
+   cancer share 0.02           average 0.884  agreement 0.886  adapted 0.834 (lowest drawing 0.603)  two judges 0.707 (lowest 0.475)   sens/spec frozen 0.42/0.88, two judges 0.25/0.87
+
+cptac: 69 not cancer, 111 cancer
+   cancer share as it is (0.62) average 0.989  agreement 0.990  adapted 0.995 (lowest drawing 0.995)  two judges 0.995 (lowest 0.995)   sens/spec frozen 0.98/0.86, two judges 0.98/0.87
+   cancer share 0.50           average 0.989  agreement 0.991  adapted 0.996 (lowest drawing 0.990)  two judges 0.997 (lowest 0.995)   sens/spec frozen 0.98/0.87, two judges 0.99/0.87
+   cancer share 0.25           average 0.991  agreement 0.991  adapted 0.993 (lowest drawing 0.979)  two judges 0.954 (lowest 0.916)   sens/spec frozen 0.97/0.87, two judges 0.83/0.86
+   cancer share 0.10           average 0.992  agreement 0.988  adapted 0.827 (lowest drawing 0.692)  two judges 0.751 (lowest 0.675)   sens/spec frozen 0.48/0.87, two judges 0.29/0.86
+
+alexandria 100x: 424 not cancer, 421 cancer
+   cancer share as it is (0.50) average 0.958  agreement 0.965  adapted 0.975 (lowest drawing 0.975)  two judges 0.989 (lowest 0.989)   sens/spec frozen 0.92/0.86, two judges 0.96/0.87
+   cancer share 0.25           average 0.963  agreement 0.971  adapted 0.962 (lowest drawing 0.935)  two judges 0.983 (lowest 0.961)   sens/spec frozen 0.87/0.86, two judges 0.94/0.87
+   cancer share 0.10           average 0.965  agreement 0.971  adapted 0.954 (lowest drawing 0.906)  two judges 0.970 (lowest 0.931)   sens/spec frozen 0.82/0.86, two judges 0.88/0.87
+   cancer share 0.05           average 0.973  agreement 0.979  adapted 0.957 (lowest drawing 0.936)  two judges 0.974 (lowest 0.961)   sens/spec frozen 0.81/0.86, two judges 0.88/0.87
+   cancer share 0.02           average 0.968  agreement 0.975  adapted 0.958 (lowest drawing 0.905)  two judges 0.963 (lowest 0.900)   sens/spec frozen 0.79/0.86, two judges 0.82/0.87
+
+alexandria 400x: 480 not cancer, 391 cancer
+   cancer share as it is (0.45) average 1.000  agreement 1.000  adapted 1.000 (lowest drawing 1.000)  two judges 1.000 (lowest 1.000)   sens/spec frozen 1.00/0.85, two judges 1.00/0.86
+   cancer share 0.25           average 1.000  agreement 1.000  adapted 1.000 (lowest drawing 1.000)  two judges 0.997 (lowest 0.994)   sens/spec frozen 0.99/0.86, two judges 0.98/0.85
+   cancer share 0.10           average 1.000  agreement 1.000  adapted 1.000 (lowest drawing 0.999)  two judges 0.974 (lowest 0.947)   sens/spec frozen 0.98/0.86, two judges 0.90/0.85
+   cancer share 0.05           average 1.000  agreement 1.000  adapted 0.956 (lowest drawing 0.795)  two judges 0.910 (lowest 0.817)   sens/spec frozen 0.83/0.86, two judges 0.68/0.85
+   cancer share 0.02           average 1.000  agreement 1.000  adapted 0.944 (lowest drawing 0.820)  two judges 0.900 (lowest 0.812)   sens/spec frozen 0.77/0.86, two judges 0.63/0.86
+
+sinai, normal against OSCC: 71 not cancer, 96 cancer
+   cancer share as it is (0.57) average 0.942  agreement 0.954  adapted 0.990 (lowest drawing 0.990)  two judges 0.989 (lowest 0.989)   sens/spec frozen 0.97/0.87, two judges 0.96/0.86
+   cancer share 0.50           average 0.948  agreement 0.959  adapted 0.993 (lowest drawing 0.989)  two judges 0.995 (lowest 0.993)   sens/spec frozen 0.97/0.86, two judges 0.98/0.87
+   cancer share 0.25           average 0.937  agreement 0.947  adapted 0.958 (lowest drawing 0.876)  two judges 0.969 (lowest 0.923)   sens/spec frozen 0.86/0.86, two judges 0.89/0.87
+   cancer share 0.10           average 0.938  agreement 0.932  adapted 0.786 (lowest drawing 0.650)  two judges 0.864 (lowest 0.768)   sens/spec frozen 0.31/0.85, two judges 0.56/0.87
+
+gumed, non-tumour against carcinoma: 126 not cancer, 151 cancer
+   cancer share as it is (0.55) average 0.830  agreement 0.842  adapted 0.898 (lowest drawing 0.898)  two judges 0.889 (lowest 0.889)   sens/spec frozen 0.76/0.85, two judges 0.73/0.85
+   cancer share 0.50           average 0.820  agreement 0.835  adapted 0.903 (lowest drawing 0.892)  two judges 0.893 (lowest 0.881)   sens/spec frozen 0.78/0.86, two judges 0.75/0.86
+   cancer share 0.25           average 0.817  agreement 0.827  adapted 0.759 (lowest drawing 0.588)  two judges 0.782 (lowest 0.578)   sens/spec frozen 0.45/0.85, two judges 0.51/0.85
+   cancer share 0.10           average 0.873  agreement 0.854  adapted 0.637 (lowest drawing 0.511)  two judges 0.671 (lowest 0.550)   sens/spec frozen 0.20/0.86, two judges 0.26/0.85
+   cancer share 0.05           average 0.826  agreement 0.795  adapted 0.501 (lowest drawing 0.347)  two judges 0.529 (lowest 0.332)   sens/spec frozen 0.06/0.85, two judges 0.10/0.85

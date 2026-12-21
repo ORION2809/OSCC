@@ -1,0 +1,2194 @@
+{
+ "rahman100": {
+  "not_cancer": 85,
+  "cancer": 436,
+  "by_share": {
+   "as it is (0.84)": {
+    "plain average": [
+     0.881,
+     0.881
+    ],
+    "agreement": [
+     0.883,
+     0.883
+    ],
+    "adapted (frozen method)": [
+     0.893,
+     0.893
+    ],
+    "two judges": [
+     0.905,
+     0.905
+    ],
+    "sensitivity, frozen": [
+     0.773,
+     0.773
+    ],
+    "specificity, frozen": [
+     0.848,
+     0.848
+    ],
+    "sensitivity, two judges": [
+     0.805,
+     0.805
+    ],
+    "specificity, two judges": [
+     0.838,
+     0.838
+    ]
+   },
+   "0.50": {
+    "plain average": [
+     0.875,
+     0.841
+    ],
+    "agreement": [
+     0.878,
+     0.845
+    ],
+    "adapted (frozen method)": [
+     0.905,
+     0.868
+    ],
+    "two judges": [
+     0.918,
+     0.887
+    ],
+    "sensitivity, frozen": [
+     0.779,
+     0.693
+    ],
+    "specificity, frozen": [
+     0.846,
+     0.841
+    ],
+    "sensitivity, two judges": [
+     0.803,
+     0.708
+    ],
+    "specificity, two judges": [
+     0.841,
+     0.833
+    ]
+   },
+   "0.25": {
+    "plain average": [
+     0.864,
+     0.791
+    ],
+    "agreement": [
+     0.867,
+     0.792
+    ],
+    "adapted (frozen method)": [
+     0.847,
+     0.764
+    ],
+    "two judges": [
+     0.846,
+     0.77
+    ],
+    "sensitivity, frozen": [
+     0.648,
+     0.549
+    ],
+    "specificity, frozen": [
+     0.84,
+     0.836
+    ],
+    "sensitivity, two judges": [
+     0.571,
+     0.479
+    ],
+    "specificity, two judges": [
+     0.843,
+     0.836
+    ]
+   },
+   "0.10": {
+    "plain average": [
+     0.897,
+     0.803
+    ],
+    "agreement": [
+     0.898,
+     0.81
+    ],
+    "adapted (frozen method)": [
+     0.838,
+     0.739
+    ],
+    "two judges": [
+     0.833,
+     0.732
+    ],
+    "sensitivity, frozen": [
+     0.559,
+     0.376
+    ],
+    "specificity, frozen": [
+     0.845,
+     0.841
+    ],
+    "sensitivity, two judges": [
+     0.494,
+     0.396
+    ],
+    "specificity, two judges": [
+     0.85,
+     0.846
+    ]
+   }
+  }
+ },
+ "rahman400": {
+  "not_cancer": 190,
+  "cancer": 483,
+  "by_share": {
+   "as it is (0.72)": {
+    "plain average": [
+     0.837,
+     0.837
+    ],
+    "agreement": [
+     0.841,
+     0.841
+    ],
+    "adapted (frozen method)": [
+     0.841,
+     0.841
+    ],
+    "two judges": [
+     0.807,
+     0.807
+    ],
+    "sensitivity, frozen": [
+     0.658,
+     0.658
+    ],
+    "specificity, frozen": [
+     0.837,
+     0.837
+    ],
+    "sensitivity, two judges": [
+     0.597,
+     0.597
+    ],
+    "specificity, two judges": [
+     0.835,
+     0.835
+    ]
+   },
+   "0.50": {
+    "plain average": [
+     0.837,
+     0.825
+    ],
+    "agreement": [
+     0.843,
+     0.833
+    ],
+    "adapted (frozen method)": [
+     0.841,
+     0.823
+    ],
+    "two judges": [
+     0.807,
+     0.791
+    ],
+    "sensitivity, frozen": [
+     0.646,
+     0.623
+    ],
+    "specificity, frozen": [
+     0.842,
+     0.84
+    ],
+    "sensitivity, two judges": [
+     0.58,
+     0.548
+    ],
+    "specificity, two judges": [
+     0.839,
+     0.834
+    ]
+   },
+   "0.25": {
+    "plain average": [
+     0.839,
+     0.796
+    ],
+    "agreement": [
+     0.847,
+     0.805
+    ],
+    "adapted (frozen method)": [
+     0.847,
+     0.812
+    ],
+    "two judges": [
+     0.813,
+     0.784
+    ],
+    "sensitivity, frozen": [
+     0.622,
+     0.564
+    ],
+    "specificity, frozen": [
+     0.844,
+     0.84
+    ],
+    "sensitivity, two judges": [
+     0.556,
+     0.503
+    ],
+    "specificity, two judges": [
+     0.84,
+     0.836
+    ]
+   },
+   "0.10": {
+    "plain average": [
+     0.831,
+     0.745
+    ],
+    "agreement": [
+     0.839,
+     0.753
+    ],
+    "adapted (frozen method)": [
+     0.817,
+     0.712
+    ],
+    "two judges": [
+     0.775,
+     0.659
+    ],
+    "sensitivity, frozen": [
+     0.559,
+     0.337
+    ],
+    "specificity, frozen": [
+     0.85,
+     0.848
+    ],
+    "sensitivity, two judges": [
+     0.484,
+     0.263
+    ],
+    "specificity, two judges": [
+     0.847,
+     0.844
+    ]
+   },
+   "0.05": {
+    "plain average": [
+     0.871,
+     0.798
+    ],
+    "agreement": [
+     0.877,
+     0.805
+    ],
+    "adapted (frozen method)": [
+     0.856,
+     0.785
+    ],
+    "two judges": [
+     0.82,
+     0.739
+    ],
+    "sensitivity, frozen": [
+     0.607,
+     0.416
+    ],
+    "specificity, frozen": [
+     0.851,
+     0.849
+    ],
+    "sensitivity, two judges": [
+     0.506,
+     0.346
+    ],
+    "specificity, two judges": [
+     0.847,
+     0.844
+    ]
+   }
+  }
+ },
+ "orchid": {
+  "not_cancer": 280,
+  "cancer": 1964,
+  "by_share": {
+   "as it is (0.88)": {
+    "plain average": [
+     0.866,
+     0.866
+    ],
+    "agreement": [
+     0.878,
+     0.878
+    ],
+    "adapted (frozen method)": [
+     0.899,
+     0.899
+    ],
+    "two judges": [
+     0.927,
+     0.927
+    ],
+    "sensitivity, frozen": [
+     0.782,
+     0.782
+    ],
+    "specificity, frozen": [
+     0.849,
+     0.849
+    ],
+    "sensitivity, two judges": [
+     0.84,
+     0.84
+    ],
+    "specificity, two judges": [
+     0.845,
+     0.845
+    ]
+   },
+   "0.50": {
+    "plain average": [
+     0.861,
+     0.789
+    ],
+    "agreement": [
+     0.877,
+     0.812
+    ],
+    "adapted (frozen method)": [
+     0.936,
+     0.882
+    ],
+    "two judges": [
+     0.964,
+     0.923
+    ],
+    "sensitivity, frozen": [
+     0.836,
+     0.708
+    ],
+    "specificity, frozen": [
+     0.849,
+     0.844
+    ],
+    "sensitivity, two judges": [
+     0.901,
+     0.793
+    ],
+    "specificity, two judges": [
+     0.853,
+     0.845
+    ]
+   },
+   "0.25": {
+    "plain average": [
+     0.877,
+     0.788
+    ],
+    "agreement": [
+     0.896,
+     0.801
+    ],
+    "adapted (frozen method)": [
+     0.912,
+     0.809
+    ],
+    "two judges": [
+     0.923,
+     0.844
+    ],
+    "sensitivity, frozen": [
+     0.772,
+     0.557
+    ],
+    "specificity, frozen": [
+     0.857,
+     0.855
+    ],
+    "sensitivity, two judges": [
+     0.794,
+     0.6
+    ],
+    "specificity, two judges": [
+     0.857,
+     0.85
+    ]
+   },
+   "0.10": {
+    "plain average": [
+     0.869,
+     0.762
+    ],
+    "agreement": [
+     0.878,
+     0.762
+    ],
+    "adapted (frozen method)": [
+     0.855,
+     0.726
+    ],
+    "two judges": [
+     0.889,
+     0.803
+    ],
+    "sensitivity, frozen": [
+     0.584,
+     0.347
+    ],
+    "specificity, frozen": [
+     0.856,
+     0.854
+    ],
+    "sensitivity, two judges": [
+     0.684,
+     0.474
+    ],
+    "specificity, two judges": [
+     0.856,
+     0.854
+    ]
+   },
+   "0.05": {
+    "plain average": [
+     0.865,
+     0.465
+    ],
+    "agreement": [
+     0.87,
+     0.407
+    ],
+    "adapted (frozen method)": [
+     0.83,
+     0.388
+    ],
+    "two judges": [
+     0.858,
+     0.398
+    ],
+    "sensitivity, frozen": [
+     0.599,
+     0.065
+    ],
+    "specificity, frozen": [
+     0.861,
+     0.856
+    ],
+    "sensitivity, two judges": [
+     0.694,
+     0.085
+    ],
+    "specificity, two judges": [
+     0.857,
+     0.854
+    ]
+   },
+   "0.02": {
+    "plain average": [
+     0.869,
+     0.592
+    ],
+    "agreement": [
+     0.864,
+     0.568
+    ],
+    "adapted (frozen method)": [
+     0.873,
+     0.677
+    ],
+    "two judges": [
+     0.873,
+     0.692
+    ],
+    "sensitivity, frozen": [
+     0.604,
+     0.167
+    ],
+    "specificity, frozen": [
+     0.861,
+     0.858
+    ],
+    "sensitivity, two judges": [
+     0.608,
+     0.192
+    ],
+    "specificity, two judges": [
+     0.856,
+     0.854
+    ]
+   }
+  }
+ },
+ "tcga": {
+  "not_cancer": 35,
+  "cancer": 170,
+  "by_share": {
+   "as it is (0.83)": {
+    "plain average": [
+     0.974,
+     0.974
+    ],
+    "agreement": [
+     0.978,
+     0.978
+    ],
+    "adapted (frozen method)": [
+     0.977,
+     0.977
+    ],
+    "two judges": [
+     0.967,
+     0.967
+    ],
+    "sensitivity, frozen": [
+     0.935,
+     0.935
+    ],
+    "specificity, frozen": [
+     0.865,
+     0.865
+    ],
+    "sensitivity, two judges": [
+     0.918,
+     0.918
+    ],
+    "specificity, two judges": [
+     0.877,
+     0.877
+    ]
+   },
+   "0.50": {
+    "plain average": [
+     0.976,
+     0.949
+    ],
+    "agreement": [
+     0.98,
+     0.953
+    ],
+    "adapted (frozen method)": [
+     0.99,
+     0.979
+    ],
+    "two judges": [
+     0.987,
+     0.979
+    ],
+    "sensitivity, frozen": [
+     0.974,
+     0.938
+    ],
+    "specificity, frozen": [
+     0.86,
+     0.853
+    ],
+    "sensitivity, two judges": [
+     0.961,
+     0.934
+    ],
+    "specificity, two judges": [
+     0.861,
+     0.853
+    ]
+   },
+   "0.25": {
+    "plain average": [
+     0.974,
+     0.912
+    ],
+    "agreement": [
+     0.975,
+     0.919
+    ],
+    "adapted (frozen method)": [
+     0.97,
+     0.929
+    ],
+    "two judges": [
+     0.966,
+     0.955
+    ],
+    "sensitivity, frozen": [
+     0.915,
+     0.791
+    ],
+    "specificity, frozen": [
+     0.857,
+     0.85
+    ],
+    "sensitivity, two judges": [
+     0.907,
+     0.863
+    ],
+    "specificity, two judges": [
+     0.863,
+     0.855
+    ]
+   }
+  }
+ },
+ "ndbfine": {
+  "not_cancer": 28,
+  "cancer": 46,
+  "by_share": {
+   "as it is (0.62)": {
+    "plain average": [
+     0.949,
+     0.949
+    ],
+    "agreement": [
+     0.95,
+     0.95
+    ],
+    "adapted (frozen method)": [
+     0.959,
+     0.959
+    ],
+    "two judges": [
+     0.957,
+     0.957
+    ],
+    "sensitivity, frozen": [
+     0.897,
+     0.897
+    ],
+    "specificity, frozen": [
+     0.872,
+     0.872
+    ],
+    "sensitivity, two judges": [
+     0.908,
+     0.908
+    ],
+    "specificity, two judges": [
+     0.876,
+     0.876
+    ]
+   },
+   "0.50": {
+    "plain average": [
+     0.942,
+     0.923
+    ],
+    "agreement": [
+     0.943,
+     0.925
+    ],
+    "adapted (frozen method)": [
+     0.958,
+     0.949
+    ],
+    "two judges": [
+     0.961,
+     0.941
+    ],
+    "sensitivity, frozen": [
+     0.893,
+     0.862
+    ],
+    "specificity, frozen": [
+     0.863,
+     0.853
+    ],
+    "sensitivity, two judges": [
+     0.912,
+     0.888
+    ],
+    "specificity, two judges": [
+     0.863,
+     0.851
+    ]
+   },
+   "0.25": {
+    "plain average": [
+     0.944,
+     0.841
+    ],
+    "agreement": [
+     0.943,
+     0.837
+    ],
+    "adapted (frozen method)": [
+     0.945,
+     0.849
+    ],
+    "two judges": [
+     0.93,
+     0.802
+    ],
+    "sensitivity, frozen": [
+     0.863,
+     0.629
+    ],
+    "specificity, frozen": [
+     0.862,
+     0.837
+    ],
+    "sensitivity, two judges": [
+     0.846,
+     0.637
+    ],
+    "specificity, two judges": [
+     0.861,
+     0.84
+    ]
+   }
+  }
+ },
+ "ndbcoarse": {
+  "not_cancer": 29,
+  "cancer": 45,
+  "by_share": {
+   "as it is (0.61)": {
+    "plain average": [
+     0.901,
+     0.901
+    ],
+    "agreement": [
+     0.912,
+     0.912
+    ],
+    "adapted (frozen method)": [
+     0.939,
+     0.939
+    ],
+    "two judges": [
+     0.954,
+     0.954
+    ],
+    "sensitivity, frozen": [
+     0.876,
+     0.876
+    ],
+    "specificity, frozen": [
+     0.875,
+     0.875
+    ],
+    "sensitivity, two judges": [
+     0.889,
+     0.889
+    ],
+    "specificity, two judges": [
+     0.844,
+     0.844
+    ]
+   },
+   "0.50": {
+    "plain average": [
+     0.903,
+     0.867
+    ],
+    "agreement": [
+     0.913,
+     0.874
+    ],
+    "adapted (frozen method)": [
+     0.948,
+     0.895
+    ],
+    "two judges": [
+     0.953,
+     0.936
+    ],
+    "sensitivity, frozen": [
+     0.879,
+     0.785
+    ],
+    "specificity, frozen": [
+     0.865,
+     0.849
+    ],
+    "sensitivity, two judges": [
+     0.885,
+     0.838
+    ],
+    "specificity, two judges": [
+     0.845,
+     0.836
+    ]
+   },
+   "0.25": {
+    "plain average": [
+     0.878,
+     0.793
+    ],
+    "agreement": [
+     0.886,
+     0.803
+    ],
+    "adapted (frozen method)": [
+     0.869,
+     0.776
+    ],
+    "two judges": [
+     0.878,
+     0.769
+    ],
+    "sensitivity, frozen": [
+     0.729,
+     0.566
+    ],
+    "specificity, frozen": [
+     0.863,
+     0.835
+    ],
+    "sensitivity, two judges": [
+     0.756,
+     0.593
+    ],
+    "specificity, two judges": [
+     0.853,
+     0.843
+    ]
+   }
+  }
+ },
+ "alexandria400": {
+  "not_cancer": 480,
+  "cancer": 62,
+  "by_share": {
+   "as it is (0.11)": {
+    "plain average": [
+     1.0,
+     1.0
+    ],
+    "agreement": [
+     1.0,
+     1.0
+    ],
+    "adapted (frozen method)": [
+     1.0,
+     1.0
+    ],
+    "two judges": [
+     0.986,
+     0.986
+    ],
+    "sensitivity, frozen": [
+     0.989,
+     0.989
+    ],
+    "specificity, frozen": [
+     0.861,
+     0.861
+    ],
+    "sensitivity, two judges": [
+     0.938,
+     0.938
+    ],
+    "specificity, two judges": [
+     0.849,
+     0.849
+    ]
+   },
+   "0.10": {
+    "plain average": [
+     1.0,
+     1.0
+    ],
+    "agreement": [
+     1.0,
+     1.0
+    ],
+    "adapted (frozen method)": [
+     1.0,
+     1.0
+    ],
+    "two judges": [
+     0.988,
+     0.986
+    ],
+    "sensitivity, frozen": [
+     0.99,
+     0.986
+    ],
+    "specificity, frozen": [
+     0.861,
+     0.857
+    ],
+    "sensitivity, two judges": [
+     0.941,
+     0.936
+    ],
+    "specificity, two judges": [
+     0.845,
+     0.845
+    ]
+   },
+   "0.05": {
+    "plain average": [
+     1.0,
+     1.0
+    ],
+    "agreement": [
+     1.0,
+     1.0
+    ],
+    "adapted (frozen method)": [
+     0.959,
+     0.892
+    ],
+    "two judges": [
+     0.904,
+     0.886
+    ],
+    "sensitivity, frozen": [
+     0.822,
+     0.6
+    ],
+    "specificity, frozen": [
+     0.86,
+     0.858
+    ],
+    "sensitivity, two judges": [
+     0.652,
+     0.591
+    ],
+    "specificity, two judges": [
+     0.852,
+     0.851
+    ]
+   },
+   "0.02": {
+    "plain average": [
+     1.0,
+     1.0
+    ],
+    "agreement": [
+     1.0,
+     1.0
+    ],
+    "adapted (frozen method)": [
+     0.9,
+     0.708
+    ],
+    "two judges": [
+     0.894,
+     0.831
+    ],
+    "sensitivity, frozen": [
+     0.634,
+     0.12
+    ],
+    "specificity, frozen": [
+     0.859,
+     0.856
+    ],
+    "sensitivity, two judges": [
+     0.616,
+     0.42
+    ],
+    "specificity, two judges": [
+     0.856,
+     0.855
+    ]
+   }
+  }
+ },
+ "ocdc": {
+  "not_cancer": 569,
+  "cancer": 314,
+  "by_share": {
+   "as it is (0.36)": {
+    "plain average": [
+     0.935,
+     0.935
+    ],
+    "agreement": [
+     0.942,
+     0.942
+    ],
+    "adapted (frozen method)": [
+     0.972,
+     0.972
+    ],
+    "two judges": [
+     0.972,
+     0.972
+    ],
+    "sensitivity, frozen": [
+     0.931,
+     0.931
+    ],
+    "specificity, frozen": [
+     0.856,
+     0.856
+    ],
+    "sensitivity, two judges": [
+     0.921,
+     0.921
+    ],
+    "specificity, two judges": [
+     0.858,
+     0.858
+    ]
+   },
+   "0.25": {
+    "plain average": [
+     0.938,
+     0.909
+    ],
+    "agreement": [
+     0.944,
+     0.918
+    ],
+    "adapted (frozen method)": [
+     0.97,
+     0.949
+    ],
+    "two judges": [
+     0.957,
+     0.934
+    ],
+    "sensitivity, frozen": [
+     0.916,
+     0.872
+    ],
+    "specificity, frozen": [
+     0.856,
+     0.855
+    ],
+    "sensitivity, two judges": [
+     0.88,
+     0.82
+    ],
+    "specificity, two judges": [
+     0.859,
+     0.857
+    ]
+   },
+   "0.10": {
+    "plain average": [
+     0.942,
+     0.826
+    ],
+    "agreement": [
+     0.946,
+     0.829
+    ],
+    "adapted (frozen method)": [
+     0.938,
+     0.787
+    ],
+    "two judges": [
+     0.912,
+     0.738
+    ],
+    "sensitivity, frozen": [
+     0.819,
+     0.467
+    ],
+    "specificity, frozen": [
+     0.857,
+     0.854
+    ],
+    "sensitivity, two judges": [
+     0.746,
+     0.34
+    ],
+    "specificity, two judges": [
+     0.853,
+     0.847
+    ]
+   },
+   "0.05": {
+    "plain average": [
+     0.947,
+     0.866
+    ],
+    "agreement": [
+     0.953,
+     0.881
+    ],
+    "adapted (frozen method)": [
+     0.878,
+     0.767
+    ],
+    "two judges": [
+     0.872,
+     0.784
+    ],
+    "sensitivity, frozen": [
+     0.582,
+     0.279
+    ],
+    "specificity, frozen": [
+     0.858,
+     0.856
+    ],
+    "sensitivity, two judges": [
+     0.565,
+     0.318
+    ],
+    "specificity, two judges": [
+     0.851,
+     0.849
+    ]
+   },
+   "0.02": {
+    "plain average": [
+     0.956,
+     0.881
+    ],
+    "agreement": [
+     0.958,
+     0.876
+    ],
+    "adapted (frozen method)": [
+     0.828,
+     0.697
+    ],
+    "two judges": [
+     0.829,
+     0.605
+    ],
+    "sensitivity, frozen": [
+     0.428,
+     0.174
+    ],
+    "specificity, frozen": [
+     0.862,
+     0.86
+    ],
+    "sensitivity, two judges": [
+     0.442,
+     0.068
+    ],
+    "specificity, two judges": [
+     0.854,
+     0.854
+    ]
+   }
+  }
+ },
+ "orchid_osmf": {
+  "not_cancer": 579,
+  "cancer": 1964,
+  "by_share": {
+   "as it is (0.77)": {
+    "plain average": [
+     0.886,
+     0.886
+    ],
+    "agreement": [
+     0.901,
+     0.901
+    ],
+    "adapted (frozen method)": [
+     0.924,
+     0.924
+    ],
+    "two judges": [
+     0.904,
+     0.904
+    ],
+    "sensitivity, frozen": [
+     0.798,
+     0.798
+    ],
+    "specificity, frozen": [
+     0.865,
+     0.865
+    ],
+    "sensitivity, two judges": [
+     0.76,
+     0.76
+    ],
+    "specificity, two judges": [
+     0.868,
+     0.868
+    ]
+   },
+   "0.50": {
+    "plain average": [
+     0.885,
+     0.847
+    ],
+    "agreement": [
+     0.9,
+     0.861
+    ],
+    "adapted (frozen method)": [
+     0.921,
+     0.876
+    ],
+    "two judges": [
+     0.9,
+     0.854
+    ],
+    "sensitivity, frozen": [
+     0.777,
+     0.685
+    ],
+    "specificity, frozen": [
+     0.868,
+     0.863
+    ],
+    "sensitivity, two judges": [
+     0.73,
+     0.62
+    ],
+    "specificity, two judges": [
+     0.866,
+     0.86
+    ]
+   },
+   "0.25": {
+    "plain average": [
+     0.885,
+     0.819
+    ],
+    "agreement": [
+     0.9,
+     0.837
+    ],
+    "adapted (frozen method)": [
+     0.893,
+     0.838
+    ],
+    "two judges": [
+     0.833,
+     0.744
+    ],
+    "sensitivity, frozen": [
+     0.669,
+     0.53
+    ],
+    "specificity, frozen": [
+     0.868,
+     0.865
+    ],
+    "sensitivity, two judges": [
+     0.541,
+     0.397
+    ],
+    "specificity, two judges": [
+     0.862,
+     0.858
+    ]
+   },
+   "0.10": {
+    "plain average": [
+     0.869,
+     0.782
+    ],
+    "agreement": [
+     0.879,
+     0.777
+    ],
+    "adapted (frozen method)": [
+     0.844,
+     0.75
+    ],
+    "two judges": [
+     0.784,
+     0.634
+    ],
+    "sensitivity, frozen": [
+     0.505,
+     0.291
+    ],
+    "specificity, frozen": [
+     0.872,
+     0.868
+    ],
+    "sensitivity, two judges": [
+     0.414,
+     0.183
+    ],
+    "specificity, two judges": [
+     0.867,
+     0.862
+    ]
+   },
+   "0.05": {
+    "plain average": [
+     0.877,
+     0.61
+    ],
+    "agreement": [
+     0.886,
+     0.58
+    ],
+    "adapted (frozen method)": [
+     0.832,
+     0.625
+    ],
+    "two judges": [
+     0.772,
+     0.595
+    ],
+    "sensitivity, frozen": [
+     0.466,
+     0.129
+    ],
+    "specificity, frozen": [
+     0.875,
+     0.873
+    ],
+    "sensitivity, two judges": [
+     0.373,
+     0.064
+    ],
+    "specificity, two judges": [
+     0.87,
+     0.866
+    ]
+   },
+   "0.02": {
+    "plain average": [
+     0.884,
+     0.671
+    ],
+    "agreement": [
+     0.886,
+     0.658
+    ],
+    "adapted (frozen method)": [
+     0.834,
+     0.603
+    ],
+    "two judges": [
+     0.707,
+     0.475
+    ],
+    "sensitivity, frozen": [
+     0.416,
+     0.022
+    ],
+    "specificity, frozen": [
+     0.877,
+     0.876
+    ],
+    "sensitivity, two judges": [
+     0.254,
+     0.004
+    ],
+    "specificity, two judges": [
+     0.873,
+     0.87
+    ]
+   }
+  }
+ },
+ "cptac": {
+  "not_cancer": 69,
+  "cancer": 111,
+  "by_share": {
+   "as it is (0.62)": {
+    "plain average": [
+     0.989,
+     0.989
+    ],
+    "agreement": [
+     0.99,
+     0.99
+    ],
+    "adapted (frozen method)": [
+     0.995,
+     0.995
+    ],
+    "two judges": [
+     0.995,
+     0.995
+    ],
+    "sensitivity, frozen": [
+     0.982,
+     0.982
+    ],
+    "specificity, frozen": [
+     0.861,
+     0.861
+    ],
+    "sensitivity, two judges": [
+     0.985,
+     0.985
+    ],
+    "specificity, two judges": [
+     0.872,
+     0.872
+    ]
+   },
+   "0.50": {
+    "plain average": [
+     0.989,
+     0.984
+    ],
+    "agreement": [
+     0.991,
+     0.986
+    ],
+    "adapted (frozen method)": [
+     0.996,
+     0.99
+    ],
+    "two judges": [
+     0.997,
+     0.995
+    ],
+    "sensitivity, frozen": [
+     0.983,
+     0.964
+    ],
+    "specificity, frozen": [
+     0.867,
+     0.865
+    ],
+    "sensitivity, two judges": [
+     0.986,
+     0.977
+    ],
+    "specificity, two judges": [
+     0.871,
+     0.866
+    ]
+   },
+   "0.25": {
+    "plain average": [
+     0.991,
+     0.97
+    ],
+    "agreement": [
+     0.991,
+     0.967
+    ],
+    "adapted (frozen method)": [
+     0.993,
+     0.979
+    ],
+    "two judges": [
+     0.954,
+     0.916
+    ],
+    "sensitivity, frozen": [
+     0.97,
+     0.911
+    ],
+    "specificity, frozen": [
+     0.869,
+     0.858
+    ],
+    "sensitivity, two judges": [
+     0.829,
+     0.699
+    ],
+    "specificity, two judges": [
+     0.864,
+     0.858
+    ]
+   },
+   "0.10": {
+    "plain average": [
+     0.992,
+     0.957
+    ],
+    "agreement": [
+     0.988,
+     0.935
+    ],
+    "adapted (frozen method)": [
+     0.827,
+     0.692
+    ],
+    "two judges": [
+     0.751,
+     0.675
+    ],
+    "sensitivity, frozen": [
+     0.479,
+     0.268
+    ],
+    "specificity, frozen": [
+     0.867,
+     0.861
+    ],
+    "sensitivity, two judges": [
+     0.295,
+     0.147
+    ],
+    "specificity, two judges": [
+     0.863,
+     0.86
+    ]
+   }
+  }
+ },
+ "alexandria 100x": {
+  "not_cancer": 424,
+  "cancer": 421,
+  "by_share": {
+   "as it is (0.50)": {
+    "plain average": [
+     0.958,
+     0.958
+    ],
+    "agreement": [
+     0.965,
+     0.965
+    ],
+    "adapted (frozen method)": [
+     0.975,
+     0.975
+    ],
+    "two judges": [
+     0.989,
+     0.989
+    ],
+    "sensitivity, frozen": [
+     0.92,
+     0.92
+    ],
+    "specificity, frozen": [
+     0.86,
+     0.86
+    ],
+    "sensitivity, two judges": [
+     0.963,
+     0.963
+    ],
+    "specificity, two judges": [
+     0.866,
+     0.866
+    ]
+   },
+   "0.25": {
+    "plain average": [
+     0.963,
+     0.934
+    ],
+    "agreement": [
+     0.971,
+     0.945
+    ],
+    "adapted (frozen method)": [
+     0.962,
+     0.935
+    ],
+    "two judges": [
+     0.983,
+     0.961
+    ],
+    "sensitivity, frozen": [
+     0.873,
+     0.789
+    ],
+    "specificity, frozen": [
+     0.861,
+     0.856
+    ],
+    "sensitivity, two judges": [
+     0.94,
+     0.866
+    ],
+    "specificity, two judges": [
+     0.869,
+     0.865
+    ]
+   },
+   "0.10": {
+    "plain average": [
+     0.965,
+     0.916
+    ],
+    "agreement": [
+     0.971,
+     0.925
+    ],
+    "adapted (frozen method)": [
+     0.954,
+     0.906
+    ],
+    "two judges": [
+     0.97,
+     0.931
+    ],
+    "sensitivity, frozen": [
+     0.819,
+     0.676
+    ],
+    "specificity, frozen": [
+     0.861,
+     0.859
+    ],
+    "sensitivity, two judges": [
+     0.881,
+     0.766
+    ],
+    "specificity, two judges": [
+     0.869,
+     0.865
+    ]
+   },
+   "0.05": {
+    "plain average": [
+     0.973,
+     0.94
+    ],
+    "agreement": [
+     0.979,
+     0.947
+    ],
+    "adapted (frozen method)": [
+     0.957,
+     0.936
+    ],
+    "two judges": [
+     0.974,
+     0.961
+    ],
+    "sensitivity, frozen": [
+     0.809,
+     0.74
+    ],
+    "specificity, frozen": [
+     0.862,
+     0.861
+    ],
+    "sensitivity, two judges": [
+     0.877,
+     0.814
+    ],
+    "specificity, two judges": [
+     0.87,
+     0.869
+    ]
+   },
+   "0.02": {
+    "plain average": [
+     0.968,
+     0.874
+    ],
+    "agreement": [
+     0.975,
+     0.896
+    ],
+    "adapted (frozen method)": [
+     0.958,
+     0.905
+    ],
+    "two judges": [
+     0.963,
+     0.9
+    ],
+    "sensitivity, frozen": [
+     0.794,
+     0.608
+    ],
+    "specificity, frozen": [
+     0.864,
+     0.862
+    ],
+    "sensitivity, two judges": [
+     0.825,
+     0.602
+    ],
+    "specificity, two judges": [
+     0.869,
+     0.868
+    ]
+   }
+  }
+ },
+ "alexandria 400x": {
+  "not_cancer": 480,
+  "cancer": 391,
+  "by_share": {
+   "as it is (0.45)": {
+    "plain average": [
+     1.0,
+     1.0
+    ],
+    "agreement": [
+     1.0,
+     1.0
+    ],
+    "adapted (frozen method)": [
+     1.0,
+     1.0
+    ],
+    "two judges": [
+     1.0,
+     1.0
+    ],
+    "sensitivity, frozen": [
+     0.997,
+     0.997
+    ],
+    "specificity, frozen": [
+     0.849,
+     0.849
+    ],
+    "sensitivity, two judges": [
+     0.997,
+     0.997
+    ],
+    "specificity, two judges": [
+     0.861,
+     0.861
+    ]
+   },
+   "0.25": {
+    "plain average": [
+     1.0,
+     1.0
+    ],
+    "agreement": [
+     1.0,
+     1.0
+    ],
+    "adapted (frozen method)": [
+     1.0,
+     1.0
+    ],
+    "two judges": [
+     0.997,
+     0.994
+    ],
+    "sensitivity, frozen": [
+     0.994,
+     0.992
+    ],
+    "specificity, frozen": [
+     0.857,
+     0.85
+    ],
+    "sensitivity, two judges": [
+     0.985,
+     0.976
+    ],
+    "specificity, two judges": [
+     0.849,
+     0.846
+    ]
+   },
+   "0.10": {
+    "plain average": [
+     1.0,
+     1.0
+    ],
+    "agreement": [
+     1.0,
+     1.0
+    ],
+    "adapted (frozen method)": [
+     1.0,
+     0.999
+    ],
+    "two judges": [
+     0.974,
+     0.947
+    ],
+    "sensitivity, frozen": [
+     0.984,
+     0.979
+    ],
+    "specificity, frozen": [
+     0.858,
+     0.854
+    ],
+    "sensitivity, two judges": [
+     0.899,
+     0.819
+    ],
+    "specificity, two judges": [
+     0.847,
+     0.845
+    ]
+   },
+   "0.05": {
+    "plain average": [
+     1.0,
+     0.999
+    ],
+    "agreement": [
+     1.0,
+     0.999
+    ],
+    "adapted (frozen method)": [
+     0.956,
+     0.795
+    ],
+    "two judges": [
+     0.91,
+     0.817
+    ],
+    "sensitivity, frozen": [
+     0.832,
+     0.424
+    ],
+    "specificity, frozen": [
+     0.858,
+     0.854
+    ],
+    "sensitivity, two judges": [
+     0.677,
+     0.388
+    ],
+    "specificity, two judges": [
+     0.852,
+     0.85
+    ]
+   },
+   "0.02": {
+    "plain average": [
+     1.0,
+     0.999
+    ],
+    "agreement": [
+     1.0,
+     0.999
+    ],
+    "adapted (frozen method)": [
+     0.944,
+     0.82
+    ],
+    "two judges": [
+     0.9,
+     0.812
+    ],
+    "sensitivity, frozen": [
+     0.769,
+     0.445
+    ],
+    "specificity, frozen": [
+     0.859,
+     0.853
+    ],
+    "sensitivity, two judges": [
+     0.628,
+     0.389
+    ],
+    "specificity, two judges": [
+     0.856,
+     0.853
+    ]
+   }
+  }
+ },
+ "sinai, normal against OSCC": {
+  "not_cancer": 71,
+  "cancer": 96,
+  "by_share": {
+   "as it is (0.57)": {
+    "plain average": [
+     0.942,
+     0.942
+    ],
+    "agreement": [
+     0.954,
+     0.954
+    ],
+    "adapted (frozen method)": [
+     0.99,
+     0.99
+    ],
+    "two judges": [
+     0.989,
+     0.989
+    ],
+    "sensitivity, frozen": [
+     0.967,
+     0.967
+    ],
+    "specificity, frozen": [
+     0.868,
+     0.868
+    ],
+    "sensitivity, two judges": [
+     0.963,
+     0.963
+    ],
+    "specificity, two judges": [
+     0.862,
+     0.862
+    ]
+   },
+   "0.50": {
+    "plain average": [
+     0.948,
+     0.939
+    ],
+    "agreement": [
+     0.959,
+     0.95
+    ],
+    "adapted (frozen method)": [
+     0.993,
+     0.989
+    ],
+    "two judges": [
+     0.995,
+     0.993
+    ],
+    "sensitivity, frozen": [
+     0.975,
+     0.96
+    ],
+    "specificity, frozen": [
+     0.864,
+     0.858
+    ],
+    "sensitivity, two judges": [
+     0.983,
+     0.973
+    ],
+    "specificity, two judges": [
+     0.866,
+     0.863
+    ]
+   },
+   "0.25": {
+    "plain average": [
+     0.937,
+     0.88
+    ],
+    "agreement": [
+     0.947,
+     0.895
+    ],
+    "adapted (frozen method)": [
+     0.958,
+     0.876
+    ],
+    "two judges": [
+     0.969,
+     0.923
+    ],
+    "sensitivity, frozen": [
+     0.86,
+     0.619
+    ],
+    "specificity, frozen": [
+     0.858,
+     0.845
+    ],
+    "sensitivity, two judges": [
+     0.891,
+     0.751
+    ],
+    "specificity, two judges": [
+     0.866,
+     0.86
+    ]
+   },
+   "0.10": {
+    "plain average": [
+     0.938,
+     0.843
+    ],
+    "agreement": [
+     0.932,
+     0.806
+    ],
+    "adapted (frozen method)": [
+     0.786,
+     0.65
+    ],
+    "two judges": [
+     0.864,
+     0.768
+    ],
+    "sensitivity, frozen": [
+     0.314,
+     0.062
+    ],
+    "specificity, frozen": [
+     0.855,
+     0.851
+    ],
+    "sensitivity, two judges": [
+     0.564,
+     0.338
+    ],
+    "specificity, two judges": [
+     0.866,
+     0.862
+    ]
+   }
+  }
+ },
+ "gumed, non-tumour against carcinoma": {
+  "not_cancer": 126,
+  "cancer": 151,
+  "by_share": {
+   "as it is (0.55)": {
+    "plain average": [
+     0.83,
+     0.83
+    ],
+    "agreement": [
+     0.842,
+     0.842
+    ],
+    "adapted (frozen method)": [
+     0.898,
+     0.898
+    ],
+    "two judges": [
+     0.889,
+     0.889
+    ],
+    "sensitivity, frozen": [
+     0.763,
+     0.763
+    ],
+    "specificity, frozen": [
+     0.852,
+     0.852
+    ],
+    "sensitivity, two judges": [
+     0.732,
+     0.732
+    ],
+    "specificity, two judges": [
+     0.851,
+     0.851
+    ]
+   },
+   "0.50": {
+    "plain average": [
+     0.82,
+     0.804
+    ],
+    "agreement": [
+     0.835,
+     0.818
+    ],
+    "adapted (frozen method)": [
+     0.903,
+     0.892
+    ],
+    "two judges": [
+     0.893,
+     0.881
+    ],
+    "sensitivity, frozen": [
+     0.78,
+     0.758
+    ],
+    "specificity, frozen": [
+     0.856,
+     0.849
+    ],
+    "sensitivity, two judges": [
+     0.75,
+     0.702
+    ],
+    "specificity, two judges": [
+     0.856,
+     0.853
+    ]
+   },
+   "0.25": {
+    "plain average": [
+     0.817,
+     0.766
+    ],
+    "agreement": [
+     0.827,
+     0.777
+    ],
+    "adapted (frozen method)": [
+     0.759,
+     0.588
+    ],
+    "two judges": [
+     0.782,
+     0.578
+    ],
+    "sensitivity, frozen": [
+     0.449,
+     0.184
+    ],
+    "specificity, frozen": [
+     0.848,
+     0.84
+    ],
+    "sensitivity, two judges": [
+     0.513,
+     0.158
+    ],
+    "specificity, two judges": [
+     0.85,
+     0.843
+    ]
+   },
+   "0.10": {
+    "plain average": [
+     0.873,
+     0.794
+    ],
+    "agreement": [
+     0.854,
+     0.766
+    ],
+    "adapted (frozen method)": [
+     0.637,
+     0.511
+    ],
+    "two judges": [
+     0.671,
+     0.55
+    ],
+    "sensitivity, frozen": [
+     0.201,
+     0.069
+    ],
+    "specificity, frozen": [
+     0.856,
+     0.849
+    ],
+    "sensitivity, two judges": [
+     0.26,
+     0.105
+    ],
+    "specificity, two judges": [
+     0.85,
+     0.842
+    ]
+   },
+   "0.05": {
+    "plain average": [
+     0.826,
+     0.707
+    ],
+    "agreement": [
+     0.795,
+     0.659
+    ],
+    "adapted (frozen method)": [
+     0.501,
+     0.347
+    ],
+    "two judges": [
+     0.529,
+     0.332
+    ],
+    "sensitivity, frozen": [
+     0.062,
+     0.001
+    ],
+    "specificity, frozen": [
+     0.855,
+     0.851
+    ],
+    "sensitivity, two judges": [
+     0.105,
+     0.001
+    ],
+    "specificity, two judges": [
+     0.849,
+     0.841
+    ]
+   }
+  }
+ }
+}
