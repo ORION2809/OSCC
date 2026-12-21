@@ -20,7 +20,7 @@
   <p><strong>AI-powered histopathological analysis of Oral Squamous Cell Carcinoma from H&E-stained biopsy slides</strong></p>
 
   <p>
-    <a href="https://github.com/ORION2809/OSCC/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT%20%2B%20Apache%202.0-blue.svg" alt="License"></a>
+    <a href="https://github.com/ORION2809/OSCC/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="License"></a>
     <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.10+-3776AB.svg?logo=python&logoColor=white" alt="Python"></a>
     <a href="https://kotlinlang.org/"><img src="https://img.shields.io/badge/kotlin-2.0.21-7F52B0.svg?logo=kotlin&logoColor=white" alt="Kotlin"></a>
     <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/pytorch-2.0+-EE4C2C.svg?logo=pytorch&logoColor=white" alt="PyTorch"></a>
@@ -458,7 +458,8 @@ Areas where help is especially valuable:
 ## 📄 License & Disclaimer
 
 ### License
-- **Application code**: MIT or Apache 2.0 (to be finalized)
+- **Source code**: Apache License 2.0 ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)), since 21 December 2026
+- **Documents and figures** (`docs/`, `releases/`, including the manuscript draft): copyright of the authors; quote with attribution
 - **Models & datasets**: Varies per component — see [`docs/DATASETS.md`](docs/DATASETS.md) for per-component licensing
 - **Project status**: Non-commercial research. NC-licensed models (UNI, CONCH, CTransPath) are used under their research terms
 

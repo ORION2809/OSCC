@@ -1,0 +1,13 @@
+OralPath / OSCC portability study
+Copyright 2026 The OSCC project authors (https://github.com/ORION2809/OSCC)
+
+The source code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Not covered by that licence:
+  - Trained weights (trained_models/) and encoder features (features/). They derive from third-party
+    models and image collections and remain subject to those sources' own terms; several are for
+    non-commercial research use only. See docs/DATASETS.md and docs/portability/MANUSCRIPT_TODO.md.
+  - The manuscript draft and the other documents and figures under docs/ and releases/. They are
+    copyright of the authors; quote them with attribution.
+
+Research use only. This software is not a medical device and gives no diagnosis.
