@@ -6,7 +6,8 @@
 
 What the lab hands over
   the folder     H&E pictures of its usual material (jpg, png, tif, bmp, gif; sub-folders are read too). Fifty or more
-                 is sensible; fewer than twenty is refused.
+                 is sensible; fewer than twenty is refused. Scanned slides stored as SVS or another tiled pyramidal
+                 TIFF are read too: up to 64 tissue tiles of each at random positions, of which --tiles (16) are used.
   --normal       ten or more of those pictures that are known to hold no cancer: a text file with one file name per
                  line, or the name of a sub-folder that holds them. They fix what "not cancer" looks like on this
                  microscope and set the decision threshold. Nothing else is labelled.
@@ -61,7 +62,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 warnings.filterwarnings("ignore")
 KEYS = [("uni", "nd16"), ("uni", "nd11"), ("phikon", "nd16"), ("phikon", "nd11")]      # the frozen setting (confirm_cptac.py)
-EXTENSIONS = (".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp", ".gif")
+EXTENSIONS = (".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp", ".gif", ".svs")
+SLIDE_TILES = 64                 # tissue tiles read from a scanned slide; --tiles of them are used
 METHODS = ("combination", "frozen", "version2")
 LEAST_PICTURES, LEAST_NORMALS = 20, 10
 PROVEN_UM = (0.05, 1.1)          # the middle scale of every collection the method was tested on lies between these (microns per pixel)
@@ -219,6 +221,66 @@ def features(folder: Path, names: list[str], um: dict[str, float], out: Path) ->
     return kept, bags
 
 
+def slide_features(folder: Path, names: list[str], um_stated: float | None, out: Path, notes: list[str]) -> tuple[list[str], dict[tuple[str, str], list[np.ndarray]], dict[str, float]]:
+    """Scanned slides (SVS and other tiled pyramidal TIFF files): up to SLIDE_TILES tissue tiles at random positions of each slide,
+    cut at the two scales from the level of the file that fits, embedded with both encoders. Kept in <out>/slide_features. A
+    slide whose file states no scale takes --um if it was given and is left out otherwise."""
+    from tiff_slide import open_local, tissue_tiles
+    store = out / "slide_features"
+    store.mkdir(parents=True, exist_ok=True)
+    index_file = store / "index.json"
+    index = json.loads(index_file.read_text()) if index_file.exists() else []
+    have = {r["name"] for r in index}
+    todo = [n for n in names if n not in have]
+    if todo:
+        import encoder as enc
+        from encoder import embed
+        models = {e: enc.load(e) for e in ("uni", "phikon")}
+        part = max([r["part"] for r in index], default=-1) + 1
+        t0 = time.time()
+        for i, n in enumerate(todo):
+            try:
+                sl = open_local(folder / n)
+                from_file = sl.mpp is not None
+                if not from_file:
+                    if not um_stated:
+                        notes.append(f"{n}: the file states no scale and --um was not given: left out")
+                        sl.close()
+                        continue
+                    sl.mpp = float(um_stated)
+                std, wide, info = tissue_tiles(sl, n, n_tiles=SLIDE_TILES)
+                mpp = float(sl.mpp)
+                sl.close()
+            except Exception as exc:
+                notes.append(f"{n}: could not be read as a slide ({type(exc).__name__}): left out")
+                continue
+            if len(std) < 3:
+                notes.append(f"{n}: only {len(std)} tissue tiles found: left out")
+                continue
+            arrays = {}
+            for e, model in models.items():
+                emb = embed(model, std + wide)
+                arrays[f"{e}|nd16|{n}"] = emb[:len(std)].astype(np.float16)
+                arrays[f"{e}|nd11|{n}"] = emb[len(std):].astype(np.float16)
+            np.savez(store / f"part_{part:04d}.tmp.npz", **arrays)
+            (store / f"part_{part:04d}.tmp.npz").replace(store / f"part_{part:04d}.npz")
+            index.append({"name": n, "um": round(mpp, 4), "scale_from": "file" if from_file else "stated", "part": part, **info})
+            (store / "index.json.tmp").write_text(json.dumps(index))
+            (store / "index.json.tmp").replace(index_file)
+            part += 1
+            if (i + 1) % 10 == 0 or i + 1 == len(todo):
+                print(f"   slides read: {i + 1} of {len(todo)}, {time.time() - t0:.0f}s", flush=True)
+        del models
+    by_name = {r["name"]: r for r in index}
+    kept = [n for n in names if n in by_name]
+    bags: dict[tuple[str, str], list[np.ndarray]] = {k: [] for k in KEYS}
+    for n in kept:
+        with np.load(store / f"part_{by_name[n]['part']:04d}.npz") as z:
+            for e, s in KEYS:
+                bags[(e, s)].append(z[f"{e}|{s}|{n}"].astype(np.float32))
+    return kept, bags, {n: by_name[n]["um"] for n in kept}
+
+
 def score(bags: dict[tuple[str, str], list[np.ndarray]], groups: np.ndarray, normals: np.ndarray, without: tuple[str, ...] = ()) -> dict:
     """The three scores. `without`: teaching collections to leave out (only for checks on a collection that is itself a teacher)."""
     import adapt2 as A
@@ -250,6 +312,7 @@ def main() -> int:
     ap.add_argument("--case", help="regular expression; its first group names the patient or slide of a picture")
     ap.add_argument("--out", help="where the results go (default: <folder>/oralpath)")
     ap.add_argument("--method", choices=METHODS, default="version2", help="the score that decides the flag (all three are written)")
+    ap.add_argument("--tiles", type=int, default=16, help="tissue tiles of a scanned slide that are used (up to 64 are read and kept)")
     ap.add_argument("--without", default="", help="teaching collections to leave out, comma-separated (for checks only)")
     ap.add_argument("--force", action="store_true", help="go on where the tool would refuse (too few pictures, scale outside the tested range)")
     args = ap.parse_args()
@@ -260,26 +323,32 @@ def main() -> int:
     refuse: list[str] = []
 
     names = list_pictures(folder, out)
-    print(f"{len(names)} pictures in {folder.name}")
-    if len(names) < LEAST_PICTURES:
-        refuse.append(f"{len(names)} pictures: fewer than {LEAST_PICTURES}, too few to combine the experts on and to teach from")
-    normal_names = known_normals(args.normal, folder, names)
+    from tiff_slide import is_pyramid
+    slide_names = [n for n in names if n.lower().endswith(".svs") or (n.lower().endswith((".tif", ".tiff")) and is_pyramid(folder / n))]
+    names = [n for n in names if n not in set(slide_names)]
+    print(f"{len(names)} pictures and {len(slide_names)} scanned slides in {folder.name}")
+    if len(names) + len(slide_names) < LEAST_PICTURES:
+        refuse.append(f"{len(names) + len(slide_names)} pictures: fewer than {LEAST_PICTURES}, too few to combine the experts on and to teach from")
+    normal_names = known_normals(args.normal, folder, names + slide_names)
     if len(normal_names) < LEAST_NORMALS:
         refuse.append(f"{len(normal_names)} known non-cancer pictures: {LEAST_NORMALS} are needed to place the threshold")
-    um, scale_note = scales(args, folder, names, out, notes)
+    um, scale_note = scales(args, folder, names, out, notes) if names else ({}, {"from": "the slide files"})
     far = {n for n in um if not PICTURE_UM[0] <= um[n] <= PICTURE_UM[1]}
     if far:
         one = sorted(far)[0]
         notes.append(f"{len(far)} picture(s) at a scale outside {PICTURE_UM[0]} to {PICTURE_UM[1]} microns per pixel are left out (such as {one}: {um[one]:.3f}): no tested picture was that fine or that coarse")
     names = [n for n in names if n in um and n not in far]
-    if not names:
+    if not names and not slide_names:
         raise SystemExit("no picture with a usable scale")
-    vals = np.array([um[n] for n in names])
-    if not PROVEN_UM[0] <= float(np.median(vals)) <= PROVEN_UM[1]:
-        refuse.append(f"the pictures' middle scale is {float(np.median(vals)):.3f} microns per pixel; every collection the method was tested on lies between {PROVEN_UM[0]} and {PROVEN_UM[1]}")
-    if (vals > COARSE_UM).mean() > 0.5:
-        notes.append(f"most pictures are coarser than {COARSE_UM} microns per pixel (low magnification): the held-out collections of that kind scored 0.89 to 0.98, lower than finer ones")
-    print(f"scale: {scale_note['from']}; median {np.median(vals):.3f} microns per pixel (from {vals.min():.3f} to {vals.max():.3f})")
+    vals = np.array([um[n] for n in names]) if names else np.array([])
+    if names:
+        if not PROVEN_UM[0] <= float(np.median(vals)) <= PROVEN_UM[1]:
+            refuse.append(f"the pictures' middle scale is {float(np.median(vals)):.3f} microns per pixel; every collection the method was tested on lies between {PROVEN_UM[0]} and {PROVEN_UM[1]}")
+        if (vals > COARSE_UM).mean() > 0.5:
+            notes.append(f"most pictures are coarser than {COARSE_UM} microns per pixel (low magnification): the held-out collections of that kind scored 0.89 to 0.98, lower than finer ones")
+        print(f"scale: {scale_note['from']}; median {np.median(vals):.3f} microns per pixel (from {vals.min():.3f} to {vals.max():.3f})")
+    if slide_names:
+        notes.append("scanned slides are read from a few tiles each: on the one collection of whole surgical slides tested, the method scored 0.90 by slide where a model trained inside scored 0.97")
     if refuse and not args.force:
         print("\nNot run:")
         for r in refuse:
@@ -289,9 +358,18 @@ def main() -> int:
         return 2
     notes += [f"forced past: {r}" for r in refuse]
 
-    kept, bags = features(folder, names, um, out)
+    kept, bags = features(folder, names, um, out) if names else ([], {k: [] for k in KEYS})
     if len(kept) < len(names):
         notes.append(f"{len(names) - len(kept)} picture(s) could not be opened and are left out")
+    if slide_names:
+        s_kept, s_bags, s_um = slide_features(folder, slide_names, args.um, out, notes)
+        kept = kept + s_kept
+        bags = {k: bags[k] + [b[:args.tiles] for b in s_bags[k]] for k in KEYS}
+        um = {**um, **s_um}
+        vals = np.array([um[n] for n in kept])
+        scale_note = {**scale_note, "slides": len(s_kept), "tiles_used_per_slide": args.tiles}
+    if len(kept) < LEAST_PICTURES and not args.force:
+        raise SystemExit(f"only {len(kept)} pictures or slides could be read: fewer than {LEAST_PICTURES}")
     n_tiles = np.array([len(b) for b in bags[KEYS[0]]])
     pos = {n: i for i, n in enumerate(kept)}
     normals = np.array(sorted(pos[n] for n in normal_names if n in pos))

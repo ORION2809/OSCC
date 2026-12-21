@@ -341,7 +341,8 @@ of ten or more known non-cancer pictures, reads the scale from the pictures if i
 per picture with the combination, the frozen method's score and the anchored score, and a flag at the ten-picture
 threshold. On the stored features of CPTAC its frozen score equals the confirmed method's slide for slide (largest
 difference 0). Run from the original pictures of SinaiU-OMP with the stored scale readings it reproduced the stored
-results (0.990 for normal against OSCC; 0.881 with the benign lesions in the folder) [N272–N275, N301–N309].
+results (0.990 for normal against OSCC; 0.881 with the benign lesions in the folder). Run from nothing but the
+pictures and ten normal ones, reading every picture's scale itself, it gave 0.989 and 0.889 [N272–N275, N301–N309, N327–N336].
 
 The run from pictures also showed what the ten known non-cancer pictures do. With only normal and OSCC pictures in
 the folder and ten normal pictures handed over, the flag of the anchored score caught 97% of the cancers and spared

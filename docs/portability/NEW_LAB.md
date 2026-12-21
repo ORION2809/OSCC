@@ -139,4 +139,4 @@ of roughly ±0.08 around an AUROC of 0.9.
 - Run from SinaiU-OMP's original pictures with the stored scale readings, it reproduces the stored results: 0.990
   for normal against OSCC and 0.881 with the benign lesions in the folder (`score_frozen`).
 - Run from the same pictures with nothing but the pictures and ten normal ones, reading every picture's scale
-  itself: see `evidence/new_lab_check_evaluate_*.json`.
+  itself, it gives 0.989 and 0.889 (`evidence/new_lab_check_evaluate_*.json`).

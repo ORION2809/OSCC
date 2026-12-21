@@ -7,8 +7,11 @@ resolution tags), an overview picture, and returns any square of any level stitc
 """
 from __future__ import annotations
 
+import io
+import os
 import re
 import time
+import zlib
 from typing import Callable
 
 import numpy as np
@@ -120,3 +123,57 @@ class TiffSlide:
 
     def close(self) -> None:
         self.fh.session.close()
+
+
+class LocalFile(io.FileIO):
+    """A slide file on disk, with the few extra things TiffSlide expects of its handle."""
+
+    def __init__(self, path):
+        super().__init__(str(path), "rb")
+        self.size, self.fetched, self.session = os.path.getsize(str(path)), 0, self
+
+
+def open_local(path) -> TiffSlide:
+    return TiffSlide(LocalFile(path), name=os.path.basename(str(path)))
+
+
+def is_pyramid(path) -> bool:
+    """True for a tiled TIFF large enough to be a scanned slide (an SVS file is one)."""
+    try:
+        with tifffile.TiffFile(str(path)) as tif:
+            page = tif.series[0].pages[0] if hasattr(tif.series[0], "pages") else tif.pages[0]
+            return bool(page.is_tiled and max(page.imagewidth, page.imagelength) >= 8000)
+    except Exception:
+        return False
+
+
+def tissue_tiles(sl: TiffSlide, seed: str, n_tiles: int = 64, max_reads: int = 160, tile_um: float = 0.486, tile_px: int = 256, std_um: float = 0.40) -> tuple[list, list, dict]:
+    """Up to `n_tiles` tissue tiles of a slide at random positions (seeded by `seed`), each returned twice as 224-pixel tiles: at
+    about `std_um` (the centre of the cell) and at about 0.57 um per pixel (the whole cell). The same sampling as
+    histai_features.read and gumed_features use, for a slide whose scale (sl.mpp) is known."""
+    from tiles import tissue_fraction
+    page = sl.level_for(tile_um)
+    level_um = sl.level_mpp(page)
+    side = int(round(tile_px * tile_um / level_um))
+    step = max(side, page.tilewidth) if side <= page.tilewidth else side
+    ov = sl.overview()
+    a = np.asarray(ov.convert("RGB"), dtype=np.float32)
+    tissue = (-np.log10((a + 1.0) / 256.0).sum(axis=2) > 0.25) & (a.max(axis=2) > 40)
+    fx, fy = ov.width / page.imagewidth, ov.height / page.imagelength
+    cells = [(x, y) for y in range(0, page.imagelength - side + 1, step) for x in range(0, page.imagewidth - side + 1, step)
+             if tissue[int(y * fy):max(int((y + side) * fy), int(y * fy) + 1), int(x * fx):max(int((x + side) * fx), int(x * fx) + 1)].mean() >= 0.5]
+    order = np.random.default_rng(zlib.crc32(seed.encode())).permutation(len(cells))
+    tiles, tried = [], 0
+    for k in order[:max_reads]:
+        if len(tiles) >= n_tiles:
+            break
+        t = sl.square(page, cells[k][0], cells[k][1], side).resize((tile_px, tile_px), Image.LANCZOS if side > tile_px else Image.BICUBIC)
+        tried += 1
+        if tissue_fraction(t) >= 0.5:
+            tiles.append(t)
+    got_um = level_um * side / tile_px
+    cut = int(round(224 * std_um / got_um))
+    lo = (tile_px - cut) // 2
+    std = [t.crop((lo, lo, lo + cut, lo + cut)).resize((224, 224), Image.BICUBIC if cut < 224 else Image.LANCZOS) for t in tiles]
+    wide = [t.resize((224, 224), Image.LANCZOS) for t in tiles]
+    return std, wide, {"level_um": round(float(level_um), 4), "tissue_cells": len(cells), "tried": tried, "n": len(tiles), "tile_um": round(float(got_um), 4)}
