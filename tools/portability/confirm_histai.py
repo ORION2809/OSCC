@@ -107,8 +107,21 @@ def main() -> int:
     benign = {n: [B.LOADERS[n](e, s) for e, s in KEYS] for n in ("sinai", "gumed")}
     full = [histai(e, s) for e, s in KEYS]
     assert all((f["id"] == full[0]["id"]).all() for f in full), "the encoders' stores do not hold the same slides in the same order"
+    # Every planned slide must be in the store, or be knowingly left out: a slide the reader skipped (too little tissue, a file it
+    # could not read, a request that failed) is missing here. The run is refused until the number missing is stated on the command line.
+    from histai_features import slides
+    planned = slides()
+    missing = [r for r in planned if r["id"] not in set(full[0]["id"].tolist())]
+    stated = int(sys.argv[sys.argv.index("--missing") + 1]) if "--missing" in sys.argv else 0
+    if len(missing) != stated:
+        print(f"{len(missing)} of the {len(planned)} planned slides are not in the store ({', '.join(sorted({r['cls'] for r in missing})) or 'none'}): "
+              f"run histai_features.py again (it retries what it skipped); if they cannot be read, run this with --missing {len(missing)}")
+        for r in missing[:20]:
+            print("   ", r["id"], r["cls"])
+        return 2
     out: dict = {"slides": {c: int((full[0]["cls"] == c).sum()) for c in ("scc", "benign_tumour", "non_tumour")}, "cases": {c: int(len(np.unique(full[0]["group"][full[0]["cls"] == c]))) for c in ("scc", "benign_tumour", "non_tumour")},
                  "scale_from": {str(k): int((full[0]["scale_from"] == k).sum()) for k in np.unique(full[0]["scale_from"])}, "tiles_used": TILES, "drawings": DRAWINGS,
+                 "planned_slides": len(planned), "slides_not_read": [{"id": r["id"], "cls": r["cls"]} for r in missing],
                  "teachers": [k for k in views[0] if k not in L.TEST_ONLY], "benign_teachers": list(benign)}
     print("HISTAI:", out["slides"], "slides;", out["cases"], "cases; scale from", out["scale_from"])
     for q, neg in QUESTIONS.items():

@@ -1049,5 +1049,11 @@ Added, fixed now:
   sixteen-tile figures. It carries no mark of its own; the marks above stay on sixteen tiles. If the rule keeps the frozen pair,
   no further-tile analysis is made.
 
+- **Slides that cannot be read** (added 21 December, 10:31, before any slide is opened). The reader leaves out a slide on which it
+  finds fewer than three tissue tiles, whose file it cannot read, or whose requests fail; it retries those on its next run. The
+  scoring script refuses to run while any planned slide is missing from the store unless the number missing is given on its command
+  line, and it records which slides were left out and of which class. The run is made once the reader, run again, no longer adds a
+  slide.
+
 What this can settle is as limited as section 14 says: fifteen carcinoma cases. It is still the first test of version 2 on pictures
 that had no part in it, and its pools are poor in cancer by themselves, which is the condition version 2 was built for.
