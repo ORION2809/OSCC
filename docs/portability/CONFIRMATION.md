@@ -1034,5 +1034,10 @@ Added, fixed now:
   tiles are used will be fixed from the Gdańsk slides (a study of tiles per slide is running there) and written here before any
   HISTAI score that uses more than 16 tiles is computed.
 
+- **Scale, if the files do not state it** (added 21 December, 09:50, still before any slide is opened; section 14 says a slide whose
+  file gives no scale is left out, which would leave nothing if no file gives one). If a slide's file carries no scale, the scale is
+  taken from the magnification the collection states: 0.5 um per pixel for its 20x slides and 0.25 for those whose file name says 40x.
+  Which slides took their scale from the file and which from the name is reported.
+
 What this can settle is as limited as section 14 says: fifteen carcinoma cases. It is still the first test of version 2 on pictures
 that had no part in it, and its pools are poor in cancer by themselves, which is the condition version 2 was built for.
