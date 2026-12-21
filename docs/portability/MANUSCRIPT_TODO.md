@@ -118,7 +118,7 @@ still open each one once.
 
 The draft is now in journal form: standard terms, a structured abstract of about 300 words, a main text of about
 6,100 words without tables (5,000 before the additions of the afternoon of 21 December), an abstract of about 320
-words, 40 references, five figures, four tables, and a supplement ([`SUPPLEMENT.md`](SUPPLEMENT.md): formal
+words, 40 references, six figures (numbered in order of first mention), four tables, and a supplement ([`SUPPLEMENT.md`](SUPPLEMENT.md): formal
 methods, all settings and software versions, the dated record of what was fixed before each test, eighteen
 supplementary tables, the completed TRIPOD+AI checklist). Edit the sources, not the
 built files: `MANUSCRIPT.src.md`, `SUPPLEMENT.src.md` and `references.json`, then run
@@ -130,8 +130,6 @@ Still to do for form:
 - Fit the chosen journal's limits. Several journals allow 3,000 to 3,500 words and abstracts of 250 to 300; sections
   3.1 (detail of the three artefacts), 3.5 (second paragraph), 3.9 (second paragraph), 3.10 and 3.11 are the first
   candidates to move into the supplement.
-- A figure for the whole-slide study (AUROC against the number of tiles for each summary, with the in-domain
-  reference) is not drawn; Tables S16 and S17 carry the numbers.
 - Transfer the TRIPOD+AI table (supplement, S3) into the journal's official form with page numbers.
 - The two supplementary references were checked against their DOI registry records on 21 December. S2 (PLIP)
   agrees in every field. S1 (Reinhard et al.) agrees except that the record gives issue 4 where the draft had 5

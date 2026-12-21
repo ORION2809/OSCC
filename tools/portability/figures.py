@@ -1,7 +1,7 @@
 """The paper's figures, drawn from the evidence files alone (docs/portability/evidence/*.json): no feature store is needed.
 
-  python tools/portability/figures.py              # all four
-  python tools/portability/figures.py transfer     # one of: transfer, ablation, share, benign
+  python tools/portability/figures.py              # all of them
+  python tools/portability/figures.py transfer     # one of: method, transfer, ablation, share, benign, tiles
 
   fig_transfer      every collection: the method with no label from it, beside a model trained inside it
                     (scoreboard.json)
@@ -11,6 +11,8 @@
                     (prevalence_dev.json)
   fig_benign        the Gdańsk slides by kind of non-cancer slide: the frozen method and the second judge
                     (confirm_gumed_benign_aware.json)
+  fig_tiles         whole slides: the ensemble by WSI against the number of tiles read, for three summaries of the tile scores
+                    (tiles_study.json, tiles_more.json)
 Written to docs/portability/figures/ as PNG (200 dpi) and PDF.
 
 Colours: one blue in two steps for pairs of the same thing measured two ways, two categorical hues for two lines, grey for
@@ -34,7 +36,7 @@ EVIDENCE = REPO / "docs" / "portability" / "evidence"
 FIGURES = REPO / "docs" / "portability" / "figures"
 INK, INK2, GRID, AXIS, SURFACE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#ffffff"
 DARK, LIGHT = "#1b64be", "#84b9f3"            # one hue, two steps (after / before; the method / its yardstick)
-SLOT1, SLOT2 = "#257de0", "#f47230"            # two categorical hues
+SLOT1, SLOT2, SLOT3 = "#257de0", "#f47230", "#00b894"            # categorical hues, in fixed order
 PRIMARY = "primary: UNI + Phikon-v2, 0.40 and 0.57"
 
 plt.rcParams.update({"font.family": ["Helvetica Neue", "Arial", "DejaVu Sans"], "font.size": 8.5, "text.color": INK, "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2,
@@ -263,7 +265,44 @@ def fig_method() -> None:
     save(fig, "fig_method")
 
 
-ALL = {"method": fig_method, "transfer": fig_transfer, "ablation": fig_ablation, "share": fig_share, "benign": fig_benign}
+def fig_tiles() -> None:
+    """Whole slides: the ensemble by WSI against the number of tiles, for three summaries of the tile scores (tiles_study.json),
+    with the in-domain reference given the same tiles and summary at the tested and at the selected setting (tiles_more.json)."""
+    ts, tm = load("tiles_study.json"), load("tiles_more.json")["gumed"]
+    panels = [("non-tumour slides against carcinoma", "Non-neoplastic WSIs\nagainst carcinoma"), ("benign tumours against carcinoma", "Benign-tumour WSIs\nagainst carcinoma"),
+              ("all non-cancer slides against carcinoma", "All non-malignant WSIs\nagainst carcinoma")]
+    series = [("top 30%", "mean of the top 30% of tiles (as tested)", SLOT1), ("top 10%", "mean of the top 10%", SLOT2), ("highest tile", "maximum (selected)", SLOT3)]
+    tiles = [16, 32, 64]
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 3.0), sharey=True)
+    fig.subplots_adjust(left=0.085, right=0.985, top=0.74, bottom=0.17, wspace=0.1)
+    for ax, (q, title) in zip(axes, panels):
+        for key, _, colour in series:
+            ys = [ts["pairs"][f"{n} tiles | {key}"][q]["combination"]["by_slide"] for n in tiles]
+            ax.plot(range(3), ys, color=colour, linewidth=1.6, solid_capstyle="round", solid_joinstyle="round", zorder=3)
+            ax.scatter(range(3), ys, s=30, color=colour, edgecolor=SURFACE, linewidth=1.0, zorder=4)
+        for x, pair in ((0, "16 tiles, top 30%"), (2, "64 tiles, highest tile")):          # the in-domain reference on the same tiles and summary
+            ref = tm[q][pair]["trained inside"]["by_slide"][0]
+            ax.plot([x - 0.16, x + 0.16], [ref, ref], color=INK2, linewidth=1.4, solid_capstyle="butt", zorder=2)
+        first = ts["pairs"]["16 tiles | top 30%"][q]["combination"]["by_slide"]
+        last = ts["pairs"]["64 tiles | highest tile"][q]["combination"]["by_slide"]
+        ax.annotate(f"{first:.3f}", (0, first), xytext=(0, -11), textcoords="offset points", ha="center", fontsize=7, color=INK)
+        ax.annotate(f"{last:.3f}", (2, last), xytext=(0, 6), textcoords="offset points", ha="center", fontsize=7, color=INK)
+        ax.set_xticks(range(3))
+        ax.set_xticklabels([str(n) for n in tiles])
+        ax.set_xlim(-0.35, 2.35)
+        ax.set_title(title, fontsize=7.8, color=INK, loc="left", pad=5)
+        clean(ax, "y")
+    axes[0].set_ylabel("AUROC of the ensemble, by WSI")
+    axes[0].set_ylim(0.80, 1.005)
+    axes[0].set_yticks([0.80, 0.85, 0.90, 0.95, 1.00])
+    fig.text(0.535, 0.03, "tiles read per WSI", ha="center", fontsize=8.5, color=INK2)
+    handles = [plt.Line2D([], [], marker="o", color=c, markeredgecolor=SURFACE, markersize=5.5, linewidth=1.6, label=label) for _, label, c in series]
+    handles.append(plt.Line2D([], [], color=INK2, linewidth=1.4, label="in-domain reference, same tiles and summary"))
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.075, 1.0), frameon=False, fontsize=7.8, ncol=2, handletextpad=0.5, columnspacing=1.6, labelcolor=INK2)
+    save(fig, "fig_tiles")
+
+
+ALL = {"method": fig_method, "transfer": fig_transfer, "ablation": fig_ablation, "share": fig_share, "benign": fig_benign, "tiles": fig_tiles}
 
 
 def main() -> int:

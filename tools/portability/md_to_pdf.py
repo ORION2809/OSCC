@@ -15,7 +15,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
-from reportlab.platypus import Image, ListFlowable, ListItem, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import Image, KeepTogether, ListFlowable, ListItem, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 INK, INK2 = colors.HexColor("#191919"), colors.HexColor("#666666")
 REGULAR, BOLD = "Helvetica", "Helvetica-Bold"
@@ -105,7 +105,10 @@ def build(src: Path, out: Path) -> None:
                 im = Image(str(f))
                 scale = min(1.0, width / im.imageWidth)
                 im.drawWidth, im.drawHeight = im.imageWidth * scale, im.imageHeight * scale
-                flow.extend([im, Spacer(1, 8)])
+                block = [im, Spacer(1, 8)]
+                if flow and isinstance(flow[-1], Paragraph) and flow[-1].getPlainText().startswith("Figure"):
+                    block = [KeepTogether([flow.pop(), *block])]             # a figure's legend stays on the page of its picture
+                flow.extend(block)
         elif bullet and not para:
             if items and (bullet.group(1)[0].isdigit() != numbered):
                 end_list()

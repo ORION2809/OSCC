@@ -326,7 +326,7 @@ positive at the reference threshold; benign salivary gland tumours scored 0.856 
 papillomas (0.984) and cysts (0.953) were unaffected. In SinaiU-OMP, 31% of ameloblastoma images and 29% of
 pleomorphic adenoma images were called positive, against fewer than 1% of normal images [N159–N165, N282–N285].
 
-The benign-aware auxiliary classifier closed part of the gap (Figure 5). With its recipe fixed on SinaiU-OMP and
+The benign-aware auxiliary classifier closed part of the gap (Figure 3). With its recipe fixed on SinaiU-OMP and
 tested once on the Gdańsk catalogue, with SinaiU-OMP as its only benign-containing source, benign tumours against
 carcinoma rose from 0.841 to 0.945 [0.914–0.974], a gain of 0.104 [0.059 to 0.158], and sensitivity at the
 reference threshold from 0.59 to 0.84. In the same test the primary question fell from 0.898 to 0.846 (difference
@@ -347,8 +347,8 @@ benign tumours as such did not transfer between the two datasets (0.63 and 0.60)
 The Gdańsk catalogue is the only dataset of whole surgical specimens, and the pre-specified method failed on it by
 WSI (Table 3). Sixteen tiles at random tissue positions need not contain the tumour, and the mean of the top 30%
 of tile scores dilutes a small focus further as tiles are added. Among twelve combinations of the number of tiles
-and the summary of their scores, the rule fixed beforehand selected 64 tiles summarised by their maximum (Table
-S16). The ensemble's AUROC by WSI rose from 0.842 to 0.930 for non-neoplastic WSIs against carcinoma, from 0.831
+and the summary of their scores, the rule fixed beforehand selected 64 tiles summarised by their maximum (Figure 4;
+Table S16). The ensemble's AUROC by WSI rose from 0.842 to 0.930 for non-neoplastic WSIs against carcinoma, from 0.831
 to 0.926 for benign tumours and from 0.837 to 0.927 for all non-malignant WSIs. With anchored self-training it
 reached 0.963, 0.942 and 0.939, and sensitivity at the reference threshold rose from 0.74 to 0.90, from 0.64 to
 0.84 and from 0.65 to 0.84, at specificities of 0.86 to 0.87 (Table S17) [N444–N476].
@@ -363,7 +363,7 @@ the best of twelve on the same WSIs. It is applied once, unchanged, in the plann
 
 ### 3.6 Contribution of the components and comparison with published adaptation methods
 
-Over 14 test settings (Figure 3), single base classifiers averaged 0.833, from 0.601 for the worst to 0.951 for
+Over 14 test settings (Figure 5), single base classifiers averaged 0.833, from 0.601 for the worst to 0.951 for
 the best, which cannot be identified without labels. Their unweighted average reached 0.925, the spectral ensemble
 0.932 and self-training 0.947. A single classifier trained on all source datasets pooled reached 0.913 (0.909 with
 per-dataset feature standardisation). The ensemble was thus 0.018 above the pooled classifier on average; by
@@ -396,7 +396,7 @@ cannot be chosen without target labels; anchored self-training, with one setting
 ### 3.7 Low prevalence
 
 In all results above, carcinoma made up between a tenth and nine tenths of each dataset. With positives subsampled
-(Figure 4), the ensemble was unaffected (mean AUROC 0.932 at the datasets' own prevalence, 0.923 at a tenth, 0.944
+(Figure 6), the ensemble was unaffected (mean AUROC 0.932 at the datasets' own prevalence, 0.923 at a tenth, 0.944
 at a fiftieth), whereas self-training fell to 0.855 at a tenth and 0.862 at a fiftieth, and further in single
 datasets (CPTAC 0.994 to 0.823 at a tenth; SinaiU-OMP 0.989 to 0.798; Gdańsk 0.898 to 0.563). With no malignant
 mode for the mixture to find, the step pseudo-labels the highest-scoring negatives as positive [N234–N257].
@@ -598,22 +598,30 @@ validation, with the analysis plan and success criterion fixed beforehand and ea
 
 ![Figure 2](figures/fig_transfer.png)
 
-**Figure 3.** Contribution of the components. Mean AUROC over the test settings (blue; value at right) and each
-setting (grey), at the datasets' own prevalence (left, 14 settings) and with carcinoma subsampled to a tenth
-(right, 11 settings).
-
-![Figure 3](figures/fig_ablation.png)
-
-**Figure 4.** Change in AUROC produced by self-training, relative to the unsupervised ensemble, as the prevalence
-of carcinoma in the target dataset decreases: the original step and anchored self-training. Means are over the
-datasets with enough positive images for each prevalence.
-
-![Figure 4](figures/fig_cancer_share.png)
-
-**Figure 5.** Gdańsk catalogue, by type of non-malignant slide, each against the 151 carcinoma slides: the
+**Figure 3.** Gdańsk catalogue, by type of non-malignant slide, each against the 151 carcinoma slides: the
 pre-specified method and the method with the benign-aware auxiliary classifier (recipe fixed beforehand, tested
 once).
 
-![Figure 5](figures/fig_benign.png)
+![Figure 3](figures/fig_benign.png)
+
+**Figure 4.** Whole-slide images of the Gdańsk catalogue: AUROC of the ensemble by WSI against the number of tiles
+read per WSI, for three summaries of a base classifier's tile scores. Values are printed for the tested setting (16
+tiles, mean of the top 30%) and for the setting selected by the rule fixed beforehand (64 tiles, maximum). Grey
+bars: in-domain reference given the same tiles and summary, at those two settings. A development analysis on WSIs
+that had already been tested.
+
+![Figure 4](figures/fig_tiles.png)
+
+**Figure 5.** Contribution of the components. Mean AUROC over the test settings (blue; value at right) and each
+setting (grey), at the datasets' own prevalence (left, 14 settings) and with carcinoma subsampled to a tenth
+(right, 11 settings).
+
+![Figure 5](figures/fig_ablation.png)
+
+**Figure 6.** Change in AUROC produced by self-training, relative to the unsupervised ensemble, as the prevalence
+of carcinoma in the target dataset decreases: the original step and anchored self-training. Means are over the
+datasets with enough positive images for each prevalence.
+
+![Figure 6](figures/fig_cancer_share.png)
 
 ## References
