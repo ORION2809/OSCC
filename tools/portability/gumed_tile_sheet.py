@@ -27,6 +27,10 @@ build are kept; each group short of its number is then filled from its other sli
 found by reading the slide's tiles again in their seeded order, one request at a time, until the tile's place in the read order
 is reached. The same feature check applies.
 
+Corrected the same day: the first build kept its tiles on disk as JPEG, and read back that way 31 of its 33 tiles failed the
+feature check (cosine 0.87 to 0.97) although every one had matched at 1.000 when fetched. The tiles are now kept losslessly
+and those read from the old cache are fetched again from their recorded place (one request each).
+
 Writes: work/portability/out/gumed_tile_review.pdf for the reviewer (kept out of the repository: the pictures are the
 catalogue's, under the licence it stated on 19 December 2026, CC BY-NC-SA 4.0); docs/portability/gumed_tile_review_key.csv
 (not for the reviewer) and gumed_tile_review_answers.csv (to fill in).
@@ -152,7 +156,13 @@ def fetch(row: dict, j: int, walk: bool = False, limit: int = 0) -> tuple[Image.
     stem = CACHE / f"{row['id']}_{j}"
     if stem.with_suffix(".json").exists():
         meta = json.loads(stem.with_suffix(".json").read_text())
-        return Image.open(f"{stem}_tile.jpg").convert("RGB"), Image.open(f"{stem}_around.jpg").convert("RGB"), tuple(meta["xy"])
+        png = Path(f"{stem}_tile.png")
+        if not png.exists():                                         # an earlier cache kept the tile as JPEG, which moves its features: fetch it again from its place
+            sl = Slide(row)
+            sl.tile(*meta["xy"]).save(png)
+            sl.close()
+            time.sleep(0.3)
+        return Image.open(png).convert("RGB"), Image.open(f"{stem}_around.jpg").convert("RGB"), tuple(meta["xy"])
     sl = Slide(row)
     cells = sl.cells()
     if len(cells) != row["tissue_cells"]:
@@ -185,7 +195,7 @@ def fetch(row: dict, j: int, walk: bool = False, limit: int = 0) -> tuple[Image.
     box = [int(round((v - o) * TILE_PX / sl.cell)) for v, o in ((x, x0), (y, y0), (x + sl.cell, x0), (y + sl.cell, y0))]
     ImageDraw.Draw(around).rectangle([box[0], box[1], box[2], box[3]], outline=(0, 0, 0), width=3)
     sl.close()
-    tile.save(f"{stem}_tile.jpg", quality=92)
+    tile.save(f"{stem}_tile.png")                                     # lossless: the feature check compares this very tile with the stored one
     around.save(f"{stem}_around.jpg", quality=90)
     stem.with_suffix(".json").write_text(json.dumps({"xy": [int(x), int(y)], "cell": sl.cell}))
     time.sleep(0.3)                                                   # three requests a slide, one slide at a time: light on the catalogue's server
