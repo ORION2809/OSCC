@@ -45,30 +45,33 @@ material in which cancer is rare; and a laboratory cannot tell from the scores a
 
 ## 1. Introduction
 
-Oral cancer causes several hundred thousand new cases and well over a hundred thousand deaths a year [R-GLOBOCAN],
-and its diagnosis rests on haematoxylin-and-eosin (H&E) sections read by a pathologist. Deep-learning models that
-separate OSCC from normal oral mucosa on such pictures report accuracies near 1.0 inside the collection they were
-trained on. Two things make those figures hard to use. The first is that models lose most of their accuracy on
-pictures from another laboratory: in work published in 2026, models trained on the most used public collection
-scored near chance on a second one [R-Hua], frozen pathology encoders that scored 0.95 to 0.99 inside their
-collections scored 0.34 to 0.72 when an oral collection was held out [R-Sumon], and the best result we found for a
-new site without its labels was 0.857 against 0.980 at home [R-Ren]. The second is that the benchmarks themselves
-are fragile: the most used public collection has no patient identifiers and contains pictures filed under both
-labels [R-Hua], its popular re-uploaded copy mixes originals with augmented copies [R-Nogueira], and site-specific
-signatures are known to let models read the source of a slide instead of the disease [R-Howard].
+Cancers of the lip and oral cavity were estimated at 452,205 new cases and 194,108 deaths worldwide in 2024
+[1], and their diagnosis rests on haematoxylin-and-eosin (H&E) sections read by a pathologist.
+Deep-learning models that separate OSCC from normal oral mucosa on such pictures report accuracies near 1.0 inside
+the collection they were trained on. Two things make those figures hard to use. The first is that models lose most
+of their accuracy on pictures from another laboratory. In work published in 2026, models that reached an AUROC of
+0.95 on the most used public collection fell to 0.50 to 0.58 on a second one [2]; nine encoder configurations
+that scored 0.95 to 0.99 inside their collections scored 0.34 to 0.72 when one oral collection was held out
+[3]; a model scored 0.857 on pictures from its authors' own hospital against 0.980 at home [4]; and
+another scored 0.71 on a Brazilian collection until part of it was retrained on 400 of that collection's pictures,
+which gave 0.93 [5]. The second is that the benchmarks themselves are fragile: the most used public collection
+carries no patient identifiers and contains pictures filed under both labels [2], a widely used re-upload of it
+appears to mix the originals with augmented copies [6], and site-specific signatures are known to let a
+model read the source of a slide instead of the disease [7].
 
 A laboratory that wants to use such a model is therefore asked either to trust accuracy measured elsewhere or to
 label its own pictures and train again. We examined a third route: keep one classifier per teaching collection and
 combine them on the new laboratory's unlabelled pictures by how far they agree with each other. The combining
-step is the spectral meta-learner of Parisi and colleagues [R-Parisi]; one classifier per source, combined by
-agreement and followed by self-training on the target, was put together for brain–computer interfaces
-[R-Waytowich; R-Wu]. To our knowledge it has not been used in pathology. Our contribution is therefore not the
-recipe but four things about its use here: (i) an account of three artefacts that explain much of the reported
-failure and success in OSCC histopathology; (ii) a test of the recipe in which nine sets are held out in turn and
-four further collections were kept aside, with the settings and a pass mark fixed publicly before they were scored;
-(iii) a measured account of where it fails, namely benign tumours, whole slides sampled sparsely and material in
-which cancer is rare, with a repair for the last and a partial one for the first; and (iv) the negative finding
-that the method cannot tell a laboratory how well it is doing there.
+step is the spectral meta-learner of Parisi and colleagues [8], which ranks and weights two-class
+classifiers without labels on the assumption that they err independently. It has been used to combine one
+classifier per person on a new person's unlabelled brain-signal recordings [9], and within a calibration
+method for the same setting that also asks for a few labels [10]. We found no use of it in pathology. Our
+contribution is therefore not the recipe but four things about its use here: (i) an account of three artefacts that
+explain much of the reported failure and success in OSCC histopathology; (ii) a test of the recipe in which nine
+sets are held out in turn and four further collections were kept aside, with the settings and a pass mark fixed
+publicly before they were scored; (iii) a measured account of where it fails, namely benign tumours, whole slides
+sampled sparsely and material in which cancer is rare, with a repair for the last and a partial one for the first;
+and (iv) the negative finding that the method cannot tell a laboratory how well it is doing there.
 
 ## 2. Methods
 
@@ -83,17 +86,17 @@ of the same slide, non-tumour lesions, or benign tumours, as stated per row.
 
 | Collection | Origin | Material | Non-cancer / cancer used | Role |
 |---|---|---|---|---|
-| Rahman et al. [R-Rahman] | India (Assam) | Camera pictures at 100× and 400×, one microscope | 100×: 85 / 436; 400×: 190 / 483 (1,194 of 1,224 pictures after removing duplicates and pictures filed under both labels) | Teaching (two sets); held out in turn |
-| ORCHID [R-ORCHID] | India | Camera pictures, four image sizes; normal, OSMF, OSCC in three grades | Tested on a sample of 20 pictures per patient: normal 280, OSMF 579, OSCC 1,964. Taught from its 1280×960 camera only | Teaching (clean camera); held out in turn |
-| TCGA-HNSC [R-TCGA] | Mostly USA; 24 hospitals | Scanned frozen-section slides | 35 normal / 170 tumour slides of 195 patients | Teaching; held out in turn |
-| NDB-UFES [R-NDB] | Brazil (Vitória) | Camera pictures, two magnifications mixed | Leukoplakia without dysplasia against OSCC: fine 28 / 46, coarse 29 / 45 | Teaching (two sets); held out in turn |
-| OCDC [R-OCDC] | Brazil (Uberlândia) | 640-pixel patches of scanned slides, with tumour outlines | 569 tumour-free / 314 tumour patches of the same slides (seven slide identifiers) | Teaching; held out in turn |
-| Alexandria [R-Alexandria] | Egypt | Camera pictures at 100× and 400× | Seen before the confirmation: 480 normal (28 cases) and 62 OSCC (4 cases) at 400×. Kept aside: 100× 424 / 421 (102 cases); 400× 391 further OSCC pictures | Teaching (the seen quarter); kept aside (the rest) |
-| CPTAC-HNSCC [R-CPTAC] | USA and eastern Europe | Scanned slides | 69 normal / 111 tumour slides of 110 patients | Kept aside |
-| SinaiU-OMP [R-Sinai] | Egypt (Sinai) | Camera pictures, mixed magnifications | 71 normal, 96 OSCC, 124 benign lesions (odontogenic keratocyst, ameloblastoma, pleomorphic adenoma); 291 of 300 pictures had a readable scale | Kept aside; later a teacher for the second classifier |
-| Gdańsk slides [R-Gdansk] | Poland | Scanned slides of surgical specimens: mouth, throat, larynx, salivary gland, jaw | By a rule fixed from the catalogue text: 151 squamous cell carcinoma (37 cases), 168 benign tumours (88), 126 cysts and inflammation (59); 121 other malignant tumours left out | Kept aside; later a teacher for the second classifier |
-| DOLCHID [R-DOLCHID] | China (Wuhan) | Camera pictures of jaw cysts and ameloblastoma; no cancer | 262 | Tried as an extra teacher; useful in no role |
-| Multi-OSCC [R-MultiOSCC] | China | Camera pictures at three magnifications | 12 patients | Scale audit only |
+| Rahman et al. [11] | India (Assam) | Camera pictures at 100× and 400×, one microscope and camera; 1,224 pictures from 230 patients | 100×: 85 / 436; 400×: 190 / 483 (1,194 of 1,224 pictures after removing duplicates and pictures filed under both labels) | Teaching (two sets); held out in turn |
+| ORCHID [12] | India | Camera pictures, four image sizes; normal, OSMF, OSCC in three grades | Tested on a sample of 20 pictures per patient: normal 280, OSMF 579, OSCC 1,964. Taught from its 1280×960 camera only | Teaching (clean camera); held out in turn |
+| TCGA-HNSC [13] | Mostly USA; 24 hospitals | Scanned frozen-section slides | 35 normal / 170 tumour slides of 195 patients | Teaching; held out in turn |
+| NDB-UFES [14] | Brazil (Vitória) | Camera pictures, two magnifications mixed; the version with 237 pictures of 69 patients | Leukoplakia without dysplasia against OSCC: fine 28 / 46, coarse 29 / 45 | Teaching (two sets); held out in turn |
+| OCDC [15] | Brazil (Uberlândia) | 1,020 patches of 640 pixels from 15 scanned slides by its description, with tumour outlines | 569 tumour-free / 314 tumour patches of the same slides (seven slide identifiers) | Teaching; held out in turn |
+| Alexandria [16] | Egypt | Camera pictures at 100× and 400×; 1,778 files in its repository (its description gives 1,714 pictures of 115 cases) | Seen before the confirmation: 480 normal (28 cases) and 62 OSCC (4 cases) at 400×. Kept aside: 100× 424 / 421 (102 cases); 400× 391 further OSCC pictures | Teaching (the seen quarter); kept aside (the rest) |
+| CPTAC-HNSCC [17] | USA and eastern Europe | Scanned slides | 69 normal / 111 tumour slides of 110 patients | Kept aside |
+| SinaiU-OMP [18] | Egypt (Sinai) | Camera pictures, mixed magnifications, one picture per case | 71 normal, 96 OSCC, 124 benign lesions (odontogenic keratocyst, ameloblastoma, pleomorphic adenoma); 291 of 300 pictures had a readable scale | Kept aside; later a teacher for the second classifier |
+| Gdańsk slides [19] | Poland | Scanned slides of surgical specimens: mouth, throat, larynx, salivary gland, jaw | By a rule fixed from the catalogue text: 151 squamous cell carcinoma (37 cases), 168 benign tumours (88), 126 cysts and inflammation (59); 121 other malignant tumours left out | Kept aside; later a teacher for the second classifier |
+| DOLCHID [20] | China (Wuhan) | Camera pictures of jaw cysts and ameloblastoma, one per patient; no cancer | 262 | Tried as an extra teacher; useful in no role |
+| Multi-OSCC [21] | China | Camera pictures at three magnifications | 12 patients | Scale audit only |
 
 The Rahman collection has no patient identifiers; its files are numbered in the order they were taken, and
 neighbouring numbers are fields of the same slide (mean feature similarity 0.45 and 0.58 for adjacent numbers at the
@@ -109,7 +112,10 @@ Scanned slides were not downloaded: tiles were read over the network, 8 (TCGA, C
 per slide at random positions. The scale of scanned slides was taken from the files; for camera pictures it was
 estimated from the pictures themselves, either from the size of nuclei or by looking up encoder features of
 probe tiles in a bank of tiles of known scale (Rahman tiles resampled by known factors and TCGA tiles). Tiles were
-embedded with two frozen encoders, UNI [R-UNI] and Phikon-v2 [R-Phikon], using the class-token feature.
+embedded with two frozen encoders, UNI [22] and Phikon-v2 [23], using the class-token feature. Both are
+vision transformers trained without labels: UNI on about 100 million tiles of 100,426 slides from two Boston
+hospitals and the GTEx project, with TCGA and CPTAC purposely left out; Phikon-v2 on about 460 million tiles of
+public slides that include TCGA and CPTAC (see Limits).
 
 ### 2.3 The method
 
@@ -124,7 +130,7 @@ out.
 
 *Combination without labels.* The experts' scores on the new collection's pictures were converted to ranks. Weights
 were read from the covariance matrix of the ranked scores across those pictures: if experts err independently, its
-off-diagonal part is close to rank one and its leading vector grows with each expert's accuracy [R-Parisi]. An
+off-diagonal part is close to rank one and its leading vector grows with each expert's accuracy [8]. An
 expert that disagrees with the rest receives a weight near zero, or a negative one, with no label involved.
 
 *Self-teaching.* A two-component Gaussian mixture was fitted to the combined score. Pictures with a posterior of
@@ -179,7 +185,9 @@ was used, and the date of a repository entry is set by its author.
 
 **The camera gives away the class in ORCHID.** Among its 14,705 images, every normal and OSMF image is 1280×960 or
 2048×1536 pixels, no cancer image is 2048×1536, and every 2592×1944 or 2880×2048 image is cancer. A rule that looks
-only at image size separates normal from cancer with 97.1% accuracy (88.6% balanced). Only the 1280×960 camera holds
+only at image size separates normal from cancer with 97.1% accuracy (88.6% balanced). The paper that describes
+ORCHID names one imaging system and its preprint two; neither says which classes were photographed on which
+[12]. Only the 1280×960 camera holds
 all classes, with three normal patients on it. A model trained on ORCHID's other cameras, where class and camera
 coincide, and tested on that camera scored 0.72 to 0.78, against 0.93 to 0.94 for a model trained on the one camera.
 A model from another collection is affected too: at a finer tile scale, a Rahman-trained score for normal tissue
@@ -198,12 +206,14 @@ that camera, so the interval understates the uncertainty). Scale is not the whol
 400× pictures of the same slides reached 0.68 [0.53–0.83] at that scale. Which fields a collection photographed
 differs too, and is one reason for keeping one expert per collection [N8–N19].
 
-**An external test set inside its training set.** One 2026 study reports AUROC 0.9992 on an "independent external"
-set of 528 pictures, the 100× part of the Rahman collection, after training on a public set of 5,192 pictures
-[R-Yan]. From the checksums stored in the two archives, all 1,224 files of the Rahman repository are present in
-that public set under the same names, with identical size and CRC-32; the remaining 3,968 files are named `aug_*`.
-If that set is the one the study trained on, as its name and its counts indicate, the external pictures were among
-the training pictures [N30, N31].
+**An external test set inside its training set.** One 2026 study reports AUROC 0.9992 on an "independent external
+validation cohort" of 528 pictures, the 100× part of the Rahman collection (Mendeley Data `ftmp4cvtmb`), after
+training and five-fold validation on a public set of 5,192 pictures (Kaggle `mangalmanan/oscc-normal`) [24]. From
+the checksums stored in the two archives, all 1,224 files of the Rahman repository are present in that public set
+under the same names, with identical size and CRC-32; its remaining 3,968 files are named `aug_*`. Every picture of
+the external cohort was therefore among the training pictures. The paper does not mention augmentation or overlap;
+an earlier report had noted that a re-upload of the Rahman collection with the same counts appears to consist of
+the originals and augmented copies [6] [N30, N31].
 
 ### 3.2 Each collection held out in turn
 
@@ -354,7 +364,7 @@ benign tumours [N301–N315].
 
 ### 3.9 A further confirmation, planned
 
-One further public collection, HISTAI [R-HISTAI], holds slides of mouth, throat and salivary gland with diagnoses
+One further public collection, HISTAI [25], holds slides of mouth, throat and salivary gland with diagnoses
 in its case list: by a rule fixed on the text of the list alone, 15 carcinoma cases, 40 benign-tumour cases and 244
 non-tumour cases. Access to its slides was requested on 19 December 2026 and had not been granted when this draft
 was written. The plan for its single run is fixed in `CONFIRMATION.md` (sections 14 and 16): the frozen method,
@@ -368,16 +378,16 @@ below its own combination. [RESULTS TO BE ADDED AFTER THE RUN; NOT YET RUN.]
 First, much of the reported collapse between public collections comes from comparing pictures at different
 physical scales, and some of the reported success from benchmarks that do not test what they appear to: a
 collection in which the camera gives away the class, and an external set contained in the training set. The scale
-explanation was proposed by Hua and Zhou [R-Hua], who did not test a repair; three attempts by others that changed
-scale in other ways did not help [R-Hua; R-Sumon]. Bringing both collections to the same microns per pixel did.
+explanation was proposed by Hua and Zhou, who wrote that the binding constraint between these two collections is
+field-of-view scale rather than stain; their one scale experiment on the second collection, a centre crop, zooms
+further in and did not help [2]. Bringing both collections to the same microns per pixel did.
 Second, once scale is matched, detection of carcinoma against normal and non-tumour tissue carries to laboratories
 the model has never seen, without their diagnoses, to within a few points of a model trained there: on nine sets
 held out in turn and on three of four collections kept aside under a pass mark fixed beforehand. Third, the same
 method fails, by that same pass mark, where diagnosis is hard: benign tumours of the jaws and salivary glands are
-called cancer too often, as detectors in other organs have been shown to do with benign mimics [R-Olsson;
-R-Kanavati].
+called cancer too often, as detectors in other organs have been shown to do with benign mimics [26, 27].
 
-**What is not new.** The recipe is borrowed [R-Parisi; R-Waytowich; R-Wu], and the ablation says plainly where its
+**What is not new.** The recipe is borrowed [8, 9, 10], and the ablation says plainly where its
 value lies: in keeping one expert per collection and averaging them. Weighting by agreement, the step that gives
 the recipe its name, added 0.006 on average. Against one model trained on the pooled collections the gain was 0.018
 on average (0.013 when both are followed by self-teaching) and concentrated in a few collections, above all ORCHID,
@@ -387,10 +397,11 @@ about two points of the full method's combination. What the comparison supports 
 honest test, more than the particular way of combining.
 
 **Self-teaching and the share of cancer.** The self-teaching step earned 0.016 on average and cost up to 0.28 when
-cancer was rare. That self-training reinforces an initial error is well known [R-Arazo], and a published
-normals-only method for a new site lost most of its accuracy when cancer became rare among the unlabelled pictures
-[R-Sumon]; what our measurements add is the size of the effect for this recipe and a repair that uses only what the
-laboratory hands over anyway. The repair has not been confirmed on untouched data. Until it is, the experts'
+cancer was rare. That self-training reinforces an initial error is well known [28], a change in the share of
+the classes between training and use is the label-shift problem [29], and a published normals-only method for
+a new site fell from 0.91 to 0.57 when tumour made up 1% of the unlabelled pool, on lymph-node patches [3];
+what our measurements add is the size of the effect for this recipe and a repair that uses only what the laboratory
+hands over anyway. The repair has not been confirmed on untouched data. Until it is, the experts'
 combination, which does not depend on the share of cancer, is the safe score.
 
 **Whole slides.** The one test on scanned surgical specimens failed by slide and came close by case. Sixteen tiles
@@ -405,7 +416,11 @@ slide identifiers in OCDC, cancer pictures from four cases in the seen quarter o
 close to 1.0 cannot separate two good models. The yardstick models are flattered where class and
 source coincide inside a collection, as in SinaiU-OMP. The "no labels" of the title needs its qualifier: ten known
 non-cancer pictures are labels of a kind. Both encoders were trained on large slide archives; the experts built on
-them are not independent, which the combining step assumes [R-Jaffe], and we did not compare further encoders. The
+them are not independent, which the combining step assumes and without which it can be far from optimal [30],
+and we did not compare further encoders. Phikon-v2's own training set, though unlabelled, includes TCGA and CPTAC
+slides [23], so those two collections are not equally unseen by both encoders; UNI's holds neither [22].
+With UNI alone at both scales CPTAC scored 0.996 [0.990–1.000] and TCGA held out 0.968 (0.939 with Phikon-v2
+alone), so neither result rests on that exposure [N337–N339]. The
 scale of camera pictures is an estimate; two scales a factor of 1.4 apart were used partly to bracket its error.
 Labels of the public collections describe the patient or the case, not the picture, and no pathologist has yet
 reviewed the pictures on which the method and the labels disagree. Finally, the method cannot tell a laboratory
@@ -469,4 +484,37 @@ method and the method with a second classifier that has seen benign tumours (rec
 
 ## References
 
-[REFERENCE LIST TO BE INSERTED AFTER EACH ENTRY HAS BEEN CHECKED AGAINST ITS SOURCE; SEE `MANUSCRIPT_TODO.md`.]
+Each entry was checked against its primary source on 21 December 2026 (publisher page, PubMed Central, arXiv or the
+data repository's record); what was confirmed, what differed and what could not be opened is in
+[`MANUSCRIPT_TODO.md`](MANUSCRIPT_TODO.md), section 4.
+
+1. Sung H, Filho AM, Laversanne M, Ferlay J, Siegel RL, Soerjomataram I, Jemal A, Bray F. Global cancer statistics 2024: GLOBOCAN estimates of incidence and mortality worldwide for 34 cancers in 186 countries. *CA Cancer J Clin.* 2026;76(4):e70090. doi:10.3322/caac.70090.
+2. Hua Z, Zhou Y. Domain-generalizable oral cancer classification: bridging multi-center histopathological datasets. *Front Med.* 2026;13:1951350. doi:10.3389/fmed.2026.1951350.
+3. Sumon RI, Akter S, Mozumder AQ, Ali Al-Onaizan MH, Chelloug SA, Muthanna M. Few-shot prototype adaptation of frozen pathology foundation models for cross-tissue and cross-cancer transfer: from oral squamous cell carcinoma to breast cancer lymph node metastases. *Cancers (Basel).* 2026;18(22):3624. doi:10.3390/cancers18223624.
+4. Ren Y, Li R, Chen D. A histopathology image-based computer-aided classification study for oral squamous cell carcinoma. *Front Oncol.* 2026;16:1806332. doi:10.3389/fonc.2026.1806332.
+5. Cui Y, Gao X, Guo W, et al. Oral squamous cell carcinoma diagnosis: an interpretable deep learning approach using multi-scale pathological images. *BMC Oral Health.* 2026;26(1):1690. doi:10.1186/s12903-026-08945-9.
+6. Nogueira M, Gomes EF. Data leakage concerns in training and evaluation protocols for oral cancer image classification. *SN Comput Sci.* 2026;7(5):530. doi:10.1007/s42979-026-05141-y.
+7. Howard FM, Dolezal J, Kochanny S, et al. The impact of site-specific digital histology signatures on deep learning model accuracy and bias. *Nat Commun.* 2021;12:4423. doi:10.1038/s41467-021-24698-1.
+8. Parisi F, Strino F, Nadler B, Kluger Y. Ranking and combining multiple predictors without labeled data. *Proc Natl Acad Sci USA.* 2014;111(4):1253-1258. doi:10.1073/pnas.1219097111.
+9. Waytowich NR, Lawhern VJ, Bohannon AW, Ball KR, Lance BJ. Spectral transfer learning using information geometry for a user-independent brain-computer interface. *Front Neurosci.* 2016;10:430. doi:10.3389/fnins.2016.00430.
+10. Wu D. Active semi-supervised transfer learning (ASTL) for offline BCI calibration. In: *2017 IEEE International Conference on Systems, Man, and Cybernetics (SMC)*; 2017. p. 246-251. doi:10.1109/SMC.2017.8122610.
+11. Rahman TY, Mahanta LB, Das AK, Sarma JD. Histopathological imaging database for oral cancer analysis. *Data Brief.* 2020;29:105114. doi:10.1016/j.dib.2020.105114. Data: Mendeley Data, ftmp4cvtmb.
+12. Chaudhary N, Rai A, Rao AM, et al. High-resolution AI image dataset for diagnosing oral submucous fibrosis and squamous cell carcinoma. *Sci Data.* 2024;11(1):1050. doi:10.1038/s41597-024-03836-6. Preprint: medRxiv 2023.08.14.23294094.
+13. The Cancer Genome Atlas Network. Comprehensive genomic characterization of head and neck squamous cell carcinomas. *Nature.* 2015;517(7536):576-582. doi:10.1038/nature14129.
+14. Ribeiro-de-Assis MCF, Soares JP, de Lima LM, et al. NDB-UFES: an oral cancer and leukoplakia dataset composed of histopathological images and patient data. *Data Brief.* 2023;48:109128. doi:10.1016/j.dib.2023.109128. Data: Mendeley Data, bbmmm4wgr8 (version 4).
+15. dos Santos DFD, Loyola A, Cardoso S, de Faria PR, Travençolo BAN, do Nascimento MZ. H&E-stained oral squamous cell carcinoma histological images dataset. Mendeley Data, V1; 2022. doi:10.17632/9bsc36jyrt.1. Described in: dos Santos DFD, de Faria PR, Travençolo BAN, do Nascimento MZ. *J Digit Imaging.* 2023;36(4):1608-1623. doi:10.1007/s10278-023-00814-z.
+16. Bahaa S. A histopathological image dataset for oral squamous cell carcinoma and normal tissue analysis. *Machine Learning for Biomedical Imaging (MELBA).* 2026:758-763. doi:10.59275/j.melba.2026-273d. Data: Mendeley Data, 7m9zkcx539.
+17. Huang C, Chen L, Savage SR, et al. Proteogenomic insights into the biology and treatment of HPV-negative head and neck squamous cell carcinoma. *Cancer Cell.* 2021;39(3):361-379.e16. doi:10.1016/j.ccell.2020.12.007. Slides: National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Head and Neck Squamous Cell Carcinoma Collection (CPTAC-HNSCC) (Version 19) [dataset]. The Cancer Imaging Archive; 2018. doi:10.7937/k9/tcia.2018.uw45nh81.
+18. Hammad M, Ghoneim MM, Shaker WM, Meshoul S, Arafa MM. SinaiU-OMP dataset: a curated histopathological image dataset for oral and maxillofacial pathology to support AI research. *Sci Rep.* 2026;16(1):31147. doi:10.1038/s41598-026-70053-z. Data: Mendeley Data, y9cjhmf8rz.
+19. Gdański Uniwersytet Medyczny. Tissue images deposited in ZMDL-GUMED [datasets, one per slide; DOI prefix 10.34808]. Open research data catalogue of the Bridge of Knowledge portal, Gdańsk University of Technology; 2021-2022. https://mostwiedzy.pl/en/open-research-data.
+20. Huang Z, Xia T, Wu T, et al. Dental odontogenic lesion CBCT and histopathology integrated dataset for benchmarking deep learning algorithms. *Sci Data.* 2026;13:758. doi:10.1038/s41597-026-07112-7. Data: figshare. doi:10.6084/m9.figshare.30156622.
+21. Guan J, Guo J, Chen Q, et al. A high magnifications histopathology image dataset for oral squamous cell carcinoma diagnosis and prognosis. *Sci Data.* 2026;13(1):371. doi:10.1038/s41597-026-06736-z.
+22. Chen RJ, Ding T, Lu MY, et al. Towards a general-purpose foundation model for computational pathology. *Nat Med.* 2024;30(3):850-862. doi:10.1038/s41591-024-02857-3.
+23. Filiot A, Jacob P, Mac Kain A, Saillard C. Phikon-v2, a large and public feature extractor for biomarker prediction. arXiv:2409.09173; 2024.
+24. Yan J, Sun L, Wang S. A weakly supervised deep learning model for OSCC diagnosis and lesion highlighting in histopathology images. *Transl Cancer Res.* 2026;15(7):531. doi:10.21037/tcr-2026-0470.
+25. Nechaev D, Pchelnikov A, Ivanova E. HISTAI: an open-source, large-scale whole slide image dataset for computational pathology. arXiv:2505.12120; 2025.
+26. Olsson H, Kartasalo K, Mulliqi N, et al. Estimating diagnostic uncertainty in artificial intelligence assisted pathology using conformal prediction. *Nat Commun.* 2022;13:7761. doi:10.1038/s41467-022-34945-8.
+27. Kanavati F, Tsuneki M. Breast invasive ductal carcinoma classification on whole slide images with weakly-supervised and transfer learning. *Cancers (Basel).* 2021;13(21):5368. doi:10.3390/cancers13215368.
+28. Arazo E, Ortego D, Albert P, O'Connor NE, McGuinness K. Pseudo-labeling and confirmation bias in deep semi-supervised learning. In: *2020 International Joint Conference on Neural Networks (IJCNN)*; 2020. p. 1-8. doi:10.1109/IJCNN48605.2020.9207304.
+29. Lipton ZC, Wang Y-X, Smola A. Detecting and correcting for label shift with black box predictors. In: *Proceedings of the 35th International Conference on Machine Learning (ICML)*. PMLR 80; 2018. p. 3122-3130.
+30. Jaffe A, Fetaya E, Nadler B, Jiang T, Kluger Y. Unsupervised ensemble learning with dependent classifiers. In: *Proceedings of the 19th International Conference on Artificial Intelligence and Statistics (AISTATS)*. PMLR 51; 2016. p. 351-360.

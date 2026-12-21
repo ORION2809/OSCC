@@ -865,7 +865,7 @@ against the PDFs before they are quoted; "not found" means not found by search.
 | Matched physical scale turns Rahman to ORCHID from 0.5-0.6 into 0.87-0.91 (2.3) | The explanation is in print, the repair is not | Hua & Zhou name scale and could not fix it; three published or posted attempts failed (centre crop, re-cropping, random zoom); none resampled to a common um per pixel |
 | Rahman's labels describe the patient (2.11) | Published | The dataset's own descriptor; duplicate and conflicting-label audits by Hua & Zhou and by Amien et al. (Zenodo, November 2026) |
 | Multi-OSCC's magnifications (2.6) | Not found in print | None |
-| The method: one expert per lab, combined by agreement, then self-training | Borrowed | Parisi et al. 2014; the same three steps for brain-signal data in Waytowich et al. 2016 and Wu 2017; Li et al., IEEE CIM 2026. First use in pathology |
+| The method: one expert per lab, combined by agreement, then self-training | Borrowed | Parisi et al. 2014; one classifier per person combined by agreement for brain-signal data in Waytowich et al. 2016 and Wu 2017 (corrected 21 December after reading the papers: Wu's method asks the new subject for labels, so "the same three steps without labels" was wrong); Li et al., IEEE CIM 2026. First use in pathology |
 | The detector takes benign tumours for carcinoma (2.19) | Known in other organs, first measured in the mouth | Prostate (Olsson et al. 2022), breast (Kanavati & Tsuneki 2021) |
 | A second judge that has seen benign tumours (2.19) | A combination of published ingredients | The usual cure is one model with a benign class |
 | Tumour grade between labs (2.15) | Published | Xu et al. 2022; Shao et al. 2025 |

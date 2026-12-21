@@ -4,7 +4,7 @@
 
 Takes, with a fixed seed, that many "Solid Tissue Normal" and "Primary Tumor" frozen tissue slides of 20 to 150 MB from the
 list in features/portability/lists/tcga_hnsc_slides.json and downloads them whole from the Genomic Data Commons (open
-access) into work/portability/tcga_slides/, eight at a time; a file already there with the right size is kept. About 3 GB
+access) into work/portability/tcga_slides/, 24 at a time; a file already there with the right size is kept. About 3 GB
 for 25 per class. Also writes ten_normal.txt beside them: ten of the normal slides, drawn with the same seed, to hand to
 new_lab.py as the known non-cancer pictures. In a TCGA file name "-11A-" marks normal tissue and "-01A-" a primary tumour;
 new_lab.py never reads that, new_lab_check.py evaluate does.
@@ -59,7 +59,7 @@ def main() -> int:
         sub = sorted((r for r in rows if r["type"] == t), key=lambda r: r["name"])
         pick += [sub[i] for i in sorted(rng.choice(len(sub), size=min(per_class, len(sub)), replace=False))]
     print(f"{len(pick)} slides, {sum(r['size'] for r in pick) / 1e9:.1f} GB", flush=True)
-    with ThreadPoolExecutor(8) as pool:
+    with ThreadPoolExecutor(24) as pool:
         results = list(pool.map(fetch, pick))
     print({k: results.count(k) for k in sorted(set(results))})
     normal = sorted(r["name"] for r, res in zip(pick, results) if r["type"] == "Solid Tissue Normal" and res != "FAILED")

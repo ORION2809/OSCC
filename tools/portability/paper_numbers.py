@@ -275,8 +275,20 @@ def main() -> int:
         item("Version 2 minus the pooled model with the anchored step, per collection: lowest / highest", f"{min(d.values()):+.3f} ({min(d, key=d.get)}) / {max(d.values()):+.3f} ({max(d, key=d.get)})", "ablation.json: as_it_is (computed)")
 
     section("The one-command tool run from original pictures, later runs")
+    later = ["sinai_normal_and_oscc_ten_normal_scale_read_by_the_tool", "sinai_whole_ten_normal_scale_read_by_the_tool"]
+    for tag in later:
+        if tag in files:
+            tool_run(files[tag])
+
+    section("With UNI alone (Phikon-v2's own training set includes TCGA and CPTAC slides)")
+    r = c["UNI, 0.40 and 0.57"]
+    item("CPTAC, UNI at both scales, no Phikon-v2: the method", ci(r["adapted"]["auroc"], r["adapted"]["ci"]), "scoreboard.json: cptac_confirmation.UNI, 0.40 and 0.57.adapted")
+    item("TCGA held out, UNI at both scales, no Phikon-v2: the method", f"{va['tcga']['uni both'][1]:.3f}", "variants_draw2.json: tcga.uni both[1]")
+    item("TCGA held out, Phikon-v2 alone at both scales: the method", f"{va['tcga']['phikon both'][1]:.3f}", "variants_draw2.json: tcga.phikon both[1]")
+
+    section("The one-command tool: further runs")
     for tag in sorted(files):
-        if tag not in first:
+        if tag not in first and tag not in later:
             tool_run(files[tag])
 
     out = REPO / "docs" / "portability" / "PAPER_NUMBERS.md"

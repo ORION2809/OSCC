@@ -8,6 +8,34 @@
 > study come from `CONFIRMATION.md` and `PLAN.md`. "The study" below is this repository's portability study. A short version is in
 > `PLAN.md` section 2.20.
 
+> **Corrections after checking the sources (21 December 2026).** Three checks of the citations against the papers themselves
+> (`evidence/reference_checks/`) found every cited paper to exist and these statements below to be wrong or too broad. The text
+> is left as it was written; read it with these corrections.
+> - **Wu 2017 is not a label-free method.** It asks the new subject for labels, five per round, and makes its pseudo-labels for
+>   unlabelled source subjects, not as a self-training stage on the target. "All three steps appeared together in 2017 with zero
+>   target labels" is therefore wrong; what holds is one classifier per source subject combined by the spectral meta-learner
+>   (Waytowich et al. 2016; Wu 2017). Li et al. 2026 combine ten language models in their text experiments, and whether they hold
+>   each source out in turn could not be read.
+> - **Sumon et al. 2026**: nine configurations of eight encoders, two of them pathology models; the paper does not name its
+>   held-out oral collection; its normals-only threshold and the fall from 0.911 to 0.569 at low prevalence were measured on
+>   breast-cancer lymph-node patches, not oral tissue.
+> - **Thakur 2026**: the dated commit was made in a private repository and the public one was created after the analyses; it is
+>   not a precedent for a publicly dated plan. **Peikert et al. 2021** freeze their plan as a Zenodo archive of a GitHub release.
+> - **Olsson et al. 2022**: the 179 biopsies are 108 benign mimics and 71 rare cancer subtypes (44 errors in all).
+>   **Campanella et al. 2019**: 44,732 slides is the whole dataset, not the training set.
+> - **Jaffe**: "severely sub-optimal" is in Jaffe, Fetaya, Nadler, Jiang and Kluger (AISTATS 2016), not the 2015 paper.
+> - **Kömen et al.**: the preprint is from 2025, the journal version (Nature Communications) from 2026, with changed numbers.
+>   **Koyun 2026**: 0.994 is a patch-level average. **Khan et al. 2026**: the two models that gain at most 0.7 points are CONCH and
+>   UNI2-h; Phikon-v2 gains 5.1 with one method. **Su 2026**: 8 to 22 points of balanced accuracy, for the three most robust of
+>   eight encoders on an eight-class task. **Moutselos & Maglogiannis 2026** is about artefact detection. **Guichemerre et al.
+>   2026**: the quoted phrase is only in the first version of the preprint.
+> - **Kalra et al. 2026** is a segmentation paper; its outside sets are TCGA slides and two patch collections, one of them cut
+>   from TCGA. **Paun et al. 2026**: the lymph nodes are breast-cancer sentinel nodes. **Hankinson et al. 2025**: kappa 0.43,
+>   0.31, 0.41 and 0.17 for the four systems.
+> - **HISTAI**: its "mixed" subset (52,691 slides) is described in the project's repository, not in its paper.
+> - **Found by the checks and relevant here**: Phikon-v2's own training set includes TCGA and CPTAC slides (unlabelled); UNI's
+>   leaves both out. With UNI alone the frozen method scores 0.996 on CPTAC and 0.968 on TCGA held out.
+
 # Study reports a new result of narrow worth
 
 **Yes to the first question, and only in part to the second.** As of 19 December 2026, no paper, preprint (a paper posted before journal review) or public code repository found by the search does what the study's central result does: detect oral cancer in pictures from a laboratory the model has never seen, using none of that laboratory's diagnoses, at an accuracy close to that of a model trained inside that laboratory, with the settings and the pass mark fixed publicly beforehand and one failure reported. Three of its findings about public datasets are also unreported, and two more are new as demonstrations of what others had only proposed or had seen in other organs: that matching the physical scale of the pictures repairs a published failure, and that an oral cancer detector mistakes benign (non-cancerous) tumours of the mouth for cancer. The machinery is not new: the way its several models are combined dates from 2014 and was assembled into the same three-step recipe for brain-signal data in 2017, the explanation "scale, not stain" was printed in September 2026, and both the label flaws of the main public dataset and tumour grading across laboratories are already in journals. Scientifically the problem is real, because published oral models lose between 8 and 55 points on the field's 100-point score when moved unaided to another collection, the one exception being a paper whose test set sits inside its training set. Clinically the worth is narrow and untested: telling cancer from normal tissue is the call on which pathologists already agree almost perfectly, the delays that have been measured in oral cancer happen before a biopsy reaches the microscope, the study's numbers drop exactly where diagnosis is hard, and it has no comparison with pathologists, no cases collected going forward, no patients of its own and a failed test on scans of whole glass slides. The unreported findings can be rediscovered from public files by groups already auditing the same datasets, so the lead is a matter of months. Every figure attributed to the study below comes from its own records and was not re-checked, and "not found" means not found by search, which is weaker than proven absent.
