@@ -1,0 +1,60 @@
+{
+ "folder": "tcga_slides",
+ "run": "tcga_slide_files_ten_normal_16_tiles",
+ "scale": "the slide files",
+ "pictures": 48,
+ "not_cancer": 24,
+ "cancer": 24,
+ "handed_over_as_non_cancer": 10,
+ "cancer_among_those_handed_over": 0,
+ "left_out": null,
+ "combination": {
+  "auroc": 0.973,
+  "ci": [
+   0.905,
+   1.0
+  ],
+  "auroc_all_pictures": 0.981,
+  "sensitivity": 0.958,
+  "specificity": 0.857
+ },
+ "frozen": {
+  "auroc": 0.961,
+  "ci": [
+   0.862,
+   1.0
+  ],
+  "auroc_all_pictures": 0.977,
+  "sensitivity": 1.0,
+  "specificity": 0.929
+ },
+ "version2": {
+  "auroc": 0.982,
+  "ci": [
+   0.93,
+   1.0
+  ],
+  "auroc_all_pictures": 0.988,
+  "sensitivity": 1.0,
+  "specificity": 0.929
+ },
+ "self_teaching_version2": {
+  "surely_cancer": [
+   16,
+   19
+  ],
+  "surely_not": [
+   22,
+   22
+  ],
+  "weight": [
+   0.195,
+   0.216
+  ]
+ },
+ "flag": {
+  "by": "version2",
+  "sensitivity": 1.0,
+  "specificity": 0.929
+ }
+}
