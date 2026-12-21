@@ -115,6 +115,60 @@
     ]
    }
   },
+  "frozen method, by site": {
+   "mouth": {
+    "pictures": [
+     25,
+     74
+    ],
+    "patients_or_cases": [
+     25,
+     74
+    ],
+    "auroc": 0.967,
+    "ci": [
+     0.932,
+     0.994
+    ]
+   },
+   "larynx": {
+    "pictures": [
+     9,
+     48
+    ],
+    "patients_or_cases": [
+     9,
+     48
+    ],
+    "auroc": 0.975,
+    "ci": [
+     0.917,
+     1.0
+    ]
+   },
+   "throat": {
+    "pictures": [
+     1,
+     47
+    ],
+    "patients_or_cases": [
+     1,
+     47
+    ],
+    "auroc": null
+   },
+   "other": {
+    "pictures": [
+     0,
+     1
+    ],
+    "patients_or_cases": [
+     0,
+     1
+    ],
+    "auroc": null
+   }
+  },
   "combination": {
    "all": {
     "pictures": [
@@ -190,6 +244,60 @@
      0.951,
      0.997
     ]
+   }
+  },
+  "combination, by site": {
+   "mouth": {
+    "pictures": [
+     25,
+     74
+    ],
+    "patients_or_cases": [
+     25,
+     74
+    ],
+    "auroc": 0.963,
+    "ci": [
+     0.923,
+     0.996
+    ]
+   },
+   "larynx": {
+    "pictures": [
+     9,
+     48
+    ],
+    "patients_or_cases": [
+     9,
+     48
+    ],
+    "auroc": 0.991,
+    "ci": [
+     0.967,
+     1.0
+    ]
+   },
+   "throat": {
+    "pictures": [
+     1,
+     47
+    ],
+    "patients_or_cases": [
+     1,
+     47
+    ],
+    "auroc": null
+   },
+   "other": {
+    "pictures": [
+     0,
+     1
+    ],
+    "patients_or_cases": [
+     0,
+     1
+    ],
+    "auroc": null
    }
   }
  },
@@ -307,6 +415,60 @@
     ]
    }
   },
+  "frozen method, by site": {
+   "mouth": {
+    "pictures": [
+     25,
+     53
+    ],
+    "patients_or_cases": [
+     24,
+     53
+    ],
+    "auroc": 0.985,
+    "ci": [
+     0.959,
+     0.999
+    ]
+   },
+   "larynx": {
+    "pictures": [
+     38,
+     50
+    ],
+    "patients_or_cases": [
+     37,
+     49
+    ],
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "throat": {
+    "pictures": [
+     4,
+     6
+    ],
+    "patients_or_cases": [
+     4,
+     6
+    ],
+    "auroc": null
+   },
+   "other": {
+    "pictures": [
+     2,
+     2
+    ],
+    "patients_or_cases": [
+     2,
+     2
+    ],
+    "auroc": null
+   }
+  },
   "combination": {
    "all": {
     "pictures": [
@@ -382,6 +544,60 @@
      0.993,
      1.0
     ]
+   }
+  },
+  "combination, by site": {
+   "mouth": {
+    "pictures": [
+     25,
+     53
+    ],
+    "patients_or_cases": [
+     24,
+     53
+    ],
+    "auroc": 0.977,
+    "ci": [
+     0.938,
+     0.999
+    ]
+   },
+   "larynx": {
+    "pictures": [
+     38,
+     50
+    ],
+    "patients_or_cases": [
+     37,
+     49
+    ],
+    "auroc": 0.998,
+    "ci": [
+     0.994,
+     1.0
+    ]
+   },
+   "throat": {
+    "pictures": [
+     4,
+     6
+    ],
+    "patients_or_cases": [
+     4,
+     6
+    ],
+    "auroc": null
+   },
+   "other": {
+    "pictures": [
+     2,
+     2
+    ],
+    "patients_or_cases": [
+     2,
+     2
+    ],
+    "auroc": null
    }
   }
  },

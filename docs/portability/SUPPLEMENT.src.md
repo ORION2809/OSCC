@@ -233,7 +233,7 @@ interval excluding 0.5). Grade and tumour site are associated in CPTAC; within o
 
 {{GRADING}}
 
-### S2.11 Age, sex and performance within groups (Tables S12 and S13)
+### S2.11 Age, sex, tumour site and performance within groups (Tables S12 to S14)
 
 Three datasets publish age and sex per patient or case: TCGA and CPTAC (open-access case records of the Genomic
 Data Commons) and the Gdańsk catalogue (its own fields). The analysis was added after all tests and is
@@ -250,6 +250,14 @@ comes from patients who also have a tumour WSI.
 positive).*
 
 {{SUBGROUPS}}
+
+*Table S14. AUROC [95% interval] by site of the tumour (patients, negative / positive).* TCGA and CPTAC cover the
+whole head and neck. A patient's normal-tissue WSI is counted with that patient's tumour site. Oral cavity: tongue
+other than its base, floor of mouth, gum, cheek and other mouth, lip, palate, and lesions coded as overlapping lip,
+oral cavity and pharynx. The grouping for CPTAC is the one used on the day of its test; the same rule was applied
+to TCGA afterwards.
+
+{{BY_SITE}}
 
 ## S3. TRIPOD+AI checklist
 

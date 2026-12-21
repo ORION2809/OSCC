@@ -342,6 +342,13 @@ def main() -> int:
                 value = "too few" if r["auroc"] is None else ci(r["auroc"], r["ci"])
                 item(f"{title}, {method}, {grp}: AUROC; patients or cases not cancer / cancer", f"{value}; {r['patients_or_cases'][0]} / {r['patients_or_cases'][1]}", f"subgroups.json: {key}.{method}.{grp}")
 
+    for key, title in (("tcga", "TCGA"), ("cptac", "CPTAC")):
+        for site, r in sg[key]["frozen method, by site"].items():
+            if site != "other":
+                value = "too few" if r["auroc"] is None else ci(r["auroc"], r["ci"])
+                item(f"{title}, frozen method, patients with a tumour of the {site}: AUROC; patients not cancer / cancer", f"{value}; {r['patients_or_cases'][0]} / {r['patients_or_cases'][1]}",
+                     f"subgroups.json: {key}.frozen method, by site.{site}")
+
     section("Published label-free adaptation methods on the same pools and pictures as the ablation (added 21 December)")
     if (EV / "uda_baselines.json").exists():
         ub = load("uda_baselines.json")

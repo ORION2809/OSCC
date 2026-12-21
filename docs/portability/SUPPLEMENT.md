@@ -359,7 +359,7 @@ interval excluding 0.5). Grade and tumour site are associated in CPTAC; within o
 | Multi-OSCC (China) | 0.79 [0.75–0.82] | 0.92 [0.90–0.95] |
 | CPTAC, held out; resolution chosen beforehand (0.57 µm per pixel) | 0.88 [0.73–0.98] |  |
 
-### S2.11 Age, sex and performance within groups (Tables S12 and S13)
+### S2.11 Age, sex, tumour site and performance within groups (Tables S12 to S14)
 
 Three datasets publish age and sex per patient or case: TCGA and CPTAC (open-access case records of the Genomic
 Data Commons) and the Gdańsk catalogue (its own fields). The analysis was added after all tests and is
@@ -388,6 +388,17 @@ positive).*
 | CPTAC-HNSCC, by WSI (held out) | 0.995 [0.988–1.000] (67 / 110) | 1.000 [1.000–1.000] (7 / 14) | 0.995 [0.988–1.000] (60 / 96) | 0.996 [0.988–1.000] (26 / 44) | 0.995 [0.986–1.000] (41 / 66) |
 | Gdańsk, non-neoplastic against carcinoma, by WSI (held out) | 0.898 [0.845–0.945] (59 / 37) | 0.842 [0.636–0.968] (28 / 7) | 0.913 [0.875–0.954] (30 / 28) | 0.915 [0.861–0.985] (42 / 11) | 0.919 [0.861–0.968] (17 / 26) |
 | Gdańsk, non-neoplastic against carcinoma, by case (held out) | 0.954 [0.910–0.987] (57 / 37) | 0.852 [0.663–0.983] (28 / 7) | 0.978 [0.938–1.000] (29 / 28) | 0.960 [0.893–1.000] (41 / 11) | 0.957 [0.881–1.000] (16 / 26) |
+
+*Table S14. AUROC [95% interval] by site of the tumour (patients, negative / positive).* TCGA and CPTAC cover the
+whole head and neck. A patient's normal-tissue WSI is counted with that patient's tumour site. Oral cavity: tongue
+other than its base, floor of mouth, gum, cheek and other mouth, lip, palate, and lesions coded as overlapping lip,
+oral cavity and pharynx. The grouping for CPTAC is the one used on the day of its test; the same rule was applied
+to TCGA afterwards.
+
+| Dataset | Oral cavity | Larynx | Oropharynx or hypopharynx |
+|---|---|---|---|
+| TCGA-HNSC (leave-one-dataset-out) | 0.967 [0.932–0.994] (25 / 74) | 0.975 [0.917–1.000] (9 / 48) | too few (1 / 47) |
+| CPTAC-HNSCC (held out) | 0.985 [0.959–0.999] (24 / 53) | 1.000 [1.000–1.000] (37 / 49) | too few (4 / 6) |
 
 ## S3. TRIPOD+AI checklist
 

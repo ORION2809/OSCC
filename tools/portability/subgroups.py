@@ -13,6 +13,11 @@ all three collections, close to the usual age at diagnosis of these cancers). Th
 pictures, cancer and non-cancer alike; a group with fewer than five patients or cases on either side is reported as too small.
 Intervals: patients (TCGA, CPTAC) or cases (Gdańsk) resampled. For the Gdańsk slides the figures are also given by case (a case's
 score is the mean of its slides), which is how section 12 of CONFIRMATION.md read them.
+
+Added later the same day (21 December, after the figures above had been read): TCGA and CPTAC by the site of the tumour, since
+both collections cover the whole head and neck and the study is about the mouth. Mouth, larynx and throat (tonsil, base of tongue,
+oropharynx, hypopharynx), grouped for CPTAC exactly as confirm_cptac.py grouped them on 19 December and for TCGA by the same
+rule applied to its "primary site" field; a patient's normal slide is counted with that patient's site.
 """
 from __future__ import annotations
 
@@ -59,6 +64,24 @@ def people(name: str, t: dict) -> tuple[np.ndarray, np.ndarray]:
             stated = [values[i] for i in k if values[i] is not None]
             values[k] = stated[0] if stated else None
     return sex, age
+
+
+MOUTH_CPTAC = ("tongue, nos", "floor of mouth", "lip", "gum", "cheek mucosa", "palate", "mouth", "overlapping lesion of lip, oral cavity and pharynx")      # as in confirm_cptac.py
+SITES_TCGA = {"mouth": ("other and unspecified parts of tongue", "floor of mouth", "other and unspecified parts of mouth", "gum", "lip", "palate",
+                        "other and ill-defined sites in lip, oral cavity and pharynx"),
+              "larynx": ("larynx",), "throat": ("tonsil", "base of tongue", "oropharynx", "hypopharynx")}
+
+
+def sites(name: str, t: dict) -> np.ndarray | None:
+    """mouth, larynx, throat or other for every picture (by its patient); None for a collection without the field."""
+    if name == "cptac":
+        site = {k: (v.get("site") or "").lower() for k, v in json.loads((LISTS / "cptac_hnscc_clinical.json").read_text()).items()}
+        return np.array(["mouth" if site.get(p, "").startswith(MOUTH_CPTAC) else "larynx" if site.get(p, "").startswith("larynx") else
+                         "throat" if site.get(p, "").startswith(("tonsil", "base of tongue", "oropharynx", "hypopharynx")) else "other" for p in t["group"]])
+    if name == "tcga":
+        site = {c["submitter_id"]: (c.get("primary_site") or "").lower() for f in json.loads((LISTS / "tcga_hnsc_slides.json").read_text()) for c in f["cases"]}
+        return np.array([next((k for k, names in SITES_TCGA.items() if site.get(p, "") in names), "other") for p in t["group"]])
+    return None
 
 
 def describe(y: np.ndarray, g: np.ndarray, sex: np.ndarray, age: np.ndarray) -> dict:
@@ -120,6 +143,9 @@ def main() -> int:
         print(f"\n{title}: {block['who']}")
         for method, z in (("frozen method", fr["_scores"]), ("combination", fr["_combined"])):
             block[method] = {k: auc(y, z, g, keep) for k, keep in groups(sex, age).items()}
+            where = sites(name, tests[0])
+            if where is not None:
+                block[method + ", by site"] = {k: auc(y, z, g, where == k) for k in ("mouth", "larynx", "throat", "other")}
             if name.startswith("gumed"):
                 yc, zc, gc, sc, ac = by_case(y, z, g, sex, age)
                 block[method + ", by case"] = {k: auc(yc, zc, gc, keep, cases=True) for k, keep in groups(sc, ac).items()}

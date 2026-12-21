@@ -202,5 +202,18 @@ def subgroups() -> str:
     return table(["Dataset and unit", "All", "Female", "Male", "Under 60 years", "60 years or over"], rows)
 
 
-TABLES = {"UDA": uda, "WHO": who, "SUBGROUPS": subgroups, "ABLATION": ablation, "PREVALENCE": prevalence, "BENIGN": benign, "ZERO_SHOT": zero_shot, "SELF_CHECK": self_check, "RESOLUTION": resolution, "TOOL": tool, "GRADING": grading,
+def by_site() -> str:
+    sg = load("subgroups.json")
+    rows = []
+    for key, title in (("tcga", "TCGA-HNSC (leave-one-dataset-out)"), ("cptac", "CPTAC-HNSCC (held out)")):
+        cells = []
+        for site in ("mouth", "larynx", "throat"):
+            r = sg[key]["frozen method, by site"][site]
+            n = f"{r['patients_or_cases'][0]} / {r['patients_or_cases'][1]}"
+            cells.append(f"too few ({n})" if r["auroc"] is None else f"{r['auroc']:.3f} [{r['ci'][0]:.3f}–{r['ci'][1]:.3f}] ({n})")
+        rows.append([title] + cells)
+    return table(["Dataset", "Oral cavity", "Larynx", "Oropharynx or hypopharynx"], rows)
+
+
+TABLES = {"UDA": uda, "WHO": who, "SUBGROUPS": subgroups, "BY_SITE": by_site, "ABLATION": ablation, "PREVALENCE": prevalence, "BENIGN": benign, "ZERO_SHOT": zero_shot, "SELF_CHECK": self_check, "RESOLUTION": resolution, "TOOL": tool, "GRADING": grading,
           "ORCHID_PATIENT": orchid_patient, "VARIANTS": variants}

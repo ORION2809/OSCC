@@ -298,7 +298,9 @@ N166–N171].
 
 By sex and by age group the AUROC stayed between 0.972 and 1.000 in TCGA and in CPTAC. In the Gdańsk catalogue,
 by case, it was 0.978 [0.938–1.000] in men and 0.852 [0.663–0.983] in women, who contributed seven of the 37
-carcinoma cases, and 0.960 and 0.957 below and from 60 years (Tables S12 and S13) [N365–N390].
+carcinoma cases, and 0.960 and 0.957 below and from 60 years (Tables S12 and S13) [N365–N390]. TCGA, like CPTAC,
+covers the whole head and neck: restricted to patients with a tumour of the oral cavity its AUROC was 0.967
+[0.932–0.994], against 0.977 for all its patients (Table S14) [N367, N391–N396].
 
 ### 3.4 Benign tumours
 
