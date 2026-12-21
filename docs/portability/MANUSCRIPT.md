@@ -32,7 +32,7 @@ for file, in its training set. With each of nine sets held out in turn the metho
 1.000) and failed where benign tumours stood among the non-cancer pictures (SinaiU-OMP 0.867; Gdańsk 0.841 against
 0.990) and on whole surgical slides read from 16 tiles (Gdańsk 0.898 against 0.973). Over 14 scored settings, one
 model trained on all teaching collections pooled reached 0.913 on average, the experts' agreement-weighted
-combination 0.932, and the full method 0.947. The self-teaching step fell below the combination when cancer was
+combination 0.932, and the full method 0.947 (0.934 for the pooled model given the same last step). The self-teaching step fell below the combination when cancer was
 thinned to a tenth of a collection's pictures (0.857 against 0.921); a variant anchored on the ten known non-cancer
 pictures held 0.920. A second classifier that had seen benign tumours raised the Gdańsk benign-tumour result by
 0.104 [0.059 to 0.158] in a pre-specified run, lowered the non-tumour result by 0.052 in the same run, and was not
@@ -291,7 +291,10 @@ collections (one classifier trained on all of them pooled) with the parts of the
 time average 0.833, ranging from 0.601 for the worst to 0.951 for the best, which cannot be picked without labels.
 Their plain average reaches 0.925, weighting by agreement 0.932, and self-teaching 0.947. One pooled model reaches
 0.913 (0.909 when every collection is standardised by its own statistics). The combination is thus 0.018 above the
-pooled model on average; by collection the difference runs from −0.018 (NDB-UFES fine) to +0.109 (ORCHID). Most of
+pooled model on average; by collection the difference runs from −0.018 (NDB-UFES fine) to +0.109 (ORCHID), and on
+the scanned slides (TCGA, CPTAC, Gdańsk) the pooled model is as good or slightly better. Given the same
+self-teaching step, the pooled model reaches 0.934 (0.935 with the anchored step), so that like for like the
+experts are 0.012 to 0.013 ahead [N322–N326]. Most of
 the method's accuracy comes from averaging experts (+0.092 over a single expert); weighting by agreement adds
 little on average (+0.006), and self-teaching adds 0.016. Reading the weights from ten unlabelled pictures instead
 of all of them changed the combination by 0.001 on average and by at most 0.021 in 19 of 20 drawings
@@ -376,8 +379,11 @@ R-Kanavati].
 **What is not new.** The recipe is borrowed [R-Parisi; R-Waytowich; R-Wu], and the ablation says plainly where its
 value lies: in keeping one expert per collection and averaging them. Weighting by agreement, the step that gives
 the recipe its name, added 0.006 on average. Against one model trained on the pooled collections the gain was 0.018
-on average and concentrated in a few collections, above all ORCHID, where a pooled model does poorly. A reader who
-wants the simplest method that carries should take the experts' plain average at matched scale.
+on average (0.013 when both are followed by self-teaching) and concentrated in a few collections, above all ORCHID,
+where a pooled model does poorly; on scanned slides the pooled model did as well. A reader who wants the simplest
+method that carries can take the experts' plain average, or one pooled model, at matched scale: both stay within
+about two points of the full method's combination. What the comparison supports is the matching of scale and the
+honest test, more than the particular way of combining.
 
 **Self-teaching and the share of cancer.** The self-teaching step earned 0.016 on average and cost up to 0.28 when
 cancer was rare. That self-training reinforces an initial error is well known [R-Arazo], and a published

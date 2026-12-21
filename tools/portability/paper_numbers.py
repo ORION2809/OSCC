@@ -165,8 +165,9 @@ def main() -> int:
     section("What each part is worth (ablation, 14 scored collections)")
     ab = load("ablation.json")
     for key, label in (("mean_as_it_is", "as they are"), ("mean_cancer_a_tenth", "cancer a tenth")):
-        for m, v in ab[key].items():
-            item(f"Mean over the collections, {label}: {m}", f"{v:.3f}", f"ablation.json: {key}.{m}")
+        for m in ("one pooled model, pooled standardisation", "one pooled model, own standardisation", "single experts, mean", "single experts, lowest", "single experts, highest",
+                  "plain average", "combination", "frozen method", "version 2"):
+            item(f"Mean over the collections, {label}: {m}", f"{ab[key][m]:.3f}", f"ablation.json: {key}.{m}")
     for k, v in ab["steps_as_it_is"].items():
         item(f"Step, as they are: {k}", f"{v:+.3f}", f"ablation.json: steps_as_it_is.{k}")
     d = {n: r["combination"] - r["one pooled model, pooled standardisation"] for n, r in ab["as_it_is"].items()}
@@ -263,6 +264,15 @@ def main() -> int:
         item(f"Mean over {len(vals)} sets after self-teaching: {variant}", f"{np.mean(vals):.3f}", f"variants_draw2.json: *.{variant}[1]")
     d = {k: r["uni+phikon both"][1] - r["uni 0.40"][1] for k, r in va.items()}
     item("Two encoders and two scales minus one of each, per set: lowest / highest", f"{min(d.values()):+.3f} ({min(d, key=d.get)}) / {max(d.values()):+.3f} ({max(d, key=d.get)})", "variants_draw2.json (computed)")
+
+    section("The pooled model given the same self-teaching step")
+    for key, label in (("mean_as_it_is", "as they are"), ("mean_cancer_a_tenth", "cancer a tenth")):
+        for m in ("one pooled model, then frozen self-teaching", "one pooled model, then anchored self-teaching"):
+            if m in ab[key]:
+                item(f"Mean over the collections, {label}: {m}", f"{ab[key][m]:.3f}", f"ablation.json: {key}.{m}")
+    if "one pooled model, then anchored self-teaching" in ab["mean_as_it_is"]:
+        d = {n: r["version 2"] - r["one pooled model, then anchored self-teaching"] for n, r in ab["as_it_is"].items()}
+        item("Version 2 minus the pooled model with the anchored step, per collection: lowest / highest", f"{min(d.values()):+.3f} ({min(d, key=d.get)}) / {max(d.values()):+.3f} ({max(d, key=d.get)})", "ablation.json: as_it_is (computed)")
 
     section("The one-command tool run from original pictures, later runs")
     for tag in sorted(files):

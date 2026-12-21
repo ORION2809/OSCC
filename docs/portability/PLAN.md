@@ -196,7 +196,10 @@ collections pooled 0.913 (0.909 with every collection standardised by itself); o
 weighted by agreement 0.932; with the frozen self-teaching 0.947; with the anchored step 0.947. So keeping one expert
 per collection and averaging them is what carries (+0.092 over a single expert, +0.018 over the pooled model,
 between -0.018 on NDB fine and +0.109 on ORCHID); the agreement weights add 0.006 and self-teaching 0.016. With
-cancer at a tenth: pooled 0.909, combination 0.921, frozen 0.857, anchored 0.920.
+cancer at a tenth: pooled 0.909, combination 0.921, frozen 0.857, anchored 0.920. Like for like, the pooled model
+followed by the same self-teaching step reaches 0.934 (frozen step) and 0.935 (anchored), 0.012 to 0.013 below the
+experts; on the scanned slides (TCGA, CPTAC, Gdańsk) the pooled model is as good or slightly better, on ORCHID far
+worse (0.77 against 0.88). So what carries is matched scale and several labs; one expert per lab is a modest gain.
 
 **The method cannot tell how well it is doing (21 December; `self_check.py`).** Three label-free readings of the
 experts' scores (their mean correlation, the share of their common direction, the separation of two groups in the

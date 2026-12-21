@@ -9,7 +9,9 @@
    "plain average": 0.881,
    "combination": 0.8832,
    "frozen method": 0.8943,
-   "version 2": 0.8986
+   "version 2": 0.8986,
+   "one pooled model, then frozen self-teaching": 0.8936,
+   "one pooled model, then anchored self-teaching": 0.9121
   },
   "rahman400": {
    "one pooled model, pooled standardisation": 0.8398,
@@ -20,7 +22,9 @@
    "plain average": 0.8364,
    "combination": 0.8407,
    "frozen method": 0.8403,
-   "version 2": 0.8445
+   "version 2": 0.8445,
+   "one pooled model, then frozen self-teaching": 0.8606,
+   "one pooled model, then anchored self-teaching": 0.8574
   },
   "orchid": {
    "one pooled model, pooled standardisation": 0.769,
@@ -31,7 +35,9 @@
    "plain average": 0.8665,
    "combination": 0.8778,
    "frozen method": 0.8994,
-   "version 2": 0.9109
+   "version 2": 0.9109,
+   "one pooled model, then frozen self-teaching": 0.8167,
+   "one pooled model, then anchored self-teaching": 0.808
   },
   "tcga": {
    "one pooled model, pooled standardisation": 0.9831,
@@ -42,7 +48,9 @@
    "plain average": 0.9793,
    "combination": 0.9825,
    "frozen method": 0.9811,
-   "version 2": 0.9951
+   "version 2": 0.9951,
+   "one pooled model, then frozen self-teaching": 0.9725,
+   "one pooled model, then anchored self-teaching": 0.9964
   },
   "ndbfine": {
    "one pooled model, pooled standardisation": 0.9663,
@@ -53,7 +61,9 @@
    "plain average": 0.9481,
    "combination": 0.9488,
    "frozen method": 0.9563,
-   "version 2": 0.9534
+   "version 2": 0.9534,
+   "one pooled model, then frozen self-teaching": 0.9595,
+   "one pooled model, then anchored self-teaching": 0.9717
   },
   "ndbcoarse": {
    "one pooled model, pooled standardisation": 0.8808,
@@ -64,7 +74,9 @@
    "plain average": 0.9063,
    "combination": 0.917,
    "frozen method": 0.9387,
-   "version 2": 0.9343
+   "version 2": 0.9343,
+   "one pooled model, then frozen self-teaching": 0.9034,
+   "one pooled model, then anchored self-teaching": 0.9125
   },
   "alexandria400": {
    "one pooled model, pooled standardisation": 1.0,
@@ -75,7 +87,9 @@
    "plain average": 1.0,
    "combination": 1.0,
    "frozen method": 1.0,
-   "version 2": 1.0
+   "version 2": 1.0,
+   "one pooled model, then frozen self-teaching": 0.984,
+   "one pooled model, then anchored self-teaching": 1.0
   },
   "ocdc": {
    "one pooled model, pooled standardisation": 0.9208,
@@ -86,7 +100,9 @@
    "plain average": 0.9346,
    "combination": 0.9415,
    "frozen method": 0.9716,
-   "version 2": 0.9629
+   "version 2": 0.9629,
+   "one pooled model, then frozen self-teaching": 0.9636,
+   "one pooled model, then anchored self-teaching": 0.9326
   },
   "orchid_osmf": {
    "one pooled model, pooled standardisation": 0.8094,
@@ -97,7 +113,9 @@
    "plain average": 0.886,
    "combination": 0.9009,
    "frozen method": 0.9243,
-   "version 2": 0.9238
+   "version 2": 0.9238,
+   "one pooled model, then frozen self-teaching": 0.8555,
+   "one pooled model, then anchored self-teaching": 0.8603
   },
   "cptac": {
    "one pooled model, pooled standardisation": 0.9934,
@@ -108,7 +126,9 @@
    "plain average": 0.9881,
    "combination": 0.9899,
    "frozen method": 0.9944,
-   "version 2": 0.9973
+   "version 2": 0.9973,
+   "one pooled model, then frozen self-teaching": 0.9994,
+   "one pooled model, then anchored self-teaching": 0.9986
   },
   "alexandria 100x": {
    "one pooled model, pooled standardisation": 0.9656,
@@ -119,7 +139,9 @@
    "plain average": 0.9583,
    "combination": 0.9652,
    "frozen method": 0.975,
-   "version 2": 0.9747
+   "version 2": 0.9747,
+   "one pooled model, then frozen self-teaching": 0.9811,
+   "one pooled model, then anchored self-teaching": 0.9794
   },
   "alexandria 400x": {
    "one pooled model, pooled standardisation": 0.9997,
@@ -130,7 +152,9 @@
    "plain average": 1.0,
    "combination": 1.0,
    "frozen method": 1.0,
-   "version 2": 1.0
+   "version 2": 1.0,
+   "one pooled model, then frozen self-teaching": 1.0,
+   "one pooled model, then anchored self-teaching": 1.0
   },
   "sinai, normal against OSCC": {
    "one pooled model, pooled standardisation": 0.9152,
@@ -141,7 +165,9 @@
    "plain average": 0.9405,
    "combination": 0.9524,
    "frozen method": 0.9891,
-   "version 2": 0.9845
+   "version 2": 0.9845,
+   "one pooled model, then frozen self-teaching": 0.9769,
+   "one pooled model, then anchored self-teaching": 0.9664
   },
   "gumed, non-tumour against carcinoma": {
    "one pooled model, pooled standardisation": 0.8572,
@@ -152,7 +178,9 @@
    "plain average": 0.8306,
    "combination": 0.8429,
    "frozen method": 0.8985,
-   "version 2": 0.8789
+   "version 2": 0.8789,
+   "one pooled model, then frozen self-teaching": 0.9116,
+   "one pooled model, then anchored self-teaching": 0.8893
   }
  },
  "mean_as_it_is": {
@@ -164,7 +192,9 @@
   "plain average": 0.9254,
   "combination": 0.9316,
   "frozen method": 0.9474,
-  "version 2": 0.9471
+  "version 2": 0.9471,
+  "one pooled model, then frozen self-teaching": 0.9342,
+  "one pooled model, then anchored self-teaching": 0.9346
  },
  "cancer_a_tenth": {
   "rahman100": {
@@ -176,7 +206,9 @@
    "plain average": 0.8692,
    "combination": 0.8744,
    "frozen method": 0.7781,
-   "version 2": 0.8744
+   "version 2": 0.8744,
+   "one pooled model, then frozen self-teaching": 0.7785,
+   "one pooled model, then anchored self-teaching": 0.8899
   },
   "rahman400": {
    "one pooled model, pooled standardisation": 0.826,
@@ -187,7 +219,9 @@
    "plain average": 0.8291,
    "combination": 0.8365,
    "frozen method": 0.8237,
-   "version 2": 0.8365
+   "version 2": 0.8365,
+   "one pooled model, then frozen self-teaching": 0.7904,
+   "one pooled model, then anchored self-teaching": 0.826
   },
   "orchid": {
    "one pooled model, pooled standardisation": 0.8077,
@@ -198,7 +232,9 @@
    "plain average": 0.8681,
    "combination": 0.8737,
    "frozen method": 0.8643,
-   "version 2": 0.8737
+   "version 2": 0.8737,
+   "one pooled model, then frozen self-teaching": 0.8095,
+   "one pooled model, then anchored self-teaching": 0.8082
   },
   "alexandria400": {
    "one pooled model, pooled standardisation": 1.0,
@@ -209,7 +245,9 @@
    "plain average": 1.0,
    "combination": 1.0,
    "frozen method": 1.0,
-   "version 2": 1.0
+   "version 2": 1.0,
+   "one pooled model, then frozen self-teaching": 0.9729,
+   "one pooled model, then anchored self-teaching": 0.999
   },
   "ocdc": {
    "one pooled model, pooled standardisation": 0.9342,
@@ -220,7 +258,9 @@
    "plain average": 0.9572,
    "combination": 0.9642,
    "frozen method": 0.9762,
-   "version 2": 0.9621
+   "version 2": 0.9621,
+   "one pooled model, then frozen self-teaching": 0.8876,
+   "one pooled model, then anchored self-teaching": 0.935
   },
   "orchid_osmf": {
    "one pooled model, pooled standardisation": 0.8285,
@@ -231,7 +271,9 @@
    "plain average": 0.8841,
    "combination": 0.889,
    "frozen method": 0.8508,
-   "version 2": 0.886
+   "version 2": 0.886,
+   "one pooled model, then frozen self-teaching": 0.8259,
+   "one pooled model, then anchored self-teaching": 0.8305
   },
   "cptac": {
    "one pooled model, pooled standardisation": 0.9892,
@@ -242,7 +284,9 @@
    "plain average": 0.9847,
    "combination": 0.9814,
    "frozen method": 0.8375,
-   "version 2": 0.9752
+   "version 2": 0.9752,
+   "one pooled model, then frozen self-teaching": 0.8693,
+   "one pooled model, then anchored self-teaching": 0.9837
   },
   "alexandria 100x": {
    "one pooled model, pooled standardisation": 0.9801,
@@ -253,7 +297,9 @@
    "plain average": 0.9734,
    "combination": 0.9782,
    "frozen method": 0.9689,
-   "version 2": 0.9771
+   "version 2": 0.9771,
+   "one pooled model, then frozen self-teaching": 0.9734,
+   "one pooled model, then anchored self-teaching": 0.9805
   },
   "alexandria 400x": {
    "one pooled model, pooled standardisation": 0.9997,
@@ -264,7 +310,9 @@
    "plain average": 1.0,
    "combination": 1.0,
    "frozen method": 1.0,
-   "version 2": 0.9994
+   "version 2": 0.9994,
+   "one pooled model, then frozen self-teaching": 0.9884,
+   "one pooled model, then anchored self-teaching": 0.9994
   },
   "sinai, normal against OSCC": {
    "one pooled model, pooled standardisation": 0.9107,
@@ -275,7 +323,9 @@
    "plain average": 0.9512,
    "combination": 0.9434,
    "frozen method": 0.7895,
-   "version 2": 0.9439
+   "version 2": 0.9439,
+   "one pooled model, then frozen self-teaching": 0.8645,
+   "one pooled model, then anchored self-teaching": 0.9078
   },
   "gumed, non-tumour against carcinoma": {
    "one pooled model, pooled standardisation": 0.8308,
@@ -286,7 +336,9 @@
    "plain average": 0.8017,
    "combination": 0.79,
    "frozen method": 0.5418,
-   "version 2": 0.789
+   "version 2": 0.789,
+   "one pooled model, then frozen self-teaching": 0.6243,
+   "one pooled model, then anchored self-teaching": 0.8285
   }
  },
  "mean_cancer_a_tenth": {
@@ -298,7 +350,9 @@
   "plain average": 0.9199,
   "combination": 0.921,
   "frozen method": 0.8573,
-  "version 2": 0.9198
+  "version 2": 0.9198,
+  "one pooled model, then frozen self-teaching": 0.8532,
+  "one pooled model, then anchored self-teaching": 0.908
  },
  "steps_as_it_is": {
   "single expert (mean) to plain average": 0.0924,

@@ -14,6 +14,8 @@ Phikon-v2, tiles at about 0.40 and 0.57 um per pixel), AUROC of:
   combination          the same weighted by the experts' agreement on the new lab's pictures (no label)
   frozen method        the combination followed by the frozen self-teaching step
   version 2            the combination followed by the anchored self-teaching step (adapt2.py)
+  pooled, then ...     the pooled model (pooled standardisation) followed by the same two self-teaching steps, so that the
+                       comparison with the pooled model is like for like (added 21 December, after the first run)
 In every pool ten non-cancer pictures are drawn as the lab's known non-cancer pictures and every method is scored on the pool's
 other pictures: five drawings for a collection as it is; with cancer thinned to a tenth (pools drawn as in prevalence.py), five
 pools with two drawings each. The collections are those of prevalence.py.
@@ -44,7 +46,8 @@ from prevalence import collections, draw  # noqa: E402
 
 warnings.filterwarnings("ignore")
 ROWS = ("one pooled model, pooled standardisation", "one pooled model, own standardisation", "single experts, mean", "single experts, lowest", "single experts, highest",
-        "plain average", "combination", "frozen method", "version 2")
+        "plain average", "combination", "frozen method", "version 2",
+        "one pooled model, then frozen self-teaching", "one pooled model, then anchored self-teaching")      # added 21 December: the pooled model given the same last step
 
 
 def pooled(vs: list[dict], tests: list[dict], own: bool) -> np.ndarray:
@@ -66,6 +69,7 @@ def pool(vs: list[dict], tests: list[dict], normal_sets: int, rng: np.random.Gen
     own = B.own_features(tests)
     fixed = {"one pooled model, pooled standardisation": pooled(vs, tests, False), "one pooled model, own standardisation": pooled(vs, tests, True),
              "plain average": fr["_average"], "combination": fr["_combined"], "frozen method": fr["_scores"]}
+    fixed["one pooled model, then frozen self-teaching"] = P.adapt(own, P.ranks(fixed["one pooled model, pooled standardisation"]), g)
     out: dict[str, list[float]] = {k: [] for k in ROWS}
     neg = np.flatnonzero(y == 0)
     for _ in range(normal_sets):
@@ -80,12 +84,13 @@ def pool(vs: list[dict], tests: list[dict], normal_sets: int, rng: np.random.Gen
         out["single experts, lowest"].append(float(np.min(singles)))
         out["single experts, highest"].append(float(np.max(singles)))
         out["version 2"].append(float(roc_auc_score(y[rest], A.safe_adapt(own, fr["_combined"], g, known, soft=25.0)[rest])))
+        out["one pooled model, then anchored self-teaching"].append(float(roc_auc_score(y[rest], A.safe_adapt(own, fixed["one pooled model, pooled standardisation"], g, known, soft=25.0)[rest])))
     return out
 
 
 def show(title: str, cells: dict[str, dict[str, float]]) -> dict[str, float]:
     print(f"\n{title}")
-    short = ("pooled", "pooled,own", "1 mean", "1 low", "1 high", "average", "combin.", "frozen", "version2")
+    short = ("pooled", "pooled,own", "1 mean", "1 low", "1 high", "average", "combin.", "frozen", "version2", "pool+froz", "pool+anch")
     print(f"   {'':40s}" + "".join(f"{s:>11s}" for s in short))
     for name, row in cells.items():
         print(f"   {name[:40]:40s}" + "".join(f"{row[k]:11.3f}" for k in ROWS))
