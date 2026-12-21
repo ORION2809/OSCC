@@ -1,0 +1,55 @@
+done: rahman100
+done: rahman400
+done: orchid
+done: tcga
+done: ndbfine
+done: ndbcoarse
+done: alexandria400
+done: ocdc
+done: orchid_osmf
+done: cptac
+done: alexandria 100x
+done: alexandria 400x
+done: sinai, normal against OSCC
+done: gumed, non-tumour against carcinoma
+
+Every collection as it is
+                                                pooled pooled,own     1 mean      1 low     1 high    average    combin.     frozen   version2
+   rahman100                                     0.884      0.865      0.796      0.664      0.938      0.881      0.883      0.894      0.899
+   rahman400                                     0.840      0.816      0.758      0.529      0.875      0.836      0.841      0.840      0.845
+   orchid                                        0.769      0.769      0.743      0.447      0.909      0.867      0.878      0.899      0.911
+   tcga                                          0.983      0.989      0.848      0.627      0.990      0.979      0.983      0.981      0.995
+   ndbfine                                       0.966      0.943      0.912      0.802      0.958      0.948      0.949      0.956      0.953
+   ndbcoarse                                     0.881      0.903      0.826      0.471      0.945      0.906      0.917      0.939      0.934
+   alexandria400                                 1.000      1.000      0.979      0.879      1.000      1.000      1.000      1.000      1.000
+   ocdc                                          0.921      0.932      0.832      0.535      0.966      0.935      0.942      0.972      0.963
+   orchid_osmf                                   0.809      0.763      0.764      0.448      0.912      0.886      0.901      0.924      0.924
+   cptac                                         0.993      0.984      0.885      0.678      0.992      0.988      0.990      0.994      0.997
+   alexandria 100x                               0.966      0.963      0.853      0.407      0.972      0.958      0.965      0.975      0.975
+   alexandria 400x                               1.000      1.000      0.978      0.924      0.999      1.000      1.000      1.000      1.000
+   sinai, normal against OSCC                    0.915      0.948      0.787      0.493      0.983      0.941      0.952      0.989      0.985
+   gumed, non-tumour against carcinoma           0.857      0.849      0.703      0.501      0.872      0.831      0.843      0.898      0.879
+   mean over the collections                     0.913      0.909      0.833      0.601      0.951      0.925      0.932      0.947      0.947
+
+Cancer thinned to a tenth of each collection
+                                                pooled pooled,own     1 mean      1 low     1 high    average    combin.     frozen   version2
+   rahman100                                     0.890      0.861      0.780      0.591      0.962      0.869      0.874      0.778      0.874
+   rahman400                                     0.826      0.827      0.744      0.507      0.883      0.829      0.837      0.824      0.837
+   orchid                                        0.808      0.806      0.756      0.478      0.939      0.868      0.874      0.864      0.874
+   alexandria400                                 1.000      1.000      0.977      0.864      1.000      1.000      1.000      1.000      1.000
+   ocdc                                          0.934      0.949      0.849      0.540      0.995      0.957      0.964      0.976      0.962
+   orchid_osmf                                   0.829      0.808      0.776      0.491      0.936      0.884      0.889      0.851      0.886
+   cptac                                         0.989      0.977      0.887      0.615      1.000      0.985      0.981      0.838      0.975
+   alexandria 100x                               0.980      0.977      0.877      0.451      0.987      0.973      0.978      0.969      0.977
+   alexandria 400x                               1.000      1.000      0.981      0.912      1.000      1.000      1.000      1.000      0.999
+   sinai, normal against OSCC                    0.911      0.955      0.794      0.449      0.994      0.951      0.943      0.789      0.944
+   gumed, non-tumour against carcinoma           0.831      0.837      0.684      0.435      0.886      0.802      0.790      0.542      0.789
+   mean over the collections                     0.909      0.909      0.828      0.576      0.962      0.920      0.921      0.857      0.920
+
+steps, mean over the collections as they are:
+   single expert (mean) to plain average                        +0.092
+   plain average to combination by agreement                    +0.006
+   combination to frozen method                                 +0.016
+   combination to version 2                                     +0.015
+   one pooled model (pooled standardisation) to combination     +0.018
+   one pooled model (own standardisation) to combination        +0.023
