@@ -218,7 +218,52 @@ def fig_benign() -> None:
     save(fig, "fig_benign")
 
 
-ALL = {"transfer": fig_transfer, "ablation": fig_ablation, "share": fig_share, "benign": fig_benign}
+def fig_method() -> None:
+    """A diagram of the method: what comes from the teaching collections, what from the new laboratory."""
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+    fig, ax = plt.subplots(figsize=(7.2, 3.9))
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 54)
+    ax.axis("off")
+    PLANE, WASH = "#f9f9f9", "#e8f1fd"
+
+    def box(x, y, w, h, title, body="", fill=PLANE, edge=AXIS):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1.2", facecolor=fill, edgecolor=edge, linewidth=0.8))
+        if body:
+            ax.text(x + w / 2, y + h - 1.6, title, ha="center", va="top", fontsize=8, fontweight="bold", color=INK)
+            ax.text(x + w / 2, y + h - 5.2, body, ha="center", va="top", fontsize=7.2, color=INK2, linespacing=1.35)
+        else:
+            ax.text(x + w / 2, y + h / 2, title, ha="center", va="center", fontsize=7.2, color=INK, linespacing=1.3)
+
+    def arrow(x0, y0, x1, y1, colour=INK2, style="-|>"):
+        ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle=style, mutation_scale=9, linewidth=1.0, color=colour, shrinkA=0, shrinkB=0))
+
+    ax.text(1, 52.5, "From eight teaching collections (their diagnoses are used)", fontsize=8, color=INK2, va="center")
+    names = ["Rahman 100×", "Rahman 400×", "ORCHID,\none camera", "TCGA\nslides", "NDB-UFES\nfine", "NDB-UFES\ncoarse", "Alexandria\n400×", "OCDC\npatches"]
+    for i, name in enumerate(names):
+        box(1 + i * 12.35, 42.5, 11.2, 7.2, name)
+        arrow(1 + i * 12.35 + 5.6, 42.5, 1 + i * 12.35 + 5.6, 39.6)
+    box(1, 31, 98, 8.6, "One expert per collection, encoder and scale: 8 × 2 × 2 = 32",
+        "tiles at about 0.40 and 0.57 µm per pixel  ·  two frozen encoders (UNI, Phikon-v2)  ·  tile-level logistic regression, each trained on one collection alone")
+    ax.text(1, 27.3, "On the new laboratory (none of its diagnoses is used)", fontsize=8, color=INK2, va="center")
+    box(1, 12.5, 21, 12.5, "Its pictures", "unlabelled, cut to the\nsame two physical scales", fill=WASH, edge=SLOT1)
+    box(27.5, 12.5, 21.5, 12.5, "Combination", "the 32 experts' scores,\nweighted by how they agree\nwith each other here")
+    box(54, 12.5, 21.5, 12.5, "Self-teaching", "the pictures it is surest of\nteach a classifier on this\nlaboratory's own features")
+    box(80.5, 12.5, 18.5, 12.5, "Score and flag", "one score per picture;\nflag above the threshold")
+    arrow(22, 18.75, 27.5, 18.75)
+    arrow(49, 18.75, 54, 18.75)
+    arrow(75.5, 18.75, 80.5, 18.75)
+    arrow(44, 31, 44, 25)
+    box(54, 1.5, 45, 7, "Ten of its pictures known to hold no cancer", "", fill=WASH, edge=SLOT1)
+    arrow(89.75, 8.5, 89.75, 12.5, colour=SLOT1)
+    arrow(64.75, 8.5, 64.75, 12.5, colour=SLOT1)
+    ax.text(88.5, 10.4, "set the threshold", fontsize=6.8, color=INK2, va="center", ha="right")
+    ax.text(63.5, 10.4, "anchor it (version 2)", fontsize=6.8, color=INK2, va="center", ha="right")
+    save(fig, "fig_method")
+
+
+ALL = {"method": fig_method, "transfer": fig_transfer, "ablation": fig_ablation, "share": fig_share, "benign": fig_benign}
 
 
 def main() -> int:

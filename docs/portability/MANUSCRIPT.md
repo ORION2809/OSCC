@@ -113,6 +113,8 @@ embedded with two frozen encoders, UNI [R-UNI] and Phikon-v2 [R-Phikon], using t
 
 ### 2.3 The method
 
+Figure 1 gives the method in outline.
+
 *Experts.* For every teaching set, encoder and scale, one tile-level logistic regression (L2, C = 0.01) was trained
 on that set alone, each class carrying the same total weight. Training ran four rounds; after the first, only the
 30% of tiles of each cancer picture that the current model scored highest counted as cancer tiles. A picture's score
@@ -206,7 +208,7 @@ the training pictures [N30, N31].
 ### 3.2 Each collection held out in turn
 
 Table 2 gives the method's AUROC on each of nine sets when everything from that set's source is left out of
-teaching (Figure 1, upper block). The method scored 0.84 to 1.00. Models trained inside the same sets scored 0.83
+teaching (Figure 2, upper block). The method scored 0.84 to 1.00. Models trained inside the same sets scored 0.83
 to 1.00; the difference ranged from 0.009 in the method's favour (Rahman 400×) to 0.056 against it (ORCHID, normal
 against cancer), with a mean of 0.021. ORCHID's labels describe the patient, not the picture: read by patient on
 its clean camera, the same held-out scores give 0.978 [0.934–1.000] against 0.991 for a model trained inside
@@ -228,7 +230,7 @@ its clean camera, the same held-out scores give 0.978 [0.934–1.000] against 0.
 
 ### 3.3 Collections kept aside
 
-Table 3 and the lower block of Figure 1 give the pre-specified runs. For cancer against normal tissue the method
+Table 3 and the lower block of Figure 2 give the pre-specified runs. For cancer against normal tissue the method
 passed on all three collections that pose that question: CPTAC, Alexandria (both sets) and SinaiU-OMP. Two of the
 passes are narrow: Alexandria 100× by 0.007 and SinaiU-OMP by 0.001. It failed on the secondary question of
 SinaiU-OMP, in which three benign lesions stand among the non-cancer pictures, and on all three questions of the
@@ -265,7 +267,7 @@ ten-picture threshold; benign salivary tumours scored 0.856 with 16% called canc
 (0.953) were not affected. On SinaiU-OMP 31% of the ameloblastoma pictures and 29% of the pleomorphic adenoma
 pictures were called cancer, against fewer than 1% of the normal pictures [N159–N165, N282–N285].
 
-A second classifier taught by a collection with benign tumours closes part of the gap (Figure 4). With the recipe
+A second classifier taught by a collection with benign tumours closes part of the gap (Figure 5). With the recipe
 fixed on SinaiU-OMP and then run once on the Gdańsk slides, with SinaiU-OMP as its only benign-holding teacher,
 benign tumours against carcinoma rose from 0.841 to 0.945 [0.914–0.974], a gain of 0.104 [0.059 to 0.158], and
 sensitivity at the ten-picture threshold rose from 0.59 to 0.84. In the same run the primary question fell from
@@ -284,7 +286,7 @@ between the two collections (0.63 and 0.60) [N192–N205].
 
 ### 3.5 What each part is worth
 
-Figure 2 compares, over the 14 settings scored so far and in the same footing, the usual way to use several
+Figure 3 compares, over the 14 settings scored so far and in the same footing, the usual way to use several
 collections (one classifier trained on all of them pooled) with the parts of the method. Experts taken one at a
 time average 0.833, ranging from 0.601 for the worst to 0.951 for the best, which cannot be picked without labels.
 Their plain average reaches 0.925, weighting by agreement 0.932, and self-teaching 0.947. One pooled model reaches
@@ -299,7 +301,7 @@ of all of them changed the combination by 0.001 on average and by at most 0.021 
 
 In all results above, cancer made up between a tenth and nine tenths of a collection's pictures. In practice it may
 be rarer. We thinned the cancer pictures of every collection to a half, a quarter, a tenth, a twentieth and a
-fiftieth of the pool, keeping every non-cancer picture (Figure 3). The experts' combination was unaffected (0.932
+fiftieth of the pool, keeping every non-cancer picture (Figure 4). The experts' combination was unaffected (0.932
 as the collections are, 0.923 at a tenth, 0.944 at a fiftieth). The self-teaching step was not: its mean fell to
 0.855 at a tenth and 0.862 at a fiftieth, and in single collections far further (CPTAC 0.994 to 0.823 at a tenth;
 SinaiU-OMP 0.989 to 0.798; Gdańsk 0.898 to 0.563). With no cancer group for the mixture to find, the step teaches
@@ -424,29 +426,34 @@ policy.
 
 ## Figures
 
-**Figure 1.** Every collection: the method with no label from the collection (dark; line: 95% interval) beside a
+**Figure 1.** The method in outline. Grey: what is learned from the teaching collections and what is computed on the
+new laboratory's pictures. Blue: what the new laboratory supplies. `figures/fig_method.png`
+
+![Figure 1](figures/fig_method.png)
+
+**Figure 2.** Every collection: the method with no label from the collection (dark; line: 95% interval) beside a
 model trained inside it (light). Upper block: each set held out in turn while the method was built. Lower block:
 collections kept aside, settings and pass mark fixed beforehand, each run once. `figures/fig_transfer.png`
 
-![Figure 1](figures/fig_transfer.png)
+![Figure 2](figures/fig_transfer.png)
 
-**Figure 2.** What each part is worth. Mean AUROC over the scored settings (blue; figure at right) and each setting
+**Figure 3.** What each part is worth. Mean AUROC over the scored settings (blue; figure at right) and each setting
 (grey), as the collections are (left, 14 settings) and with cancer thinned to a tenth of each (right, 11).
 `figures/fig_ablation.png`
 
-![Figure 2](figures/fig_ablation.png)
+![Figure 3](figures/fig_ablation.png)
 
-**Figure 3.** AUROC gained or lost by self-teaching, relative to the experts' combination, as cancer becomes rarer
+**Figure 4.** AUROC gained or lost by self-teaching, relative to the experts' combination, as cancer becomes rarer
 among a collection's pictures: the step as frozen and the anchored variant. Means are over the collections that
 have enough cancer pictures for each share. `figures/fig_cancer_share.png`
 
-![Figure 3](figures/fig_cancer_share.png)
+![Figure 4](figures/fig_cancer_share.png)
 
-**Figure 4.** The Gdańsk slides by kind of non-cancer slide, each against the 151 carcinoma slides: the frozen
+**Figure 5.** The Gdańsk slides by kind of non-cancer slide, each against the 151 carcinoma slides: the frozen
 method and the method with a second classifier that has seen benign tumours (recipe fixed beforehand, run once).
 `figures/fig_benign.png`
 
-![Figure 4](figures/fig_benign.png)
+![Figure 5](figures/fig_benign.png)
 
 ## References
 
