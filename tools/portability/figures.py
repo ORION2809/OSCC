@@ -68,7 +68,7 @@ def dot(ax, x: float, y: float, colour: str, size: float = 42, z: int = 3) -> No
 def fig_transfer() -> None:
     sb = load("scoreboard.json")
     best = lambda d: max(d.values(), key=lambda v: v[0])[0]                       # the yardstick: the better of the two scales
-    turn = [("tcga", "TCGA frozen slides, 27 hospitals (mostly USA)"), ("ocdc", "OCDC patches, same slides (Brazil)"), ("ndbfine", "NDB-UFES, fine pictures (Brazil)"),
+    turn = [("tcga", "TCGA frozen slides, 24 hospitals (mostly USA)"), ("ocdc", "OCDC patches, same slides (Brazil)"), ("ndbfine", "NDB-UFES, fine pictures (Brazil)"),
             ("ndbcoarse", "NDB-UFES, coarse pictures (Brazil)"), ("alexandria400", "Alexandria 400x, a quarter (Egypt)"), ("orchid_osmf", "ORCHID, OSMF against cancer (India)"),
             ("orchid", "ORCHID, normal against cancer (India)"), ("rahman100", "Rahman 100x (India)"), ("rahman400", "Rahman 400x (India)")]
     rows: list = [("Each collection held out in turn while the method was built", None)]

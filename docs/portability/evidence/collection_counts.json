@@ -1,0 +1,179 @@
+{
+ "teaching_and_held_out_in_turn": {
+  "rahman100": {
+   "not_cancer": 85,
+   "cancer": 436,
+   "units_resampled": 521,
+   "units_not_cancer": 85,
+   "units_cancer": 436,
+   "tiles_per_picture_median": 15,
+   "tiles_per_picture_range": [
+    2,
+    16
+   ]
+  },
+  "rahman400": {
+   "not_cancer": 190,
+   "cancer": 483,
+   "units_resampled": 673,
+   "units_not_cancer": 190,
+   "units_cancer": 483,
+   "tiles_per_picture_median": 12,
+   "tiles_per_picture_range": [
+    1,
+    12
+   ]
+  },
+  "orchid": {
+   "not_cancer": 280,
+   "cancer": 1964,
+   "units_resampled": 115,
+   "units_not_cancer": 14,
+   "units_cancer": 101,
+   "tiles_per_picture_median": 1,
+   "tiles_per_picture_range": [
+    1,
+    2
+   ],
+   "strata": 4
+  },
+  "orchid_teacher": {
+   "not_cancer": 307,
+   "cancer": 1443,
+   "units_resampled": 91,
+   "units_not_cancer": 16,
+   "units_cancer": 75,
+   "tiles_per_picture_median": 1,
+   "tiles_per_picture_range": [
+    1,
+    1
+   ]
+  },
+  "tcga": {
+   "not_cancer": 35,
+   "cancer": 170,
+   "units_resampled": 195,
+   "units_not_cancer": 35,
+   "units_cancer": 170,
+   "tiles_per_picture_median": 8,
+   "tiles_per_picture_range": [
+    8,
+    8
+   ],
+   "strata": 24
+  },
+  "ndbfine": {
+   "not_cancer": 28,
+   "cancer": 46,
+   "units_resampled": 74,
+   "units_not_cancer": 28,
+   "units_cancer": 46,
+   "tiles_per_picture_median": 12,
+   "tiles_per_picture_range": [
+    11,
+    12
+   ]
+  },
+  "ndbcoarse": {
+   "not_cancer": 29,
+   "cancer": 45,
+   "units_resampled": 74,
+   "units_not_cancer": 29,
+   "units_cancer": 45,
+   "tiles_per_picture_median": 16,
+   "tiles_per_picture_range": [
+    12,
+    16
+   ]
+  },
+  "alexandria400": {
+   "not_cancer": 480,
+   "cancer": 62,
+   "units_resampled": 32,
+   "units_not_cancer": 28,
+   "units_cancer": 4,
+   "tiles_per_picture_median": 6,
+   "tiles_per_picture_range": [
+    4,
+    6
+   ]
+  },
+  "ocdc": {
+   "not_cancer": 569,
+   "cancer": 314,
+   "units_resampled": 7,
+   "units_not_cancer": 7,
+   "units_cancer": 7,
+   "tiles_per_picture_median": 8,
+   "tiles_per_picture_range": [
+    1,
+    9
+   ]
+  },
+  "orchid_osmf": {
+   "not_cancer": 579,
+   "cancer": 1964,
+   "units_resampled": 131,
+   "units_not_cancer": 30,
+   "units_cancer": 101,
+   "tiles_per_picture_median": 1,
+   "tiles_per_picture_range": [
+    1,
+    2
+   ],
+   "strata": 4
+  }
+ },
+ "by_kind": {
+  "sinai": {
+   "ameloblastoma (plexiform)": 22,
+   "normal": 71,
+   "odontogenic keratocyst": 52,
+   "oral squamous cell carcinoma": 96,
+   "pleomorphic adenoma": 50
+  },
+  "gumed": {
+   "benign_tumour": 168,
+   "non_tumour": 126,
+   "scc": 151
+  }
+ },
+ "kept_aside": {
+  "cptac": {
+   "not_cancer": 69,
+   "cancer": 111,
+   "units_resampled": 110,
+   "units_not_cancer": 67,
+   "units_cancer": 110,
+   "tiles_per_picture_median": 8,
+   "tiles_per_picture_range": [
+    3,
+    8
+   ]
+  },
+  "sinai": {
+   "not_cancer": 195,
+   "cancer": 96,
+   "units_resampled": 291,
+   "units_not_cancer": 195,
+   "units_cancer": 96,
+   "tiles_per_picture_median": 12,
+   "tiles_per_picture_range": [
+    1,
+    16
+   ]
+  },
+  "gumed": {
+   "not_cancer": 294,
+   "cancer": 151,
+   "units_resampled": 181,
+   "units_not_cancer": 146,
+   "units_cancer": 37,
+   "tiles_per_picture_median": 16,
+   "tiles_per_picture_range": [
+    16,
+    16
+   ]
+  }
+ }
+}

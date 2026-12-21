@@ -210,12 +210,47 @@ def main() -> int:
     item("new_lab.py against the frozen method on CPTAC: largest difference, slide for slide", nl["largest_difference_between_the_tool_and_the_frozen_method"], "new_lab_check_scores.json")
     for m in ("combination", "frozen", "version2"):
         item(f"new_lab.py on CPTAC, {m}: AUROC; sensitivity / specificity at its threshold", f"{nl[m]['auroc_all_slides']:.3f}; {nl[m]['sensitivity']:.2f} / {nl[m]['specificity']:.2f}", f"new_lab_check_scores.json: {m}")
-    for f in sorted(EV.glob("new_lab_check_evaluate_*.json")):
+    # Items added later go below, so that the numbers above keep their place.
+    section("Further items: the camera link in training, kinds of picture, counts")
+    cf = load("confirm.json")
+    for prep in ("whole", "nd16", "nd32"):
+        d, b = cf["D"][prep], cf["B"][prep]["non-cancer vs cancer"]
+        item(f"ORCHID, non-cancer against cancer, {prep}: trained where class and camera coincide, tested on the 1280 camera / trained and tested on the 1280 camera",
+             f"{ci(d['noncancer_vs_cancer'], d['ci'])} / {ci(b['trained_on_1280_only'], b['ci_trained_on_1280_only'])}", f"confirm.json: D.{prep}, B.{prep}")
+    for src in ("400x", "100x"):
+        r = cf["C"]["nd32"][src]
+        item(f"Rahman {src} to ORCHID at the finer scale (nuclei at 32 px): 1280 camera / all cameras", f"{ci(r['rahman_to_orchid_1280'], r['ci_1280'])} / {r['rahman_to_orchid_all']:.3f}", f"confirm.json: C.nd32.{src}")
+    item("Shift of a Rahman-trained score between two ORCHID cameras within the normal class, in standard deviations: whole / nuclei at 16 px / at 32 px",
+         " / ".join(f"{cf['E'][k]['shift_by_class']['normal']:+.2f}" for k in ("whole", "nd16", "nd32")), "confirm.json: E")
+    for k, r in sb["sinai_confirmation"]["normal and benign lesions against OSCC"]["extra_not_in_the_plan"].items():
+        if isinstance(r, dict) and "auroc_against_cancer" in r:
+            item(f"SinaiU-OMP (added after the run), {k}: AUROC against OSCC; share called cancer; pictures", f"{ci(*r['auroc_against_cancer'])}; {r['share_called_cancer']}; {r['pictures']}",
+                 f"scoreboard.json: sinai_confirmation.normal and benign lesions against OSCC.extra_not_in_the_plan.{k}")
+    un = load("unfamiliar_sinai.json")
+    item("Distance from the teachers' tiles as a flag, SinaiU-OMP: AUROC of each kind against the OSCC pictures", json.dumps(un["auroc_of_novelty_kind_against_oscc"]), "unfamiliar_sinai.json")
+    cc = load("collection_counts.json")
+    for block in ("teaching_and_held_out_in_turn", "kept_aside"):
+        for k, r in cc[block].items():
+            extra = f"; {r['strata']} hospitals or cameras" if "strata" in r else ""
+            item(f"{k}: not cancer / cancer; patients, cases or slides resampled (not cancer / cancer); tiles per picture, median [range]",
+                 f"{r['not_cancer']} / {r['cancer']}; {r['units_resampled']} ({r['units_not_cancer']} / {r['units_cancer']}); {r['tiles_per_picture_median']} {r['tiles_per_picture_range']}{extra}", f"collection_counts.json: {block}.{k}")
+    ry2 = load("rahman_yardstick.json")
+    item("Rahman: mean similarity of pictures with neighbouring numbers / of any two, 100x; 400x",
+         f"{ry2['100x']['similarity_by_distance_in_numbering']['1']:.3f} / {ry2['100x']['similarity_by_distance_in_numbering']['any']:.3f}; {ry2['400x']['similarity_by_distance_in_numbering']['1']:.3f} / {ry2['400x']['similarity_by_distance_in_numbering']['any']:.3f}",
+         "rahman_yardstick.json: similarity_by_distance_in_numbering")
+
+    section("The one-command tool run from original pictures (SinaiU-OMP)")
+    first = ["sinai_normal_and_oscc_ten_normal_scales_as_stored", "sinai_whole_ten_normal_scales_as_stored", "sinai_whole_ten_of_all_non_cancer_scales_as_stored"]
+    files = sorted(EV.glob("new_lab_check_evaluate_*.json"), key=lambda f: (first.index(t) if (t := f.stem.replace("new_lab_check_evaluate_", "")) in first else len(first), f.name))
+    for f in files:                                               # the first three keep their item numbers; later runs follow
         r = load(f.name)
-        item(f"new_lab.py from pictures, {f.stem.replace('new_lab_check_evaluate_', '')}: pictures not cancer / cancer",  f"{r['not_cancer']} / {r['cancer']}", f"{f.name}")
+        tag = f.stem.replace("new_lab_check_evaluate_", "")
+        item(f"{tag}: pictures not cancer / cancer; handed over as non-cancer", f"{r['not_cancer']} / {r['cancer']}; {r['handed_over_as_non_cancer']} {json.dumps(r.get('handed_over_by_kind', {}))}", f"{f.name}")
         for m in ("combination", "frozen", "version2"):
-            item(f"new_lab.py from pictures, {f.stem.replace('new_lab_check_evaluate_', '')}, {m}", ci(r[m]["auroc"], r[m]["ci"]), f"{f.name}: {m}")
-        item(f"new_lab.py from pictures, {f.stem.replace('new_lab_check_evaluate_', '')}: flag sensitivity / specificity", f"{r['flag']['sensitivity']:.2f} / {r['flag']['specificity']:.2f} (by {r['flag']['by']})", f"{f.name}: flag")
+            item(f"{tag}, {m}: AUROC on the pictures not handed over (all pictures); sensitivity / specificity at the tool's threshold",
+                 f"{ci(r[m]['auroc'], r[m]['ci'])} ({r[m]['auroc_all_pictures']:.3f}); {r[m]['sensitivity']:.2f} / {r[m]['specificity']:.2f}", f"{f.name}: {m}")
+        if "share_flagged_by_kind" in r["version2"]:
+            item(f"{tag}, version2: share flagged by kind", json.dumps(r["version2"]["share_flagged_by_kind"]), f"{f.name}: version2.share_flagged_by_kind")
 
     out = REPO / "docs" / "portability" / "PAPER_NUMBERS.md"
     head = ("# Numbers quoted in the manuscript\n\nGenerated by `tools/portability/paper_numbers.py` from the files in `docs/portability/evidence/`; nothing here is typed by hand. "

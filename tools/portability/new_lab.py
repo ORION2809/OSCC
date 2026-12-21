@@ -64,7 +64,8 @@ KEYS = [("uni", "nd16"), ("uni", "nd11"), ("phikon", "nd16"), ("phikon", "nd11")
 EXTENSIONS = (".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp", ".gif")
 METHODS = ("combination", "frozen", "version2")
 LEAST_PICTURES, LEAST_NORMALS = 20, 10
-PROVEN_UM = (0.05, 1.1)          # the pictures of the collections the method was tested on lie between these (microns per pixel)
+PROVEN_UM = (0.05, 1.1)          # the middle scale of every collection the method was tested on lies between these (microns per pixel)
+PICTURE_UM = (0.03, 1.7)         # and their single pictures between these; a picture outside is left out
 COARSE_UM = 0.6                  # coarser than this, tiles are enlarged pictures; the held-out collections there scored 0.89 to 0.98
 CHUNK = 40
 
@@ -266,13 +267,16 @@ def main() -> int:
     if len(normal_names) < LEAST_NORMALS:
         refuse.append(f"{len(normal_names)} known non-cancer pictures: {LEAST_NORMALS} are needed to place the threshold")
     um, scale_note = scales(args, folder, names, out, notes)
-    names = [n for n in names if n in um]
+    far = {n for n in um if not PICTURE_UM[0] <= um[n] <= PICTURE_UM[1]}
+    if far:
+        one = sorted(far)[0]
+        notes.append(f"{len(far)} picture(s) at a scale outside {PICTURE_UM[0]} to {PICTURE_UM[1]} microns per pixel are left out (such as {one}: {um[one]:.3f}): no tested picture was that fine or that coarse")
+    names = [n for n in names if n in um and n not in far]
     if not names:
-        raise SystemExit("no picture with a readable scale")
+        raise SystemExit("no picture with a usable scale")
     vals = np.array([um[n] for n in names])
-    outside = [n for n in names if not PROVEN_UM[0] <= um[n] <= PROVEN_UM[1]]
-    if outside:
-        refuse.append(f"{len(outside)} picture(s) at a scale outside {PROVEN_UM[0]} to {PROVEN_UM[1]} microns per pixel, where the method was never tested (such as {outside[0]}: {um[outside[0]]:.3f})")
+    if not PROVEN_UM[0] <= float(np.median(vals)) <= PROVEN_UM[1]:
+        refuse.append(f"the pictures' middle scale is {float(np.median(vals)):.3f} microns per pixel; every collection the method was tested on lies between {PROVEN_UM[0]} and {PROVEN_UM[1]}")
     if (vals > COARSE_UM).mean() > 0.5:
         notes.append(f"most pictures are coarser than {COARSE_UM} microns per pixel (low magnification): the held-out collections of that kind scored 0.89 to 0.98, lower than finer ones")
     print(f"scale: {scale_note['from']}; median {np.median(vals):.3f} microns per pixel (from {vals.min():.3f} to {vals.max():.3f})")

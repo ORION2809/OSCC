@@ -5,10 +5,12 @@
       picture is needed). The tool's "frozen" score must equal, slide for slide, the score of the frozen method as
       confirm_cptac.py computes it. Ten normal slides drawn at random stand for the pictures a lab hands over.
   python tools/portability/new_lab_check.py evaluate <the tool's output folder> --cancer '<regex>' [--leave-out '<regex>']
+                                                    [--kind '<regex with one group>'] [--name <name of this run>]
       After a run of new_lab.py on a folder whose answers are known to us but were not given to the tool: AUROC of
-      the three scores and what the flag caught, on the pictures that were not handed over as known non-cancer.
-      --cancer: a regular expression that matches the file paths of the cancer pictures; --leave-out: pictures to
-      leave out of the figures (the tool still scored them).
+      the three scores and what each would flag at the tool's threshold, on the pictures that were not handed over
+      as known non-cancer. --cancer: a regular expression that matches the file paths of the cancer pictures;
+      --leave-out: pictures to leave out of the figures (the tool still scored them); --kind: a regular expression
+      whose first group names the kind of a picture, for the share flagged by kind.
 
 Neither check tunes anything. Writes work/portability/out/new_lab_check_<mode>.json.
 """
@@ -68,27 +70,34 @@ def check_scores() -> int:
     return 0 if out["passed"] else 1
 
 
-def evaluate(folder: Path, cancer: str, leave_out: str | None) -> int:
+def evaluate(folder: Path, cancer: str, leave_out: str | None, kind: str | None = None, name: str | None = None) -> int:
     rows = list(csv.DictReader((folder / "scores.csv").open()))
     report = json.loads((folder / "report.json").read_text())
     keep = [r for r in rows if not (leave_out and re.search(leave_out, r["file"]))]
     y = np.array([1 if re.search(cancer, r["file"]) else 0 for r in keep])
     known = np.array([r["known_non_cancer"] == "1" for r in keep])
     g = np.array([r["case"] for r in keep])
-    flag_col = next(c for c in rows[0] if c.startswith("flagged_by_"))
-    flag = np.array([r[flag_col] == "1" for r in keep])
+    kinds = np.array([(re.search(kind, r["file"]).group(1) if re.search(kind, r["file"]) else "?") for r in keep]) if kind else None
     rest = ~known
-    out: dict = {"folder": report["folder"], "pictures": int(len(keep)), "not_cancer": int((y == 0).sum()), "cancer": int((y == 1).sum()), "handed_over_as_non_cancer": int(known.sum()),
-                 "cancer_among_those_handed_over": int((y[known] == 1).sum()), "left_out": leave_out}
-    print(f"{report['folder']}: {out['not_cancer']} not cancer, {out['cancer']} cancer; {out['handed_over_as_non_cancer']} handed over as known non-cancer")
+    out: dict = {"folder": report["folder"], "run": name or report["folder"], "scale": report["scale"]["from"], "pictures": int(len(keep)), "not_cancer": int((y == 0).sum()), "cancer": int((y == 1).sum()),
+                 "handed_over_as_non_cancer": int(known.sum()), "cancer_among_those_handed_over": int((y[known] == 1).sum()), "left_out": leave_out}
+    if kinds is not None:
+        out["handed_over_by_kind"] = {str(k): int((kinds[known] == k).sum()) for k in sorted(set(kinds[known]))}
+    print(f"{out['run']}: {out['not_cancer']} not cancer, {out['cancer']} cancer; {out['handed_over_as_non_cancer']} handed over as known non-cancer" + (f" ({out['handed_over_by_kind']})" if kinds is not None else ""))
     for m in N.METHODS:
         z = np.array([float(r[f"score_{m}"]) for r in keep])
         a, ci = L.auc_ci(y[rest], z[rest], g[rest])
-        out[m] = {"auroc": round(a, 3), "ci": [round(v, 3) for v in ci], "auroc_all_pictures": round(float(roc_auc_score(y, z)), 3)}
-        print(f"   {m:12s} AUROC {a:.3f} [{ci[0]:.2f}-{ci[1]:.2f}] on the {int(rest.sum())} pictures not handed over (all pictures: {out[m]['auroc_all_pictures']:.3f})")
-    out["flag"] = {"by": flag_col.replace("flagged_by_", ""), "sensitivity": round(float(flag[rest & (y == 1)].mean()), 3), "specificity": round(float(1 - flag[rest & (y == 0)].mean()), 3)}
-    print(f"   the flag ({out['flag']['by']}): sensitivity {out['flag']['sensitivity']:.2f}, specificity {out['flag']['specificity']:.2f}")
-    (OUT / f"new_lab_check_evaluate_{re.sub(r'[^A-Za-z0-9]+', '_', report['folder']).strip('_')}.json").write_text(json.dumps(out, indent=1))
+        flag = z > N.threshold(z, np.flatnonzero(known))                 # the tool's own rule, from the pictures handed over
+        out[m] = {"auroc": round(a, 3), "ci": [round(v, 3) for v in ci], "auroc_all_pictures": round(float(roc_auc_score(y, z)), 3),
+                  "sensitivity": round(float(flag[rest & (y == 1)].mean()), 3), "specificity": round(float(1 - flag[rest & (y == 0)].mean()), 3)}
+        line = f"   {m:12s} AUROC {a:.3f} [{ci[0]:.2f}-{ci[1]:.2f}] on the {int(rest.sum())} pictures not handed over (all pictures: {out[m]['auroc_all_pictures']:.3f}); at the threshold: sensitivity {out[m]['sensitivity']:.2f}, specificity {out[m]['specificity']:.2f}"
+        if kinds is not None:
+            out[m]["share_flagged_by_kind"] = {str(k): round(float(flag[rest & (kinds == k)].mean()), 3) for k in sorted(set(kinds[rest]))}
+            line += "\n" + " " * 16 + "share flagged by kind: " + ", ".join(f"{k} {v:.2f}" for k, v in out[m]["share_flagged_by_kind"].items())
+        print(line)
+    out["self_teaching_version2"] = report.get("self_teaching_version2")
+    out["flag"] = {"by": report["method_for_the_flag"], "sensitivity": out[report["method_for_the_flag"]]["sensitivity"], "specificity": out[report["method_for_the_flag"]]["specificity"]}
+    (OUT / f"new_lab_check_evaluate_{re.sub(r'[^A-Za-z0-9]+', '_', out['run']).strip('_')}.json").write_text(json.dumps(out, indent=1))
     return 0
 
 
@@ -97,7 +106,8 @@ def main() -> int:
     if args[:1] == ["scores"]:
         return check_scores()
     if args[:1] == ["evaluate"] and "--cancer" in args:
-        return evaluate(Path(args[1]), args[args.index("--cancer") + 1], args[args.index("--leave-out") + 1] if "--leave-out" in args else None)
+        opt = lambda k: args[args.index(k) + 1] if k in args else None
+        return evaluate(Path(args[1]), opt("--cancer"), opt("--leave-out"), opt("--kind"), opt("--name"))
     print(__doc__)
     return 2
 

@@ -1,0 +1,80 @@
+{
+ "folder": "sinai",
+ "run": "sinai_whole_ten_of_all_non_cancer_scales_as_stored",
+ "scale": "table given by the lab",
+ "pictures": 291,
+ "not_cancer": 195,
+ "cancer": 96,
+ "handed_over_as_non_cancer": 10,
+ "cancer_among_those_handed_over": 0,
+ "left_out": null,
+ "handed_over_by_kind": {
+  "Normal": 6,
+  "Odontogenic Keratocyst": 2,
+  "Pleomorphic Adenoma": 2
+ },
+ "combination": {
+  "auroc": 0.864,
+  "ci": [
+   0.819,
+   0.906
+  ],
+  "auroc_all_pictures": 0.86,
+  "sensitivity": 0.417,
+  "specificity": 0.946,
+  "share_flagged_by_kind": {
+   "Ameloblastoma (Plexiform)": 0.091,
+   "Normal": 0.0,
+   "Odontogenic Keratocyst": 0.0,
+   "Oral Squamous Cell Carcinoma": 0.417,
+   "Pleomorphic Adenoma": 0.167
+  }
+ },
+ "frozen": {
+  "auroc": 0.882,
+  "ci": [
+   0.845,
+   0.92
+  ],
+  "auroc_all_pictures": 0.881,
+  "sensitivity": 0.615,
+  "specificity": 0.897,
+  "share_flagged_by_kind": {
+   "Ameloblastoma (Plexiform)": 0.136,
+   "Normal": 0.0,
+   "Odontogenic Keratocyst": 0.08,
+   "Oral Squamous Cell Carcinoma": 0.615,
+   "Pleomorphic Adenoma": 0.25
+  }
+ },
+ "version2": {
+  "auroc": 0.864,
+  "ci": [
+   0.819,
+   0.906
+  ],
+  "auroc_all_pictures": 0.86,
+  "sensitivity": 0.438,
+  "specificity": 0.941,
+  "share_flagged_by_kind": {
+   "Ameloblastoma (Plexiform)": 0.136,
+   "Normal": 0.0,
+   "Odontogenic Keratocyst": 0.0,
+   "Oral Squamous Cell Carcinoma": 0.438,
+   "Pleomorphic Adenoma": 0.167
+  }
+ },
+ "self_teaching_version2": {
+  "surely_cancer": [
+   0
+  ],
+  "surely_not": [
+   128
+  ]
+ },
+ "flag": {
+  "by": "version2",
+  "sensitivity": 0.438,
+  "specificity": 0.941
+ }
+}

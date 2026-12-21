@@ -1,0 +1,75 @@
+{
+ "folder": "sinai_normal_oscc",
+ "run": "sinai_normal_and_oscc_ten_normal_scales_as_stored",
+ "scale": "table given by the lab",
+ "pictures": 167,
+ "not_cancer": 71,
+ "cancer": 96,
+ "handed_over_as_non_cancer": 10,
+ "cancer_among_those_handed_over": 0,
+ "left_out": null,
+ "handed_over_by_kind": {
+  "Normal": 10
+ },
+ "combination": {
+  "auroc": 0.954,
+  "ci": [
+   0.923,
+   0.98
+  ],
+  "auroc_all_pictures": 0.954,
+  "sensitivity": 0.854,
+  "specificity": 0.951,
+  "share_flagged_by_kind": {
+   "Normal": 0.049,
+   "Oral Squamous Cell Carcinoma": 0.854
+  }
+ },
+ "frozen": {
+  "auroc": 0.989,
+  "ci": [
+   0.978,
+   0.998
+  ],
+  "auroc_all_pictures": 0.99,
+  "sensitivity": 0.969,
+  "specificity": 0.869,
+  "share_flagged_by_kind": {
+   "Normal": 0.131,
+   "Oral Squamous Cell Carcinoma": 0.969
+  }
+ },
+ "version2": {
+  "auroc": 0.985,
+  "ci": [
+   0.969,
+   0.997
+  ],
+  "auroc_all_pictures": 0.985,
+  "sensitivity": 0.969,
+  "specificity": 0.918,
+  "share_flagged_by_kind": {
+   "Normal": 0.082,
+   "Oral Squamous Cell Carcinoma": 0.969
+  }
+ },
+ "self_teaching_version2": {
+  "surely_cancer": [
+   60,
+   70
+  ],
+  "surely_not": [
+   65,
+   63
+  ],
+  "weight": [
+   0.353,
+   0.368
+  ]
+ },
+ "flag": {
+  "by": "version2",
+  "sensitivity": 0.969,
+  "specificity": 0.918
+ }
+}
