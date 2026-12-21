@@ -297,6 +297,11 @@ little on average (+0.006), and self-teaching adds 0.016. Reading the weights fr
 of all of them changed the combination by 0.001 on average and by at most 0.021 in 19 of 20 drawings
 [N206–N233].
 
+The second scale and the second encoder also add little on average over the nine sets of Table 2: 0.921 with UNI
+at one scale, 0.930 with UNI at both, 0.917 with Phikon-v2 alone at both, and 0.934 with both encoders at both
+scales, single sets moving between −0.005 and +0.029. Where the choice mattered was the coarsest kept-aside set
+(section 3.3) [N316–N321].
+
 ### 3.6 When cancer is rare
 
 In all results above, cancer made up between a tenth and nine tenths of a collection's pictures. In practice it may
