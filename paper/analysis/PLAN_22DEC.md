@@ -51,3 +51,23 @@ R15 Tumors of the mouth alone, by the site rule already fixed in subgroups.py (G
     mouth tumor, their carcinoma and normal slides. Gdańsk: carcinomas of the mouth against all non-neoplastic slides, and against those of the mouth
     alone; the same for benign tumors (all; mouth alone) where there are at least five cases a side. Label-free method, in-domain model, paired
     difference with interval, cases resampled (2,000). Same scores as in the paper, no refit. Stated against 0.03 for each.
+
+Added 22 December, 22:50 IST, on the branch work/after-22-dec. Two fresh referee-style readings of the draft raised the points below. The readings had already
+computed some figures (marked *), so for those the answer was known when this was written; everything else was not computed before. All of it is post hoc.
+No method is refitted unless said, no new data set is opened, and every figure is reported whatever it shows.
+R16 The ORCHID audit applied to every test set of this paper. How well do acquisition data alone separate the classes? Two classifiers that never see tissue:
+    (a) image size only (width and height for photographs; for slides the scanned width and height in micrometers are tissue, so instead scanner, scale and source
+    site where recorded); (b) (a) plus estimated scale and sharpness. Random forest (500 trees, at least 3 per leaf), five-fold by case, five repeats, AUROC.
+    *SinaiU-OMP, normal against carcinoma: about 0.96 from size alone.
+R17 SinaiU-OMP within its one shared image size (2048x1536: 6 normal, 118 benign, 31 carcinoma images). Label-free method and combination, scores as in the
+    paper and with the method run on these images alone; in-domain model refitted within the size. Label budget of 10 and 20 for benign against carcinoma
+    within the size. *The method falls from 0.867 to 0.788 on that size with scores as in the paper.
+R18 Gdansk. (a) AUROC from the organ name alone, leaving cases out, for each question (*0.954 for benign tumors). (b) Within organ, and site-matched: only
+    organs holding both classes, pairs within the same organ. (c) By slide and by case side by side, with the paired difference from the in-domain model.
+R19 The comparison of methods split: the nine development settings and the five pre-specified test settings apart, laboratories resampled as in R3.
+R20 False-positive share by diagnosis at one threshold, with sensitivity at the same threshold, for both ways of drawing the ten reference images: ten images
+    of normal or non-neoplastic tissue; ten of all non-malignant images. SinaiU-OMP and Gdansk, label-free method, 1,000 draws. *73% and 74% in SinaiU-OMP
+    for ameloblastoma and pleomorphic adenoma with normal references, against the 31% and 29% in the draft.
+R21 The anchored step: share of runs in which no self-training took place, by share of carcinoma, for every set of the comparison and for TissueNet test B.
+R22 Near-duplicate images (shared_content_*.json) removed from SinaiU-OMP and Alexandria: verdict with and without.
+R23 The means over 14 settings recomputed with SinaiU-OMP as pre-specified instead of with resolution estimated per image.
