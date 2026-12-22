@@ -1,0 +1,58 @@
+{
+ "CATCH, trichoblastoma against carcinoma": {
+  "n": [
+   50,
+   50
+  ],
+  "scan resolution alone": 0.589,
+  "resolution, width, height": 0.671,
+  "resolutions": {
+   "trichoblastoma": {
+    "0.252": 15,
+    "0.253": 35
+   },
+   "scc": {
+    "0.253": 49,
+    "0.252": 1
+   }
+  }
+ },
+ "CATCH, both benign tumors against carcinoma": {
+  "n": [
+   100,
+   50
+  ],
+  "scan resolution alone": 0.626,
+  "resolution, width, height": 0.757,
+  "resolutions": {
+   "trichoblastoma": {
+    "0.252": 15,
+    "0.253": 35
+   },
+   "histiocytoma": {
+    "0.252": 19,
+    "0.253": 31
+   },
+   "scc": {
+    "0.253": 49,
+    "0.252": 1
+   }
+  }
+ },
+ "TissueNet, benign against invasive": {
+  "n": [
+   92,
+   44
+  ],
+  "scan resolution alone": 0.5,
+  "resolution, width, height": 0.5,
+  "resolutions": {
+   "benign": {
+    "0.242": 92
+   },
+   "invasive": {
+    "0.242": 44
+   }
+  }
+ }
+}

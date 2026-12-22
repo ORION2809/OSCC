@@ -1,0 +1,1140 @@
+{
+ "result": {
+  "all slides": {
+   "slides": [
+    100,
+    50
+   ],
+   "method": [
+    0.5964,
+    0.5022,
+    0.6847
+   ],
+   "benign-aware": [
+    0.7736,
+    0.6981,
+    0.8434
+   ],
+   "difference": [
+    0.1772,
+    0.133,
+    0.2241
+   ]
+  },
+  "one scanner": {
+   "slides": [
+    66,
+    49
+   ],
+   "method": [
+    0.598,
+    0.483,
+    0.7058
+   ],
+   "benign-aware": [
+    0.7214,
+    0.6114,
+    0.8218
+   ],
+   "difference": [
+    0.1234,
+    0.0823,
+    0.1675
+   ]
+  },
+  "one scanner, trichoblastoma": {
+   "slides": [
+    35,
+    49
+   ],
+   "method": [
+    0.9399,
+    0.8814,
+    0.9847
+   ],
+   "benign-aware": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "difference": [
+    0.0601,
+    0.0153,
+    0.1186
+   ]
+  },
+  "one scanner, histiocytoma": {
+   "slides": [
+    31,
+    49
+   ],
+   "method": [
+    0.212,
+    0.1273,
+    0.3138
+   ],
+   "benign-aware": [
+    0.4068,
+    0.2856,
+    0.5335
+   ],
+   "difference": [
+    0.1949,
+    0.1224,
+    0.2712
+   ]
+  }
+ },
+ "scores": [
+  {
+   "id": "03a0e8cc-0e4f-49b1-b55c-917fbeca09c0",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": 0.2193979778517835,
+   "fix": -0.5889103616021557
+  },
+  {
+   "id": "04312e89-57e9-4482-8ac8-d8e5574bddc6",
+   "cls": "trichoblastoma",
+   "one_scanner": false,
+   "method": -0.1501144058985887,
+   "fix": -0.45034321769576613
+  },
+  {
+   "id": "06c09d44-7273-4b07-8e2f-92d4b8f0a7d5",
+   "cls": "trichoblastoma",
+   "one_scanner": false,
+   "method": -0.7505720294929435,
+   "fix": -1.2817460811341037
+  },
+  {
+   "id": "06fb1d3a-3741-4feb-9853-487506eb5193",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 1.5819748929312811,
+   "fix": 1.5357858449624846
+  },
+  {
+   "id": "078e1ece-15fd-40be-bda2-154dea41a881",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 0.9122336973837314,
+   "fix": 0.9122336973837314
+  },
+  {
+   "id": "098b1a14-618d-49de-bb86-121d879328b1",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.4665022730092898,
+   "fix": -1.3510296530872985
+  },
+  {
+   "id": "0a70501b-be21-4f65-ab8a-08d68189f9ca",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 1.2817460811341037,
+   "fix": 1.0046117933213246
+  },
+  {
+   "id": "0b6960f2-536d-469a-a5aa-47d0f60fcf2c",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": 1.5588803689468829,
+   "fix": 0.7274775055085453
+  },
+  {
+   "id": "0cd9f9db-6b3e-40c7-8068-c124652f3bb2",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -0.704382981524147,
+   "fix": -1.1431789372277141
+  },
+  {
+   "id": "17cabd18-6b3f-4d2b-910e-a035e01dd2b0",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 0.7736665534773418,
+   "fix": 1.2586515571497054
+  },
+  {
+   "id": "197ce4dd-e65f-4b79-aa43-8684dc4bd1be",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.2586515571497054,
+   "fix": -1.2586515571497054
+  },
+  {
+   "id": "1a40cae1-c496-4431-a1f0-28b71490d1a1",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.0046117933213246,
+   "fix": 0.612004885586554
+  },
+  {
+   "id": "1a720d9c-fb69-4528-a381-72aa3833ba4b",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 1.397218701056095,
+   "fix": 1.3510296530872985
+  },
+  {
+   "id": "1c2d69a7-aabe-4b43-834e-2356fa74e982",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.4734377416801644,
+   "fix": -0.24249250183618176
+  },
+  {
+   "id": "24a5db2c-a5f3-41d1-a279-da802977d2cb",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.3579651217581731,
+   "fix": 0.3348705977737748
+  },
+  {
+   "id": "26e13d85-b022-4f27-94c0-ab28c205b8eb",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.8429501254305366,
+   "fix": -0.42724869371136787
+  },
+  {
+   "id": "277b6f2c-5790-4663-84e6-d7bb4916dccc",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 0.8429501254305366,
+   "fix": 1.0277063173057228
+  },
+  {
+   "id": "27bd2b3a-8a3e-43dd-b760-3b3d457b2cfd",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -1.212462509180909,
+   "fix": -0.5196267896489609
+  },
+  {
+   "id": "28ae1f3b-032b-4fda-b91a-c8c30954ea26",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 0.612004885586554,
+   "fix": 0.17320892988298697
+  },
+  {
+   "id": "2ba34349-8a0d-4b2a-99bd-ed0fb6aa0873",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": 0.17320892988298697,
+   "fix": -0.3348705977737748
+  },
+  {
+   "id": "2f463b22-7d86-4f5d-86ec-1460fc96d0a4",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 0.7505720294929435,
+   "fix": 0.704382981524147
+  },
+  {
+   "id": "2f9552fc-46e8-4271-aecd-7647ad168919",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.4434077490248916,
+   "fix": -1.1893679851965107
+  },
+  {
+   "id": "2fe5a2a3-7c0f-4f24-9237-a54007ad63c8",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -0.9122336973837314,
+   "fix": -1.397218701056095
+  },
+  {
+   "id": "30fc639b-9b5e-4a14-b488-9c204be2cc7e",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -0.6581939335553505,
+   "fix": -1.489596796993688
+  },
+  {
+   "id": "31db3f85-366c-4c39-995c-cfc38fae8a87",
+   "cls": "trichoblastoma",
+   "one_scanner": false,
+   "method": -1.0969898892589176,
+   "fix": -1.4665022730092898
+  },
+  {
+   "id": "32583698-6398-427a-9f0f-e77dcef3de85",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.489596796993688,
+   "fix": -0.9122336973837314
+  },
+  {
+   "id": "351cf41d-fe99-4576-a4b1-713e0dd69566",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.05773630996099566,
+   "fix": 0.49653226566456266
+  },
+  {
+   "id": "39eeb7d5-b568-4d75-b764-46c0c79b90a5",
+   "cls": "trichoblastoma",
+   "one_scanner": false,
+   "method": -1.6050694169156794,
+   "fix": -1.6281639409000777
+  },
+  {
+   "id": "3b630932-656d-44cd-b951-abeb94212eab",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.4665022730092898,
+   "fix": 1.6974475128532724
+  },
+  {
+   "id": "3b8fec11-a56c-4a40-a543-9351b965030f",
+   "cls": "trichoblastoma",
+   "one_scanner": false,
+   "method": -0.8660446494149349,
+   "fix": -0.8198556014461383
+  },
+  {
+   "id": "3d58e2a5-05a7-4977-85f2-9790b369a6de",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 0.10392535792979218,
+   "fix": 0.5196267896489609
+  },
+  {
+   "id": "4068b3ec-ea12-4213-b9cc-054dbb498d43",
+   "cls": "trichoblastoma",
+   "one_scanner": false,
+   "method": -1.5588803689468829,
+   "fix": -1.5819748929312811
+  },
+  {
+   "id": "41fd00c7-de4f-4232-a8c4-a15f72798a8d",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.7967610774617401,
+   "fix": -0.612004885586554
+  },
+  {
+   "id": "42c695a6-c163-4d5f-bfe0-9039f1311737",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": 0.4734377416801644,
+   "fix": -0.26558702582058
+  },
+  {
+   "id": "4358bf29-9669-46e1-93c1-556ba02d3f23",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.2355570331653072,
+   "fix": -1.050800841290121
+  },
+  {
+   "id": "449be533-a1b4-4cb5-beed-c1c405cd949c",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 0.49653226566456266,
+   "fix": 0.8429501254305366
+  },
+  {
+   "id": "47cb6c61-bd9b-4481-859b-26af1fb33e16",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 0.1501144058985887,
+   "fix": 0.5427213136333592
+  },
+  {
+   "id": "4891285e-4494-4e82-b088-6d93ce9876cf",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": 0.08083083394539392,
+   "fix": -0.6581939335553505
+  },
+  {
+   "id": "4963f75e-c889-4a75-a9c9-7fa307f28fbb",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.3348705977737748,
+   "fix": 0.034641785976597395
+  },
+  {
+   "id": "4c015743-7071-4082-af87-cf9f5ef950f3",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.4203132250404933,
+   "fix": -0.7736665534773418
+  },
+  {
+   "id": "4cc67946-d28d-4cca-8452-761ecb28746e",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": 0.19630345386738524,
+   "fix": -0.4734377416801644
+  },
+  {
+   "id": "4d41c876-8762-4074-af9b-5a50c95b21bf",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.31177607378937655,
+   "fix": 0.4041541697269696
+  },
+  {
+   "id": "4db0d018-ce31-41bb-baca-6c9d41d5ae7b",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.7205420368376707,
+   "fix": 1.5126913209780863
+  },
+  {
+   "id": "5191e164-d709-4ef1-ac12-3f58c0950294",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": -0.19630345386738524,
+   "fix": -0.08083083394539392
+  },
+  {
+   "id": "52a0aad1-7fe9-4a10-a8fa-763ff165bf57",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 0.704382981524147,
+   "fix": 0.7736665534773418
+  },
+  {
+   "id": "53e14b11-58fe-4bfd-9660-ff8e2158e642",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 0.5427213136333592,
+   "fix": 1.0738953652745193
+  },
+  {
+   "id": "544d3748-9a45-4bfb-b1e9-57303ab34859",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.6281639409000777,
+   "fix": 1.050800841290121
+  },
+  {
+   "id": "5632eb67-0f96-4762-b8f9-a36f62e5189d",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.5126913209780863,
+   "fix": 1.5819748929312811
+  },
+  {
+   "id": "586f87c3-2ac6-4153-9c91-112337789f2b",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 0.6812884575397488,
+   "fix": 1.1200844132433159
+  },
+  {
+   "id": "5a543bdb-021a-4080-97e2-15115b6d417d",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 1.4434077490248916,
+   "fix": 1.6281639409000777
+  },
+  {
+   "id": "5b09d9cb-e1c2-442d-a67c-dfc2be3feeb3",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": 0.38105964574257134,
+   "fix": -0.5658158376177574
+  },
+  {
+   "id": "5e5e1868-0e7d-496d-b025-626d695f7a18",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 0.24249250183618176,
+   "fix": -0.2193979778517835
+  },
+  {
+   "id": "5f9fda2a-51d3-40bb-8039-6ab138e4978f",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.10392535792979218,
+   "fix": 0.6350994095709522
+  },
+  {
+   "id": "610feffb-08a6-490c-b42a-b70315530f2f",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.651258464884476,
+   "fix": -1.651258464884476
+  },
+  {
+   "id": "61ccb8f9-3ba9-4913-b680-67d7ec736ac6",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.08083083394539392,
+   "fix": 0.42724869371136787
+  },
+  {
+   "id": "61df5ac3-9fc2-436f-a241-c78546cb6660",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": 1.1662734612121124,
+   "fix": 0.45034321769576613
+  },
+  {
+   "id": "634fa825-4fdb-4972-8bca-f7222cc66566",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 1.304840605118502,
+   "fix": 1.6050694169156794
+  },
+  {
+   "id": "66724ec1-c35b-4f5f-b505-dc793f5340ec",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 1.212462509180909,
+   "fix": 1.4434077490248916
+  },
+  {
+   "id": "689c9cb8-0251-486e-ab16-8a981c8959f7",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.6974475128532724,
+   "fix": 1.651258464884476
+  },
+  {
+   "id": "6f91d1a2-d2ac-4e85-802f-1a837c3e169d",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.9815172693369262,
+   "fix": -0.10392535792979218
+  },
+  {
+   "id": "7090026e-62b3-463e-8f84-23690e78606c",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 0.9353282213681297,
+   "fix": 1.2817460811341037
+  },
+  {
+   "id": "71d23a07-a0d2-4c39-a378-f95b86be8e5e",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -0.8891391733993331,
+   "fix": -0.9815172693369262
+  },
+  {
+   "id": "721defbe-7f70-4fa5-b53f-3d254a2c1da0",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.3510296530872985,
+   "fix": 1.212462509180909
+  },
+  {
+   "id": "74654f37-9942-483e-87cb-9188ec81f9f0",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.0277063173057228,
+   "fix": -0.704382981524147
+  },
+  {
+   "id": "755933f8-e686-4157-b42f-2ba18803abc6",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 0.8660446494149349,
+   "fix": 1.3279351291029002
+  },
+  {
+   "id": "76b12cbc-9707-40df-a5a3-b96b21945c83",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.0969898892589176,
+   "fix": 1.2355570331653072
+  },
+  {
+   "id": "76fc8853-be26-44f4-aca3-d8df5f876af3",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": 0.8198556014461383,
+   "fix": 0.6581939335553505
+  },
+  {
+   "id": "796ae9c6-eb67-4b4d-97ad-5483bd79d16e",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -0.6812884575397488,
+   "fix": -0.6812884575397488
+  },
+  {
+   "id": "7be12ec4-3604-4a78-b4cf-e33fc4ca0e2b",
+   "cls": "trichoblastoma",
+   "one_scanner": false,
+   "method": -0.49653226566456266,
+   "fix": -0.8891391733993331
+  },
+  {
+   "id": "7bfc2bbb-e446-4913-96bd-2c7a2bbac968",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.2193979778517835,
+   "fix": 0.31177607378937655
+  },
+  {
+   "id": "7fb6a09c-8e1d-4d38-ad55-b742bcb7e2dc",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 0.3348705977737748,
+   "fix": 0.8660446494149349
+  },
+  {
+   "id": "864fd9f5-b7ed-4b61-a3d8-2896e2e9b4ed",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.6050694169156794,
+   "fix": 1.4203132250404933
+  },
+  {
+   "id": "8afa3bda-bc1d-4a3a-9b40-193b2303d830",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 0.4041541697269696,
+   "fix": -0.05773630996099566
+  },
+  {
+   "id": "8c734657-2779-4d73-a856-67a586a82512",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.5427213136333592,
+   "fix": 0.38105964574257134
+  },
+  {
+   "id": "8c7eab53-d4f3-491a-9b22-ab507f6b24be",
+   "cls": "scc",
+   "one_scanner": false,
+   "method": 0.05773630996099566,
+   "fix": 0.26558702582058
+  },
+  {
+   "id": "8d1c9f08-0060-4ce2-b449-7224545b296d",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.7274775055085453,
+   "fix": -0.19630345386738524
+  },
+  {
+   "id": "8d1cc098-25a4-485c-b914-aa2dc466d258",
+   "cls": "trichoblastoma",
+   "one_scanner": false,
+   "method": -0.8198556014461383,
+   "fix": -1.304840605118502
+  },
+  {
+   "id": "8d48ad60-d7a5-42bb-9f4d-06c2fb075aa9",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 1.3741241770716968,
+   "fix": 1.489596796993688
+  },
+  {
+   "id": "917b6e9a-143a-4d1f-812d-8dac17e9a5f4",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.24249250183618176,
+   "fix": 0.12701988191419045
+  },
+  {
+   "id": "9273cf05-2325-475a-92b8-7e45ca6738d4",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": 0.7274775055085453,
+   "fix": -0.3579651217581731
+  },
+  {
+   "id": "94485953-1a37-4b74-9633-0ce209467235",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.1431789372277141,
+   "fix": 0.9584227453525279
+  },
+  {
+   "id": "94489ab1-d9af-4384-94fc-73df4d32a348",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 0.011547261992199132,
+   "fix": 0.4734377416801644
+  },
+  {
+   "id": "946cdf1d-b3c4-476d-8796-e79e96c013eb",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.1662734612121124,
+   "fix": -1.1200844132433159
+  },
+  {
+   "id": "94793dfe-163e-4d27-b6f2-efe60bf2ba19",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.3510296530872985,
+   "fix": -1.0738953652745193
+  },
+  {
+   "id": "95c9cc55-e053-450e-a4bb-0e87d5bffdbd",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.5357858449624846,
+   "fix": 0.5658158376177574
+  },
+  {
+   "id": "96f9110c-e94c-43f3-91ac-540bbe959035",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.45034321769576613,
+   "fix": -0.1501144058985887
+  },
+  {
+   "id": "97d33ab1-d2b1-4333-b07d-bfb66a2191f0",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.1431789372277141,
+   "fix": -0.9353282213681297
+  },
+  {
+   "id": "9a69f825-f6da-48cf-8831-4e986664699f",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -0.612004885586554,
+   "fix": -0.8429501254305366
+  },
+  {
+   "id": "9acec252-fb68-470e-894a-c093fa0550b9",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -0.6350994095709522,
+   "fix": -1.0969898892589176
+  },
+  {
+   "id": "9b702370-70e1-4dfa-ad54-0d08074e3125",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.5889103616021557,
+   "fix": 0.1501144058985887
+  },
+  {
+   "id": "9c3841e6-5321-44f2-8d8c-8ec9155efba2",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.0738953652745193,
+   "fix": -1.0277063173057228
+  },
+  {
+   "id": "9ede5328-0e73-419e-8a21-c9c2166c5ad1",
+   "cls": "trichoblastoma",
+   "one_scanner": false,
+   "method": -0.26558702582058,
+   "fix": -0.49653226566456266
+  },
+  {
+   "id": "a12481ee-dbef-4813-81b3-e8a045e39f3e",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.050800841290121,
+   "fix": -1.3279351291029002
+  },
+  {
+   "id": "a318b5fe-f0c0-43ba-bf63-573ee6de6c18",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 0.8891391733993331,
+   "fix": 0.8198556014461383
+  },
+  {
+   "id": "a4270162-72c0-476b-b3d0-090963e2db6a",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": -0.011547261992199132,
+   "fix": -0.011547261992199132
+  },
+  {
+   "id": "a611e60b-c888-48a6-aa4a-3c254229bce9",
+   "cls": "trichoblastoma",
+   "one_scanner": false,
+   "method": -1.397218701056095,
+   "fix": -1.5126913209780863
+  },
+  {
+   "id": "a74b779c-9d2b-494a-aeea-8dc2a2e40865",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 0.26558702582058,
+   "fix": 1.1893679851965107
+  },
+  {
+   "id": "a8261570-862b-4e1c-aafb-31cb97b61ee4",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 0.3579651217581731,
+   "fix": 0.5889103616021557
+  },
+  {
+   "id": "a842daeb-b872-41fd-b6ba-ad10b8816ce8",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.5196267896489609,
+   "fix": -0.31177607378937655
+  },
+  {
+   "id": "a8a14836-bcf6-4042-9de1-3f5a06a13205",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 1.1200844132433159,
+   "fix": 1.304840605118502
+  },
+  {
+   "id": "a95df69e-53b1-43e9-af15-2e5f5b90ac81",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -0.38105964574257134,
+   "fix": -0.7967610774617401
+  },
+  {
+   "id": "aacd6ec8-ad4a-4743-bd71-a58f5dd81617",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 1.3279351291029002,
+   "fix": 1.5588803689468829
+  },
+  {
+   "id": "afdd9ec0-9266-4895-bb48-029cafe891a7",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 1.651258464884476,
+   "fix": 1.6743529888688742
+  },
+  {
+   "id": "b358f532-2e27-4bfb-881a-b4bfe626aadd",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": 0.6350994095709522,
+   "fix": 0.3579651217581731
+  },
+  {
+   "id": "b41c345d-9133-4276-b8a7-5c8b5bd7e08d",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": 0.31177607378937655,
+   "fix": -0.17320892988298697
+  },
+  {
+   "id": "b77fb143-68e6-4fce-b3e2-9e9c93c23399",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -1.0046117933213246,
+   "fix": -0.38105964574257134
+  },
+  {
+   "id": "b8554620-b5ce-41f2-a866-efa0cdf2bf04",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.034641785976597395,
+   "fix": 0.10392535792979218
+  },
+  {
+   "id": "b89e7443-04ac-49ba-822c-c820f2d9b6fc",
+   "cls": "trichoblastoma",
+   "one_scanner": false,
+   "method": -0.4041541697269696,
+   "fix": -1.0046117933213246
+  },
+  {
+   "id": "ba5baf74-1edc-4da2-b0d7-96533eb8f9c5",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.0738953652745193,
+   "fix": 1.397218701056095
+  },
+  {
+   "id": "bdfa8af4-476f-4318-b7a3-01a090ecce29",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.2586515571497054,
+   "fix": 1.3741241770716968
+  },
+  {
+   "id": "bf14e7a4-5ef5-4782-9be4-688369704ed0",
+   "cls": "trichoblastoma",
+   "one_scanner": false,
+   "method": -1.1200844132433159,
+   "fix": -1.7205420368376707
+  },
+  {
+   "id": "bf73ee0d-5b21-418d-a5a0-0cdc38fe08b4",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.5658158376177574,
+   "fix": 0.011547261992199132
+  },
+  {
+   "id": "c140a8ab-4534-49a6-a4cd-f0388d3d3159",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -0.9353282213681297,
+   "fix": -0.7505720294929435
+  },
+  {
+   "id": "c1be2fbc-38ed-4a39-803e-b9e6c9713e4a",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.4203132250404933,
+   "fix": 0.24249250183618176
+  },
+  {
+   "id": "c2705671-d43f-40bd-a2ea-f4740a8ac6bf",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 0.9815172693369262,
+   "fix": 1.1431789372277141
+  },
+  {
+   "id": "c3fb2dca-f45a-418e-9232-7ba33a0e3016",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.3741241770716968,
+   "fix": -0.9584227453525279
+  },
+  {
+   "id": "c48db0ae-385c-4586-a7f7-a1c150a07fbf",
+   "cls": "trichoblastoma",
+   "one_scanner": false,
+   "method": -0.2886815498049783,
+   "fix": -0.6350994095709522
+  },
+  {
+   "id": "c52d46b4-9731-4ec0-af16-f1066a6d199e",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.2817460811341037,
+   "fix": -0.8660446494149349
+  },
+  {
+   "id": "c538828d-94ce-467a-9bed-0558f71fe956",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": 0.2886815498049783,
+   "fix": -0.12701988191419045
+  },
+  {
+   "id": "c7af7f52-635a-438f-b7ed-2d8b5f1b5fb3",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.304840605118502,
+   "fix": -1.6050694169156794
+  },
+  {
+   "id": "ccd78685-14cc-413e-864a-06c579fb251d",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 0.7967610774617401,
+   "fix": 0.05773630996099566
+  },
+  {
+   "id": "d0483c03-fcc1-46b2-a74a-ce51d0ca6a3b",
+   "cls": "trichoblastoma",
+   "one_scanner": false,
+   "method": -1.5126913209780863,
+   "fix": -1.5588803689468829
+  },
+  {
+   "id": "d2b9ac4c-77d1-4883-992f-0634bec8247e",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.5357858449624846,
+   "fix": -1.212462509180909
+  },
+  {
+   "id": "d3988741-a345-4e67-b716-023399d568f6",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.7205420368376707,
+   "fix": -1.6743529888688742
+  },
+  {
+   "id": "d66dd030-b38e-4405-8ed0-56eeb6afaa52",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": 0.9584227453525279,
+   "fix": 0.2886815498049783
+  },
+  {
+   "id": "d97fbfb9-6646-48b5-861f-e9633202cf7e",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 1.1893679851965107,
+   "fix": 1.4665022730092898
+  },
+  {
+   "id": "daa557ba-b22e-42f2-bfaf-d00dfe70bbbc",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.5819748929312811,
+   "fix": -1.2355570331653072
+  },
+  {
+   "id": "dbffccb8-592e-497f-aa1d-1fe4429ad71f",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 0.45034321769576613,
+   "fix": 0.7967610774617401
+  },
+  {
+   "id": "dcb13e8a-6d67-4442-b23d-1d84c7fc2b5b",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": 0.5196267896489609,
+   "fix": 0.08083083394539392
+  },
+  {
+   "id": "dcf441f2-51e1-44d7-837b-8b500858e7d0",
+   "cls": "trichoblastoma",
+   "one_scanner": false,
+   "method": -0.7736665534773418,
+   "fix": -1.1662734612121124
+  },
+  {
+   "id": "de8e530c-4eec-436e-9b3a-e7b5d5c14762",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": 1.050800841290121,
+   "fix": 0.7505720294929435
+  },
+  {
+   "id": "e0840a82-2b01-4a3b-b47a-e3babed1cdc7",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.17320892988298697,
+   "fix": 0.8891391733993331
+  },
+  {
+   "id": "e135454d-24ab-48f5-9515-6ce00ab2f974",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.2355570331653072,
+   "fix": 0.9353282213681297
+  },
+  {
+   "id": "e2118a95-555e-4f6c-a3a3-082f026dc1da",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": -0.9584227453525279,
+   "fix": -0.034641785976597395
+  },
+  {
+   "id": "e3470f81-bfca-4979-afd0-316d40e10a9e",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.6743529888688742,
+   "fix": -1.6974475128532724
+  },
+  {
+   "id": "e460bc3d-b6e9-434f-91f4-f8b87a34f6f4",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 0.5889103616021557,
+   "fix": 1.0969898892589176
+  },
+  {
+   "id": "e57f1616-7c75-4780-b225-0dd8e7314373",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.6743529888688742,
+   "fix": 1.7205420368376707
+  },
+  {
+   "id": "e5af1d27-81b8-4aed-ba24-091dcc46f63c",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.6281639409000777,
+   "fix": -1.4203132250404933
+  },
+  {
+   "id": "e7530d61-d620-4a5d-93f8-aab74970da5b",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.1893679851965107,
+   "fix": -1.4434077490248916
+  },
+  {
+   "id": "e8f2fa25-ffdf-4497-9cfb-952b8426c1e2",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.489596796993688,
+   "fix": 1.1662734612121124
+  },
+  {
+   "id": "ea10c4ba-1024-49cc-8f54-eeca7f78b9cf",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.6974475128532724,
+   "fix": -1.3741241770716968
+  },
+  {
+   "id": "eabc7acb-2a60-40e3-9f39-c88ac1c8e106",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": 0.5658158376177574,
+   "fix": -0.4041541697269696
+  },
+  {
+   "id": "ebd6e635-918e-40bc-b21e-6ad255c55fe3",
+   "cls": "scc",
+   "one_scanner": true,
+   "method": 0.034641785976597395,
+   "fix": 0.2193979778517835
+  },
+  {
+   "id": "ee890fea-fe0b-4e7b-b01d-f12ab1273131",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -1.3279351291029002,
+   "fix": -1.5357858449624846
+  },
+  {
+   "id": "eedafab9-a3fe-40fc-b670-7ae73eee7c79",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 0.6581939335553505,
+   "fix": 0.6812884575397488
+  },
+  {
+   "id": "efba6c96-ca66-4791-bd4e-4057c5d2217b",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 0.42724869371136787,
+   "fix": -0.2886815498049783
+  },
+  {
+   "id": "f5bf5160-868c-4915-99bc-c6264f5e4b6d",
+   "cls": "histiocytoma",
+   "one_scanner": false,
+   "method": -0.12701988191419045,
+   "fix": -0.5427213136333592
+  },
+  {
+   "id": "f9408681-7e33-4dd7-b0bb-a56ccd216f0e",
+   "cls": "trichoblastoma",
+   "one_scanner": true,
+   "method": -0.42724869371136787,
+   "fix": -0.7274775055085453
+  },
+  {
+   "id": "fe54bf30-7e24-4f5f-bdc6-2b5708dabe4e",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 1.0277063173057228,
+   "fix": 0.9815172693369262
+  },
+  {
+   "id": "ff49c542-733b-419c-9ba2-f82808d6830c",
+   "cls": "histiocytoma",
+   "one_scanner": true,
+   "method": 0.12701988191419045,
+   "fix": 0.19630345386738524
+  }
+ ]
+}

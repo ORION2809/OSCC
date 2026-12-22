@@ -1,6 +1,6 @@
-# Additions to the Supplement (sections S2.14 to S2.34, and a new S3)
+# Additions to the Supplement (sections S2.14 to S2.35, and a new S3)
 
-*To be appended to the existing Supplement (S1 to S4, Tables S1 to S19), which otherwise stands; the checklist at the end replaces its S3. Every analysis in S2.14 to S2.25 and S2.27 to S2.34 was run on 22 December 2026 on the stored features of the repository at commit 786540f, after all datasets of the main text had been scored; the plan was written before each result was seen and is in `analysis/PLAN_22DEC.md`. All of these are post hoc and descriptive; S2.26 is a planned test on new slides. Sections S2.27 to S2.34 answer two critical readings of the draft; some of their figures were known when their plan was written, as it says. Operating points here average 1,000 draws of the reference images, those of S1.7 200. The scripts are in `analysis/`. The refitted method reproduced the recorded AUROC of every test set to within 0.002.*
+*To be appended to the existing Supplement (S1 to S4, Tables S1 to S19), which otherwise stands; the checklist at the end replaces its S3. Every analysis in S2.14 to S2.25 and S2.27 to S2.34 was run on 22 December 2026 on the stored features of the repository at commit 786540f, after all datasets of the main text had been scored; the plan was written before each result was seen and is in `analysis/PLAN_22DEC.md`. All of these are post hoc and descriptive; S2.26 and S2.35 are planned tests on new slides. Sections S2.27 to S2.34 answer two critical readings of the draft; some of their figures were known when their plan was written, as it says. Operating points here average 1,000 draws of the reference images, those of S1.7 200. The scripts are in `analysis/`. The refitted method reproduced the recorded AUROC of every test set to within 0.002.*
 
 ## S2.14 The success criterion with its uncertainty, and a stronger in-domain reference (analyses A2, A8)
 
@@ -517,6 +517,50 @@ No verdict changes.
 
 **Figure S2.** Whole-slide images of the Gdańsk catalog: AUROC of the ensemble by WSI against the number of tiles read per WSI, for three of the four summaries of a source classifier's tile scores that were compared. Gray bars: in-domain reference given the same tiles and summary. The values in the main text are those after anchored self-training. A development analysis on slides that had already been tested.
 
+## S2.35 A planned test on skin tumors of dogs (CATCH), and the acquisition audit of both planned tests (analysis A24)
+
+**Why dogs.** The revised benign-aware classifier (S1.6) was developed on the only two open sources that hold benign oral or jaw tumors beside squamous cell carcinoma. About 45 collections were checked on December 22, 2026; no open collection of human tissue had enough squamous cell carcinomas and benign epithelial tumors from one laboratory without an access request or terms to accept. CATCH holds 350 slides of seven skin tumors from 282 dogs, from the biopsy archive of one laboratory, under CC BY 4.0. It can show whether classifiers taught on benign human jaw and salivary tumors reduce false alarms on a benign epithelial tumor in a laboratory, organ and species they never saw. It can't confirm anything for human oral slides, and a failure could have come from the species.
+
+**Record.** The plan was written on December 22, 2026, at 22:19 Indian Standard Time and committed with its scripts at 22:33 (`f59d765`) before any image, preview or annotation of the collection was opened; the slide list followed (`4f6b560`), then the features (`b3284cf`) and, after one scoring run on December 23 at about 02:28, the result (`7059c80`). The commits were local and not public at the time. The recorded expectation was that the criterion would not be met.
+
+**Slides.** All 50 slides of squamous cell carcinoma (33 dogs), 50 of trichoblastoma (38) and 50 of histiocytoma (48). None was left out. The first 16 of up to 64 tissue tiles were used with the mean of the top 30%, the setting in which the classifier was developed. Dogs were resampled (1,000).
+
+**Criterion.** For trichoblastoma against carcinoma, a higher AUROC of the revised classifier than of the pre-specified method, with an interval excluding zero; not informative if the pre-specified method reached 0.97 or stayed below 0.60, or if the in-domain model stayed below 0.90.
+
+**Table S48. AUROC [95% interval] against squamous cell carcinoma.** The two anchored versions are means over 20 draws of ten reference slides.
+
+| Method | Trichoblastoma (criterion) | Trichoblastoma and histiocytoma | Histiocytoma alone |
+|---|---|---|---|
+| Ensemble | 0.768 [0.673 to 0.858] | 0.622 [0.518 to 0.726] | 0.464 |
+| Pre-specified method | 0.956 [0.919 to 0.986] | 0.596 [0.502 to 0.685] | 0.274 |
+| Auxiliary classifier alone | 0.958 [0.917 to 0.990] | 0.852 [0.784 to 0.910] | 0.744 |
+| **Revised benign-aware classifier** | 0.998 [0.992 to 1.000] | 0.774 [0.698 to 0.843] | 0.549 |
+| Ensemble, 64 tiles and their maximum | 0.969 [0.928 to 0.995] | 0.923 [0.867 to 0.964] | 0.873 |
+| Anchored self-training | 0.816 [0.736 to 0.891] | 0.594 [0.499 to 0.681] | – |
+| Benign-aware classifier, anchored | 0.923 [0.878 to 0.963] | 0.725 [0.643 to 0.798] | – |
+| In-domain model | 1.000 [1.000 to 1.000] | 1.000 [1.000 to 1.000] | 1.000 |
+
+**Table S49. Differences [95% interval], and mean sensitivity / specificity at the threshold set by ten slides** (trichoblastomas in both columns).
+
+| | Trichoblastoma | Trichoblastoma and histiocytoma |
+|---|---|---|
+| Revised classifier − pre-specified method (**criterion**) | 0.042 [0.013 to 0.077] | 0.177 [0.133 to 0.224] |
+| Anchored: with − without the auxiliary classifier | 0.107 [0.063 to 0.157] | 0.132 [0.098 to 0.172] |
+| Self-training − ensemble | 0.188 [0.116 to 0.265] | −0.026 [−0.085 to 0.038] |
+| Ensemble, 64 − 16 tiles | 0.201 [0.119 to 0.289] | 0.301 [0.217 to 0.386] |
+| Revised classifier − in-domain | −0.002 [−0.008 to 0.000] | −0.226 [−0.302 to −0.157] |
+| Ensemble: sensitivity / specificity | 0.61 / 0.88 | 0.64 / 0.50 |
+| Pre-specified method: sensitivity / specificity | 0.85 / 0.86 | 0.75 / 0.39 |
+| Auxiliary classifier alone: sensitivity / specificity | 0.89 / 0.88 | 0.92 / 0.57 |
+| Revised benign-aware classifier: sensitivity / specificity | 0.99 / 0.92 | 0.99 / 0.40 |
+| Ensemble, 64 tiles and their maximum: sensitivity / specificity | 0.86 / 0.92 | 0.90 / 0.67 |
+| Anchored self-training: sensitivity / specificity | 0.65 / 0.89 | 0.72 / 0.43 |
+| Benign-aware classifier, anchored: sensitivity / specificity | 0.82 / 0.89 | 0.93 / 0.44 |
+
+**Outcome against the plan.** The criterion was met. The plan allows this sentence and no more: the revised classifier also reduced false alarms on a benign epithelial tumor of canine skin. For both benign tumors together it improved on the pre-specified method but stayed far from useful, and histiocytoma, a tumor of round cells unlike anything among its benign teachers, was not separated from carcinoma. The 64-tile rule, scored here without a criterion, gave large gains; as this was not the question asked, it is an observation only.
+
+**Acquisition audit (post hoc).** Two scanners of one maker were used, at 0.2533 and 0.2524 µm per pixel. All but one of the 50 carcinomas, but only 35 of the trichoblastomas and 31 of the histiocytomas, came from the first. Scan resolution alone therefore gave an AUROC of 0.589 for trichoblastoma against carcinoma and 0.626 for both benign tumors; with the scanned width and height, which also reflect specimen size, 0.671 and 0.757. On the slides of the first scanner alone (35 and 49) the pre-specified method scored 0.962 [0.919 to 0.992], the revised classifier 1.000 [1.000 to 1.000] and the difference was 0.038 [0.008 to 0.081]. In TissueNet all slides scored had one scan resolution and one nominal size (0.500).
+
 ## S3. TRIPOD+AI checklist, revised (replaces S3)
 
 Items follow the TRIPOD+AI checklist (version of January 11, 2024). Section names are those of the revised manuscript; page numbers are to be added on the journal's form.
@@ -557,8 +601,8 @@ Items follow the TRIPOD+AI checklist (version of January 11, 2024). Section name
 | 17 | Ethical approval | Ethics statement [to be completed by the authors] |
 | 18a | Funding | Funding [to be completed] |
 | 18b | Conflicts of interest | Declarations of interest [to be completed] |
-| 18c | Protocol | Methods, Pre-specification; protocol in the repository; S1.8; S2.26 |
-| 18d | Registration | Methods, Pre-specification: not registered; the plan of S2.26 was in a local commit only |
+| 18c | Protocol | Methods, Pre-specification; protocol in the repository; S1.8; S2.26; S2.35 |
+| 18d | Registration | Methods, Pre-specification: not registered; the plans of S2.26 and S2.35 were in local commits only |
 | 18e | Data sharing | Data availability |
 | 18f | Code sharing | Code availability |
 | 19 | Patient and public involvement | No patients or members of the public were involved |

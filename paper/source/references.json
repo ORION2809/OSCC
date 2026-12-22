@@ -54,5 +54,6 @@
  "Nicke": "Nicke T, Michelsen FW, Schäfer JR, et al. Sample-efficient transfer learning for histopathological detection of HNSCC. *J Oral Pathol Med.* 2026;55(10):1113-1120. doi:10.1111/jop.70181",
  "Homeyer": "Homeyer A, Geißler C, Schwen LO, et al. Recommendations on compiling test datasets for evaluating artificial intelligence solutions in pathology. *Mod Pathol.* 2022;35(12):1759-1769. doi:10.1038/s41379-022-01147-y",
  "Kiyasseh": "Kiyasseh D, Cohen A, Jiang C, Altieri N. A framework for evaluating clinical artificial intelligence systems without ground-truth annotations. *Nat Commun.* 2024;15:1808. doi:10.1038/s41467-024-46000-9",
- "TissueNet": "Loménie N, Bertrand C, Fick RHJ, et al. Can AI predict epithelial lesion categories via automated analysis of cervical biopsies: the TissueNet challenge? *J Pathol Inform.* 2022;13:100149. Data: Société Française de Pathologie, doi:10.60597/eaqa-k904"
+ "TissueNet": "Loménie N, Bertrand C, Fick RHJ, et al. Can AI predict epithelial lesion categories via automated analysis of cervical biopsies: the TissueNet challenge? *J Pathol Inform.* 2022;13:100149. Data: Société Française de Pathologie, doi:10.60597/eaqa-k904",
+ "CATCH": "Wilm F, Fragoso M, Marzahl C, et al. Pan-tumor CAnine cuTaneous Cancer Histology (CATCH) dataset. *Sci Data.* 2022;9:588. doi:10.1038/s41597-022-01692-w. DICOM version: Imaging Data Commons, doi:10.7937/TCIA.2M93-FX66"
 }

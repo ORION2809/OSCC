@@ -7,7 +7,7 @@ Read this first. It is written for whoever picks the work up next, on any comput
 | What | Where |
 |---|---|
 | The current paper | `paper/OSCC_manuscript_revised.pdf` and `.docx` |
-| Additions to the supplement (S2.14 to S2.34, Tables S20 to S47, Figures S1 and S2, TRIPOD+AI checklist) | `paper/OSCC_supplement_additions.pdf` and `.docx` |
+| Additions to the supplement (S2.14 to S2.35, Tables S20 to S49, Figures S1 and S2, TRIPOD+AI checklist) | `paper/OSCC_supplement_additions.pdf` and `.docx` |
 | The text to edit | `paper/source/MANUSCRIPT.src.md`, `paper/source/SUPPLEMENT_ADDITIONS.md` |
 | Build Word and PDF | `python3 paper/source/build.py` (needs pandoc, LibreOffice, python-docx) |
 | Plan of the analyses of 22 December, written before each was computed | `paper/analysis/PLAN_22DEC.md` |
@@ -32,14 +32,17 @@ refits the method on the stored features and writes `base.pkl`, which most of th
   so its pass is no evidence of transfer; CPTAC is clean (0.54); with normal references about 70% of ameloblastomas and pleomorphic adenomas
   are called carcinoma; the ensemble has no advantage over a pooled classifier with self-training on the pre-specified tests; the anchored step
   works by withholding self-training. Title, abstract, results and discussion were rewritten around this.
+- CATCH (skin tumors of dogs) was scored once on 23 December under a plan committed first (`docs/portability/PLAN_CATCH.md`). Criterion met:
+  trichoblastoma against carcinoma 0.998 with the revised benign-aware classifier, 0.956 without. Histiocytoma, without a criterion: 0.549. It is in the paper (S2.35).
+- Next: the histology figure. The six images are chosen by rule (F1 in the plan, `paper/analysis/results/f1_choice.json`). Run `python paper/analysis/f1_crops.py`
+  where data.mendeley.com can be reached, look at the panels, commit `paper/source/figures/histology/`.
 - Not confirmed on new oral material: the 64-tile rule, the anchored step and the benign-aware classifier. The paper says so.
 - Still to come: an independent blinded reading of the disputed images.
 
 ## Branches
 
 - `main`: everything finished up to 22 December 2026.
-- `work/after-22-dec`: everything after that. Save there after each finished step. It starts with the test of the
-  benign-aware classifier on CATCH (skin tumors of dogs).
+- `work/after-22-dec`: everything after that. Save there after each finished step. It holds analyses R16 to R24, the CATCH test and the rewritten paper.
 
 ## Rules that keep the results valid
 

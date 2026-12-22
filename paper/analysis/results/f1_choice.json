@@ -1,0 +1,92 @@
+[
+ {
+  "cls": "normal",
+  "rule": "median",
+  "name": "SinaiU-OMP Dataset/Images/Class_0 Normal/img062.jpg",
+  "percentile": 17,
+  "called": 0.002,
+  "um": 0.3069383389160193,
+  "size": [
+   1200,
+   1500
+  ],
+  "url": "https://data.mendeley.com/public-files/datasets/y9cjhmf8rz/files/1c2a8576-2714-4a92-8f96-bc2a9533c5cc/file_downloaded",
+  "sha256": "b4f39eba3a365c2551717c34baa0f2eafa689e903171739ca7a0380e32ced08b",
+  "bytes": 826524
+ },
+ {
+  "cls": "oral squamous cell carcinoma",
+  "rule": "median",
+  "name": "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img060.tif",
+  "percentile": 81,
+  "called": 1.0,
+  "um": 0.27373850925254095,
+  "size": [
+   2048,
+   1536
+  ],
+  "url": "https://data.mendeley.com/public-files/datasets/y9cjhmf8rz/files/5e269c13-a5f8-404e-ba3a-aa32fba327b4/file_downloaded",
+  "sha256": "6b1d715cfa3c21a2541888ded9a4838d95a401b0bbce756d841fec2ca08fe238",
+  "bytes": 9437492
+ },
+ {
+  "cls": "ameloblastoma (plexiform)",
+  "rule": "median",
+  "name": "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img001.jpg",
+  "percentile": 60,
+  "called": 0.999,
+  "um": 0.27373850925254095,
+  "size": [
+   2048,
+   1536
+  ],
+  "url": "https://data.mendeley.com/public-files/datasets/y9cjhmf8rz/files/c3d27447-6c5c-495e-a0ec-4d7245efdd4a/file_downloaded",
+  "sha256": "87d4ad063bd898a1cdf62ce5e1959ef9da08beadb7c326632d963564ad2cadcb",
+  "bytes": 2657790
+ },
+ {
+  "cls": "pleomorphic adenoma",
+  "rule": "median",
+  "name": "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img003.jpg",
+  "percentile": 47,
+  "called": 0.896,
+  "um": 0.27373850925254095,
+  "size": [
+   2048,
+   1536
+  ],
+  "url": "https://data.mendeley.com/public-files/datasets/y9cjhmf8rz/files/e61f0c1d-7a90-4f1b-aae4-8e2f7c1551e1/file_downloaded",
+  "sha256": "ee05252c2030803bcc239c77d6d8aed17296da10217e7fd617f7f09c2a7bfeb9",
+  "bytes": 2496428
+ },
+ {
+  "cls": "odontogenic keratocyst",
+  "rule": "median",
+  "name": "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img045.jpg",
+  "percentile": 43,
+  "called": 0.729,
+  "um": 0.27373850925254095,
+  "size": [
+   2048,
+   1536
+  ],
+  "url": "https://data.mendeley.com/public-files/datasets/y9cjhmf8rz/files/cf9fbeb1-b1ca-4a53-8f31-6c68e1820e3b/file_downloaded",
+  "sha256": "08e09885c0aaa6c80f3fbcd022304f99f699526af4549e42dc9f4f512b64198d",
+  "bytes": 2424998
+ },
+ {
+  "cls": "oral squamous cell carcinoma",
+  "rule": "lowest",
+  "name": "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img027.jpg",
+  "percentile": 18,
+  "called": 0.003,
+  "um": 0.27530377428539254,
+  "size": [
+   1920,
+   1080
+  ],
+  "url": "https://data.mendeley.com/public-files/datasets/y9cjhmf8rz/files/795e7e43-6fb6-4c25-98f8-6cdbfd680c53/file_downloaded",
+  "sha256": "58f3ca65e276b4ce7db6abbee0b78a8ae99d3c8df599ec2dfbcf1e9d2dcd9e68",
+  "bytes": 557160
+ }
+]
