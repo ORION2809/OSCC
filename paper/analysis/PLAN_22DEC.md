@@ -78,3 +78,10 @@ R24 The acquisition audit of R16 applied to the two planned tests on new slides,
     Result: resolution alone 0.59 for trichoblastoma against carcinoma, because 49 of 50 carcinomas but only 35 of 50 trichoblastomas come from one of the two
     scanners. Added before it was computed: the figures of mark D on the slides of that scanner alone (35 against 49), scores refitted by the unchanged code of
     confirm_catch.py on all slides and only the evaluation restricted. The verdict of the single run stands in any case.
+
+Added 23 December, 02:50 IST, before any image was fetched or looked at for it:
+F1  A figure with histology. SinaiU-OMP only (data record CC BY 4.0; the Gdansk slides are CC BY-NC-SA and are not reproduced). Chosen by score and not by eye, from the
+    run on all 291 images: for each of the five classes the image with the median label-free score (lower middle one if even), and the carcinoma with the lowest score.
+    Central field of 400 um, at the resolution estimated for the image; the whole image if it is smaller. Each panel gives the diagnosis of the provider, the score as a percentile
+    of all 291 images, and how often it was called carcinoma in the 1,000 draws of ten normal references. No panel is exchanged after viewing, unless a printed mark hides
+    the tissue, which would be said.
