@@ -1,0 +1,1388 @@
+{
+ "choice": "anchored, skipped below 10 % or above 90 %",
+ "mark1": false,
+ "mark2": true,
+ "per_set": [
+  [
+   "cptac",
+   true,
+   true,
+   0.9718,
+   0.995
+  ],
+  [
+   "alexandria100 kept aside",
+   true,
+   true,
+   0.9481,
+   0.975
+  ],
+  [
+   "alexandria400 unseen kept aside",
+   true,
+   true,
+   0.9982,
+   1.0
+  ],
+  [
+   "sinai normal",
+   false,
+   true,
+   0.899,
+   0.971
+  ],
+  [
+   "gumed non-tumour",
+   false,
+   true,
+   0.7831,
+   0.899
+  ]
+ ],
+ "sets": {
+  "sinai with benign": {
+   "own": {
+    "pictures": [
+     195,
+     96
+    ],
+    "frozen adaptation": 0.8679,
+    "frozen adaptation|sens": 0.6146,
+    "frozen adaptation|spec": 0.8578,
+    "no adaptation": 0.8294,
+    "no adaptation|sens": 0.5906,
+    "no adaptation|spec": 0.8686,
+    "anchored": 0.9173,
+    "anchored|sens": 0.751,
+    "anchored|spec": 0.8822,
+    "anchored, skipped below 10 % or above 90 %": 0.9173,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.751,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8822,
+    "counts from the estimated share, no anchors": 0.9086,
+    "counts from the estimated share, no anchors|sens": 0.7375,
+    "counts from the estimated share, no anchors|spec": 0.8778,
+    "estimated share": 0.2112,
+    "true share": 0.3299
+   },
+   "0.05": {
+    "pictures": [
+     195,
+     10
+    ],
+    "frozen adaptation": 0.6972,
+    "frozen adaptation|sens": 0.2,
+    "frozen adaptation|spec": 0.8389,
+    "no adaptation": 0.7876,
+    "no adaptation|sens": 0.6,
+    "no adaptation|spec": 0.8276,
+    "anchored": 0.7491,
+    "anchored|sens": 0.39,
+    "anchored|spec": 0.8362,
+    "anchored, skipped below 10 % or above 90 %": 0.7718,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.57,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8195,
+    "counts from the estimated share, no anchors": 0.7257,
+    "counts from the estimated share, no anchors|sens": 0.33,
+    "counts from the estimated share, no anchors|spec": 0.8449,
+    "estimated share": 0.1063,
+    "true share": 0.0488
+   },
+   "0.10": {
+    "pictures": [
+     194,
+     22
+    ],
+    "frozen adaptation": 0.7586,
+    "frozen adaptation|sens": 0.2909,
+    "frozen adaptation|spec": 0.8641,
+    "no adaptation": 0.8135,
+    "no adaptation|sens": 0.4955,
+    "no adaptation|spec": 0.8668,
+    "anchored": 0.8298,
+    "anchored|sens": 0.5364,
+    "anchored|spec": 0.8598,
+    "anchored, skipped below 10 % or above 90 %": 0.8187,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.5,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8712,
+    "counts from the estimated share, no anchors": 0.8163,
+    "counts from the estimated share, no anchors|sens": 0.5045,
+    "counts from the estimated share, no anchors|spec": 0.8636,
+    "estimated share": 0.0913,
+    "true share": 0.1019
+   },
+   "0.20": {
+    "pictures": [
+     194,
+     49
+    ],
+    "frozen adaptation": 0.8486,
+    "frozen adaptation|sens": 0.5653,
+    "frozen adaptation|spec": 0.8723,
+    "no adaptation": 0.8302,
+    "no adaptation|sens": 0.5694,
+    "no adaptation|spec": 0.8864,
+    "anchored": 0.9193,
+    "anchored|sens": 0.7898,
+    "anchored|spec": 0.8897,
+    "anchored, skipped below 10 % or above 90 %": 0.8957,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.7245,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8837,
+    "counts from the estimated share, no anchors": 0.904,
+    "counts from the estimated share, no anchors|sens": 0.7347,
+    "counts from the estimated share, no anchors|spec": 0.8918,
+    "estimated share": 0.1216,
+    "true share": 0.2016
+   },
+   "0.35": {
+    "pictures": [
+     178,
+     96
+    ],
+    "frozen adaptation": 0.8667,
+    "frozen adaptation|sens": 0.6854,
+    "frozen adaptation|spec": 0.819,
+    "no adaptation": 0.8312,
+    "no adaptation|sens": 0.6521,
+    "no adaptation|spec": 0.8268,
+    "anchored": 0.9147,
+    "anchored|sens": 0.8281,
+    "anchored|spec": 0.8226,
+    "anchored, skipped below 10 % or above 90 %": 0.9061,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.7927,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.825,
+    "counts from the estimated share, no anchors": 0.9063,
+    "counts from the estimated share, no anchors|sens": 0.8094,
+    "counts from the estimated share, no anchors|spec": 0.8268,
+    "estimated share": 0.2748,
+    "true share": 0.3504
+   },
+   "0.50": {
+    "pictures": [
+     96,
+     96
+    ],
+    "frozen adaptation": 0.8629,
+    "frozen adaptation|sens": 0.651,
+    "frozen adaptation|spec": 0.8698,
+    "no adaptation": 0.8304,
+    "no adaptation|sens": 0.5813,
+    "no adaptation|spec": 0.8919,
+    "anchored": 0.9352,
+    "anchored|sens": 0.8302,
+    "anchored|spec": 0.8744,
+    "anchored, skipped below 10 % or above 90 %": 0.9352,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.8302,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8744,
+    "counts from the estimated share, no anchors": 0.923,
+    "counts from the estimated share, no anchors|sens": 0.8177,
+    "counts from the estimated share, no anchors|spec": 0.8698,
+    "estimated share": 0.2863,
+    "true share": 0.5
+   },
+   "0.65": {
+    "pictures": [
+     51,
+     96
+    ],
+    "frozen adaptation": 0.8636,
+    "frozen adaptation|sens": 0.7063,
+    "frozen adaptation|spec": 0.8415,
+    "no adaptation": 0.8273,
+    "no adaptation|sens": 0.6542,
+    "no adaptation|spec": 0.8366,
+    "anchored": 0.9188,
+    "anchored|sens": 0.8156,
+    "anchored|spec": 0.8829,
+    "anchored, skipped below 10 % or above 90 %": 0.9188,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.8156,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8829,
+    "counts from the estimated share, no anchors": 0.885,
+    "counts from the estimated share, no anchors|sens": 0.7604,
+    "counts from the estimated share, no anchors|spec": 0.8683,
+    "estimated share": 0.4526,
+    "true share": 0.6531
+   },
+   "0.80": {
+    "pictures": [
+     24,
+     96
+    ],
+    "frozen adaptation": 0.8366,
+    "frozen adaptation|sens": 0.6854,
+    "frozen adaptation|spec": 0.9214,
+    "no adaptation": 0.8293,
+    "no adaptation|sens": 0.5927,
+    "no adaptation|spec": 0.9214,
+    "anchored": 0.8899,
+    "anchored|sens": 0.7625,
+    "anchored|spec": 0.8857,
+    "anchored, skipped below 10 % or above 90 %": 0.8899,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.7625,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8857,
+    "counts from the estimated share, no anchors": 0.8249,
+    "counts from the estimated share, no anchors|sens": 0.676,
+    "counts from the estimated share, no anchors|spec": 0.9214,
+    "estimated share": 0.4747,
+    "true share": 0.8
+   },
+   "0.95": {
+    "skipped": [
+     5,
+     96
+    ]
+   }
+  },
+  "gumed benign": {
+   "own": {
+    "pictures": [
+     168,
+     151
+    ],
+    "frozen adaptation": 0.8425,
+    "frozen adaptation|sens": 0.5391,
+    "frozen adaptation|spec": 0.8475,
+    "no adaptation": 0.8316,
+    "no adaptation|sens": 0.6033,
+    "no adaptation|spec": 0.8538,
+    "anchored": 0.8984,
+    "anchored|sens": 0.7325,
+    "anchored|spec": 0.85,
+    "anchored, skipped below 10 % or above 90 %": 0.8984,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.7325,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.85,
+    "counts from the estimated share, no anchors": 0.8734,
+    "counts from the estimated share, no anchors|sens": 0.647,
+    "counts from the estimated share, no anchors|spec": 0.8456,
+    "estimated share": 0.2995,
+    "true share": 0.4734
+   },
+   "0.05": {
+    "pictures": [
+     167,
+     9
+    ],
+    "frozen adaptation": 0.734,
+    "frozen adaptation|sens": 0.2556,
+    "frozen adaptation|spec": 0.8739,
+    "no adaptation": 0.8033,
+    "no adaptation|sens": 0.5333,
+    "no adaptation|spec": 0.8548,
+    "anchored": 0.7627,
+    "anchored|sens": 0.3556,
+    "anchored|spec": 0.8611,
+    "anchored, skipped below 10 % or above 90 %": 0.7757,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.4444,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8561,
+    "counts from the estimated share, no anchors": 0.7425,
+    "counts from the estimated share, no anchors|sens": 0.2889,
+    "counts from the estimated share, no anchors|spec": 0.858,
+    "estimated share": 0.0818,
+    "true share": 0.0511
+   },
+   "0.10": {
+    "pictures": [
+     167,
+     19
+    ],
+    "frozen adaptation": 0.7573,
+    "frozen adaptation|sens": 0.3105,
+    "frozen adaptation|spec": 0.8561,
+    "no adaptation": 0.7941,
+    "no adaptation|sens": 0.5421,
+    "no adaptation|spec": 0.849,
+    "anchored": 0.7969,
+    "anchored|sens": 0.4526,
+    "anchored|spec": 0.8822,
+    "anchored, skipped below 10 % or above 90 %": 0.7952,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.4579,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8796,
+    "counts from the estimated share, no anchors": 0.774,
+    "counts from the estimated share, no anchors|sens": 0.4105,
+    "counts from the estimated share, no anchors|spec": 0.8854,
+    "estimated share": 0.109,
+    "true share": 0.1022
+   },
+   "0.20": {
+    "pictures": [
+     168,
+     42
+    ],
+    "frozen adaptation": 0.8193,
+    "frozen adaptation|sens": 0.319,
+    "frozen adaptation|spec": 0.8911,
+    "no adaptation": 0.8327,
+    "no adaptation|sens": 0.5405,
+    "no adaptation|spec": 0.8892,
+    "anchored": 0.876,
+    "anchored|sens": 0.55,
+    "anchored|spec": 0.9139,
+    "anchored, skipped below 10 % or above 90 %": 0.8509,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.5405,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.9025,
+    "counts from the estimated share, no anchors": 0.8503,
+    "counts from the estimated share, no anchors|sens": 0.4881,
+    "counts from the estimated share, no anchors|spec": 0.9057,
+    "estimated share": 0.1122,
+    "true share": 0.2
+   },
+   "0.35": {
+    "pictures": [
+     168,
+     90
+    ],
+    "frozen adaptation": 0.8296,
+    "frozen adaptation|sens": 0.4789,
+    "frozen adaptation|spec": 0.8627,
+    "no adaptation": 0.8362,
+    "no adaptation|sens": 0.6111,
+    "no adaptation|spec": 0.8652,
+    "anchored": 0.908,
+    "anchored|sens": 0.7,
+    "anchored|spec": 0.9051,
+    "anchored, skipped below 10 % or above 90 %": 0.908,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.7,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.9051,
+    "counts from the estimated share, no anchors": 0.8821,
+    "counts from the estimated share, no anchors|sens": 0.6389,
+    "counts from the estimated share, no anchors|spec": 0.8918,
+    "estimated share": 0.2307,
+    "true share": 0.3488
+   },
+   "0.50": {
+    "pictures": [
+     151,
+     151
+    ],
+    "frozen adaptation": 0.8363,
+    "frozen adaptation|sens": 0.6828,
+    "frozen adaptation|spec": 0.783,
+    "no adaptation": 0.8279,
+    "no adaptation|sens": 0.7166,
+    "no adaptation|spec": 0.7816,
+    "anchored": 0.882,
+    "anchored|sens": 0.7841,
+    "anchored|spec": 0.7872,
+    "anchored, skipped below 10 % or above 90 %": 0.882,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.7841,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.7872,
+    "counts from the estimated share, no anchors": 0.8579,
+    "counts from the estimated share, no anchors|sens": 0.7404,
+    "counts from the estimated share, no anchors|spec": 0.7858,
+    "estimated share": 0.4178,
+    "true share": 0.5
+   },
+   "0.65": {
+    "pictures": [
+     81,
+     151
+    ],
+    "frozen adaptation": 0.8361,
+    "frozen adaptation|sens": 0.5411,
+    "frozen adaptation|spec": 0.8577,
+    "no adaptation": 0.8335,
+    "no adaptation|sens": 0.6278,
+    "no adaptation|spec": 0.8352,
+    "anchored": 0.8825,
+    "anchored|sens": 0.7099,
+    "anchored|spec": 0.8493,
+    "anchored, skipped below 10 % or above 90 %": 0.8825,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.7099,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8493,
+    "counts from the estimated share, no anchors": 0.8572,
+    "counts from the estimated share, no anchors|sens": 0.6159,
+    "counts from the estimated share, no anchors|spec": 0.8606,
+    "estimated share": 0.4219,
+    "true share": 0.6509
+   },
+   "0.80": {
+    "pictures": [
+     38,
+     150
+    ],
+    "frozen adaptation": 0.8172,
+    "frozen adaptation|sens": 0.5947,
+    "frozen adaptation|spec": 0.8429,
+    "no adaptation": 0.8144,
+    "no adaptation|sens": 0.6693,
+    "no adaptation|spec": 0.8071,
+    "anchored": 0.8721,
+    "anchored|sens": 0.682,
+    "anchored|spec": 0.85,
+    "anchored, skipped below 10 % or above 90 %": 0.8721,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.682,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.85,
+    "counts from the estimated share, no anchors": 0.8207,
+    "counts from the estimated share, no anchors|sens": 0.5753,
+    "counts from the estimated share, no anchors|spec": 0.8643,
+    "estimated share": 0.5493,
+    "true share": 0.7979
+   },
+   "0.95": {
+    "skipped": [
+     8,
+     150
+    ]
+   }
+  },
+  "cptac": {
+   "own": {
+    "pictures": [
+     69,
+     111
+    ],
+    "frozen adaptation": 0.9952,
+    "frozen adaptation|sens": 0.9847,
+    "frozen adaptation|spec": 0.8424,
+    "no adaptation": 0.9899,
+    "no adaptation|sens": 0.9739,
+    "no adaptation|spec": 0.8356,
+    "anchored": 0.9859,
+    "anchored|sens": 0.9631,
+    "anchored|spec": 0.8339,
+    "anchored, skipped below 10 % or above 90 %": 0.9859,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.9631,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8339,
+    "counts from the estimated share, no anchors": 0.9707,
+    "counts from the estimated share, no anchors|sens": 0.9297,
+    "counts from the estimated share, no anchors|spec": 0.8153,
+    "estimated share": 0.6588,
+    "true share": 0.6167
+   },
+   "0.05": {
+    "skipped": [
+     68,
+     4
+    ]
+   },
+   "0.10": {
+    "pictures": [
+     68,
+     8
+    ],
+    "frozen adaptation": 0.856,
+    "frozen adaptation|sens": 0.4875,
+    "frozen adaptation|spec": 0.9103,
+    "no adaptation": 0.9834,
+    "no adaptation|sens": 0.925,
+    "no adaptation|spec": 0.9431,
+    "anchored": 0.9644,
+    "anchored|sens": 0.875,
+    "anchored|spec": 0.9155,
+    "anchored, skipped below 10 % or above 90 %": 0.9718,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.8875,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.9241,
+    "counts from the estimated share, no anchors": 0.9476,
+    "counts from the estimated share, no anchors|sens": 0.8875,
+    "counts from the estimated share, no anchors|spec": 0.9103,
+    "estimated share": 0.069,
+    "true share": 0.1053
+   },
+   "0.20": {
+    "pictures": [
+     69,
+     17
+    ],
+    "frozen adaptation": 0.961,
+    "frozen adaptation|sens": 0.9176,
+    "frozen adaptation|spec": 0.8119,
+    "no adaptation": 0.9887,
+    "no adaptation|sens": 0.9647,
+    "no adaptation|spec": 0.8695,
+    "anchored": 0.976,
+    "anchored|sens": 0.9294,
+    "anchored|spec": 0.8288,
+    "anchored, skipped below 10 % or above 90 %": 0.976,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.9294,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8288,
+    "counts from the estimated share, no anchors": 0.9463,
+    "counts from the estimated share, no anchors|sens": 0.8235,
+    "counts from the estimated share, no anchors|spec": 0.8339,
+    "estimated share": 0.2412,
+    "true share": 0.1977
+   },
+   "0.35": {
+    "pictures": [
+     69,
+     37
+    ],
+    "frozen adaptation": 0.9942,
+    "frozen adaptation|sens": 0.9892,
+    "frozen adaptation|spec": 0.8475,
+    "no adaptation": 0.9885,
+    "no adaptation|sens": 0.9757,
+    "no adaptation|spec": 0.8695,
+    "anchored": 0.9836,
+    "anchored|sens": 0.9514,
+    "anchored|spec": 0.8339,
+    "anchored, skipped below 10 % or above 90 %": 0.9836,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.9514,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8339,
+    "counts from the estimated share, no anchors": 0.9633,
+    "counts from the estimated share, no anchors|sens": 0.8838,
+    "counts from the estimated share, no anchors|spec": 0.8339,
+    "estimated share": 0.3958,
+    "true share": 0.3491
+   },
+   "0.50": {
+    "pictures": [
+     69,
+     69
+    ],
+    "frozen adaptation": 0.9975,
+    "frozen adaptation|sens": 0.9928,
+    "frozen adaptation|spec": 0.7864,
+    "no adaptation": 0.9899,
+    "no adaptation|sens": 0.9725,
+    "no adaptation|spec": 0.861,
+    "anchored": 0.9845,
+    "anchored|sens": 0.9681,
+    "anchored|spec": 0.7695,
+    "anchored, skipped below 10 % or above 90 %": 0.9845,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.9681,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.7695,
+    "counts from the estimated share, no anchors": 0.9711,
+    "counts from the estimated share, no anchors|sens": 0.9377,
+    "counts from the estimated share, no anchors|spec": 0.7593,
+    "estimated share": 0.5425,
+    "true share": 0.5
+   },
+   "0.65": {
+    "pictures": [
+     60,
+     110
+    ],
+    "frozen adaptation": 0.9938,
+    "frozen adaptation|sens": 0.9782,
+    "frozen adaptation|spec": 0.842,
+    "no adaptation": 0.9897,
+    "no adaptation|sens": 0.9673,
+    "no adaptation|spec": 0.876,
+    "anchored": 0.9898,
+    "anchored|sens": 0.9782,
+    "anchored|spec": 0.852,
+    "anchored, skipped below 10 % or above 90 %": 0.9898,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.9782,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.852,
+    "counts from the estimated share, no anchors": 0.9696,
+    "counts from the estimated share, no anchors|sens": 0.9073,
+    "counts from the estimated share, no anchors|spec": 0.838,
+    "estimated share": 0.6708,
+    "true share": 0.6471
+   },
+   "0.80": {
+    "pictures": [
+     28,
+     110
+    ],
+    "frozen adaptation": 0.9768,
+    "frozen adaptation|sens": 0.9227,
+    "frozen adaptation|spec": 0.9333,
+    "no adaptation": 0.9891,
+    "no adaptation|sens": 0.9627,
+    "no adaptation|spec": 0.8889,
+    "anchored": 0.9934,
+    "anchored|sens": 0.9809,
+    "anchored|spec": 0.8667,
+    "anchored, skipped below 10 % or above 90 %": 0.9934,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.9809,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8667,
+    "counts from the estimated share, no anchors": 0.9518,
+    "counts from the estimated share, no anchors|sens": 0.8136,
+    "counts from the estimated share, no anchors|spec": 0.8944,
+    "estimated share": 0.8255,
+    "true share": 0.7971
+   },
+   "0.95": {
+    "skipped": [
+     6,
+     110
+    ]
+   }
+  },
+  "alexandria400 unseen kept aside": {
+   "own": {
+    "pictures": [
+     480,
+     391
+    ],
+    "frozen adaptation": 1.0,
+    "frozen adaptation|sens": 1.0,
+    "frozen adaptation|spec": 0.8047,
+    "no adaptation": 1.0,
+    "no adaptation|sens": 1.0,
+    "no adaptation|spec": 0.8496,
+    "anchored": 1.0,
+    "anchored|sens": 1.0,
+    "anchored|spec": 0.8255,
+    "anchored, skipped below 10 % or above 90 %": 1.0,
+    "anchored, skipped below 10 % or above 90 %|sens": 1.0,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8255,
+    "counts from the estimated share, no anchors": 1.0,
+    "counts from the estimated share, no anchors|sens": 1.0,
+    "counts from the estimated share, no anchors|spec": 0.8291,
+    "estimated share": 0.4847,
+    "true share": 0.4489
+   },
+   "0.05": {
+    "pictures": [
+     480,
+     25
+    ],
+    "frozen adaptation": 0.9855,
+    "frozen adaptation|sens": 0.952,
+    "frozen adaptation|spec": 0.8394,
+    "no adaptation": 0.9999,
+    "no adaptation|sens": 1.0,
+    "no adaptation|spec": 0.8526,
+    "anchored": 0.9983,
+    "anchored|sens": 1.0,
+    "anchored|spec": 0.8379,
+    "anchored, skipped below 10 % or above 90 %": 0.9982,
+    "anchored, skipped below 10 % or above 90 %|sens": 1.0,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8504,
+    "counts from the estimated share, no anchors": 0.998,
+    "counts from the estimated share, no anchors|sens": 1.0,
+    "counts from the estimated share, no anchors|spec": 0.8332,
+    "estimated share": 0.1035,
+    "true share": 0.0495
+   },
+   "0.10": {
+    "pictures": [
+     480,
+     53
+    ],
+    "frozen adaptation": 1.0,
+    "frozen adaptation|sens": 1.0,
+    "frozen adaptation|spec": 0.8747,
+    "no adaptation": 0.9999,
+    "no adaptation|sens": 1.0,
+    "no adaptation|spec": 0.8789,
+    "anchored": 1.0,
+    "anchored|sens": 1.0,
+    "anchored|spec": 0.8787,
+    "anchored, skipped below 10 % or above 90 %": 1.0,
+    "anchored, skipped below 10 % or above 90 %|sens": 1.0,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8891,
+    "counts from the estimated share, no anchors": 1.0,
+    "counts from the estimated share, no anchors|sens": 1.0,
+    "counts from the estimated share, no anchors|spec": 0.876,
+    "estimated share": 0.1224,
+    "true share": 0.0994
+   },
+   "0.20": {
+    "pictures": [
+     480,
+     120
+    ],
+    "frozen adaptation": 1.0,
+    "frozen adaptation|sens": 1.0,
+    "frozen adaptation|spec": 0.8368,
+    "no adaptation": 1.0,
+    "no adaptation|sens": 1.0,
+    "no adaptation|spec": 0.8606,
+    "anchored": 1.0,
+    "anchored|sens": 0.9883,
+    "anchored|spec": 0.8404,
+    "anchored, skipped below 10 % or above 90 %": 1.0,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.9883,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8404,
+    "counts from the estimated share, no anchors": 0.9999,
+    "counts from the estimated share, no anchors|sens": 0.9892,
+    "counts from the estimated share, no anchors|spec": 0.8396,
+    "estimated share": 0.2382,
+    "true share": 0.2
+   },
+   "0.35": {
+    "pictures": [
+     480,
+     258
+    ],
+    "frozen adaptation": 1.0,
+    "frozen adaptation|sens": 1.0,
+    "frozen adaptation|spec": 0.7509,
+    "no adaptation": 1.0,
+    "no adaptation|sens": 1.0,
+    "no adaptation|spec": 0.8402,
+    "anchored": 1.0,
+    "anchored|sens": 1.0,
+    "anchored|spec": 0.7547,
+    "anchored, skipped below 10 % or above 90 %": 1.0,
+    "anchored, skipped below 10 % or above 90 %|sens": 1.0,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.7547,
+    "counts from the estimated share, no anchors": 1.0,
+    "counts from the estimated share, no anchors|sens": 1.0,
+    "counts from the estimated share, no anchors|spec": 0.7585,
+    "estimated share": 0.3973,
+    "true share": 0.3496
+   },
+   "0.50": {
+    "pictures": [
+     391,
+     391
+    ],
+    "frozen adaptation": 1.0,
+    "frozen adaptation|sens": 1.0,
+    "frozen adaptation|spec": 0.8184,
+    "no adaptation": 1.0,
+    "no adaptation|sens": 1.0,
+    "no adaptation|spec": 0.8835,
+    "anchored": 1.0,
+    "anchored|sens": 1.0,
+    "anchored|spec": 0.8381,
+    "anchored, skipped below 10 % or above 90 %": 1.0,
+    "anchored, skipped below 10 % or above 90 %|sens": 1.0,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8381,
+    "counts from the estimated share, no anchors": 1.0,
+    "counts from the estimated share, no anchors|sens": 1.0,
+    "counts from the estimated share, no anchors|spec": 0.8417,
+    "estimated share": 0.5155,
+    "true share": 0.5
+   },
+   "0.65": {
+    "pictures": [
+     210,
+     391
+    ],
+    "frozen adaptation": 1.0,
+    "frozen adaptation|sens": 1.0,
+    "frozen adaptation|spec": 0.8415,
+    "no adaptation": 1.0,
+    "no adaptation|sens": 1.0,
+    "no adaptation|spec": 0.855,
+    "anchored": 1.0,
+    "anchored|sens": 1.0,
+    "anchored|spec": 0.852,
+    "anchored, skipped below 10 % or above 90 %": 1.0,
+    "anchored, skipped below 10 % or above 90 %|sens": 1.0,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.852,
+    "counts from the estimated share, no anchors": 1.0,
+    "counts from the estimated share, no anchors|sens": 0.9997,
+    "counts from the estimated share, no anchors|spec": 0.842,
+    "estimated share": 0.6785,
+    "true share": 0.6506
+   },
+   "0.80": {
+    "pictures": [
+     98,
+     390
+    ],
+    "frozen adaptation": 1.0,
+    "frozen adaptation|sens": 1.0,
+    "frozen adaptation|spec": 0.842,
+    "no adaptation": 1.0,
+    "no adaptation|sens": 1.0,
+    "no adaptation|spec": 0.842,
+    "anchored": 1.0,
+    "anchored|sens": 1.0,
+    "anchored|spec": 0.8284,
+    "anchored, skipped below 10 % or above 90 %": 1.0,
+    "anchored, skipped below 10 % or above 90 %|sens": 1.0,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8205,
+    "counts from the estimated share, no anchors": 1.0,
+    "counts from the estimated share, no anchors|sens": 1.0,
+    "counts from the estimated share, no anchors|spec": 0.8364,
+    "estimated share": 0.8278,
+    "true share": 0.7992
+   },
+   "0.95": {
+    "pictures": [
+     21,
+     390
+    ],
+    "frozen adaptation": 0.9978,
+    "frozen adaptation|sens": 0.9962,
+    "frozen adaptation|spec": 0.8091,
+    "no adaptation": 1.0,
+    "no adaptation|sens": 1.0,
+    "no adaptation|spec": 0.9,
+    "anchored": 1.0,
+    "anchored|sens": 1.0,
+    "anchored|spec": 0.8636,
+    "anchored, skipped below 10 % or above 90 %": 1.0,
+    "anchored, skipped below 10 % or above 90 %|sens": 1.0,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.9,
+    "counts from the estimated share, no anchors": 1.0,
+    "counts from the estimated share, no anchors|sens": 0.9997,
+    "counts from the estimated share, no anchors|spec": 0.8455,
+    "estimated share": 0.9726,
+    "true share": 0.9489
+   }
+  },
+  "gumed non-tumour": {
+   "own": {
+    "pictures": [
+     126,
+     151
+    ],
+    "frozen adaptation": 0.9001,
+    "frozen adaptation|sens": 0.7397,
+    "frozen adaptation|spec": 0.8733,
+    "no adaptation": 0.8423,
+    "no adaptation|sens": 0.7093,
+    "no adaptation|spec": 0.8698,
+    "anchored": 0.8912,
+    "anchored|sens": 0.7477,
+    "anchored|spec": 0.8638,
+    "anchored, skipped below 10 % or above 90 %": 0.8912,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.7477,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8638,
+    "counts from the estimated share, no anchors": 0.8793,
+    "counts from the estimated share, no anchors|sens": 0.7073,
+    "counts from the estimated share, no anchors|spec": 0.8802,
+    "estimated share": 0.3974,
+    "true share": 0.5451
+   },
+   "0.05": {
+    "pictures": [
+     125,
+     7
+    ],
+    "frozen adaptation": 0.6107,
+    "frozen adaptation|sens": 0.0571,
+    "frozen adaptation|spec": 0.9157,
+    "no adaptation": 0.8236,
+    "no adaptation|sens": 0.5714,
+    "no adaptation|spec": 0.9348,
+    "anchored": 0.8081,
+    "anchored|sens": 0.5286,
+    "anchored|spec": 0.9383,
+    "anchored, skipped below 10 % or above 90 %": 0.8081,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.5286,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.9383,
+    "counts from the estimated share, no anchors": 0.801,
+    "counts from the estimated share, no anchors|sens": 0.4857,
+    "counts from the estimated share, no anchors|spec": 0.9374,
+    "estimated share": 0.0224,
+    "true share": 0.053
+   },
+   "0.10": {
+    "pictures": [
+     126,
+     14
+    ],
+    "frozen adaptation": 0.6422,
+    "frozen adaptation|sens": 0.1786,
+    "frozen adaptation|spec": 0.8448,
+    "no adaptation": 0.7874,
+    "no adaptation|sens": 0.5786,
+    "no adaptation|spec": 0.8388,
+    "anchored": 0.7872,
+    "anchored|sens": 0.5857,
+    "anchored|spec": 0.8448,
+    "anchored, skipped below 10 % or above 90 %": 0.7831,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.6071,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8336,
+    "counts from the estimated share, no anchors": 0.7714,
+    "counts from the estimated share, no anchors|sens": 0.5071,
+    "counts from the estimated share, no anchors|spec": 0.8517,
+    "estimated share": 0.1291,
+    "true share": 0.1
+   },
+   "0.20": {
+    "pictures": [
+     126,
+     31
+    ],
+    "frozen adaptation": 0.7296,
+    "frozen adaptation|sens": 0.3613,
+    "frozen adaptation|spec": 0.8819,
+    "no adaptation": 0.8198,
+    "no adaptation|sens": 0.6129,
+    "no adaptation|spec": 0.8905,
+    "anchored": 0.8499,
+    "anchored|sens": 0.6484,
+    "anchored|spec": 0.8776,
+    "anchored, skipped below 10 % or above 90 %": 0.8459,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.629,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8974,
+    "counts from the estimated share, no anchors": 0.8426,
+    "counts from the estimated share, no anchors|sens": 0.6323,
+    "counts from the estimated share, no anchors|spec": 0.8914,
+    "estimated share": 0.1285,
+    "true share": 0.1975
+   },
+   "0.35": {
+    "pictures": [
+     125,
+     68
+    ],
+    "frozen adaptation": 0.8947,
+    "frozen adaptation|sens": 0.7118,
+    "frozen adaptation|spec": 0.8991,
+    "no adaptation": 0.8447,
+    "no adaptation|sens": 0.6662,
+    "no adaptation|spec": 0.9243,
+    "anchored": 0.8946,
+    "anchored|sens": 0.75,
+    "anchored|spec": 0.8791,
+    "anchored, skipped below 10 % or above 90 %": 0.8946,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.75,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8791,
+    "counts from the estimated share, no anchors": 0.8879,
+    "counts from the estimated share, no anchors|sens": 0.7397,
+    "counts from the estimated share, no anchors|spec": 0.8878,
+    "estimated share": 0.2168,
+    "true share": 0.3523
+   },
+   "0.50": {
+    "pictures": [
+     126,
+     126
+    ],
+    "frozen adaptation": 0.9029,
+    "frozen adaptation|sens": 0.7262,
+    "frozen adaptation|spec": 0.8793,
+    "no adaptation": 0.8382,
+    "no adaptation|sens": 0.7111,
+    "no adaptation|spec": 0.8793,
+    "anchored": 0.8892,
+    "anchored|sens": 0.723,
+    "anchored|spec": 0.8836,
+    "anchored, skipped below 10 % or above 90 %": 0.8892,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.723,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8836,
+    "counts from the estimated share, no anchors": 0.8804,
+    "counts from the estimated share, no anchors|sens": 0.7,
+    "counts from the estimated share, no anchors|spec": 0.8983,
+    "estimated share": 0.3646,
+    "true share": 0.5
+   },
+   "0.65": {
+    "pictures": [
+     81,
+     151
+    ],
+    "frozen adaptation": 0.8932,
+    "frozen adaptation|sens": 0.7477,
+    "frozen adaptation|spec": 0.8563,
+    "no adaptation": 0.8372,
+    "no adaptation|sens": 0.7272,
+    "no adaptation|spec": 0.8746,
+    "anchored": 0.8766,
+    "anchored|sens": 0.7411,
+    "anchored|spec": 0.8394,
+    "anchored, skipped below 10 % or above 90 %": 0.8766,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.7411,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8394,
+    "counts from the estimated share, no anchors": 0.8583,
+    "counts from the estimated share, no anchors|sens": 0.7113,
+    "counts from the estimated share, no anchors|spec": 0.8451,
+    "estimated share": 0.483,
+    "true share": 0.6509
+   },
+   "0.80": {
+    "pictures": [
+     38,
+     150
+    ],
+    "frozen adaptation": 0.8633,
+    "frozen adaptation|sens": 0.7193,
+    "frozen adaptation|spec": 0.8571,
+    "no adaptation": 0.8361,
+    "no adaptation|sens": 0.6993,
+    "no adaptation|spec": 0.8786,
+    "anchored": 0.8547,
+    "anchored|sens": 0.7107,
+    "anchored|spec": 0.8429,
+    "anchored, skipped below 10 % or above 90 %": 0.8547,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.7107,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8429,
+    "counts from the estimated share, no anchors": 0.8134,
+    "counts from the estimated share, no anchors|sens": 0.64,
+    "counts from the estimated share, no anchors|spec": 0.8464,
+    "estimated share": 0.5649,
+    "true share": 0.7979
+   },
+   "0.95": {
+    "skipped": [
+     8,
+     150
+    ]
+   }
+  },
+  "sinai normal": {
+   "own": {
+    "pictures": [
+     71,
+     96
+    ],
+    "frozen adaptation": 0.9717,
+    "frozen adaptation|sens": 0.9125,
+    "frozen adaptation|spec": 0.8639,
+    "no adaptation": 0.9229,
+    "no adaptation|sens": 0.7979,
+    "no adaptation|spec": 0.8852,
+    "anchored": 0.9703,
+    "anchored|sens": 0.9125,
+    "anchored|spec": 0.859,
+    "anchored, skipped below 10 % or above 90 %": 0.9703,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.9125,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.859,
+    "counts from the estimated share, no anchors": 0.9567,
+    "counts from the estimated share, no anchors|sens": 0.874,
+    "counts from the estimated share, no anchors|spec": 0.8721,
+    "estimated share": 0.4805,
+    "true share": 0.5749
+   },
+   "0.05": {
+    "skipped": [
+     70,
+     4
+    ]
+   },
+   "0.10": {
+    "pictures": [
+     70,
+     8
+    ],
+    "frozen adaptation": 0.7585,
+    "frozen adaptation|sens": 0.4375,
+    "frozen adaptation|spec": 0.8483,
+    "no adaptation": 0.8621,
+    "no adaptation|sens": 0.6875,
+    "no adaptation|spec": 0.8867,
+    "anchored": 0.899,
+    "anchored|sens": 0.7125,
+    "anchored|spec": 0.9017,
+    "anchored, skipped below 10 % or above 90 %": 0.899,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.7125,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.9017,
+    "counts from the estimated share, no anchors": 0.895,
+    "counts from the estimated share, no anchors|sens": 0.725,
+    "counts from the estimated share, no anchors|spec": 0.885,
+    "estimated share": 0.0987,
+    "true share": 0.1026
+   },
+   "0.20": {
+    "pictures": [
+     70,
+     18
+    ],
+    "frozen adaptation": 0.9324,
+    "frozen adaptation|sens": 0.8556,
+    "frozen adaptation|spec": 0.795,
+    "no adaptation": 0.9172,
+    "no adaptation|sens": 0.7833,
+    "no adaptation|spec": 0.8533,
+    "anchored": 0.9707,
+    "anchored|sens": 0.8667,
+    "anchored|spec": 0.86,
+    "anchored, skipped below 10 % or above 90 %": 0.9707,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.8667,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.86,
+    "counts from the estimated share, no anchors": 0.9625,
+    "counts from the estimated share, no anchors|sens": 0.8611,
+    "counts from the estimated share, no anchors|spec": 0.865,
+    "estimated share": 0.2151,
+    "true share": 0.2045
+   },
+   "0.35": {
+    "pictures": [
+     71,
+     38
+    ],
+    "frozen adaptation": 0.975,
+    "frozen adaptation|sens": 0.9105,
+    "frozen adaptation|spec": 0.8443,
+    "no adaptation": 0.9175,
+    "no adaptation|sens": 0.7974,
+    "no adaptation|spec": 0.8656,
+    "anchored": 0.9763,
+    "anchored|sens": 0.9316,
+    "anchored|spec": 0.8197,
+    "anchored, skipped below 10 % or above 90 %": 0.9763,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.9316,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8197,
+    "counts from the estimated share, no anchors": 0.972,
+    "counts from the estimated share, no anchors|sens": 0.9211,
+    "counts from the estimated share, no anchors|spec": 0.8344,
+    "estimated share": 0.321,
+    "true share": 0.3486
+   },
+   "0.50": {
+    "pictures": [
+     71,
+     71
+    ],
+    "frozen adaptation": 0.9718,
+    "frozen adaptation|sens": 0.9282,
+    "frozen adaptation|spec": 0.8574,
+    "no adaptation": 0.9226,
+    "no adaptation|sens": 0.8282,
+    "no adaptation|spec": 0.8689,
+    "anchored": 0.975,
+    "anchored|sens": 0.9352,
+    "anchored|spec": 0.8689,
+    "anchored, skipped below 10 % or above 90 %": 0.975,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.9352,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8689,
+    "counts from the estimated share, no anchors": 0.9643,
+    "counts from the estimated share, no anchors|sens": 0.9155,
+    "counts from the estimated share, no anchors|spec": 0.8672,
+    "estimated share": 0.4512,
+    "true share": 0.5
+   },
+   "0.65": {
+    "pictures": [
+     51,
+     96
+    ],
+    "frozen adaptation": 0.9477,
+    "frozen adaptation|sens": 0.8917,
+    "frozen adaptation|spec": 0.8,
+    "no adaptation": 0.9171,
+    "no adaptation|sens": 0.8208,
+    "no adaptation|spec": 0.8829,
+    "anchored": 0.9614,
+    "anchored|sens": 0.9208,
+    "anchored|spec": 0.8293,
+    "anchored, skipped below 10 % or above 90 %": 0.9614,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.9208,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8293,
+    "counts from the estimated share, no anchors": 0.941,
+    "counts from the estimated share, no anchors|sens": 0.8875,
+    "counts from the estimated share, no anchors|spec": 0.8317,
+    "estimated share": 0.5669,
+    "true share": 0.6531
+   },
+   "0.80": {
+    "pictures": [
+     24,
+     96
+    ],
+    "frozen adaptation": 0.893,
+    "frozen adaptation|sens": 0.7792,
+    "frozen adaptation|spec": 0.8429,
+    "no adaptation": 0.9112,
+    "no adaptation|sens": 0.7948,
+    "no adaptation|spec": 0.8714,
+    "anchored": 0.9395,
+    "anchored|sens": 0.8625,
+    "anchored|spec": 0.85,
+    "anchored, skipped below 10 % or above 90 %": 0.9395,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.8625,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.85,
+    "counts from the estimated share, no anchors": 0.8705,
+    "counts from the estimated share, no anchors|sens": 0.7552,
+    "counts from the estimated share, no anchors|spec": 0.8429,
+    "estimated share": 0.6778,
+    "true share": 0.8
+   },
+   "0.95": {
+    "skipped": [
+     5,
+     96
+    ]
+   }
+  },
+  "alexandria100 kept aside": {
+   "own": {
+    "pictures": [
+     424,
+     421
+    ],
+    "frozen adaptation": 0.9752,
+    "frozen adaptation|sens": 0.9444,
+    "frozen adaptation|spec": 0.8345,
+    "no adaptation": 0.9654,
+    "no adaptation|sens": 0.9088,
+    "no adaptation|spec": 0.8592,
+    "anchored": 0.9769,
+    "anchored|sens": 0.9556,
+    "anchored|spec": 0.8225,
+    "anchored, skipped below 10 % or above 90 %": 0.9769,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.9556,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8225,
+    "counts from the estimated share, no anchors": 0.9756,
+    "counts from the estimated share, no anchors|sens": 0.9504,
+    "counts from the estimated share, no anchors|spec": 0.8237,
+    "estimated share": 0.4756,
+    "true share": 0.4982
+   },
+   "0.05": {
+    "pictures": [
+     424,
+     22
+    ],
+    "frozen adaptation": 0.939,
+    "frozen adaptation|sens": 0.8818,
+    "frozen adaptation|spec": 0.8164,
+    "no adaptation": 0.9644,
+    "no adaptation|sens": 0.9455,
+    "no adaptation|spec": 0.8152,
+    "anchored": 0.9563,
+    "anchored|sens": 0.9318,
+    "anchored|spec": 0.8164,
+    "anchored, skipped below 10 % or above 90 %": 0.9536,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.9273,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8159,
+    "counts from the estimated share, no anchors": 0.9544,
+    "counts from the estimated share, no anchors|sens": 0.9273,
+    "counts from the estimated share, no anchors|spec": 0.815,
+    "estimated share": 0.1369,
+    "true share": 0.0493
+   },
+   "0.10": {
+    "pictures": [
+     424,
+     47
+    ],
+    "frozen adaptation": 0.9425,
+    "frozen adaptation|sens": 0.7745,
+    "frozen adaptation|spec": 0.849,
+    "no adaptation": 0.9591,
+    "no adaptation|sens": 0.8681,
+    "no adaptation|spec": 0.8519,
+    "anchored": 0.9631,
+    "anchored|sens": 0.8745,
+    "anchored|spec": 0.8481,
+    "anchored, skipped below 10 % or above 90 %": 0.9609,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.866,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8505,
+    "counts from the estimated share, no anchors": 0.96,
+    "counts from the estimated share, no anchors|sens": 0.8617,
+    "counts from the estimated share, no anchors|spec": 0.8568,
+    "estimated share": 0.1384,
+    "true share": 0.0998
+   },
+   "0.20": {
+    "pictures": [
+     424,
+     106
+    ],
+    "frozen adaptation": 0.9593,
+    "frozen adaptation|sens": 0.8774,
+    "frozen adaptation|spec": 0.8729,
+    "no adaptation": 0.9674,
+    "no adaptation|sens": 0.9274,
+    "no adaptation|spec": 0.8522,
+    "anchored": 0.9778,
+    "anchored|sens": 0.9406,
+    "anchored|spec": 0.872,
+    "anchored, skipped below 10 % or above 90 %": 0.9778,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.9406,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.872,
+    "counts from the estimated share, no anchors": 0.9753,
+    "counts from the estimated share, no anchors|sens": 0.9321,
+    "counts from the estimated share, no anchors|spec": 0.8713,
+    "estimated share": 0.2297,
+    "true share": 0.2
+   },
+   "0.35": {
+    "pictures": [
+     424,
+     228
+    ],
+    "frozen adaptation": 0.9671,
+    "frozen adaptation|sens": 0.9127,
+    "frozen adaptation|spec": 0.8278,
+    "no adaptation": 0.9653,
+    "no adaptation|sens": 0.9224,
+    "no adaptation|spec": 0.8203,
+    "anchored": 0.9777,
+    "anchored|sens": 0.9474,
+    "anchored|spec": 0.814,
+    "anchored, skipped below 10 % or above 90 %": 0.9777,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.9474,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.814,
+    "counts from the estimated share, no anchors": 0.9745,
+    "counts from the estimated share, no anchors|sens": 0.9408,
+    "counts from the estimated share, no anchors|spec": 0.8191,
+    "estimated share": 0.3816,
+    "true share": 0.3497
+   },
+   "0.50": {
+    "pictures": [
+     421,
+     421
+    ],
+    "frozen adaptation": 0.9766,
+    "frozen adaptation|sens": 0.9197,
+    "frozen adaptation|spec": 0.8859,
+    "no adaptation": 0.9654,
+    "no adaptation|sens": 0.8976,
+    "no adaptation|spec": 0.8737,
+    "anchored": 0.9793,
+    "anchored|sens": 0.9302,
+    "anchored|spec": 0.8861,
+    "anchored, skipped below 10 % or above 90 %": 0.9793,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.9302,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8861,
+    "counts from the estimated share, no anchors": 0.9766,
+    "counts from the estimated share, no anchors|sens": 0.9195,
+    "counts from the estimated share, no anchors|spec": 0.8842,
+    "estimated share": 0.4629,
+    "true share": 0.5
+   },
+   "0.65": {
+    "pictures": [
+     226,
+     421
+    ],
+    "frozen adaptation": 0.974,
+    "frozen adaptation|sens": 0.929,
+    "frozen adaptation|spec": 0.8565,
+    "no adaptation": 0.9644,
+    "no adaptation|sens": 0.9169,
+    "no adaptation|spec": 0.8292,
+    "anchored": 0.9787,
+    "anchored|sens": 0.9458,
+    "anchored|spec": 0.8403,
+    "anchored, skipped below 10 % or above 90 %": 0.9787,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.9458,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8403,
+    "counts from the estimated share, no anchors": 0.9753,
+    "counts from the estimated share, no anchors|sens": 0.9361,
+    "counts from the estimated share, no anchors|spec": 0.8417,
+    "estimated share": 0.6265,
+    "true share": 0.6507
+   },
+   "0.80": {
+    "pictures": [
+     105,
+     421
+    ],
+    "frozen adaptation": 0.9542,
+    "frozen adaptation|sens": 0.9052,
+    "frozen adaptation|spec": 0.8358,
+    "no adaptation": 0.9586,
+    "no adaptation|sens": 0.929,
+    "no adaptation|spec": 0.8211,
+    "anchored": 0.9764,
+    "anchored|sens": 0.952,
+    "anchored|spec": 0.8358,
+    "anchored, skipped below 10 % or above 90 %": 0.9764,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.952,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8358,
+    "counts from the estimated share, no anchors": 0.9736,
+    "counts from the estimated share, no anchors|sens": 0.9473,
+    "counts from the estimated share, no anchors|spec": 0.8358,
+    "estimated share": 0.7677,
+    "true share": 0.8004
+   },
+   "0.95": {
+    "pictures": [
+     22,
+     421
+    ],
+    "frozen adaptation": 0.9098,
+    "frozen adaptation|sens": 0.799,
+    "frozen adaptation|spec": 0.8583,
+    "no adaptation": 0.9518,
+    "no adaptation|sens": 0.8765,
+    "no adaptation|spec": 0.8833,
+    "anchored": 0.9541,
+    "anchored|sens": 0.8812,
+    "anchored|spec": 0.8667,
+    "anchored, skipped below 10 % or above 90 %": 0.9481,
+    "anchored, skipped below 10 % or above 90 %|sens": 0.8789,
+    "anchored, skipped below 10 % or above 90 %|spec": 0.8667,
+    "counts from the estimated share, no anchors": 0.9274,
+    "counts from the estimated share, no anchors|sens": 0.828,
+    "counts from the estimated share, no anchors|spec": 0.875,
+    "estimated share": 0.8394,
+    "true share": 0.9503
+   }
+  }
+ }
+}

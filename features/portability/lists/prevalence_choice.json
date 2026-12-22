@@ -1,0 +1,32 @@
+{
+ "recipe": "anchored, skipped below 10 % or above 90 %",
+ "chosen_on": "the nine scoreboard rows only (development), by the rule in docs/portability/ROBUSTNESS.md, fifth plan",
+ "score": {
+  "frozen adaptation": {
+   "mean worst over shares": 0.8928,
+   "mean difference at own share from frozen": 0.0,
+   "eligible": true
+  },
+  "no adaptation": {
+   "mean worst over shares": 0.9112,
+   "mean difference at own share from frozen": -0.0137,
+   "eligible": false
+  },
+  "anchored": {
+   "mean worst over shares": 0.9138,
+   "mean difference at own share from frozen": 0.0058,
+   "eligible": true
+  },
+  "anchored, skipped below 10 % or above 90 %": {
+   "mean worst over shares": 0.9145,
+   "mean difference at own share from frozen": 0.0058,
+   "eligible": true
+  },
+  "counts from the estimated share, no anchors": {
+   "mean worst over shares": 0.9085,
+   "mean difference at own share from frozen": 0.0005,
+   "eligible": true
+  }
+ },
+ "date": "2026-12-19"
+}

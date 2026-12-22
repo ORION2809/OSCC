@@ -211,6 +211,8 @@ python tools/portability/new_lab_check.py scores    # new_lab.py computes the fr
 python tools/portability/collection_counts.py       # counts for the manuscript's table of collections
 python tools/portability/paper_numbers.py           # docs/portability/PAPER_NUMBERS.md from the evidence files
 python tools/portability/figures.py                 # docs/portability/figures/ from the evidence files
+python tools/portability/robustness.py              # fourth plan: ablation, share of cancer, label-free self-estimate (ROBUSTNESS.md)
+python tools/portability/prevalence_guard.py develop   # fifth plan: anchored adaptation, development (then: confirm)
 python tools/portability/sync_stores.py save        # after computing new features: copy them back, then commit
 ```
 
