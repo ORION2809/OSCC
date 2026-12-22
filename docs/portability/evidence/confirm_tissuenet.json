@@ -1,0 +1,448 @@
+{
+ "slides": {
+  "benign": 92,
+  "high_grade": 30,
+  "invasive": 44,
+  "low_grade": 26
+ },
+ "slides_not_read": [
+  {
+   "id": "S11_B0007.tif",
+   "cls": "benign",
+   "mpp_table": 0.24253472685813904
+  },
+  {
+   "id": "S11_B0105.tif",
+   "cls": "low_grade",
+   "mpp_table": 0.24253472685813904
+  },
+  {
+   "id": "S11_B0130.tif",
+   "cls": "low_grade",
+   "mpp_table": 0.24253472685813904
+  },
+  {
+   "id": "S11_B0192.tif",
+   "cls": "benign",
+   "mpp_table": 0.24253472685813904
+  },
+  {
+   "id": "S11_B0205.tif",
+   "cls": "benign",
+   "mpp_table": 0.24253472685813904
+  },
+  {
+   "id": "S11_B0254.tif",
+   "cls": "benign",
+   "mpp_table": 0.24253472685813904
+  },
+  {
+   "id": "S11_B0280.tif",
+   "cls": "benign",
+   "mpp_table": 0.24253472685813904
+  },
+  {
+   "id": "S11_B0303.tif",
+   "cls": "benign",
+   "mpp_table": 0.24253472685813904
+  },
+  {
+   "id": "S11_B0307.tif",
+   "cls": "benign",
+   "mpp_table": 0.24253472685813904
+  },
+  {
+   "id": "S11_B0312.tif",
+   "cls": "low_grade",
+   "mpp_table": 0.24253472685813904
+  },
+  {
+   "id": "S11_B0319.tif",
+   "cls": "benign",
+   "mpp_table": 0.24253472685813904
+  },
+  {
+   "id": "S11_B0374.tif",
+   "cls": "high_grade",
+   "mpp_table": 0.24253472685813904
+  },
+  {
+   "id": "S11_B0418.tif",
+   "cls": "benign",
+   "mpp_table": 0.24253472685813904
+  }
+ ],
+ "rehearsal_on_gdansk": false,
+ "tiles_lowest_median_highest": {
+  "benign": [
+   3,
+   57,
+   64
+  ],
+  "high_grade": [
+   3,
+   59,
+   64
+  ],
+  "invasive": [
+   40,
+   64,
+   64
+  ],
+  "low_grade": [
+   4,
+   64,
+   64
+  ]
+ },
+ "benign against invasive": {
+  "slides_not_invasive": 92,
+  "slides_invasive": 44,
+  "auroc": {
+   "combination, 16 tiles, top 30%": [
+    0.9789,
+    0.953,
+    0.9966
+   ],
+   "frozen self-teaching, 16 tiles, top 30%": [
+    0.9896,
+    0.9725,
+    0.999
+   ],
+   "anchored step, 16 tiles, top 30%": [
+    0.9823,
+    0.9596,
+    0.9972
+   ],
+   "trained inside, 16 tiles, top 30%": [
+    0.9958,
+    0.9845,
+    1.0
+   ],
+   "combination, 64 tiles, highest tile": [
+    0.9893,
+    0.976,
+    0.9984
+   ],
+   "frozen self-teaching, 64 tiles, highest tile": [
+    0.9896,
+    0.9708,
+    0.9994
+   ],
+   "anchored step, 64 tiles, highest tile": [
+    0.9919,
+    0.9803,
+    0.9991
+   ],
+   "trained inside, 64 tiles, highest tile": [
+    0.9964,
+    0.9881,
+    1.0
+   ]
+  },
+  "differences": {
+   "combination, 64 tiles, highest tile minus combination, 16 tiles, top 30%": [
+    0.0104,
+    0.0,
+    0.0266
+   ],
+   "frozen self-teaching, 64 tiles, highest tile minus frozen self-teaching, 16 tiles, top 30%": [
+    0.0,
+    -0.0055,
+    0.0052
+   ],
+   "anchored step, 64 tiles, highest tile minus anchored step, 16 tiles, top 30%": [
+    0.0096,
+    0.001,
+    0.0231
+   ],
+   "anchored step, 16 tiles, top 30% minus frozen self-teaching, 16 tiles, top 30%": [
+    -0.0073,
+    -0.0193,
+    0.0002
+   ],
+   "anchored step, 16 tiles, top 30% minus combination, 16 tiles, top 30%": [
+    0.0034,
+    -0.0006,
+    0.0096
+   ],
+   "anchored step, 64 tiles, highest tile minus frozen self-teaching, 64 tiles, highest tile": [
+    0.0023,
+    -0.0035,
+    0.0129
+   ],
+   "anchored step, 64 tiles, highest tile minus combination, 64 tiles, highest tile": [
+    0.0026,
+    0.0001,
+    0.0062
+   ],
+   "anchored step, 16 tiles, top 30% minus trained inside, 16 tiles, top 30%": [
+    -0.0136,
+    -0.0291,
+    -0.0026
+   ],
+   "anchored step, 64 tiles, highest tile minus trained inside, 64 tiles, highest tile": [
+    -0.0045,
+    -0.0116,
+    0.0013
+   ]
+  },
+  "sensitivity_specificity_ten_slides": {
+   "combination, 16 tiles, top 30%": [
+    0.932,
+    0.886
+   ],
+   "frozen self-teaching, 16 tiles, top 30%": [
+    0.962,
+    0.896
+   ],
+   "anchored step, 16 tiles, top 30%": [
+    0.935,
+    0.888
+   ],
+   "combination, 64 tiles, highest tile": [
+    0.947,
+    0.895
+   ],
+   "frozen self-teaching, 64 tiles, highest tile": [
+    0.961,
+    0.898
+   ],
+   "anchored step, 64 tiles, highest tile": [
+    0.949,
+    0.902
+   ]
+  }
+ },
+ "benign against invasive, a tenth invasive": {
+  "slides_not_invasive": 92,
+  "slides_invasive": 10,
+  "auroc": {
+   "combination, 16 tiles, top 30%": [
+    0.9718,
+    0.94,
+    0.996
+   ],
+   "frozen self-teaching, 16 tiles, top 30%": [
+    0.9095,
+    0.8583,
+    0.9533
+   ],
+   "anchored step, 16 tiles, top 30%": [
+    0.9718,
+    0.94,
+    0.996
+   ],
+   "combination, 64 tiles, highest tile": [
+    0.9849,
+    0.9662,
+    0.9982
+   ],
+   "frozen self-teaching, 64 tiles, highest tile": [
+    0.917,
+    0.8662,
+    0.9605
+   ],
+   "anchored step, 64 tiles, highest tile": [
+    0.9848,
+    0.9662,
+    0.9982
+   ]
+  },
+  "differences": {
+   "combination, 64 tiles, highest tile minus combination, 16 tiles, top 30%": [
+    0.0131,
+    -0.0001,
+    0.0325
+   ],
+   "frozen self-teaching, 64 tiles, highest tile minus frozen self-teaching, 16 tiles, top 30%": [
+    0.0076,
+    -0.0161,
+    0.0319
+   ],
+   "anchored step, 64 tiles, highest tile minus anchored step, 16 tiles, top 30%": [
+    0.013,
+    -0.0001,
+    0.0322
+   ],
+   "anchored step, 16 tiles, top 30% minus frozen self-teaching, 16 tiles, top 30%": [
+    0.0623,
+    0.0319,
+    0.1003
+   ],
+   "anchored step, 16 tiles, top 30% minus combination, 16 tiles, top 30%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anchored step, 64 tiles, highest tile minus frozen self-teaching, 64 tiles, highest tile": [
+    0.0678,
+    0.0349,
+    0.1057
+   ],
+   "anchored step, 64 tiles, highest tile minus combination, 64 tiles, highest tile": [
+    -0.0001,
+    -0.0003,
+    0.0
+   ]
+  },
+  "sensitivity_specificity_ten_slides": {
+   "combination, 16 tiles, top 30%": [
+    0.91,
+    0.846
+   ],
+   "frozen self-teaching, 16 tiles, top 30%": [
+    0.735,
+    0.848
+   ],
+   "anchored step, 16 tiles, top 30%": [
+    0.91,
+    0.846
+   ],
+   "combination, 64 tiles, highest tile": [
+    0.93,
+    0.862
+   ],
+   "frozen self-teaching, 64 tiles, highest tile": [
+    0.715,
+    0.867
+   ],
+   "anchored step, 64 tiles, highest tile": [
+    0.93,
+    0.862
+   ]
+  }
+ },
+ "low grade against invasive": {
+  "combination, 64 tiles, highest tile": 0.9764,
+  "slides_not_invasive": 26
+ },
+ "high grade against invasive": {
+  "combination, 64 tiles, highest tile": 0.9568,
+  "slides_not_invasive": 30
+ },
+ "all non-invasive against invasive": {
+  "slides_not_invasive": 148,
+  "slides_invasive": 44,
+  "auroc": {
+   "combination, 16 tiles, top 30%": [
+    0.9705,
+    0.9386,
+    0.9925
+   ],
+   "frozen self-teaching, 16 tiles, top 30%": [
+    0.955,
+    0.9222,
+    0.9808
+   ],
+   "anchored step, 16 tiles, top 30%": [
+    0.971,
+    0.9407,
+    0.9925
+   ],
+   "trained inside, 16 tiles, top 30%": [
+    0.9944,
+    0.9839,
+    1.0
+   ],
+   "combination, 64 tiles, highest tile": [
+    0.9804,
+    0.9578,
+    0.9952
+   ],
+   "frozen self-teaching, 64 tiles, highest tile": [
+    0.9671,
+    0.9391,
+    0.9887
+   ],
+   "anchored step, 64 tiles, highest tile": [
+    0.9818,
+    0.9604,
+    0.9954
+   ],
+   "trained inside, 64 tiles, highest tile": [
+    0.9905,
+    0.9757,
+    0.9998
+   ]
+  },
+  "differences": {
+   "combination, 64 tiles, highest tile minus combination, 16 tiles, top 30%": [
+    0.0099,
+    -0.0002,
+    0.0245
+   ],
+   "frozen self-teaching, 64 tiles, highest tile minus frozen self-teaching, 16 tiles, top 30%": [
+    0.0121,
+    -0.0014,
+    0.0282
+   ],
+   "anchored step, 64 tiles, highest tile minus anchored step, 16 tiles, top 30%": [
+    0.0107,
+    0.0008,
+    0.0257
+   ],
+   "anchored step, 16 tiles, top 30% minus frozen self-teaching, 16 tiles, top 30%": [
+    0.0161,
+    -0.0014,
+    0.0354
+   ],
+   "anchored step, 16 tiles, top 30% minus combination, 16 tiles, top 30%": [
+    0.0006,
+    -0.0011,
+    0.0027
+   ],
+   "anchored step, 64 tiles, highest tile minus frozen self-teaching, 64 tiles, highest tile": [
+    0.0147,
+    0.0019,
+    0.0305
+   ],
+   "anchored step, 64 tiles, highest tile minus combination, 64 tiles, highest tile": [
+    0.0014,
+    -0.0014,
+    0.0049
+   ],
+   "anchored step, 16 tiles, top 30% minus trained inside, 16 tiles, top 30%": [
+    -0.0234,
+    -0.0475,
+    -0.0055
+   ],
+   "anchored step, 64 tiles, highest tile minus trained inside, 64 tiles, highest tile": [
+    -0.0087,
+    -0.0235,
+    0.0047
+   ]
+  },
+  "sensitivity_specificity_ten_slides": {
+   "combination, 16 tiles, top 30%": [
+    0.933,
+    0.838
+   ],
+   "frozen self-teaching, 16 tiles, top 30%": [
+    0.875,
+    0.861
+   ],
+   "anchored step, 16 tiles, top 30%": [
+    0.935,
+    0.839
+   ],
+   "combination, 64 tiles, highest tile": [
+    0.96,
+    0.805
+   ],
+   "frozen self-teaching, 64 tiles, highest tile": [
+    0.926,
+    0.857
+   ],
+   "anchored step, 64 tiles, highest tile": [
+    0.957,
+    0.814
+   ]
+  }
+ },
+ "marks": {
+  "A, whole-slide rule": "not informative, no harm",
+  "B, rare carcinoma": "met",
+  "C, within 0.03 of a model trained inside": "met"
+ }
+}
