@@ -1,0 +1,1027 @@
+[
+ {
+  "id": "S11_B0001.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0002.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0006.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0007.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0008.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0009.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0010.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0012.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0013.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0014.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0015.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0020.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0021.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0022.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0024.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0025.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0028.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0029.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0030.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0031.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0036.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0037.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0040.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0041.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0044.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0047.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0049.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0050.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0051.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0055.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0057.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0058.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0059.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0064.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0067.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0069.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0070.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0071.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0072.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0073.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0075.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0076.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0079.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0082.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0083.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0087.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0088.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0094.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0098.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0099.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0100.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0102.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0105.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0109.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0110.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0111.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0113.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0115.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0116.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0118.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0120.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0121.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0122.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0123.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0124.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0125.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0126.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0127.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0128.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0130.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0131.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0133.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0134.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0135.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0138.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0140.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0141.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0142.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0144.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0146.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0148.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0150.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0151.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0153.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0154.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0159.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0163.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0166.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0170.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0173.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0174.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0177.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0180.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0186.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0187.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0188.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0190.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0191.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0192.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0195.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0196.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0198.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0200.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0201.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0202.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0203.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0205.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0213.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0214.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0216.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0218.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0222.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0225.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0230.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0233.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0234.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0235.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0236.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0241.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0242.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0245.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0247.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0248.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0251.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0252.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0254.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0257.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0260.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0261.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0262.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0264.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0267.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0268.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0272.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0274.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0280.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0281.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0285.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0289.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0291.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0292.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0300.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0303.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0305.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0307.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0308.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0309.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0311.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0312.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0316.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0318.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0319.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0325.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0327.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0331.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0333.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0336.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0337.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0339.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0343.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0344.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0348.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0349.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0352.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0353.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0354.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0356.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0358.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0364.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0367.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0368.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0369.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0370.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0371.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0372.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0374.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0375.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0376.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0377.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0381.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0382.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0383.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0387.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0390.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0391.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0395.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0396.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0399.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0402.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0403.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0404.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0407.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0408.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0409.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0410.tif",
+  "cls": "high_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0413.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0414.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0416.tif",
+  "cls": "low_grade",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0418.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0420.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0424.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0426.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0427.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0428.tif",
+  "cls": "invasive",
+  "mpp_table": 0.24253472685813904
+ },
+ {
+  "id": "S11_B0430.tif",
+  "cls": "benign",
+  "mpp_table": 0.24253472685813904
+ }
+]
