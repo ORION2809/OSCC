@@ -1,0 +1,267 @@
+{
+ "rehearsal_on_gdansk": false,
+ "benign_teachers": [
+  "sinai",
+  "gumed"
+ ],
+ "slides_not_read": [],
+ "trichoblastoma against carcinoma": {
+  "slides": [
+   50,
+   50
+  ],
+  "dogs": [
+   38,
+   33
+  ],
+  "auroc": {
+   "combination": [
+    0.768,
+    0.6727,
+    0.858
+   ],
+   "pre-specified method": [
+    0.9556,
+    0.9191,
+    0.9861
+   ],
+   "second judge alone": [
+    0.958,
+    0.9166,
+    0.9903
+   ],
+   "revised benign-aware classifier": [
+    0.9976,
+    0.9923,
+    1.0
+   ],
+   "combination, 64 tiles": [
+    0.9692,
+    0.9279,
+    0.9953
+   ],
+   "trained inside": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "anchored self-training": [
+    0.816,
+    0.7362,
+    0.8912
+   ],
+   "anchored benign-aware classifier": [
+    0.9226,
+    0.8776,
+    0.9629
+   ]
+  },
+  "differences": {
+   "revised benign-aware classifier minus pre-specified method": [
+    0.042,
+    0.0134,
+    0.0767
+   ],
+   "anchored benign-aware classifier minus anchored self-training": [
+    0.1066,
+    0.0634,
+    0.1569
+   ],
+   "pre-specified method minus combination": [
+    0.1876,
+    0.1155,
+    0.2653
+   ],
+   "anchored self-training minus combination": [
+    0.0485,
+    0.0298,
+    0.069
+   ],
+   "combination, 64 tiles minus combination": [
+    0.2012,
+    0.1189,
+    0.289
+   ],
+   "revised benign-aware classifier minus trained inside": [
+    -0.0024,
+    -0.0077,
+    0.0
+   ],
+   "pre-specified method minus trained inside": [
+    -0.0444,
+    -0.0809,
+    -0.0139
+   ]
+  },
+  "sensitivity_specificity_ten_slides": {
+   "combination": [
+    0.614,
+    0.876
+   ],
+   "pre-specified method": [
+    0.845,
+    0.856
+   ],
+   "second judge alone": [
+    0.886,
+    0.879
+   ],
+   "revised benign-aware classifier": [
+    0.987,
+    0.919
+   ],
+   "combination, 64 tiles": [
+    0.863,
+    0.917
+   ],
+   "anchored self-training": [
+    0.647,
+    0.887
+   ],
+   "anchored benign-aware classifier": [
+    0.821,
+    0.891
+   ]
+  }
+ },
+ "trichoblastoma and histiocytoma against carcinoma": {
+  "slides": [
+   100,
+   50
+  ],
+  "dogs": [
+   86,
+   33
+  ],
+  "auroc": {
+   "combination": [
+    0.622,
+    0.5181,
+    0.7259
+   ],
+   "pre-specified method": [
+    0.5964,
+    0.5022,
+    0.6847
+   ],
+   "second judge alone": [
+    0.8516,
+    0.7836,
+    0.9102
+   ],
+   "revised benign-aware classifier": [
+    0.7736,
+    0.6981,
+    0.8434
+   ],
+   "combination, 64 tiles": [
+    0.9226,
+    0.8669,
+    0.9644
+   ],
+   "trained inside": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "anchored self-training": [
+    0.5936,
+    0.4994,
+    0.6814
+   ],
+   "anchored benign-aware classifier": [
+    0.7251,
+    0.6433,
+    0.7982
+   ]
+  },
+  "differences": {
+   "revised benign-aware classifier minus pre-specified method": [
+    0.1772,
+    0.133,
+    0.2241
+   ],
+   "anchored benign-aware classifier minus anchored self-training": [
+    0.1315,
+    0.0977,
+    0.1719
+   ],
+   "pre-specified method minus combination": [
+    -0.0256,
+    -0.0846,
+    0.0378
+   ],
+   "anchored self-training minus combination": [
+    -0.0106,
+    -0.0519,
+    0.034
+   ],
+   "combination, 64 tiles minus combination": [
+    0.3006,
+    0.217,
+    0.3859
+   ],
+   "revised benign-aware classifier minus trained inside": [
+    -0.2264,
+    -0.3019,
+    -0.1566
+   ],
+   "pre-specified method minus trained inside": [
+    -0.4036,
+    -0.4978,
+    -0.3153
+   ]
+  },
+  "sensitivity_specificity_ten_slides": {
+   "combination": [
+    0.637,
+    0.501
+   ],
+   "pre-specified method": [
+    0.746,
+    0.394
+   ],
+   "second judge alone": [
+    0.919,
+    0.566
+   ],
+   "revised benign-aware classifier": [
+    0.99,
+    0.404
+   ],
+   "combination, 64 tiles": [
+    0.896,
+    0.671
+   ],
+   "anchored self-training": [
+    0.717,
+    0.428
+   ],
+   "anchored benign-aware classifier": [
+    0.933,
+    0.436
+   ]
+  },
+  "by_kind": {
+   "trichoblastoma": {
+    "combination": 0.78,
+    "pre-specified method": 0.9192,
+    "second judge alone": 0.9592,
+    "revised benign-aware classifier": 0.9984,
+    "combination, 64 tiles": 0.972,
+    "trained inside": 1.0
+   },
+   "histiocytoma": {
+    "combination": 0.464,
+    "pre-specified method": 0.2736,
+    "second judge alone": 0.744,
+    "revised benign-aware classifier": 0.5488,
+    "combination, 64 tiles": 0.8732,
+    "trained inside": 1.0
+   }
+  }
+ },
+ "marks": {
+  "D, benign tumors": "met"
+ }
+}
