@@ -71,3 +71,7 @@ R20 False-positive share by diagnosis at one threshold, with sensitivity at the 
 R21 The anchored step: share of runs in which no self-training took place, by share of carcinoma, for every set of the comparison and for TissueNet test B.
 R22 Near-duplicate images (shared_content_*.json) removed from SinaiU-OMP and Alexandria: verdict with and without.
 R23 The means over 14 settings recomputed with SinaiU-OMP as pre-specified instead of with resolution estimated per image.
+
+Added 23 December, 02:35 IST, after the CATCH result had been read and before this was computed:
+R24 The acquisition audit of R16 applied to the two planned tests on new slides, CATCH and TissueNet: AUROC from scan resolution alone, and from resolution with
+    the scanned width and height (which also depend on the size of the specimen). Reported whatever it shows.
