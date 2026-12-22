@@ -1,0 +1,321 @@
+{
+ "R26": {
+  "size alone, benign against normal": 0.9311,
+  "method score, benign above normal": 0.848,
+  "method score, benign above normal, shared size (n normal 6)": 0.8566,
+  "shares by size": {
+   "ameloblastoma (plexiform) | 2048x1536": [
+    0.7223,
+    0.6818,
+    0.8182,
+    22
+   ],
+   "carcinoma | 2048x1536": [
+    0.9039,
+    0.8387,
+    1.0,
+    31
+   ],
+   "carcinoma | other size": [
+    0.9443,
+    0.8769,
+    0.9538,
+    65
+   ],
+   "normal | 2048x1536": [
+    0.1023,
+    0.0,
+    0.25,
+    6
+   ],
+   "normal | other size": [
+    0.1482,
+    0.0351,
+    0.3393,
+    65
+   ],
+   "odontogenic keratocyst | 2048x1536": [
+    0.5787,
+    0.3846,
+    0.7308,
+    52
+   ],
+   "pleomorphic adenoma | 2048x1536": [
+    0.6561,
+    0.408,
+    0.8636,
+    44
+   ],
+   "pleomorphic adenoma | other size": [
+    0.9933,
+    1.0,
+    1.0,
+    6
+   ]
+  }
+ },
+ "R27": {
+  "T sinai": {
+   "ameloblastoma (plexiform)": {
+    "images": 22,
+    "cases": 22,
+    "normal or non-neoplastic": [
+     0.7206,
+     0.5,
+     0.9091
+    ],
+    "all non-malignant": [
+     0.3329,
+     0.0,
+     0.7619
+    ]
+   },
+   "carcinoma": {
+    "images": 96,
+    "cases": 96,
+    "normal or non-neoplastic": [
+     0.9319,
+     0.8438,
+     0.9896
+    ],
+    "all non-malignant": [
+     0.6503,
+     0.3021,
+     0.9271
+    ]
+   },
+   "normal": {
+    "images": 71,
+    "cases": 71,
+    "normal or non-neoplastic": [
+     0.1433,
+     0.0,
+     0.3968
+    ],
+    "all non-malignant": [
+     0.0067,
+     0.0,
+     0.0606
+    ]
+   },
+   "odontogenic keratocyst": {
+    "images": 52,
+    "cases": 52,
+    "normal or non-neoplastic": [
+     0.5803,
+     0.3269,
+     0.8077
+    ],
+    "all non-malignant": [
+     0.126,
+     0.0,
+     0.4898
+    ]
+   },
+   "pleomorphic adenoma": {
+    "images": 50,
+    "cases": 50,
+    "normal or non-neoplastic": [
+     0.698,
+     0.4,
+     0.94
+    ],
+    "all non-malignant": [
+     0.303,
+     0.0416,
+     0.587
+    ]
+   }
+  },
+  "T gumed": {
+   "benign jaw tumour": {
+    "images": 36,
+    "cases": 12,
+    "normal or non-neoplastic": [
+     0.5397,
+     0.2105,
+     0.8529
+    ],
+    "all non-malignant": [
+     0.4294,
+     0.0571,
+     0.8333
+    ]
+   },
+   "benign salivary tumour": {
+    "images": 95,
+    "cases": 47,
+    "normal or non-neoplastic": [
+     0.2532,
+     0.08,
+     0.451
+    ],
+    "all non-malignant": [
+     0.1868,
+     0.0,
+     0.4409
+    ]
+   },
+   "carcinoma": {
+    "images": 151,
+    "cases": 37,
+    "normal or non-neoplastic": [
+     0.756,
+     0.5312,
+     0.9044
+    ],
+    "all non-malignant": [
+     0.6248,
+     0.2259,
+     0.907
+    ]
+   },
+   "cyst": {
+    "images": 16,
+    "cases": 8,
+    "normal or non-neoplastic": [
+     0.0303,
+     0.0,
+     0.2667
+    ],
+    "all non-malignant": [
+     0.0182,
+     0.0,
+     0.2222
+    ]
+   },
+   "inflamed tonsil or throat": {
+    "images": 72,
+    "cases": 26,
+    "normal or non-neoplastic": [
+     0.0869,
+     0.0,
+     0.3846
+    ],
+    "all non-malignant": [
+     0.0424,
+     0.0,
+     0.3281
+    ]
+   },
+   "other benign tumour": {
+    "images": 20,
+    "cases": 14,
+    "normal or non-neoplastic": [
+     0.0534,
+     0.0,
+     0.1765
+    ],
+    "all non-malignant": [
+     0.0418,
+     0.0,
+     0.1765
+    ]
+   },
+   "other non-tumour lesion": {
+    "images": 38,
+    "cases": 25,
+    "normal or non-neoplastic": [
+     0.2199,
+     0.0,
+     0.5581
+    ],
+    "all non-malignant": [
+     0.1483,
+     0.0,
+     0.5294
+    ]
+   },
+   "papilloma": {
+    "images": 17,
+    "cases": 15,
+    "normal or non-neoplastic": [
+     0.0151,
+     0.0,
+     0.1333
+    ],
+    "all non-malignant": [
+     0.0074,
+     0.0,
+     0.1176
+    ]
+   }
+  }
+ },
+ "R29 own": {
+  "means": {
+   "pooled": 0.9372,
+   "pooled_st": 0.9669,
+   "avg": 0.9348,
+   "ens": 0.9437,
+   "full": 0.9682
+  },
+  "each": {
+   "pooled": [
+    0.9929,
+    0.8699,
+    0.9647,
+    0.9997,
+    0.8587
+   ],
+   "pooled_st": [
+    0.9993,
+    0.9413,
+    0.978,
+    1.0,
+    0.9158
+   ],
+   "avg": [
+    0.9884,
+    0.8982,
+    0.9584,
+    1.0,
+    0.8292
+   ],
+   "ens": [
+    0.9902,
+    0.9206,
+    0.9654,
+    1.0,
+    0.8421
+   ],
+   "full": [
+    0.9952,
+    0.9713,
+    0.9753,
+    1.0,
+    0.8993
+   ]
+  },
+  "ens - pooled": [
+   0.0065,
+   -0.0097,
+   0.0339,
+   3
+  ],
+  "full - pooled": [
+   0.0311,
+   0.0044,
+   0.0766,
+   5
+  ],
+  "full - pooled_st": [
+   0.0013,
+   -0.0104,
+   0.0184,
+   1
+  ],
+  "full - ens": [
+   0.0246,
+   0.005,
+   0.054,
+   5
+  ],
+  "ens - avg": [
+   0.0088,
+   0.0029,
+   0.0177,
+   4
+  ]
+ }
+}

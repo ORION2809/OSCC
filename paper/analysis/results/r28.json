@@ -1,0 +1,437 @@
+{
+ "auroc_ens": {
+  "average confidence": {
+   "rho": 0.29,
+   "ci": [
+    -0.28,
+    0.69
+   ],
+   "mark met": false,
+   "mae": 0.119,
+   "max_over": -0.012,
+   "rho_prev": -0.22
+  },
+  "difference of confidences": {
+   "rho": 0.26,
+   "ci": [
+    -0.24,
+    0.63
+   ],
+   "mark met": false,
+   "mae": 0.111,
+   "max_over": 0.006,
+   "rho_prev": -0.25
+  },
+  "ATC": {
+   "rho": 0.25,
+   "ci": [
+    -0.35,
+    0.82
+   ],
+   "mark met": false,
+   "mae": 0.111,
+   "max_over": 0.024,
+   "rho_prev": -0.33
+  },
+  "confidence-based AUROC": {
+   "rho": 0.34,
+   "ci": [
+    -0.14,
+    0.87
+   ],
+   "mark met": false,
+   "mae": 0.09,
+   "max_over": -0.008,
+   "rho_prev": 0.0
+  },
+  "agreement of the two encoders": {
+   "rho": 0.06,
+   "ci": [
+    -0.6,
+    0.7
+   ],
+   "mark met": false,
+   "mae": 0.1,
+   "max_over": 0.12,
+   "rho_prev": -0.34
+  },
+  "MaNo": {
+   "rho": 0.27,
+   "ci": [
+    -0.27,
+    0.65
+   ],
+   "mark met": false,
+   "mae": 0.217,
+   "max_over": -0.114,
+   "rho_prev": -0.23
+  },
+  "SUMMA AUROC": {
+   "rho": 0.54,
+   "ci": [
+    -0.19,
+    0.83
+   ],
+   "mark met": false,
+   "mae": 0.042,
+   "max_over": 0.096,
+   "rho_prev": 0.23
+  },
+  "mean pairwise correlation": {
+   "rho": 0.41,
+   "ci": [
+    -0.22,
+    0.73
+   ],
+   "mark met": false,
+   "mae": 0.417,
+   "max_over": -0.212,
+   "rho_prev": 0.25
+  },
+  "leading component": {
+   "rho": 0.29,
+   "ci": [
+    -0.29,
+    0.64
+   ],
+   "mark met": false,
+   "mae": 0.377,
+   "max_over": -0.199,
+   "rho_prev": 0.2
+  },
+  "mixture separation": {
+   "rho": 0.55,
+   "ci": [
+    -0.1,
+    0.83
+   ],
+   "mark met": false,
+   "mae": 2.71,
+   "max_over": 5.26,
+   "rho_prev": -0.27
+  }
+ },
+ "auroc_full": {
+  "average confidence": {
+   "rho": 0.25,
+   "ci": [
+    -0.37,
+    0.76
+   ],
+   "mark met": false,
+   "mae": 0.136,
+   "max_over": -0.012,
+   "rho_prev": -0.22
+  },
+  "difference of confidences": {
+   "rho": 0.23,
+   "ci": [
+    -0.37,
+    0.69
+   ],
+   "mark met": false,
+   "mae": 0.129,
+   "max_over": 0.006,
+   "rho_prev": -0.25
+  },
+  "ATC": {
+   "rho": 0.2,
+   "ci": [
+    -0.39,
+    0.85
+   ],
+   "mark met": false,
+   "mae": 0.126,
+   "max_over": 0.012,
+   "rho_prev": -0.33
+  },
+  "confidence-based AUROC": {
+   "rho": 0.39,
+   "ci": [
+    -0.11,
+    0.85
+   ],
+   "mark met": false,
+   "mae": 0.108,
+   "max_over": -0.027,
+   "rho_prev": 0.0
+  },
+  "agreement of the two encoders": {
+   "rho": -0.02,
+   "ci": [
+    -0.72,
+    0.71
+   ],
+   "mark met": false,
+   "mae": 0.102,
+   "max_over": 0.12,
+   "rho_prev": -0.34
+  },
+  "MaNo": {
+   "rho": 0.24,
+   "ci": [
+    -0.36,
+    0.73
+   ],
+   "mark met": false,
+   "mae": 0.234,
+   "max_over": -0.114,
+   "rho_prev": -0.23
+  },
+  "SUMMA AUROC": {
+   "rho": 0.39,
+   "ci": [
+    -0.31,
+    0.81
+   ],
+   "mark met": false,
+   "mae": 0.048,
+   "max_over": 0.096,
+   "rho_prev": 0.23
+  },
+  "mean pairwise correlation": {
+   "rho": 0.3,
+   "ci": [
+    -0.33,
+    0.71
+   ],
+   "mark met": false,
+   "mae": 0.434,
+   "max_over": -0.221,
+   "rho_prev": 0.25
+  },
+  "leading component": {
+   "rho": 0.17,
+   "ci": [
+    -0.36,
+    0.57
+   ],
+   "mark met": false,
+   "mae": 0.395,
+   "max_over": -0.208,
+   "rho_prev": 0.2
+  },
+  "mixture separation": {
+   "rho": 0.47,
+   "ci": [
+    -0.27,
+    0.82
+   ],
+   "mark met": false,
+   "mae": 2.692,
+   "max_over": 5.26,
+   "rho_prev": -0.27
+  }
+ },
+ "full": {
+  "rahman100": 0.893,
+  "rahman400": 0.841,
+  "orchid": 0.898,
+  "tcga": 0.977,
+  "ndbfine": 0.959,
+  "ndbcoarse": 0.939,
+  "alexandria400": 1.0,
+  "ocdc": 0.972,
+  "orchid_osmf": 0.925,
+  "cptac": 0.995,
+  "alexandria 100x": 0.975,
+  "alexandria 400x": 1.0,
+  "sinai, normal against OSCC": 0.99,
+  "gumed, non-tumour against carcinoma": 0.899,
+  "T sinai normal and benign lesions against OSCC": 0.867,
+  "T gumed benign": 0.842,
+  "T gumed all": 0.856
+ },
+ "10%": {
+  "auroc_ens": {
+   "average confidence": {
+    "rho": 0.01,
+    "ci": [
+     -0.62,
+     0.61
+    ],
+    "mark met": false,
+    "mae": 0.164,
+    "max_over": 0.099,
+    "rho_prev": -0.24
+   },
+   "difference of confidences": {
+    "rho": -0.03,
+    "ci": [
+     -0.58,
+     0.6
+    ],
+    "mark met": false,
+    "mae": 0.158,
+    "max_over": 0.109,
+    "rho_prev": -0.27
+   },
+   "ATC": {
+    "rho": -0.02,
+    "ci": [
+     -0.9,
+     0.62
+    ],
+    "mark met": false,
+    "mae": 0.19,
+    "max_over": 0.151,
+    "rho_prev": -0.35
+   },
+   "confidence-based AUROC": {
+    "rho": 0.52,
+    "ci": [
+     -0.02,
+     0.81
+    ],
+    "mark met": false,
+    "mae": 0.148,
+    "max_over": 0.03,
+    "rho_prev": -0.11
+   },
+   "agreement of the two encoders": {
+    "rho": -0.13,
+    "ci": [
+     -0.92,
+     0.49
+    ],
+    "mark met": false,
+    "mae": 0.105,
+    "max_over": 0.165,
+    "rho_prev": -0.61
+   },
+   "MaNo": {
+    "rho": 0.09,
+    "ci": [
+     -0.54,
+     0.64
+    ],
+    "mark met": false,
+    "mae": 0.242,
+    "max_over": -0.02,
+    "rho_prev": -0.24
+   },
+   "SUMMA AUROC": {
+    "rho": 0.56,
+    "ci": [
+     -0.33,
+     0.89
+    ],
+    "mark met": false,
+    "mae": 0.083,
+    "max_over": 0.061,
+    "rho_prev": -0.49
+   }
+  },
+  "auroc_full": {
+   "average confidence": {
+    "rho": 0.15,
+    "ci": [
+     -0.32,
+     0.9
+    ],
+    "mark met": false,
+    "mae": 0.155,
+    "max_over": 0.364,
+    "rho_prev": -0.24
+   },
+   "difference of confidences": {
+    "rho": 0.14,
+    "ci": [
+     -0.3,
+     0.92
+    ],
+    "mark met": false,
+    "mae": 0.15,
+    "max_over": 0.37,
+    "rho_prev": -0.27
+   },
+   "ATC": {
+    "rho": 0.22,
+    "ci": [
+     -0.53,
+     0.91
+    ],
+    "mark met": false,
+    "mae": 0.179,
+    "max_over": 0.438,
+    "rho_prev": -0.35
+   },
+   "confidence-based AUROC": {
+    "rho": 0.59,
+    "ci": [
+     0.4,
+     0.87
+    ],
+    "mark met": false,
+    "mae": 0.133,
+    "max_over": 0.317,
+    "rho_prev": -0.11
+   },
+   "agreement of the two encoders": {
+    "rho": 0.11,
+    "ci": [
+     -0.63,
+     0.75
+    ],
+    "mark met": false,
+    "mae": 0.129,
+    "max_over": 0.495,
+    "rho_prev": -0.61
+   },
+   "MaNo": {
+    "rho": 0.24,
+    "ci": [
+     -0.25,
+     0.94
+    ],
+    "mark met": false,
+    "mae": 0.211,
+    "max_over": 0.267,
+    "rho_prev": -0.24
+   },
+   "SUMMA AUROC": {
+    "rho": 0.59,
+    "ci": [
+     -0.39,
+     0.94
+    ],
+    "mark met": false,
+    "mae": 0.105,
+    "max_over": 0.407,
+    "rho_prev": -0.49
+   }
+  }
+ },
+ "full 10%": {
+  "rahman100": 0.776,
+  "rahman400": 0.831,
+  "orchid": 0.948,
+  "alexandria400": 1.0,
+  "ocdc": 0.979,
+  "orchid_osmf": 0.742,
+  "cptac": 0.812,
+  "alexandria 100x": 0.974,
+  "alexandria 400x": 1.0,
+  "sinai, normal against OSCC": 0.954,
+  "gumed, non-tumour against carcinoma": 0.384,
+  "T sinai normal and benign lesions against OSCC": 0.83,
+  "T gumed benign": 0.716,
+  "T gumed all": 0.852
+ },
+ "ens 10%": {
+  "rahman100": 0.867,
+  "rahman400": 0.832,
+  "orchid": 0.975,
+  "alexandria400": 1.0,
+  "ocdc": 0.984,
+  "orchid_osmf": 0.766,
+  "cptac": 1.0,
+  "alexandria 100x": 0.992,
+  "alexandria 400x": 1.0,
+  "sinai, normal against OSCC": 0.995,
+  "gumed, non-tumour against carcinoma": 0.741,
+  "T sinai normal and benign lesions against OSCC": 0.861,
+  "T gumed benign": 0.9,
+  "T gumed all": 0.865
+ }
+}

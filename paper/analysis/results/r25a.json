@@ -1,0 +1,528 @@
+{
+ "R25": {
+  "T sinai, full": {
+   "ameloblastoma (plexiform)": [
+    0.7223,
+    0.6818,
+    0.8182,
+    22
+   ],
+   "carcinoma": [
+    0.9313,
+    0.8646,
+    0.9688,
+    96
+   ],
+   "normal": [
+    0.1442,
+    0.0328,
+    0.3279,
+    71
+   ],
+   "odontogenic keratocyst": [
+    0.5787,
+    0.3846,
+    0.7308,
+    52
+   ],
+   "pleomorphic adenoma": [
+    0.6966,
+    0.479,
+    0.88,
+    50
+   ],
+   "AUROC": 0.8673,
+   "AUROC non-neoplastic": 0.9735
+  },
+  "T sinai, ens": {
+   "ameloblastoma (plexiform)": [
+    0.6912,
+    0.4545,
+    0.9091,
+    22
+   ],
+   "carcinoma": [
+    0.8424,
+    0.75,
+    0.9062,
+    96
+   ],
+   "normal": [
+    0.1223,
+    0.0164,
+    0.377,
+    71
+   ],
+   "odontogenic keratocyst": [
+    0.4603,
+    0.2692,
+    0.6731,
+    52
+   ],
+   "pleomorphic adenoma": [
+    0.6096,
+    0.38,
+    0.8,
+    50
+   ],
+   "AUROC": 0.829,
+   "AUROC non-neoplastic": 0.931
+  },
+  "T sinai, pooled": {
+   "ameloblastoma (plexiform)": [
+    0.3667,
+    0.0909,
+    0.7727,
+    22
+   ],
+   "carcinoma": [
+    0.6832,
+    0.4474,
+    0.875,
+    96
+   ],
+   "normal": [
+    0.1547,
+    0.0164,
+    0.3607,
+    71
+   ],
+   "odontogenic keratocyst": [
+    0.0368,
+    0.0,
+    0.1731,
+    52
+   ],
+   "pleomorphic adenoma": [
+    0.4522,
+    0.139,
+    0.78,
+    50
+   ],
+   "AUROC": 0.8223,
+   "AUROC non-neoplastic": 0.8695
+  },
+  "T sinai, pooled_st": {
+   "ameloblastoma (plexiform)": [
+    0.4639,
+    0.3182,
+    0.6364,
+    22
+   ],
+   "carcinoma": [
+    0.7913,
+    0.6458,
+    0.9062,
+    96
+   ],
+   "normal": [
+    0.1398,
+    0.0164,
+    0.377,
+    71
+   ],
+   "odontogenic keratocyst": [
+    0.0034,
+    0.0,
+    0.0192,
+    52
+   ],
+   "pleomorphic adenoma": [
+    0.6573,
+    0.519,
+    0.8,
+    50
+   ],
+   "AUROC": 0.8503,
+   "AUROC non-neoplastic": 0.9206
+  },
+  "T sinai, indomain": {
+   "ameloblastoma (plexiform)": [
+    0.0098,
+    0.0,
+    0.0455,
+    22
+   ],
+   "carcinoma": [
+    0.9978,
+    0.9896,
+    1.0,
+    96
+   ],
+   "normal": [
+    0.1206,
+    0.0164,
+    0.2951,
+    71
+   ],
+   "odontogenic keratocyst": [
+    0.0238,
+    0.0,
+    0.0394,
+    52
+   ],
+   "pleomorphic adenoma": [
+    0.1128,
+    0.1,
+    0.12,
+    50
+   ],
+   "AUROC": 0.9986,
+   "AUROC non-neoplastic": 0.9994
+  },
+  "T gumed, full": {
+   "benign jaw tumour": [
+    0.5344,
+    0.3611,
+    0.6389,
+    36
+   ],
+   "benign salivary tumour": [
+    0.2564,
+    0.1474,
+    0.3684,
+    95
+   ],
+   "carcinoma": [
+    0.7496,
+    0.5629,
+    0.8543,
+    151
+   ],
+   "cyst": [
+    0.0293,
+    0.0,
+    0.1429,
+    16
+   ],
+   "inflamed tonsil or throat": [
+    0.0816,
+    0.0,
+    0.2615,
+    72
+   ],
+   "other benign tumour": [
+    0.0493,
+    0.05,
+    0.05,
+    20
+   ],
+   "other non-tumour lesion": [
+    0.2423,
+    0.0908,
+    0.4286,
+    38
+   ],
+   "papilloma": [
+    0.0132,
+    0.0,
+    0.0588,
+    17
+   ],
+   "AUROC": 0.8558,
+   "AUROC non-neoplastic": 0.8942
+  },
+  "T gumed, ens": {
+   "benign jaw tumour": [
+    0.3858,
+    0.3611,
+    0.4444,
+    36
+   ],
+   "benign salivary tumour": [
+    0.1859,
+    0.1158,
+    0.2737,
+    95
+   ],
+   "carcinoma": [
+    0.7124,
+    0.6026,
+    0.8013,
+    151
+   ],
+   "cyst": [
+    0.1216,
+    0.0,
+    0.3077,
+    16
+   ],
+   "inflamed tonsil or throat": [
+    0.1011,
+    0.0143,
+    0.309,
+    72
+   ],
+   "other benign tumour": [
+    0.0169,
+    0.0,
+    0.05,
+    20
+   ],
+   "other non-tumour lesion": [
+    0.1248,
+    0.0,
+    0.3235,
+    38
+   ],
+   "papilloma": [
+    0.0004,
+    0.0,
+    0.0,
+    17
+   ],
+   "AUROC": 0.8368,
+   "AUROC non-neoplastic": 0.8459
+  },
+  "T gumed, pooled": {
+   "benign jaw tumour": [
+    0.542,
+    0.4167,
+    0.6111,
+    36
+   ],
+   "benign salivary tumour": [
+    0.2965,
+    0.1579,
+    0.4316,
+    95
+   ],
+   "carcinoma": [
+    0.7295,
+    0.5695,
+    0.8344,
+    151
+   ],
+   "cyst": [
+    0.2108,
+    0.0,
+    0.4286,
+    16
+   ],
+   "inflamed tonsil or throat": [
+    0.1098,
+    0.0152,
+    0.2274,
+    72
+   ],
+   "other benign tumour": [
+    0.0536,
+    0.05,
+    0.1,
+    20
+   ],
+   "other non-tumour lesion": [
+    0.1546,
+    0.0303,
+    0.303,
+    38
+   ],
+   "papilloma": [
+    0.0208,
+    0.0,
+    0.0588,
+    17
+   ],
+   "AUROC": 0.8086,
+   "AUROC non-neoplastic": 0.8595
+  },
+  "T gumed, pooled_st": {
+   "benign jaw tumour": [
+    0.6011,
+    0.4722,
+    0.6667,
+    36
+   ],
+   "benign salivary tumour": [
+    0.3186,
+    0.2,
+    0.3789,
+    95
+   ],
+   "carcinoma": [
+    0.7281,
+    0.4437,
+    0.9073,
+    151
+   ],
+   "cyst": [
+    0.1178,
+    0.0,
+    0.4667,
+    16
+   ],
+   "inflamed tonsil or throat": [
+    0.0569,
+    0.0,
+    0.209,
+    72
+   ],
+   "other benign tumour": [
+    0.05,
+    0.05,
+    0.05,
+    20
+   ],
+   "other non-tumour lesion": [
+    0.2441,
+    0.0857,
+    0.4054,
+    38
+   ],
+   "papilloma": [
+    0.0192,
+    0.0,
+    0.0588,
+    17
+   ],
+   "AUROC": 0.8172,
+   "AUROC non-neoplastic": 0.8939
+  },
+  "T gumed, indomain": {
+   "benign jaw tumour": [
+    0.1571,
+    0.0556,
+    0.3056,
+    36
+   ],
+   "benign salivary tumour": [
+    0.0247,
+    0.0,
+    0.0632,
+    95
+   ],
+   "carcinoma": [
+    0.9433,
+    0.894,
+    0.9934,
+    151
+   ],
+   "cyst": [
+    0.0076,
+    0.0,
+    0.0714,
+    16
+   ],
+   "inflamed tonsil or throat": [
+    0.1291,
+    0.0147,
+    0.3231,
+    72
+   ],
+   "other benign tumour": [
+    0.02,
+    0.0,
+    0.15,
+    20
+   ],
+   "other non-tumour lesion": [
+    0.1719,
+    0.0555,
+    0.4054,
+    38
+   ],
+   "papilloma": [
+    0.0,
+    0.0,
+    0.0,
+    17
+   ],
+   "AUROC": 0.9887,
+   "AUROC non-neoplastic": 0.985
+  },
+  "T sinai, ten labels": {
+   "ameloblastoma (plexiform)": [
+    0.0366,
+    0.0,
+    0.275,
+    22
+   ],
+   "carcinoma": [
+    0.769,
+    0.5709,
+    0.9676,
+    96
+   ],
+   "normal": [
+    0.118,
+    0.0,
+    0.2625,
+    71
+   ],
+   "odontogenic keratocyst": [
+    0.0449,
+    0.0,
+    0.199,
+    52
+   ],
+   "pleomorphic adenoma": [
+    0.0713,
+    0.0,
+    0.208,
+    50
+   ],
+   "AUROC": [
+    0.9533,
+    0.9007,
+    0.9851,
+    0
+   ]
+  },
+  "T gumed, ten labels": {
+   "benign jaw tumour": [
+    0.1278,
+    0.0,
+    0.2937,
+    36
+   ],
+   "benign salivary tumour": [
+    0.0244,
+    0.0,
+    0.101,
+    95
+   ],
+   "carcinoma": [
+    0.4531,
+    0.1389,
+    0.7206,
+    151
+   ],
+   "cyst": [
+    0.0209,
+    0.0,
+    0.0781,
+    16
+   ],
+   "inflamed tonsil or throat": [
+    0.1575,
+    0.0,
+    0.5152,
+    72
+   ],
+   "other benign tumour": [
+    0.0308,
+    0.0,
+    0.1337,
+    20
+   ],
+   "other non-tumour lesion": [
+    0.1011,
+    0.0,
+    0.3215,
+    38
+   ],
+   "papilloma": [
+    0.031,
+    0.0,
+    0.1206,
+    17
+   ],
+   "AUROC": [
+    0.8329,
+    0.7522,
+    0.8959,
+    0
+   ]
+  }
+ }
+}

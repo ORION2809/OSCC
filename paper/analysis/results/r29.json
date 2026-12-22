@@ -1,0 +1,28 @@
+{
+ "own": {
+  "one pooled model, pooled standardisation": 0.8668545081967214,
+  "one pooled model, own standardisation": 0.9195525956284152,
+  "single experts, mean": 0.7608403773907104,
+  "single experts, lowest": 0.3462431693989071,
+  "single experts, highest": 0.983948087431694,
+  "plain average": 0.8963797814207648,
+  "combination": 0.9188183060109291,
+  "frozen method": 0.9696721311475411,
+  "version 2": 0.9630122950819672,
+  "one pooled model, then frozen self-teaching": 0.9385245901639344,
+  "one pooled model, then anchored self-teaching": 0.9115607923497269
+ },
+ "tenth": {
+  "one pooled model, pooled standardisation": 0.8671106557377047,
+  "one pooled model, own standardisation": 0.9313524590163935,
+  "single experts, mean": 0.7765432889344263,
+  "single experts, lowest": 0.35983606557377046,
+  "single experts, highest": 0.9926229508196721,
+  "plain average": 0.9178278688524589,
+  "combination": 0.9118852459016391,
+  "frozen method": 0.8733606557377049,
+  "version 2": 0.9118852459016391,
+  "one pooled model, then frozen self-teaching": 0.8489754098360655,
+  "one pooled model, then anchored self-teaching": 0.8671106557377047
+ }
+}

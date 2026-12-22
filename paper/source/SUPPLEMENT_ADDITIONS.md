@@ -1,4 +1,4 @@
-# Additions to the Supplement (sections S2.14 to S2.35, and a new S3)
+# Additions to the Supplement (sections S2.14 to S2.36, and a new S3)
 
 *To be appended to the existing Supplement (S1 to S4, Tables S1 to S19), which otherwise stands; the checklist at the end replaces its S3. Every analysis in S2.14 to S2.25 and S2.27 to S2.34 was run on 22 December 2026 on the stored features of the repository at commit 786540f, after all datasets of the main text had been scored; the plan was written before each result was seen and is in `analysis/PLAN_22DEC.md`. All of these are post hoc and descriptive; S2.26 and S2.35 are planned tests on new slides. Sections S2.27 to S2.34 answer two critical readings of the draft; some of their figures were known when their plan was written, as it says. Operating points here average 1,000 draws of the reference images, those of S1.7 200. The scripts are in `analysis/`. The refitted method reproduced the recorded AUROC of every test set to within 0.002.*
 
@@ -195,7 +195,7 @@ Slopes were above 1 almost everywhere and intercepts ranged from −1.6 to 1.8: 
 | SinaiU-OMP, normal and benign (0.62 / 0.86) | 0.19 / 0.978 | 0.33 / 0.954 | 0.66 / 0.842 |
 | Gdańsk, benign tumors (0.57 / 0.84) | 0.16 / 0.974 | 0.28 / 0.946 | 0.60 / 0.820 |
 
-**Table S29. Transfer from Rahman to ORCHID by image scale, with intervals: AUROC on the 1280×960 images [95% interval, patients resampled] / on all images (extends Table 2; from `evidence/scale_effect.txt`).**
+**Table S29. Transfer from Rahman to ORCHID by image scale, with intervals: AUROC on the 1280×960 images [95% interval, patients resampled] / on all images (from `evidence/scale_effect.txt`).**
 
 | Scale | Source: Rahman 100× | Source: Rahman 400× | Source: both |
 |---|---|---|---|
@@ -231,7 +231,7 @@ NDB-UFES holds a third class, leukoplakia with dysplasia, which the main tests l
 
 ## S2.22 The choice of margin (analysis A13)
 
-The margin of 0.03 was chosen before the tests. The table gives, for each pre-specified question, the loss against the in-domain model and the verdict at other margins, read from Table 3 of the main text.
+The margin of 0.03 was chosen before the tests. The table gives, for each pre-specified question, the loss against the in-domain model and the verdict at other margins, read from Table 2 of the main text.
 
 **Table S32. "Point": the point estimate lies within the margin. "Excluded": the 95% interval also does.**
 
@@ -245,6 +245,7 @@ The margin of 0.03 was chosen before the tests. The table gives, for each pre-sp
 | Gdańsk, non-neoplastic | 0.073 / 0.117 | no | no | no | no |
 | SinaiU-OMP, normal and benign | 0.131 / 0.174 | no | no | no | no |
 | Gdańsk, benign tumors | 0.148 / 0.213 | no | no | no | no |
+| Gdańsk, all non-malignant | 0.133 / 0.183 | no | no | no | no |
 
 ## S2.23 Tumors of the mouth alone (analysis A15)
 
@@ -429,7 +430,7 @@ Table S23 averages nine development settings, with which the method was tuned, a
 | Full method − ensemble | 0.013 [0.004 to 0.020; 6 of 9] | 0.021 [0.005 to 0.046; 4 of 5] | −0.024 [−0.047 to 0.006; 1 of 6] | −0.111 [−0.222 to −0.026; 0 of 5] |
 | Weighted − unweighted | 0.006 [0.003 to 0.010; 8 of 9] | 0.007 [0.003 to 0.012; 4 of 5] | 0.005 [0.002 to 0.006; 5 of 6] | −0.004 [−0.010 to 0.001; 1 of 5] |
 
-The pre-specified tests come from four laboratories, so their intervals are rough. SinaiU-OMP enters these comparisons with resolution estimated per image, a post hoc version (full method 0.989); with the version tested first (0.971) the means over 14 settings change from 0.913 to 0.910 (pooled), 0.932 to 0.929 (ensemble) and 0.947 to 0.946 (full method) (analysis A23).
+For the pre-specified tests see also Table S53. The pre-specified tests come from four laboratories, so their intervals are rough. SinaiU-OMP enters these comparisons with resolution estimated per image, a post hoc version (full method 0.989); with the version tested first (0.971) the means over 14 settings change from 0.913 to 0.910 (pooled), 0.932 to 0.929 (ensemble) and 0.947 to 0.946 (full method) (analysis A23).
 
 ## S2.31 False alarms by diagnosis, for two kinds of reference images (analysis A20)
 
@@ -513,6 +514,8 @@ No verdict changes.
 | Rahman 100× | 85 / 436 | 0.893 [0.863–0.924] | 0.928 | −0.034 [−0.066 to −0.002] |
 | Rahman 400× | 190 / 483 | 0.841 [0.810–0.868] | 0.832 | 0.009 [−0.022 to 0.040] |
 
+For OCDC the earlier Supplement gives 0.969, from a run that also held the 137 patches set aside. In the Gdańsk catalog 59 cases have non-neoplastic slides; two of them also have carcinoma slides and count as carcinoma in the analysis by case (57 against 37).
+
 ![](figures/fig_tiles.png)
 
 **Figure S2.** Whole-slide images of the Gdańsk catalog: AUROC of the ensemble by WSI against the number of tiles read per WSI, for three of the four summaries of a source classifier's tile scores that were compared. Gray bars: in-domain reference given the same tiles and summary. The values in the main text are those after anchored self-training. A development analysis on slides that had already been tested.
@@ -560,6 +563,96 @@ No verdict changes.
 **Outcome against the plan.** The criterion was met. The plan allows this sentence and no more: the revised classifier also reduced false alarms on a benign epithelial tumor of canine skin. For both benign tumors together it improved on the pre-specified method but stayed far from useful, and histiocytoma, a tumor of round cells unlike anything among its benign teachers, was not separated from carcinoma. The 64-tile rule, scored here without a criterion, gave large gains; as this was not the question asked, it is an observation only.
 
 **Acquisition audit (post hoc).** Two scanners of one maker were used, at 0.2533 and 0.2524 µm per pixel. All but one of the 50 carcinomas, but only 35 of the trichoblastomas and 31 of the histiocytomas, came from the first. Scan resolution alone therefore gave an AUROC of 0.589 for trichoblastoma against carcinoma and 0.626 for both benign tumors; with the scanned width and height, which also reflect specimen size, 0.671 and 0.757. On the slides of the first scanner alone (35 and 49) the pre-specified method scored 0.962 [0.919 to 0.992], the revised classifier 1.000 [1.000 to 1.000] and the difference was 0.038 [0.008 to 0.081]. In TissueNet all slides scored had one scan resolution and one nominal size (0.500).
+
+## S2.36 False alarms of other classifiers, of image size, and further checks after a second reading (analyses A25 to A29)
+
+Planned in the repository on December 23, 2026, after a critical reading of the rewritten manuscript and before any of these figures was computed. All are post hoc.
+
+**Is it this method, or any transferred classifier? (A25)** The threshold was set as in the main text by ten normal (SinaiU-OMP) or non-neoplastic (Gdańsk) reference images. "Pooled": one classifier trained on all source datasets together. "In-domain": scores of images left out in cross-validation, benign lesions among the training negatives. "Ten labeled images": five carcinomas and five images drawn from all non-malignant ones, 40 draws; the cases used for training or reference were not scored.
+
+**Table S50. Share called carcinoma: mean [5th to 95th percentile over draws], in percent.**
+
+| Diagnosis | Label-free method | Ensemble | Pooled classifier | Pooled, self-training | In-domain model | Ten labeled images |
+|---|---|---|---|---|---|---|
+| SinaiU-OMP: Carcinoma (sensitivity) | 93 [86–97] | 84 [75–91] | 68 [45–88] | 79 [65–91] | 100 [99–100] | 77 [57–97] |
+| SinaiU-OMP: Normal tissue | 14 [3–33] | 12 [2–38] | 15 [2–36] | 14 [2–38] | 12 [2–30] | 12 [0–26] |
+| SinaiU-OMP: Ameloblastoma | 72 [68–82] | 69 [45–91] | 37 [9–77] | 46 [32–64] | 1 [0–5] | 4 [0–28] |
+| SinaiU-OMP: Pleomorphic adenoma | 70 [48–88] | 61 [38–80] | 45 [14–78] | 66 [52–80] | 11 [10–12] | 7 [0–21] |
+| SinaiU-OMP: Odontogenic keratocyst | 58 [38–73] | 46 [27–67] | 4 [0–17] | 0 [0–2] | 2 [0–4] | 4 [0–20] |
+| SinaiU-OMP: AUROC, all non-malignant | 0.867 | 0.829 | 0.822 | 0.850 | 0.999 | 0.953 |
+| Gdańsk: Carcinoma (sensitivity) | 75 [56–85] | 71 [60–80] | 73 [57–83] | 73 [44–91] | 94 [89–99] | 45 [14–72] |
+| Gdańsk: Inflamed tonsil or pharynx | 8 [0–26] | 10 [1–31] | 11 [2–23] | 6 [0–21] | 13 [1–32] | 16 [0–52] |
+| Gdańsk: Cyst | 3 [0–14] | 12 [0–31] | 21 [0–43] | 12 [0–47] | 1 [0–7] | 2 [0–8] |
+| Gdańsk: Other non-neoplastic lesion | 24 [9–43] | 12 [0–32] | 15 [3–30] | 24 [9–41] | 17 [6–41] | 10 [0–32] |
+| Gdańsk: Benign odontogenic or jaw tumor | 53 [36–64] | 39 [36–44] | 54 [42–61] | 60 [47–67] | 16 [6–31] | 13 [0–29] |
+| Gdańsk: Benign salivary gland tumor | 26 [15–37] | 19 [12–27] | 30 [16–43] | 32 [20–38] | 2 [0–6] | 2 [0–10] |
+| Gdańsk: Papilloma | 1 [0–6] | 0 [0–0] | 2 [0–6] | 2 [0–6] | 0 [0–0] | 3 [0–12] |
+| Gdańsk: Other benign tumor | 5 [5–5] | 2 [0–5] | 5 [5–10] | 5 [5–5] | 2 [0–15] | 3 [0–13] |
+| Gdańsk: AUROC, all non-malignant | 0.856 | 0.837 | 0.809 | 0.817 | 0.989 | 0.833 |
+
+Every classifier that was carried over called many benign jaw and salivary tumors carcinoma. Odontogenic keratocysts were called by the ensembles and not by the pooled classifiers, at the price of a lower sensitivity. Models taught with local benign lesions called few of them. With only ten labels they did so at a sensitivity of 77% and 45%, so ten labels do not settle the matter.
+
+**Does image size explain the false alarms? (A26)** In SinaiU-OMP image size alone separates benign from normal images with an AUROC of 0.931, because 118 of 124 benign images but only six of 71 normal ones measure 2048×1536 pixels. Within that size the label-free method called 72% [68–82] of 22 ameloblastomas, 66% [41–86] of 44 pleomorphic adenomas, 58% [38–73] of 52 keratocysts and 10% [0–25] of 6 normal images carcinoma (means over draws). In the other sizes the share of normal images was 15% [4–34] of 65. The size of the image therefore does not account for the false alarms. Stain, which also differs between the classes (S2.28), remains possible, and six normal images are few.
+
+**Intervals that include the cases (A27).** The ranges in Table S43 show only what the choice of reference images does. Here the cases of each diagnosis were resampled as well (2,000 times).
+
+**Table S51. Share called carcinoma by the label-free method: mean [95% interval], in percent.**
+
+| Diagnosis | Images / cases | Ten normal or non-neoplastic references | Ten references from all non-malignant images |
+|---|---|---|---|
+| SinaiU-OMP: Carcinoma (sensitivity) | 96 / 96 | 93 [84–99] | 65 [30–93] |
+| SinaiU-OMP: Normal tissue | 71 / 71 | 14 [0–40] | 1 [0–6] |
+| SinaiU-OMP: Ameloblastoma | 22 / 22 | 72 [50–91] | 33 [0–76] |
+| SinaiU-OMP: Pleomorphic adenoma | 50 / 50 | 70 [40–94] | 30 [4–59] |
+| SinaiU-OMP: Odontogenic keratocyst | 52 / 52 | 58 [33–81] | 13 [0–49] |
+| Gdańsk: Carcinoma (sensitivity) | 151 / 37 | 76 [53–90] | 62 [23–91] |
+| Gdańsk: Inflamed tonsil or pharynx | 72 / 26 | 9 [0–38] | 4 [0–33] |
+| Gdańsk: Cyst | 16 / 8 | 3 [0–27] | 2 [0–22] |
+| Gdańsk: Other non-neoplastic lesion | 38 / 25 | 22 [0–56] | 15 [0–53] |
+| Gdańsk: Benign odontogenic or jaw tumor | 36 / 12 | 54 [21–85] | 43 [6–83] |
+| Gdańsk: Benign salivary gland tumor | 95 / 47 | 25 [8–45] | 19 [0–44] |
+| Gdańsk: Papilloma | 17 / 15 | 2 [0–13] | 1 [0–12] |
+| Gdańsk: Other benign tumor | 20 / 14 | 5 [0–18] | 4 [0–18] |
+
+SinaiU-OMP does not name patients, so each image counts as a case there.
+
+**Estimators against the full method (A28).** Section S2.17 holds the statistics against the AUROC of the ensemble before self-training, as in the original analysis. Here they are held against the AUROC of the full method.
+
+**Table S52. Rank correlation with the AUROC of the full method [interval from resampled laboratories].**
+
+| Statistic | Own prevalence (17 settings) | Carcinoma at 10% (14 settings) |
+|---|---|---|
+| Average confidence | 0.25 [−0.37 to 0.76] | 0.15 [−0.32 to 0.90] |
+| Difference of confidences | 0.23 [−0.37 to 0.69] | 0.14 [−0.30 to 0.92] |
+| Average thresholded confidence | 0.20 [−0.39 to 0.85] | 0.22 [−0.53 to 0.91] |
+| Confidence-based AUROC | 0.39 [−0.11 to 0.85] | 0.59 [0.40 to 0.87] |
+| Agreement of the two encoders | −0.02 [−0.72 to 0.71] | 0.11 [−0.63 to 0.75] |
+| MaNo | 0.24 [−0.36 to 0.73] | 0.24 [−0.25 to 0.94] |
+| AUROC from the covariance of ranks | 0.39 [−0.31 to 0.81] | 0.59 [−0.39 to 0.94] |
+| Mean pairwise correlation | 0.30 [−0.33 to 0.71] | not computed |
+| Leading component | 0.17 [−0.36 to 0.57] | not computed |
+| Mixture separation | 0.47 [−0.27 to 0.82] | not computed |
+
+None met the criterion of S2.7. At 10% prevalence self-training itself lowers the AUROC, and no statistic flagged this: the full method fell to 0.384 on Gdańsk's non-neoplastic slides in the sample drawn here.
+
+**The five pre-specified settings with SinaiU-OMP as first tested (A29).** In the comparison of methods (S2.30) SinaiU-OMP entered with resolution estimated per image, which was done after its test. Table S53 repeats the comparison on the pre-specified tests with the version that was tested first; it replaces the pre-specified columns of Table S42 in the main text.
+
+**Table S53. Mean AUROC over the five settings, and mean difference [interval from resampled laboratories; settings in which it is positive].**
+
+| | Own prevalence | Carcinoma at 10% |
+|---|---|---|
+| Pooled classifier | 0.937 | 0.933 |
+| Pooled classifier with self-training | 0.967 | 0.861 |
+| Unweighted average | 0.935 | 0.935 |
+| Ensemble | 0.944 | 0.932 |
+| Full method | 0.968 | 0.844 |
+| Ensemble − pooled | 0.006 [−0.010 to 0.034; 3 of 5] | −0.001 [−0.025 to 0.026; 2 of 5] |
+| Full method − pooled | 0.031 [0.004 to 0.077; 5 of 5] | −0.089 [−0.220 to −0.002; 2 of 5] |
+| Full method − pooled with self-training | 0.001 [−0.010 to 0.018; 1 of 5] | −0.017 [−0.057 to 0.011; 2 of 5] |
+| Full method − ensemble | 0.025 [0.005 to 0.054; 5 of 5] | −0.088 [−0.196 to −0.016; 0 of 5] |
+| Weighted − unweighted | 0.009 [0.003 to 0.018; 4 of 5] | −0.003 [−0.010 to 0.001; 1 of 5] |
+
+Thinned to 10% carcinoma, SinaiU-OMP as first tested fell from 0.970 to 0.873 with self-training; the ensemble stayed at 0.912.
 
 ## S3. TRIPOD+AI checklist, revised (replaces S3)
 
