@@ -1,0 +1,886 @@
+tissuenet (uni, phikon): 0 slides in the store, 205 to read
+  skipped: S11_B0002.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0006.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0007.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0008.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0009.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  6/205 S11_B0001.tif 12 tiles, 217 MB, 51s
+  skipped: S11_B0010.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0012.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0013.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0014.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0020.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  12/205 S11_B0021.tif 64 tiles, 368 MB, 219s
+  skipped: S11_B0022.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0024.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  15/205 S11_B0025.tif 64 tiles, 301 MB, 320s
+  skipped: S11_B0028.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0029.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  18/205 S11_B0015.tif 64 tiles, 1131 MB, 434s
+  19/205 S11_B0030.tif 64 tiles, 535 MB, 538s
+  20/205 S11_B0036.tif 12 tiles, 49 MB, 564s
+  skipped: S11_B0037.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0040.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0041.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0044.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  25/205 S11_B0031.tif 3 tiles, 527 MB, 569s
+  skipped: S11_B0049.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  27/205 S11_B0047.tif 26 tiles, 401 MB, 616s
+  skipped: S11_B0051.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  29/205 S11_B0050.tif 64 tiles, 452 MB, 722s
+  skipped: S11_B0057.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0058.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0059.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0064.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  34/205 S11_B0055.tif 64 tiles, 737 MB, 834s
+  35/205 S11_B0067.tif 64 tiles, 384 MB, 943s
+  skipped: S11_B0069.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0070.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  38/205 S11_B0071.tif 13 tiles, 200 MB, 964s
+  39/205 S11_B0072.tif 64 tiles, 242 MB, 1082s
+  skipped: S11_B0073.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0076.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  42/205 S11_B0075.tif 64 tiles, 166 MB, 1196s
+  43/205 S11_B0079.tif 54 tiles, 208 MB, 1291s
+  skipped: S11_B0082.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0083.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0087.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  47/205 S11_B0094.tif 64 tiles, 208 MB, 1406s
+  48/205 S11_B0098.tif 64 tiles, 267 MB, 1520s
+  skipped: S11_B0099.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  50/205 S11_B0100.tif 64 tiles, 359 MB, 1625s
+  51/205 S11_B0102.tif 34 tiles, 141 MB, 1683s
+  skipped: S11_B0105.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  53/205 S11_B0088.tif 64 tiles, 829 MB, 1797s
+  skipped: S11_B0109.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0110.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  56/205 S11_B0113.tif 64 tiles, 393 MB, 1913s
+  skipped: S11_B0115.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0116.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0118.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  60/205 S11_B0111.tif 64 tiles, 1198 MB, 2028s
+  61/205 S11_B0120.tif 64 tiles, 343 MB, 2141s
+  skipped: S11_B0122.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  63/205 S11_B0121.tif 29 tiles, 301 MB, 2190s
+  64/205 S11_B0123.tif 38 tiles, 435 MB, 2254s
+  65/205 S11_B0124.tif 64 tiles, 586 MB, 2364s
+  66/205 S11_B0125.tif 64 tiles, 393 MB, 2471s
+  skipped: S11_B0126.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0128.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0127.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0130.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0133.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  72/205 S11_B0131.tif 64 tiles, 166 MB, 2579s
+  skipped: S11_B0134.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0135.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0138.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0140.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0141.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0142.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0144.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  80/205 S11_B0148.tif 4 tiles, 175 MB, 2586s
+  81/205 S11_B0146.tif 64 tiles, 636 MB, 2692s
+  skipped: S11_B0151.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  83/205 S11_B0150.tif 64 tiles, 653 MB, 2801s
+  skipped: S11_B0154.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0159.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0163.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  87/205 S11_B0153.tif 64 tiles, 284 MB, 2915s
+  88/205 S11_B0170.tif 64 tiles, 334 MB, 3027s
+  89/205 S11_B0166.tif 64 tiles, 561 MB, 3121s
+  skipped: S11_B0174.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0177.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  92/205 S11_B0173.tif 51 tiles, 200 MB, 3195s
+  skipped: S11_B0180.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0187.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0188.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0190.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  97/205 S11_B0186.tif 64 tiles, 376 MB, 3296s
+  skipped: S11_B0192.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0195.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0196.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  101/205 S11_B0191.tif 64 tiles, 418 MB, 3399s
+  skipped: S11_B0200.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0201.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0202.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  105/205 S11_B0198.tif 54 tiles, 779 MB, 3484s
+  106/205 S11_B0203.tif 64 tiles, 284 MB, 3586s
+  skipped: S11_B0205.tif (benign): only 1 tissue tiles
+  108/205 S11_B0214.tif 64 tiles, 208 MB, 3686s
+  skipped: S11_B0216.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  110/205 S11_B0213.tif 64 tiles, 435 MB, 3786s
+  111/205 S11_B0218.tif 4 tiles, 66 MB, 3792s
+  skipped: S11_B0225.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0230.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0233.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0234.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  116/205 S11_B0222.tif 58 tiles, 334 MB, 3875s
+  skipped: S11_B0236.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  118/205 S11_B0235.tif 8 tiles, 292 MB, 3886s
+  skipped: S11_B0241.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0242.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  121/205 S11_B0245.tif 64 tiles, 233 MB, 3981s
+  skipped: S11_B0248.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0251.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0252.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0254.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  126/205 S11_B0247.tif 64 tiles, 485 MB, 4079s
+  skipped: S11_B0260.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  128/205 S11_B0257.tif 6 tiles, 301 MB, 4088s
+  skipped: S11_B0261.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0262.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0267.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0268.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0272.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  134/205 S11_B0274.tif 14 tiles, 267 MB, 4108s
+  skipped: S11_B0280.tif (benign): only 2 tissue tiles
+  skipped: S11_B0281.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0285.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  138/205 S11_B0264.tif 64 tiles, 980 MB, 4201s
+  139/205 S11_B0291.tif 64 tiles, 695 MB, 4297s
+  140/205 S11_B0289.tif 64 tiles, 1265 MB, 4389s
+  skipped: S11_B0292.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0300.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0303.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0305.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0307.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0309.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0308.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0312.tif (low_grade): only 1 tissue tiles
+  skipped: S11_B0316.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0318.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0319.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  152/205 S11_B0311.tif 64 tiles, 368 MB, 4483s
+  skipped: S11_B0325.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0327.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0331.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0333.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0336.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0337.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0339.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0343.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0344.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0348.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0349.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0352.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0354.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0356.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  167/205 S11_B0353.tif 20 tiles, 443 MB, 4511s
+  skipped: S11_B0364.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0367.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0368.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0369.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0370.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0371.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  174/205 S11_B0372.tif 64 tiles, 619 MB, 4605s
+  skipped: S11_B0374.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  176/205 S11_B0358.tif 64 tiles, 628 MB, 4699s
+  skipped: S11_B0375.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0376.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0377.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0382.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0383.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0387.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  183/205 S11_B0390.tif 64 tiles, 183 MB, 4790s
+  skipped: S11_B0391.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  185/205 S11_B0381.tif 27 tiles, 661 MB, 4828s
+  skipped: S11_B0396.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  187/205 S11_B0395.tif 4 tiles, 359 MB, 4834s
+  skipped: S11_B0402.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0403.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0404.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  191/205 S11_B0399.tif 64 tiles, 343 MB, 4929s
+  skipped: S11_B0407.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0409.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0408.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0413.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0414.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0416.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  198/205 S11_B0410.tif 20 tiles, 200 MB, 4956s
+  skipped: S11_B0420.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0418.tif (benign): only 0 tissue tiles
+  skipped: S11_B0426.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0427.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  203/205 S11_B0424.tif 64 tiles, 762 MB, 5054s
+  skipped: S11_B0430.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  205/205 S11_B0428.tif 64 tiles, 535 MB, 5149s
+done: 62 of 205 planned slides in the store; run again to retry any that were skipped
+=== pass 1: 62 slides in store ===
+tissuenet (uni, phikon): 62 slides in the store, 143 to read
+  skipped: S11_B0006.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0002.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0008.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0007.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0009.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0012.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0013.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0014.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  9/143 S11_B0010.tif 64 tiles, 401 MB, 191s
+  skipped: S11_B0022.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0024.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  12/143 S11_B0020.tif 64 tiles, 519 MB, 301s
+  13/143 S11_B0029.tif 64 tiles, 460 MB, 414s
+  skipped: S11_B0037.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0040.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0041.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0044.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0049.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0051.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0057.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0058.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0059.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0064.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  24/143 S11_B0028.tif 64 tiles, 871 MB, 524s
+  skipped: S11_B0069.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0070.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0076.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0082.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0083.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0087.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0099.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  32/143 S11_B0073.tif 6 tiles, 259 MB, 536s
+  skipped: S11_B0105.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0110.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  35/143 S11_B0109.tif 40 tiles, 99 MB, 602s
+  skipped: S11_B0115.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0118.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  38/143 S11_B0116.tif 64 tiles, 988 MB, 722s
+  skipped: S11_B0126.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  40/143 S11_B0122.tif 64 tiles, 502 MB, 837s
+  skipped: S11_B0127.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0128.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0133.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0134.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0135.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0138.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0130.tif (low_grade): only 0 tissue tiles
+  48/143 S11_B0140.tif 20 tiles, 208 MB, 871s
+  skipped: S11_B0141.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0142.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0151.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0154.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0159.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  54/143 S11_B0144.tif 64 tiles, 301 MB, 981s
+  55/143 S11_B0163.tif 64 tiles, 368 MB, 1091s
+  skipped: S11_B0177.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0180.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0187.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0188.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  60/143 S11_B0174.tif 64 tiles, 393 MB, 1204s
+  skipped: S11_B0190.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0192.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  63/143 S11_B0195.tif 4 tiles, 208 MB, 1211s
+  skipped: S11_B0200.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  65/143 S11_B0196.tif 49 tiles, 334 MB, 1292s
+  skipped: S11_B0202.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0205.tif (benign): only 1 tissue tiles
+  skipped: S11_B0216.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  69/143 S11_B0201.tif 64 tiles, 535 MB, 1393s
+  skipped: S11_B0225.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0230.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0233.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0234.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0236.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0242.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  76/143 S11_B0248.tif 7 tiles, 200 MB, 1402s
+  skipped: S11_B0251.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0252.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0254.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0260.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0261.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0262.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0267.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  84/143 S11_B0241.tif 64 tiles, 896 MB, 1500s
+  skipped: S11_B0268.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  86/143 S11_B0272.tif 9 tiles, 150 MB, 1513s
+  skipped: S11_B0280.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0281.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0285.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0292.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0303.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0305.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  93/143 S11_B0300.tif 64 tiles, 175 MB, 1612s
+  skipped: S11_B0307.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0308.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0309.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0312.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  98/143 S11_B0318.tif 4 tiles, 284 MB, 1617s
+  99/143 S11_B0316.tif 16 tiles, 284 MB, 1642s
+  skipped: S11_B0325.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0327.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0319.tif (benign): only 0 tissue tiles
+  skipped: S11_B0331.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  104/143 S11_B0333.tif 64 tiles, 343 MB, 1741s
+  skipped: S11_B0337.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  106/143 S11_B0336.tif 17 tiles, 401 MB, 1763s
+  107/143 S11_B0339.tif 51 tiles, 452 MB, 1833s
+  skipped: S11_B0344.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  109/143 S11_B0343.tif 64 tiles, 460 MB, 1918s
+  110/143 S11_B0348.tif 35 tiles, 225 MB, 1967s
+  skipped: S11_B0352.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  112/143 S11_B0349.tif 64 tiles, 141 MB, 2049s
+  skipped: S11_B0354.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0356.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0364.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0367.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0368.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0370.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0371.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0374.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  121/143 S11_B0375.tif 25 tiles, 217 MB, 2082s
+  skipped: S11_B0376.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  123/143 S11_B0369.tif 47 tiles, 351 MB, 2136s
+  skipped: S11_B0377.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0382.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0383.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0391.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0396.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0402.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0403.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  131/143 S11_B0387.tif 14 tiles, 233 MB, 2150s
+  skipped: S11_B0407.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  133/143 S11_B0404.tif 39 tiles, 124 MB, 2191s
+  skipped: S11_B0409.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0413.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0414.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0416.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0418.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  139/143 S11_B0408.tif 64 tiles, 569 MB, 2266s
+  skipped: S11_B0426.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  141/143 S11_B0420.tif 64 tiles, 485 MB, 2342s
+  skipped: S11_B0430.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0427.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+done: 95 of 205 planned slides in the store; run again to retry any that were skipped
+=== pass 2: 95 slides in store ===
+tissuenet (uni, phikon): 95 slides in the store, 110 to read
+  skipped: S11_B0006.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0007.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0008.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  4/110 S11_B0002.tif 10 tiles, 91 MB, 34s
+  skipped: S11_B0009.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0013.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0012.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0014.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0022.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0024.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0037.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0041.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0040.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0049.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  15/110 S11_B0044.tif 64 tiles, 561 MB, 202s
+  skipped: S11_B0057.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0058.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0059.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0064.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0069.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0070.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  22/110 S11_B0051.tif 64 tiles, 678 MB, 308s
+  skipped: S11_B0076.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0082.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0083.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0099.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  27/110 S11_B0087.tif 22 tiles, 242 MB, 341s
+  skipped: S11_B0110.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0105.tif (low_grade): only 2 tissue tiles
+  skipped: S11_B0118.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0126.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0127.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0128.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  34/110 S11_B0115.tif 64 tiles, 468 MB, 442s
+  skipped: S11_B0130.tif (low_grade): only 0 tissue tiles
+  skipped: S11_B0134.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  37/110 S11_B0133.tif 64 tiles, 200 MB, 546s
+  38/110 S11_B0138.tif 64 tiles, 275 MB, 632s
+  39/110 S11_B0135.tif 64 tiles, 712 MB, 713s
+  skipped: S11_B0142.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0151.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  42/110 S11_B0141.tif 64 tiles, 712 MB, 806s
+  43/110 S11_B0154.tif 19 tiles, 284 MB, 832s
+  skipped: S11_B0177.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  45/110 S11_B0159.tif 64 tiles, 309 MB, 926s
+  skipped: S11_B0187.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0188.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  48/110 S11_B0190.tif 44 tiles, 368 MB, 990s
+  skipped: S11_B0192.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  50/110 S11_B0180.tif 64 tiles, 703 MB, 1087s
+  skipped: S11_B0200.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0205.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0216.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0225.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0230.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0233.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0234.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0236.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0242.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0251.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0252.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0254.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0260.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0261.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  65/110 S11_B0202.tif 64 tiles, 443 MB, 1181s
+  skipped: S11_B0262.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0268.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0280.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  69/110 S11_B0267.tif 18 tiles, 317 MB, 1205s
+  skipped: S11_B0285.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0292.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0303.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  73/110 S11_B0281.tif 64 tiles, 527 MB, 1283s
+  skipped: S11_B0307.tif (benign): only 0 tissue tiles
+  skipped: S11_B0308.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0309.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  77/110 S11_B0305.tif 46 tiles, 510 MB, 1343s
+  skipped: S11_B0319.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0325.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0327.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0331.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0312.tif (low_grade): only 1 tissue tiles
+  skipped: S11_B0337.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0352.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0354.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0356.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0364.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0367.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  89/110 S11_B0368.tif 27 tiles, 309 MB, 1377s
+  skipped: S11_B0370.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  91/110 S11_B0344.tif 64 tiles, 586 MB, 1466s
+  skipped: S11_B0374.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0376.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  94/110 S11_B0377.tif 7 tiles, 267 MB, 1476s
+  95/110 S11_B0371.tif 55 tiles, 343 MB, 1549s
+  skipped: S11_B0382.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0383.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0391.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0402.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0403.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0407.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0409.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  103/110 S11_B0396.tif 33 tiles, 401 MB, 1590s
+  skipped: S11_B0414.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  105/110 S11_B0413.tif 14 tiles, 267 MB, 1604s
+  skipped: S11_B0418.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0426.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0427.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0430.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  110/110 S11_B0416.tif 64 tiles, 552 MB, 1682s
+done: 119 of 205 planned slides in the store; run again to retry any that were skipped
+=== pass 3: 119 slides in store ===
+tissuenet (uni, phikon): 119 slides in the store, 86 to read
+  skipped: S11_B0006.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0007.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  3/86 S11_B0009.tif 64 tiles, 821 MB, 211s
+  4/86 S11_B0008.tif 64 tiles, 1223 MB, 310s
+  skipped: S11_B0013.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  6/86 S11_B0012.tif 64 tiles, 317 MB, 417s
+  7/86 S11_B0014.tif 23 tiles, 175 MB, 456s
+  8/86 S11_B0022.tif 64 tiles, 351 MB, 575s
+  skipped: S11_B0037.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0040.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  11/86 S11_B0024.tif 52 tiles, 636 MB, 662s
+  skipped: S11_B0049.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  13/86 S11_B0041.tif 64 tiles, 242 MB, 764s
+  14/86 S11_B0058.tif 25 tiles, 190 MB, 805s
+  15/86 S11_B0057.tif 64 tiles, 787 MB, 913s
+  16/86 S11_B0059.tif 64 tiles, 485 MB, 1009s
+  17/86 S11_B0064.tif 64 tiles, 485 MB, 1115s
+  skipped: S11_B0070.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  19/86 S11_B0069.tif 64 tiles, 418 MB, 1228s
+  20/86 S11_B0082.tif 57 tiles, 183 MB, 1335s
+  21/86 S11_B0076.tif 57 tiles, 384 MB, 1441s
+  22/86 S11_B0099.tif 3 tiles, 124 MB, 1446s
+  skipped: S11_B0105.tif (low_grade): only 2 tissue tiles
+  skipped: S11_B0110.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  25/86 S11_B0083.tif 50 tiles, 477 MB, 1532s
+  26/86 S11_B0118.tif 13 tiles, 376 MB, 1551s
+  27/86 S11_B0127.tif 64 tiles, 452 MB, 1649s
+  skipped: S11_B0128.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0130.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  30/86 S11_B0134.tif 35 tiles, 594 MB, 1704s
+  skipped: S11_B0142.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  32/86 S11_B0151.tif 32 tiles, 150 MB, 1753s
+  skipped: S11_B0177.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0187.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0188.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0192.tif (benign): only 0 tissue tiles
+  37/86 S11_B0126.tif 64 tiles, 1257 MB, 1861s
+  skipped: S11_B0205.tif (benign): only 1 tissue tiles
+  skipped: S11_B0216.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  40/86 S11_B0225.tif 46 tiles, 334 MB, 1929s
+  41/86 S11_B0200.tif 47 tiles, 1056 MB, 1996s
+  42/86 S11_B0230.tif 3 tiles, 384 MB, 2001s
+  skipped: S11_B0234.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0236.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0242.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0251.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0252.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  48/86 S11_B0233.tif 64 tiles, 384 MB, 2087s
+  skipped: S11_B0260.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0261.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0254.tif (benign): only 0 tissue tiles
+  skipped: S11_B0268.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  53/86 S11_B0262.tif 10 tiles, 233 MB, 2100s
+  skipped: S11_B0285.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0280.tif (benign): only 2 tissue tiles
+  skipped: S11_B0303.tif (benign): only 0 tissue tiles
+  skipped: S11_B0307.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  58/86 S11_B0308.tif 64 tiles, 275 MB, 2186s
+  59/86 S11_B0292.tif 64 tiles, 871 MB, 2278s
+  60/86 S11_B0309.tif 64 tiles, 309 MB, 2375s
+  skipped: S11_B0312.tif (low_grade): only 1 tissue tiles
+  skipped: S11_B0319.tif (benign): only 0 tissue tiles
+  skipped: S11_B0327.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  64/86 S11_B0331.tif 64 tiles, 225 MB, 2480s
+  skipped: S11_B0337.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0352.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0354.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  68/86 S11_B0356.tif 24 tiles, 217 MB, 2516s
+  skipped: S11_B0364.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  70/86 S11_B0367.tif 64 tiles, 351 MB, 2606s
+  skipped: S11_B0370.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0374.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  73/86 S11_B0376.tif 64 tiles, 200 MB, 2701s
+  skipped: S11_B0382.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0383.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0391.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0402.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  78/86 S11_B0403.tif 64 tiles, 670 MB, 2792s
+  79/86 S11_B0325.tif 64 tiles, 837 MB, 2888s
+  skipped: S11_B0407.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0409.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0418.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0426.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0427.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  85/86 S11_B0430.tif 44 tiles, 309 MB, 2955s
+  86/86 S11_B0414.tif 64 tiles, 628 MB, 3052s
+done: 156 of 205 planned slides in the store; run again to retry any that were skipped
+=== pass 4: 156 slides in store ===
+tissuenet (uni, phikon): 156 slides in the store, 49 to read
+  skipped: S11_B0007.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0013.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  3/49 S11_B0006.tif 64 tiles, 510 MB, 182s
+  4/49 S11_B0037.tif 64 tiles, 577 MB, 286s
+  skipped: S11_B0049.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  6/49 S11_B0070.tif 19 tiles, 292 MB, 318s
+  skipped: S11_B0105.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0110.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0128.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0130.tif (low_grade): only 0 tissue tiles
+  skipped: S11_B0142.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0177.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0187.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  14/49 S11_B0040.tif 64 tiles, 1114 MB, 426s
+  skipped: S11_B0192.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0205.tif (benign): only 1 tissue tiles
+  skipped: S11_B0216.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  18/49 S11_B0188.tif 64 tiles, 527 MB, 534s
+  skipped: S11_B0234.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0242.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0251.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0252.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0254.tif (benign): only 0 tissue tiles
+  skipped: S11_B0260.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0261.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  26/49 S11_B0236.tif 64 tiles, 527 MB, 632s
+  27/49 S11_B0268.tif 46 tiles, 225 MB, 702s
+  skipped: S11_B0280.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0285.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0303.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0307.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0312.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0319.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0327.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0352.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0354.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  37/49 S11_B0364.tif 64 tiles, 259 MB, 813s
+  skipped: S11_B0370.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0374.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0382.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  41/49 S11_B0337.tif 64 tiles, 418 MB, 925s
+  skipped: S11_B0383.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0391.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0402.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0407.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0409.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0418.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0426.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0427.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+done: 165 of 205 planned slides in the store; run again to retry any that were skipped
+=== pass 5: 165 slides in store ===
+tissuenet (uni, phikon): 165 slides in the store, 40 to read
+  skipped: S11_B0013.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0049.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0007.tif (benign): only 1 tissue tiles
+  skipped: S11_B0110.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0105.tif (low_grade): only 2 tissue tiles
+  skipped: S11_B0128.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0130.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0142.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0187.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0192.tif (benign): only 0 tissue tiles
+  skipped: S11_B0205.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0216.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0234.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  14/40 S11_B0177.tif 64 tiles, 242 MB, 216s
+  skipped: S11_B0251.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0252.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0254.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0260.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0261.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0280.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0285.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0303.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0307.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0312.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0319.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0327.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0352.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  28/40 S11_B0354.tif 59 tiles, 242 MB, 315s
+  skipped: S11_B0370.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0374.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0382.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0383.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0391.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0402.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0407.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0409.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0418.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  38/40 S11_B0242.tif 64 tiles, 854 MB, 417s
+  skipped: S11_B0427.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  40/40 S11_B0426.tif 56 tiles, 317 MB, 501s
+done: 169 of 205 planned slides in the store; run again to retry any that were skipped
+=== pass 6: 169 slides in store ===
+tissuenet (uni, phikon): 169 slides in the store, 36 to read
+  skipped: S11_B0013.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0007.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0049.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0105.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0128.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0110.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0130.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0187.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0192.tif (benign): only 0 tissue tiles
+  10/36 S11_B0142.tif 64 tiles, 393 MB, 175s
+  skipped: S11_B0216.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0205.tif (benign): only 1 tissue tiles
+  skipped: S11_B0234.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0251.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0252.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0260.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0254.tif (benign): only 0 tissue tiles
+  skipped: S11_B0280.tif (benign): only 2 tissue tiles
+  skipped: S11_B0285.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0303.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0307.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0312.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  23/36 S11_B0261.tif 17 tiles, 284 MB, 199s
+  skipped: S11_B0319.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0327.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0370.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0374.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0382.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0383.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0391.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0402.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0407.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  33/36 S11_B0409.tif 49 tiles, 141 MB, 296s
+  skipped: S11_B0418.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0427.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  36/36 S11_B0352.tif 17 tiles, 494 MB, 318s
+done: 173 of 205 planned slides in the store; run again to retry any that were skipped
+=== pass 7: 173 slides in store ===
+tissuenet (uni, phikon): 173 slides in the store, 32 to read
+  skipped: S11_B0007.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0013.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0049.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0105.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0110.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0128.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0130.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0187.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0205.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0192.tif (benign): only 0 tissue tiles
+  skipped: S11_B0234.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0251.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0252.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0254.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  15/32 S11_B0216.tif 64 tiles, 259 MB, 159s
+  skipped: S11_B0260.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0285.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0303.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0280.tif (benign): only 2 tissue tiles
+  skipped: S11_B0307.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0319.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0312.tif (low_grade): only 1 tissue tiles
+  skipped: S11_B0370.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0374.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0382.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0383.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0391.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0402.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0407.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  30/32 S11_B0327.tif 64 tiles, 611 MB, 260s
+  skipped: S11_B0427.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0418.tif (benign): only 0 tissue tiles
+done: 175 of 205 planned slides in the store; run again to retry any that were skipped
+=== pass 8: 175 slides in store ===
+tissuenet (uni, phikon): 175 slides in the store, 30 to read
+  skipped: S11_B0007.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0013.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0049.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0105.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0110.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0128.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0130.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0187.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0205.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0234.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0192.tif (benign): only 0 tissue tiles
+  skipped: S11_B0252.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0254.tif (benign): only 0 tissue tiles
+  14/30 S11_B0260.tif 64 tiles, 376 MB, 230s
+  skipped: S11_B0280.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0285.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0303.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0307.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0312.tif (low_grade): only 1 tissue tiles
+  20/30 S11_B0251.tif 40 tiles, 1014 MB, 300s
+  skipped: S11_B0319.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0370.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0374.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0382.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0383.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0391.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0407.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0418.tif (benign): only 0 tissue tiles
+  29/30 S11_B0402.tif 64 tiles, 460 MB, 399s
+  30/30 S11_B0427.tif 64 tiles, 418 MB, 495s
+done: 179 of 205 planned slides in the store; run again to retry any that were skipped
+=== pass 9: 179 slides in store ===
+tissuenet (uni, phikon): 179 slides in the store, 26 to read
+  skipped: S11_B0007.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0013.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0049.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0105.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0110.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0128.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0130.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0187.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0192.tif (benign): only 0 tissue tiles
+  skipped: S11_B0205.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0234.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0254.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0280.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0285.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0303.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0307.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0312.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0319.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0370.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0374.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  21/26 S11_B0252.tif 64 tiles, 368 MB, 260s
+  skipped: S11_B0383.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0391.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0407.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  25/26 S11_B0382.tif 64 tiles, 569 MB, 359s
+  skipped: S11_B0418.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+done: 181 of 205 planned slides in the store; run again to retry any that were skipped
+=== pass 10: 181 slides in store ===
+tissuenet (uni, phikon): 181 slides in the store, 24 to read
+  skipped: S11_B0007.tif (benign): only 1 tissue tiles
+  skipped: S11_B0049.tif (invasive): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  3/24 S11_B0013.tif 64 tiles, 208 MB, 141s
+  skipped: S11_B0105.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0110.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0128.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0130.tif (low_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0187.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0192.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0205.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0234.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0254.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0280.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0303.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0307.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0312.tif (low_grade): only 1 tissue tiles
+  skipped: S11_B0319.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0370.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  19/24 S11_B0285.tif 64 tiles, 242 MB, 253s
+  skipped: S11_B0374.tif (high_grade): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  21/24 S11_B0391.tif 64 tiles, 586 MB, 347s
+  skipped: S11_B0407.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0418.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  24/24 S11_B0383.tif 64 tiles, 720 MB, 442s
+done: 185 of 205 planned slides in the store; run again to retry any that were skipped
+=== pass 11: 185 slides in store ===
+tissuenet (uni, phikon): 185 slides in the store, 20 to read
+  skipped: S11_B0007.tif (benign): only 1 tissue tiles
+  skipped: S11_B0105.tif (low_grade): only 2 tissue tiles
+  3/20 S11_B0049.tif 64 tiles, 644 MB, 228s
+  4/20 S11_B0110.tif 49 tiles, 141 MB, 322s
+  skipped: S11_B0130.tif (low_grade): only 0 tissue tiles
+  6/20 S11_B0187.tif 64 tiles, 309 MB, 443s
+  skipped: S11_B0192.tif (benign): only 0 tissue tiles
+  skipped: S11_B0205.tif (benign): only 1 tissue tiles
+  9/20 S11_B0234.tif 19 tiles, 317 MB, 477s
+  10/20 S11_B0128.tif 64 tiles, 980 MB, 579s
+  skipped: S11_B0254.tif (benign): only 0 tissue tiles
+  skipped: S11_B0280.tif (benign): only 2 tissue tiles
+  skipped: S11_B0303.tif (benign): only 0 tissue tiles
+  skipped: S11_B0307.tif (benign): only 0 tissue tiles
+  skipped: S11_B0312.tif (low_grade): only 1 tissue tiles
+  skipped: S11_B0319.tif (benign): only 0 tissue tiles
+  17/20 S11_B0370.tif 21 tiles, 351 MB, 610s
+  skipped: S11_B0374.tif (high_grade): only 0 tissue tiles
+  19/20 S11_B0407.tif 58 tiles, 309 MB, 698s
+  skipped: S11_B0418.tif (benign): only 0 tissue tiles
+done: 192 of 205 planned slides in the store; run again to retry any that were skipped
+=== pass 12: 192 slides in store ===
+tissuenet (uni, phikon): 192 slides in the store, 13 to read
+  skipped: S11_B0007.tif (benign): only 1 tissue tiles
+  skipped: S11_B0105.tif (low_grade): only 2 tissue tiles
+  skipped: S11_B0192.tif (benign): only 0 tissue tiles
+  skipped: S11_B0130.tif (low_grade): only 0 tissue tiles
+  skipped: S11_B0205.tif (benign): only 1 tissue tiles
+  skipped: S11_B0254.tif (benign): only 0 tissue tiles
+  skipped: S11_B0280.tif (benign): only 2 tissue tiles
+  skipped: S11_B0303.tif (benign): only 0 tissue tiles
+  skipped: S11_B0307.tif (benign): only 0 tissue tiles
+  skipped: S11_B0319.tif (benign): only 0 tissue tiles
+  skipped: S11_B0312.tif (low_grade): only 1 tissue tiles
+  skipped: S11_B0374.tif (high_grade): only 0 tissue tiles
+  skipped: S11_B0418.tif (benign): only 0 tissue tiles
+done: 192 of 205 planned slides in the store; run again to retry any that were skipped
+=== pass 13: 192 slides in store ===
+tissuenet (uni, phikon): 192 slides in the store, 13 to read
+  skipped: S11_B0007.tif (benign): only 1 tissue tiles
+  skipped: S11_B0105.tif (low_grade): only 2 tissue tiles
+  skipped: S11_B0192.tif (benign): only 0 tissue tiles
+  skipped: S11_B0130.tif (low_grade): only 0 tissue tiles
+  skipped: S11_B0205.tif (benign): only 1 tissue tiles
+  skipped: S11_B0254.tif (benign): only 0 tissue tiles
+  skipped: S11_B0280.tif (benign): only 2 tissue tiles
+  skipped: S11_B0303.tif (benign): only 0 tissue tiles
+  skipped: S11_B0307.tif (benign): only 0 tissue tiles
+  skipped: S11_B0319.tif (benign): only 0 tissue tiles
+  skipped: S11_B0312.tif (low_grade): only 1 tissue tiles
+  skipped: S11_B0418.tif (benign): only 0 tissue tiles
+  skipped: S11_B0374.tif (high_grade): only 0 tissue tiles
+done: 192 of 205 planned slides in the store; run again to retry any that were skipped
+=== pass 14: 192 slides in store ===
+tissuenet (uni, phikon): 192 slides in the store, 13 to read
+  skipped: S11_B0007.tif (benign): only 1 tissue tiles
+  skipped: S11_B0105.tif (low_grade): only 2 tissue tiles
+  skipped: S11_B0192.tif (benign): only 0 tissue tiles
+  skipped: S11_B0130.tif (low_grade): only 0 tissue tiles
+  skipped: S11_B0205.tif (benign): only 1 tissue tiles
+  skipped: S11_B0254.tif (benign): only 0 tissue tiles
+  skipped: S11_B0280.tif (benign): only 2 tissue tiles
+  skipped: S11_B0303.tif (benign): only 0 tissue tiles
+  skipped: S11_B0307.tif (benign): only 0 tissue tiles
+  skipped: S11_B0312.tif (low_grade): only 1 tissue tiles
+  skipped: S11_B0319.tif (benign): only 0 tissue tiles
+  skipped: S11_B0418.tif (benign): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  skipped: S11_B0374.tif (high_grade): only 0 tissue tiles
+done: 192 of 205 planned slides in the store; run again to retry any that were skipped
+=== pass 15: 192 slides in store ===
+no progress for 3 passes
