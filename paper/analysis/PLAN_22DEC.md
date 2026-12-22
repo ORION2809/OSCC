@@ -1,0 +1,53 @@
+# Further analyses requested by the referee-style review: plan
+
+Written 22 December 2026 before any of these figures was computed. All use the stored features of ORION2809/OSCC at commit 786540f; no dataset is
+opened that was not scored before, so everything here is descriptive or a sensitivity analysis and none of it is a confirmation.
+
+R1  Alexandria without patients seen in development. File case numbers are read as patients within class. The 100x test is rescored (same scores, no
+    refit) on images whose case number does not occur among the 542 images used earlier, for normal and for OSCC separately. Whatever it gives is reported.
+R2  Uncertainty of the pass criterion. Paired bootstrap by case (2,000) of method minus in-domain reference on every held-out question. "Shown to be
+    within 0.03" is said only where the lower 95% limit is above -0.03.
+R3  Uncertainty of the comparisons between methods. Mean difference over the 14 settings with an interval from resampling LABORATORIES (not settings),
+    10,000 draws; exact sign-flip test over laboratory means. Comparisons: ensemble - pooled; full method - pooled; full method - ensemble;
+    weighted - unweighted average; full method - T3A (no filter); full method - pooled with the same self-training.
+R4  Spread of the operating point. 5th to 95th percentile of sensitivity and specificity over 1,000 draws of 10, 20 and 50 reference images.
+R5  How many labelled images does the label-free method save? In-domain model (same recipe, all four encoder/resolution views averaged) trained on
+    n = 10, 20, 40, 80, 160 labelled images of the target (half per class, 20 draws, cases of the evaluation fold never used for training), scored on
+    the same held-out folds as the method. Reported: AUROC by n, and the smallest n whose mean reaches the method.
+R6  Standard label-free performance estimators as predictors of AUROC over the test settings: average confidence, difference of confidences, average
+    thresholded confidence (ATC, max-confidence and negative entropy), confidence-based expected AUROC, agreement between the two encoders' ensembles,
+    SUMMA's estimated AUROC, MaNo. Source calibration on the pooled classifier by leave-one-source-out temperature scaling. Same mark as the original
+    self-check (Spearman 0.7 or more, and every set below 0.90 in the lowest third), plus bootstrap intervals over laboratories.
+R7  Adaptation methods applied to the ENSEMBLE as well as to the pooled classifier (test-time normalisation; T3A with 20, 100 and no filter), at the
+    natural share and at 10%.
+R8  A stronger in-domain reference: all four views instead of UNI at the better resolution.
+R9  Selection of the anchored recipe by nesting: for each laboratory, the candidate the written rule would choose with that laboratory's sets removed,
+    scored on them. Uses the stored candidate table (evidence/prevalence_dev.json).
+R10 Calibration and decision curve: probability from the anchored mixture (posterior), calibration slope and intercept, Brier score and net benefit at
+    thresholds 0.05 to 0.5 against treat-all / treat-none, on the held-out questions, at the natural share and 10%.
+
+Added 22 December after R1 to R4, R6, R7, R9, R10 and the first four rows of R5 had been seen:
+R11 The same labelled draws as R5, with the in-domain model's score averaged by rank with the label-free ensemble's score (weight one half, fixed
+    beforehand). Question: is transfer still worth having once a laboratory has labelled 10 to 160 images?
+
+Added 22 December, 16:37 IST, before either was computed (NDB-UFES has been scored before in other questions, so both are descriptive):
+R12 Pre-cancer against carcinoma. NDB-UFES, leukoplakia WITH dysplasia against OSCC, at each of its two magnifications, teachers from other laboratories
+    only, settings as frozen: combination, frozen self-training, anchored step (20 draws of 10 known images, once from leukoplakia without
+    dysplasia and once from leukoplakia with dysplasia), against the in-domain model (UNI, better scale). Cases resampled (1,000). Share of
+    dysplasia images called positive when ten leukoplakias without dysplasia set the threshold. Reported whatever it shows. An early setting gave 0.90 and 0.88.
+R13 The margin. For every pre-specified test, the smallest loss margin that the point estimate would have met and the smallest that the lower 95%
+    limit would have met; the verdict at margins 0.01, 0.02, 0.03, 0.05. No new scoring: read from Table 2 of the draft.
+
+Added 22 December, 16:58 IST, before it was computed. Drawing the flow of images showed three selections that the draft did not state (OCDC patches less
+than a quarter tumour left out, 137; TCGA slides chosen, one per patient, mouth and high share of tumour nuclei first; CPTAC slides without a mark for
+tumour or normal left out, 209). All three were made before scoring, by rules in the code. They are now stated. The first can be tested:
+R14 OCDC with the 137 patches of 1% to 25% tumour. Frozen method, teachers from other laboratories. The method is run on all 1,020 patches (they are
+    all unlabeled to it). AUROC of (a) the 314 against the 569, (b) the 137 against the 569, (c) all 451 against the 569, slides resampled; share of the 137
+    called positive at the threshold of ten reference patches (20 draws). Reported whatever it shows.
+
+Added 22 December, 17:10 IST, before it was computed. The same check showed that the draft no longer says that TCGA, CPTAC and the Gdańsk catalog hold
+squamous cell carcinomas of the whole head and neck (larynx and tonsil included), as the project's first manuscript did. It is restored.
+R15 Tumors of the mouth alone, by the site rule already fixed in subgroups.py (Gdańsk: the same site names in its catalog). TCGA, CPTAC: patients with a
+    mouth tumor, their carcinoma and normal slides. Gdańsk: carcinomas of the mouth against all non-neoplastic slides, and against those of the mouth
+    alone; the same for benign tumors (all; mouth alone) where there are at least five cases a side. Label-free method, in-domain model, paired
+    difference with interval, cases resampled (2,000). Same scores as in the paper, no refit. Stated against 0.03 for each.

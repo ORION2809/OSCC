@@ -2,6 +2,9 @@
 
 How to pick this project up again from this repository alone, on any computer.
 
+**Working on the paper? Start with [paper/HANDOVER.md](paper/HANDOVER.md)** (22 December 2026): the current manuscript, its supplement
+additions, the scripts and results behind them, what is still open, and which branch to work on.
+
 State: **version 1.0, frozen on 17 December 2026.** What it is and how it was measured:
 [releases/v1.0/RESEARCH_GUIDE.md](releases/v1.0/RESEARCH_GUIDE.md).
 

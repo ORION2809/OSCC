@@ -1,0 +1,949 @@
+{
+ "own": {
+  "rahman100": [
+   {
+    "average confidence": 0.7670791149139404,
+    "difference of confidences": 0.7857014762528575,
+    "ATC": 0.7543186180422264,
+    "confidence-based AUROC": 0.7950483560562134,
+    "agreement of the two encoders": 0.9309021113243762,
+    "MaNo": 0.678052544593811,
+    "SUMMA AUROC": 0.9296889305114746
+   },
+   {
+    "auroc_ens": 0.882676740420939,
+    "auroc_mean": 0.882379924446843,
+    "bal_acc": 0.772220723151646,
+    "acc": 0.8406909788867563,
+    "prev": 0.836852207293666,
+    "rho_summa": 0.5301491618156433
+   }
+  ],
+  "rahman400": [
+   {
+    "average confidence": 0.8287317156791687,
+    "difference of confidences": 0.8473540770180857,
+    "ATC": 0.8528974739970282,
+    "confidence-based AUROC": 0.8142331838607788,
+    "agreement of the two encoders": 0.9613670133729569,
+    "MaNo": 0.7268676161766052,
+    "SUMMA AUROC": 0.9374814033508301
+   },
+   {
+    "auroc_ens": 0.8410918600849951,
+    "auroc_mean": 0.8326577312847335,
+    "bal_acc": 0.6112618502778686,
+    "acc": 0.7696879643387816,
+    "prev": 0.7176820208023774,
+    "rho_summa": 0.4931076169013977
+   }
+  ],
+  "orchid": [
+   {
+    "average confidence": 0.739570140838623,
+    "difference of confidences": 0.74937610853025,
+    "ATC": 0.68048128342246,
+    "confidence-based AUROC": 0.8155530095100403,
+    "agreement of the two encoders": 0.6323529411764706,
+    "MaNo": 0.6570226550102234,
+    "SUMMA AUROC": 0.8638672828674316
+   },
+   {
+    "auroc_ens": 0.8776658423043352,
+    "auroc_mean": 0.8790551352924062,
+    "bal_acc": 0.7477014838521967,
+    "acc": 0.5637254901960784,
+    "prev": 0.875222816399287,
+    "rho_summa": 0.5154311656951904
+   }
+  ],
+  "tcga": [
+   {
+    "average confidence": 0.7594472765922546,
+    "difference of confidences": 0.7536985614456898,
+    "ATC": 0.8146341463414634,
+    "confidence-based AUROC": 0.7425272464752197,
+    "agreement of the two encoders": 0.775609756097561,
+    "MaNo": 0.6601359248161316,
+    "SUMMA AUROC": 0.8619948029518127
+   },
+   {
+    "auroc_ens": 0.9781512605042016,
+    "auroc_mean": 0.9744537815126051,
+    "bal_acc": 0.9252100840336135,
+    "acc": 0.9512195121951219,
+    "prev": 0.8292682926829268,
+    "rho_summa": 0.6032643914222717
+   }
+  ],
+  "ndbfine": [
+   {
+    "average confidence": 0.8705295920372009,
+    "difference of confidences": 0.8817902300988532,
+    "ATC": 0.9324324324324325,
+    "confidence-based AUROC": 0.9264308214187622,
+    "agreement of the two encoders": 0.9324324324324325,
+    "MaNo": 0.7518951296806335,
+    "SUMMA AUROC": 0.9860947728157043
+   },
+   {
+    "auroc_ens": 0.9495341614906833,
+    "auroc_mean": 0.9565217391304348,
+    "bal_acc": 0.9169254658385093,
+    "acc": 0.9054054054054054,
+    "prev": 0.6216216216216216,
+    "rho_summa": 0.4925307333469391
+   }
+  ],
+  "ndbcoarse": [
+   {
+    "average confidence": 0.8153618574142456,
+    "difference of confidences": 0.8266224954758978,
+    "ATC": 0.7702702702702703,
+    "confidence-based AUROC": 0.8583964109420776,
+    "agreement of the two encoders": 0.8918918918918919,
+    "MaNo": 0.7210057377815247,
+    "SUMMA AUROC": 0.9368770122528076
+   },
+   {
+    "auroc_ens": 0.9118773946360154,
+    "auroc_mean": 0.9111111111111111,
+    "bal_acc": 0.6666666666666666,
+    "acc": 0.5945945945945946,
+    "prev": 0.6081081081081081,
+    "rho_summa": 0.4456597864627838
+   }
+  ],
+  "alexandria400": [
+   {
+    "average confidence": 0.8623037934303284,
+    "difference of confidences": 0.8659407384520705,
+    "ATC": 0.9870848708487084,
+    "confidence-based AUROC": 0.8109273314476013,
+    "agreement of the two encoders": 0.996309963099631,
+    "MaNo": 0.7334412336349487,
+    "SUMMA AUROC": 0.9154008626937866
+   },
+   {
+    "auroc_ens": 1.0,
+    "auroc_mean": 1.0,
+    "bal_acc": 0.9989583333333334,
+    "acc": 0.9981549815498155,
+    "prev": 0.11439114391143912,
+    "rho_summa": 0.26107874512672424
+   }
+  ],
+  "ocdc": [
+   {
+    "average confidence": 0.7785674929618835,
+    "difference of confidences": 0.7918372116818752,
+    "ATC": 0.7497168742921857,
+    "confidence-based AUROC": 0.8606345653533936,
+    "agreement of the two encoders": 0.8527746319365799,
+    "MaNo": 0.6939858198165894,
+    "SUMMA AUROC": 0.9235973358154297
+   },
+   {
+    "auroc_ens": 0.9414661995007444,
+    "auroc_mean": 0.9351023697849619,
+    "bal_acc": 0.7909199288057045,
+    "acc": 0.7406568516421291,
+    "prev": 0.3556058890147225,
+    "rho_summa": 0.4637317657470703
+   }
+  ],
+  "orchid_osmf": [
+   {
+    "average confidence": 0.7569918632507324,
+    "difference of confidences": 0.7667978309423594,
+    "ATC": 0.7082186394022808,
+    "confidence-based AUROC": 0.8322334289550781,
+    "agreement of the two encoders": 0.667715296893433,
+    "MaNo": 0.6726247072219849,
+    "SUMMA AUROC": 0.879112184047699
+   },
+   {
+    "auroc_ens": 0.9008544122354365,
+    "auroc_mean": 0.8932318872696446,
+    "bal_acc": 0.7426373338398602,
+    "acc": 0.6118757373181282,
+    "prev": 0.7723161620133701,
+    "rho_summa": 0.5180494785308838
+   }
+  ],
+  "cptac": [
+   {
+    "average confidence": 0.8046876788139343,
+    "difference of confidences": 0.8111610951767594,
+    "ATC": 0.7888888888888889,
+    "confidence-based AUROC": 0.86748206615448,
+    "agreement of the two encoders": 0.8833333333333333,
+    "MaNo": 0.7102576494216919,
+    "SUMMA AUROC": 0.9338281154632568
+   },
+   {
+    "auroc_ens": 0.990207598903251,
+    "auroc_mean": 0.9911215563389476,
+    "bal_acc": 0.8895417156286721,
+    "acc": 0.9111111111111111,
+    "prev": 0.6166666666666667,
+    "rho_summa": 0.5333857536315918
+   }
+  ],
+  "alexandria 100x": [
+   {
+    "average confidence": 0.7095453143119812,
+    "difference of confidences": 0.7131822593337234,
+    "ATC": 0.7124260355029586,
+    "confidence-based AUROC": 0.7695152759552002,
+    "agreement of the two encoders": 0.7798816568047338,
+    "MaNo": 0.6222372651100159,
+    "SUMMA AUROC": 0.9334256052970886
+   },
+   {
+    "auroc_ens": 0.9654069376596602,
+    "auroc_mean": 0.96007932595348,
+    "bal_acc": 0.8864983417738538,
+    "acc": 0.8863905325443787,
+    "prev": 0.4982248520710059,
+    "rho_summa": 0.49152863025665283
+   }
+  ],
+  "alexandria 400x": [
+   {
+    "average confidence": 0.8787634372711182,
+    "difference of confidences": 0.8824003822928603,
+    "ATC": 0.983926521239954,
+    "confidence-based AUROC": 0.9172704815864563,
+    "agreement of the two encoders": 0.9931113662456946,
+    "MaNo": 0.7476285696029663,
+    "SUMMA AUROC": 0.9905512928962708
+   },
+   {
+    "auroc_ens": 0.9999840153452686,
+    "auroc_mean": 0.9999946717817562,
+    "bal_acc": 0.9976795609548167,
+    "acc": 0.9977037887485649,
+    "prev": 0.4489092996555683,
+    "rho_summa": 0.4563824534416199
+   }
+  ],
+  "sinai, normal against OSCC": [
+   {
+    "average confidence": 0.7940096259117126,
+    "difference of confidences": 0.8004830422745377,
+    "ATC": 0.7604790419161677,
+    "confidence-based AUROC": 0.8650191426277161,
+    "agreement of the two encoders": 0.8083832335329342,
+    "MaNo": 0.7018741965293884,
+    "SUMMA AUROC": 0.8689344525337219
+   },
+   {
+    "auroc_ens": 0.9540786384976526,
+    "auroc_mean": 0.9460093896713615,
+    "bal_acc": 0.820862676056338,
+    "acc": 0.8383233532934131,
+    "prev": 0.5748502994011976,
+    "rho_summa": 0.5094877481460571
+   }
+  ],
+  "gumed, non-tumour against carcinoma": [
+   {
+    "average confidence": 0.8093321323394775,
+    "difference of confidences": 0.8158055487023026,
+    "ATC": 0.8664259927797834,
+    "confidence-based AUROC": 0.75888592004776,
+    "agreement of the two encoders": 0.924187725631769,
+    "MaNo": 0.7054747939109802,
+    "SUMMA AUROC": 0.8501133322715759
+   },
+   {
+    "auroc_ens": 0.8421107957531798,
+    "auroc_mean": 0.8423210343740145,
+    "bal_acc": 0.5304057605382109,
+    "acc": 0.5703971119133574,
+    "prev": 0.5451263537906137,
+    "rho_summa": 0.4907025992870331
+   }
+  ],
+  "T sinai normal and benign lesions against OSCC": [
+   {
+    "average confidence": 0.753756582736969,
+    "difference of confidences": 0.760229999099794,
+    "ATC": 0.7216494845360825,
+    "confidence-based AUROC": 0.8209624290466309,
+    "agreement of the two encoders": 0.8625429553264605,
+    "MaNo": 0.6700138449668884,
+    "SUMMA AUROC": 0.847493052482605
+   },
+   {
+    "auroc_ens": 0.8290064102564103,
+    "auroc_mean": 0.8397435897435898,
+    "bal_acc": 0.6607371794871795,
+    "acc": 0.5807560137457045,
+    "prev": 0.32989690721649484,
+    "rho_summa": 0.47847890853881836
+   }
+  ],
+  "T gumed benign": [
+   {
+    "average confidence": 0.8034059405326843,
+    "difference of confidences": 0.8098793568955094,
+    "ATC": 0.8150470219435737,
+    "confidence-based AUROC": 0.7815744280815125,
+    "agreement of the two encoders": 0.9247648902821317,
+    "MaNo": 0.7040299773216248,
+    "SUMMA AUROC": 0.8596820831298828
+   },
+   {
+    "auroc_ens": 0.8310469883317565,
+    "auroc_mean": 0.7917849258908861,
+    "bal_acc": 0.5611597287921791,
+    "acc": 0.5391849529780565,
+    "prev": 0.47335423197492166,
+    "rho_summa": 0.49699994921684265
+   }
+  ],
+  "T gumed all": [
+   {
+    "average confidence": 0.7848994731903076,
+    "difference of confidences": 0.7913728895531327,
+    "ATC": 0.8157303370786517,
+    "confidence-based AUROC": 0.7590970993041992,
+    "agreement of the two encoders": 0.9101123595505618,
+    "MaNo": 0.6877941489219666,
+    "SUMMA AUROC": 0.8466864228248596
+   },
+   {
+    "auroc_ens": 0.836847321710141,
+    "auroc_mean": 0.8134432580979412,
+    "bal_acc": 0.5479794566833356,
+    "acc": 0.41123595505617977,
+    "prev": 0.3393258426966292,
+    "rho_summa": 0.47379380464553833
+   }
+  ]
+ },
+ "summary": {
+  "auroc_ens": {
+   "average confidence": {
+    "rho": 0.29,
+    "ci": [
+     -0.28,
+     0.69
+    ],
+    "mark met": false,
+    "mae": 0.119,
+    "max_over": -0.012,
+    "rho_prev": -0.22
+   },
+   "difference of confidences": {
+    "rho": 0.26,
+    "ci": [
+     -0.24,
+     0.63
+    ],
+    "mark met": false,
+    "mae": 0.111,
+    "max_over": 0.006,
+    "rho_prev": -0.25
+   },
+   "ATC": {
+    "rho": 0.25,
+    "ci": [
+     -0.35,
+     0.82
+    ],
+    "mark met": false,
+    "mae": 0.111,
+    "max_over": 0.024,
+    "rho_prev": -0.33
+   },
+   "confidence-based AUROC": {
+    "rho": 0.34,
+    "ci": [
+     -0.14,
+     0.87
+    ],
+    "mark met": false,
+    "mae": 0.09,
+    "max_over": -0.008,
+    "rho_prev": 0.0
+   },
+   "agreement of the two encoders": {
+    "rho": 0.06,
+    "ci": [
+     -0.6,
+     0.7
+    ],
+    "mark met": false,
+    "mae": 0.1,
+    "max_over": 0.12,
+    "rho_prev": -0.34
+   },
+   "MaNo": {
+    "rho": 0.27,
+    "ci": [
+     -0.27,
+     0.65
+    ],
+    "mark met": false,
+    "mae": 0.217,
+    "max_over": -0.114,
+    "rho_prev": -0.23
+   },
+   "SUMMA AUROC": {
+    "rho": 0.54,
+    "ci": [
+     -0.19,
+     0.83
+    ],
+    "mark met": false,
+    "mae": 0.042,
+    "max_over": 0.096,
+    "rho_prev": 0.23
+   }
+  },
+  "bal_acc": {
+   "average confidence": {
+    "rho": 0.19,
+    "ci": [
+     -0.47,
+     0.65
+    ],
+    "mark met": false,
+    "mae": 0.118,
+    "max_over": 0.279,
+    "rho_prev": -0.22
+   },
+   "difference of confidences": {
+    "rho": 0.17,
+    "ci": [
+     -0.51,
+     0.61
+    ],
+    "mark met": false,
+    "mae": 0.12,
+    "max_over": 0.285,
+    "rho_prev": -0.25
+   },
+   "ATC": {
+    "rho": 0.18,
+    "ci": [
+     -0.65,
+     0.87
+    ],
+    "mark met": false,
+    "mae": 0.112,
+    "max_over": 0.336,
+    "rho_prev": -0.33
+   },
+   "confidence-based AUROC": {
+    "rho": 0.39,
+    "ci": [
+     -0.19,
+     0.94
+    ],
+    "mark met": false,
+    "mae": 0.124,
+    "max_over": 0.228,
+    "rho_prev": 0.0
+   },
+   "agreement of the two encoders": {
+    "rho": 0.08,
+    "ci": [
+     -0.64,
+     0.67
+    ],
+    "mark met": false,
+    "mae": 0.153,
+    "max_over": 0.394,
+    "rho_prev": -0.34
+   },
+   "MaNo": {
+    "rho": 0.19,
+    "ci": [
+     -0.48,
+     0.61
+    ],
+    "mark met": false,
+    "mae": 0.147,
+    "max_over": 0.175,
+    "rho_prev": -0.23
+   },
+   "SUMMA AUROC": {
+    "rho": 0.52,
+    "ci": [
+     -0.31,
+     0.82
+    ],
+    "mark met": false,
+    "mae": 0.153,
+    "max_over": 0.326,
+    "rho_prev": 0.23
+   }
+  },
+  "acc": {
+   "average confidence": {
+    "rho": 0.34,
+    "ci": [
+     -0.21,
+     0.74
+    ],
+    "mark met": false,
+    "mae": 0.151,
+    "max_over": 0.374,
+    "rho_prev": -0.22
+   },
+   "difference of confidences": {
+    "rho": 0.32,
+    "ci": [
+     -0.24,
+     0.68
+    ],
+    "mark met": false,
+    "mae": 0.154,
+    "max_over": 0.38,
+    "rho_prev": -0.25
+   },
+   "ATC": {
+    "rho": 0.35,
+    "ci": [
+     -0.31,
+     0.91
+    ],
+    "mark met": false,
+    "mae": 0.132,
+    "max_over": 0.404,
+    "rho_prev": -0.33
+   },
+   "confidence-based AUROC": {
+    "rho": 0.3,
+    "ci": [
+     -0.31,
+     0.87
+    ],
+    "mark met": false,
+    "mae": 0.156,
+    "max_over": 0.348,
+    "rho_prev": 0.0
+   },
+   "agreement of the two encoders": {
+    "rho": 0.28,
+    "ci": [
+     -0.45,
+     0.79
+    ],
+    "mark met": false,
+    "mae": 0.159,
+    "max_over": 0.499,
+    "rho_prev": -0.34
+   },
+   "MaNo": {
+    "rho": 0.33,
+    "ci": [
+     -0.21,
+     0.69
+    ],
+    "mark met": false,
+    "mae": 0.162,
+    "max_over": 0.277,
+    "rho_prev": -0.23
+   },
+   "SUMMA AUROC": {
+    "rho": 0.62,
+    "ci": [
+     -0.12,
+     0.83
+    ],
+    "mark met": false,
+    "mae": 0.177,
+    "max_over": 0.435,
+    "rho_prev": 0.23
+   }
+  }
+ },
+ "summary10": {
+  "auroc_ens": {
+   "average confidence": {
+    "rho": 0.13,
+    "ci": [
+     -0.58,
+     0.65
+    ],
+    "mark met": false,
+    "mae": 0.151,
+    "max_over": 0.024,
+    "rho_prev": -0.29
+   },
+   "difference of confidences": {
+    "rho": 0.07,
+    "ci": [
+     -0.64,
+     0.65
+    ],
+    "mark met": false,
+    "mae": 0.144,
+    "max_over": 0.034,
+    "rho_prev": -0.29
+   },
+   "ATC": {
+    "rho": 0.14,
+    "ci": [
+     -1.0,
+     0.79
+    ],
+    "mark met": false,
+    "mae": 0.169,
+    "max_over": 0.086,
+    "rho_prev": -0.35
+   },
+   "confidence-based AUROC": {
+    "rho": 0.42,
+    "ci": [
+     -0.13,
+     0.81
+    ],
+    "mark met": false,
+    "mae": 0.142,
+    "max_over": -0.045,
+    "rho_prev": -0.17
+   },
+   "agreement of the two encoders": {
+    "rho": -0.12,
+    "ci": [
+     -0.93,
+     0.66
+    ],
+    "mark met": false,
+    "mae": 0.082,
+    "max_over": 0.086,
+    "rho_prev": -0.57
+   },
+   "MaNo": {
+    "rho": 0.11,
+    "ci": [
+     -0.6,
+     0.65
+    ],
+    "mark met": false,
+    "mae": 0.24,
+    "max_over": -0.091,
+    "rho_prev": -0.24
+   },
+   "SUMMA AUROC": {
+    "rho": 0.55,
+    "ci": [
+     -0.56,
+     0.99
+    ],
+    "mark met": false,
+    "mae": 0.068,
+    "max_over": 0.045,
+    "rho_prev": -0.56
+   }
+  },
+  "acc": {
+   "average confidence": {
+    "rho": 0.35,
+    "ci": [
+     -0.78,
+     0.9
+    ],
+    "mark met": false,
+    "mae": 0.221,
+    "max_over": 0.574,
+    "rho_prev": -0.29
+   },
+   "difference of confidences": {
+    "rho": 0.32,
+    "ci": [
+     -0.78,
+     0.81
+    ],
+    "mark met": false,
+    "mae": 0.222,
+    "max_over": 0.58,
+    "rho_prev": -0.29
+   },
+   "ATC": {
+    "rho": 0.38,
+    "ci": [
+     -0.99,
+     0.94
+    ],
+    "mark met": false,
+    "mae": 0.222,
+    "max_over": 0.657,
+    "rho_prev": -0.35
+   },
+   "confidence-based AUROC": {
+    "rho": 0.57,
+    "ci": [
+     -0.07,
+     0.91
+    ],
+    "mark met": false,
+    "mae": 0.247,
+    "max_over": 0.529,
+    "rho_prev": -0.17
+   },
+   "agreement of the two encoders": {
+    "rho": 0.26,
+    "ci": [
+     -0.82,
+     0.82
+    ],
+    "mark met": false,
+    "mae": 0.256,
+    "max_over": 0.707,
+    "rho_prev": -0.57
+   },
+   "MaNo": {
+    "rho": 0.35,
+    "ci": [
+     -0.73,
+     0.84
+    ],
+    "mark met": false,
+    "mae": 0.241,
+    "max_over": 0.476,
+    "rho_prev": -0.24
+   },
+   "SUMMA AUROC": {
+    "rho": 0.53,
+    "ci": [
+     -0.67,
+     0.97
+    ],
+    "mark met": false,
+    "mae": 0.263,
+    "max_over": 0.618,
+    "rho_prev": -0.56
+   }
+  }
+ },
+ "calibration": {
+  "rahman100": {
+   "slope": 1.53,
+   "citl": -0.65,
+   "brier_scaled": 0.22,
+   "nb@0.1": [
+    0.819,
+    0.819
+   ],
+   "nb@0.3": [
+    0.767,
+    0.767
+   ]
+  },
+  "rahman400": {
+   "slope": 1.09,
+   "citl": -1.6,
+   "brier_scaled": 0.02,
+   "nb@0.1": [
+    0.686,
+    0.686
+   ],
+   "nb@0.3": [
+    0.597,
+    0.597
+   ]
+  },
+  "orchid": {
+   "slope": 1.21,
+   "citl": 1.02,
+   "brier_scaled": 0.1,
+   "nb@0.1": [
+    0.861,
+    0.861
+   ],
+   "nb@0.3": [
+    0.814,
+    0.822
+   ]
+  },
+  "tcga": {
+   "slope": 3.65,
+   "citl": -0.76,
+   "brier_scaled": 0.3,
+   "nb@0.1": [
+    0.81,
+    0.81
+   ],
+   "nb@0.3": [
+    0.756,
+    0.756
+   ]
+  },
+  "ndbfine": {
+   "slope": 1.65,
+   "citl": -0.37,
+   "brier_scaled": 0.68,
+   "nb@0.1": [
+    0.583,
+    0.58
+   ],
+   "nb@0.3": [
+    0.533,
+    0.459
+   ]
+  },
+  "ndbcoarse": {
+   "slope": 1.88,
+   "citl": 1.84,
+   "brier_scaled": 0.11,
+   "nb@0.1": [
+    0.515,
+    0.565
+   ],
+   "nb@0.3": [
+    0.446,
+    0.44
+   ]
+  },
+  "alexandria400": {
+   "slope": 8.58,
+   "citl": 0.51,
+   "brier_scaled": 0.8,
+   "nb@0.1": [
+    0.114,
+    0.016
+   ],
+   "nb@0.3": [
+    0.113,
+    -0.265
+   ]
+  },
+  "ocdc": {
+   "slope": 1.55,
+   "citl": -1.05,
+   "brier_scaled": 0.45,
+   "nb@0.1": [
+    0.29,
+    0.284
+   ],
+   "nb@0.3": [
+    0.21,
+    0.079
+   ]
+  },
+  "orchid_osmf": {
+   "slope": 1.31,
+   "citl": 1.14,
+   "brier_scaled": 0.22,
+   "nb@0.1": [
+    0.745,
+    0.747
+   ],
+   "nb@0.3": [
+    0.672,
+    0.675
+   ]
+  },
+  "cptac": {
+   "slope": 4.33,
+   "citl": -0.86,
+   "brier_scaled": 0.59,
+   "nb@0.1": [
+    0.575,
+    0.574
+   ],
+   "nb@0.3": [
+    0.5,
+    0.452
+   ]
+  },
+  "alexandria 100x": {
+   "slope": 3.29,
+   "citl": -0.08,
+   "brier_scaled": 0.54,
+   "nb@0.1": [
+    0.443,
+    0.442
+   ],
+   "nb@0.3": [
+    0.394,
+    0.283
+   ]
+  },
+  "alexandria 400x": {
+   "slope": 11.1,
+   "citl": -0.19,
+   "brier_scaled": 0.92,
+   "nb@0.1": [
+    0.415,
+    0.388
+   ],
+   "nb@0.3": [
+    0.444,
+    0.213
+   ]
+  },
+  "sinai, normal against OSCC": {
+   "slope": 1.78,
+   "citl": -0.64,
+   "brier_scaled": 0.51,
+   "nb@0.1": [
+    0.533,
+    0.528
+   ],
+   "nb@0.3": [
+    0.44,
+    0.393
+   ]
+  },
+  "gumed, non-tumour against carcinoma": {
+   "slope": 1.58,
+   "citl": -1.6,
+   "brier_scaled": -0.11,
+   "nb@0.1": [
+    0.495,
+    0.495
+   ],
+   "nb@0.3": [
+    0.355,
+    0.35
+   ]
+  },
+  "T sinai normal and benign lesions against OSCC": {
+   "slope": 1.11,
+   "citl": -1.0,
+   "brier_scaled": 0.19,
+   "nb@0.1": [
+    0.255,
+    0.255
+   ],
+   "nb@0.3": [
+    0.129,
+    0.043
+   ]
+  },
+  "T gumed benign": {
+   "slope": 1.08,
+   "citl": -1.64,
+   "brier_scaled": -0.14,
+   "nb@0.1": [
+    0.415,
+    0.415
+   ],
+   "nb@0.3": [
+    0.258,
+    0.248
+   ]
+  },
+  "T gumed all": {
+   "slope": 1.34,
+   "citl": -1.57,
+   "brier_scaled": -0.19,
+   "nb@0.1": [
+    0.267,
+    0.266
+   ],
+   "nb@0.3": [
+    0.079,
+    0.056
+   ]
+  }
+ }
+}

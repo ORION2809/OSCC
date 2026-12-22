@@ -1,0 +1,138 @@
+{
+ "all": "anchored, soft",
+ "without alexandria": "anchored, soft",
+ "without cptac": "anchored, soft",
+ "without gumed": "anchored, soft",
+ "without ndb": "anchored, soft",
+ "without ocdc": "anchored, soft",
+ "without orchid": "anchored, soft",
+ "without rahman": "anchored, soft",
+ "without sinai": "anchored, soft",
+ "without tcga": "anchored, soft",
+ "development nine only": "anchored, soft",
+ "cptac": {
+  "own": [
+   0.99,
+   0.994,
+   0.997
+  ],
+  "0.50": [
+   0.994,
+   0.994,
+   0.998
+  ],
+  "0.25": [
+   0.995,
+   0.978,
+   0.99
+  ],
+  "0.10": [
+   0.995,
+   0.823,
+   0.995
+  ]
+ },
+ "alexandria 100x": {
+  "own": [
+   0.965,
+   0.975,
+   0.975
+  ],
+  "0.25": [
+   0.967,
+   0.962,
+   0.968
+  ],
+  "0.10": [
+   0.96,
+   0.929,
+   0.96
+  ],
+  "0.05": [
+   0.956,
+   0.89,
+   0.954
+  ],
+  "0.02": [
+   0.958,
+   0.948,
+   0.958
+  ]
+ },
+ "alexandria 400x": {
+  "own": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "0.25": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "0.10": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "0.05": [
+   1.0,
+   0.979,
+   0.999
+  ],
+  "0.02": [
+   1.0,
+   0.914,
+   1.0
+  ]
+ },
+ "sinai, normal against OSCC": {
+  "own": [
+   0.952,
+   0.989,
+   0.985
+  ],
+  "0.50": [
+   0.958,
+   0.993,
+   0.987
+  ],
+  "0.25": [
+   0.976,
+   0.971,
+   0.98
+  ],
+  "0.10": [
+   0.943,
+   0.798,
+   0.943
+  ]
+ },
+ "gumed, non-tumour against carcinoma": {
+  "own": [
+   0.843,
+   0.898,
+   0.879
+  ],
+  "0.50": [
+   0.835,
+   0.902,
+   0.883
+  ],
+  "0.25": [
+   0.846,
+   0.779,
+   0.842
+  ],
+  "0.10": [
+   0.844,
+   0.563,
+   0.84
+  ],
+  "0.05": [
+   0.79,
+   0.526,
+   0.79
+  ]
+ }
+}

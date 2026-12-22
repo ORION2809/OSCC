@@ -1,0 +1,372 @@
+{
+ "tcga, all": {
+  "slides": [
+   35,
+   170
+  ],
+  "cases": [
+   35,
+   170
+  ],
+  "method": [
+   0.977,
+   0.955,
+   0.994
+  ],
+  "in-domain": [
+   0.998,
+   0.995,
+   1.0
+  ],
+  "difference": [
+   -0.021,
+   -0.043,
+   -0.005
+  ]
+ },
+ "tcga, mouth": {
+  "slides": [
+   25,
+   74
+  ],
+  "cases": [
+   25,
+   74
+  ],
+  "method": [
+   0.967,
+   0.93,
+   0.994
+  ],
+  "in-domain": [
+   0.997,
+   0.991,
+   1.0
+  ],
+  "difference": [
+   -0.03,
+   -0.065,
+   -0.005
+  ]
+ },
+ "tcga, larynx": {
+  "slides": [
+   9,
+   48
+  ],
+  "cases": [
+   9,
+   48
+  ],
+  "method": [
+   0.975,
+   0.911,
+   1.0
+  ],
+  "in-domain": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "difference": [
+   -0.025,
+   -0.089,
+   0.0
+  ]
+ },
+ "tcga, throat": {
+  "slides": [
+   1,
+   47
+  ],
+  "cases": [
+   1,
+   47
+  ]
+ },
+ "cptac, all": {
+  "slides": [
+   69,
+   111
+  ],
+  "cases": [
+   67,
+   110
+  ],
+  "method": [
+   0.995,
+   0.988,
+   1.0
+  ],
+  "in-domain": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "difference": [
+   -0.005,
+   -0.012,
+   -0.0
+  ]
+ },
+ "cptac, mouth": {
+  "slides": [
+   25,
+   53
+  ],
+  "cases": [
+   24,
+   53
+  ],
+  "method": [
+   0.985,
+   0.964,
+   0.999
+  ],
+  "in-domain": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "difference": [
+   -0.015,
+   -0.036,
+   -0.001
+  ]
+ },
+ "cptac, larynx": {
+  "slides": [
+   38,
+   50
+  ],
+  "cases": [
+   37,
+   49
+  ],
+  "method": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "in-domain": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "difference": [
+   0.0,
+   -0.0,
+   0.0
+  ]
+ },
+ "cptac, throat": {
+  "slides": [
+   4,
+   6
+  ],
+  "cases": [
+   4,
+   6
+  ]
+ },
+ "gumed, non-tumour against carcinoma, all": {
+  "slides": [
+   126,
+   151
+  ],
+  "cases": [
+   59,
+   37
+  ],
+  "method": [
+   0.899,
+   0.845,
+   0.947
+  ],
+  "in-domain": [
+   0.973,
+   0.939,
+   0.993
+  ],
+  "difference": [
+   -0.073,
+   -0.117,
+   -0.031
+  ]
+ },
+ "gumed, non-tumour against carcinoma, mouth carcinomas, all negatives": {
+  "slides": [
+   126,
+   27
+  ],
+  "cases": [
+   59,
+   8
+  ],
+  "method": [
+   0.933,
+   0.845,
+   0.992
+  ],
+  "in-domain": [
+   0.931,
+   0.857,
+   0.993
+  ],
+  "difference": [
+   0.003,
+   -0.054,
+   0.038
+  ]
+ },
+ "gumed, non-tumour against carcinoma, mouth only": {
+  "slides": [
+   20,
+   27
+  ],
+  "cases": [
+   11,
+   8
+  ],
+  "method": [
+   0.98,
+   0.912,
+   1.0
+  ],
+  "in-domain": [
+   0.922,
+   0.793,
+   1.0
+  ],
+  "difference": [
+   0.057,
+   -0.023,
+   0.166
+  ]
+ },
+ "gumed, non-tumour against carcinoma, other carcinomas, all negatives": {
+  "slides": [
+   126,
+   124
+  ],
+  "cases": [
+   59,
+   29
+  ],
+  "method": [
+   0.892,
+   0.831,
+   0.945
+  ],
+  "in-domain": [
+   0.982,
+   0.955,
+   0.996
+  ],
+  "difference": [
+   -0.09,
+   -0.136,
+   -0.042
+  ]
+ },
+ "T gumed benign, all": {
+  "slides": [
+   168,
+   151
+  ],
+  "cases": [
+   88,
+   37
+  ],
+  "method": [
+   0.842,
+   0.774,
+   0.899
+  ],
+  "in-domain": [
+   0.99,
+   0.974,
+   0.999
+  ],
+  "difference": [
+   -0.148,
+   -0.215,
+   -0.09
+  ]
+ },
+ "T gumed benign, mouth carcinomas, all negatives": {
+  "slides": [
+   168,
+   27
+  ],
+  "cases": [
+   88,
+   8
+  ],
+  "method": [
+   0.843,
+   0.745,
+   0.935
+  ],
+  "in-domain": [
+   0.974,
+   0.942,
+   0.999
+  ],
+  "difference": [
+   -0.131,
+   -0.231,
+   -0.046
+  ]
+ },
+ "T gumed benign, mouth only": {
+  "slides": [
+   32,
+   27
+  ],
+  "cases": [
+   27,
+   8
+  ],
+  "method": [
+   0.957,
+   0.901,
+   0.997
+  ],
+  "in-domain": [
+   0.995,
+   0.986,
+   1.0
+  ],
+  "difference": [
+   -0.038,
+   -0.095,
+   -0.001
+  ]
+ },
+ "T gumed benign, other carcinomas, all negatives": {
+  "slides": [
+   168,
+   124
+  ],
+  "cases": [
+   88,
+   29
+  ],
+  "method": [
+   0.841,
+   0.774,
+   0.901
+  ],
+  "in-domain": [
+   0.994,
+   0.979,
+   1.0
+  ],
+  "difference": [
+   -0.152,
+   -0.22,
+   -0.091
+  ]
+ }
+}

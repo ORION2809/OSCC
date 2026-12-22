@@ -1,0 +1,402 @@
+# Additions to the Supplement (sections S2.14 to S2.26, and a new S3)
+
+*To be appended to the existing Supplement (S1 to S4, Tables S1 to S19), which otherwise stands; the checklist at the end replaces its S3. Every analysis in S2.14 to S2.25 was run on 22 December 2026 on the stored features of the repository at commit 786540f, after all datasets of the main text had been scored; the plan was written before each result was seen and is in `analysis/PLAN_22DEC.md`. All of these are post hoc and descriptive; S2.26 is a planned test on new slides. The scripts are in `analysis/`. The refitted method reproduced the recorded AUROC of every test set to within 0.002.*
+
+## S2.14 The success criterion with its uncertainty, and a stronger in-domain reference (analyses A2, A8)
+
+Difference: label-free method minus in-domain model; paired bootstrap of cases. The last two columns use an in-domain model with all four combinations of encoder and resolution in place of UNI at the better resolution. For ORCHID both models are evaluated on the 1280×960 images.
+
+**Table S21.**
+
+| Test set | Negative / positive | Difference [95% interval] | Share of resamples within 0.03 | Reference with four views | Difference [95% interval] |
+|---|---|---|---|---|---|
+| Rahman 100× | 85 / 436 | −0.034 [−0.066 to −0.002] | 0.39 | 0.942 | −0.049 [−0.075 to −0.022] |
+| Rahman 400× | 190 / 483 | 0.009 [−0.022 to 0.040] | 0.99 | 0.823 | 0.018 [−0.013 to 0.049] |
+| ORCHID, normal | 60 / 1443 | −0.052 [−0.130 to 0.003] | 0.34 | 0.973 | −0.070 [−0.134 to −0.019] |
+| TCGA | 35 / 170 | −0.021 [−0.042 to −0.005] | 0.83 | 0.999 | −0.021 [−0.043 to −0.005] |
+| NDB-UFES, fine | 28 / 46 | 0.001 [−0.027 to 0.025] | 0.98 | 0.964 | −0.005 [−0.031 to 0.019] |
+| NDB-UFES, coarse | 29 / 45 | −0.031 [−0.080 to 0.010] | 0.51 | 0.963 | −0.023 [−0.069 to 0.016] |
+| Alexandria 400×, first part | 480 / 62 | 0.000 [0.000 to 0.000] | 1.00 | 1.000 | 0.000 [0.000 to 0.000] |
+| OCDC | 569 / 314 | −0.015 [−0.042 to 0.008] | 0.88 | 0.992 | −0.020 [−0.043 to −0.005] |
+| ORCHID, OSMF | 247 / 1443 | −0.064 [−0.117 to −0.025] | 0.06 | 0.970 | −0.065 [−0.118 to −0.025] |
+| CPTAC | 69 / 111 | −0.005 [−0.012 to −0.000] | 1.00 | 1.000 | −0.004 [−0.011 to 0.000] |
+| Alexandria 100× | 424 / 421 | −0.022 [−0.046 to −0.007] | 0.79 | 0.997 | −0.022 [−0.045 to −0.007] |
+| Alexandria 400×, further carcinomas | 480 / 391 | 0.000 [0.000 to 0.000] | 1.00 | 1.000 | 0.000 [0.000 to 0.000] |
+| SinaiU-OMP, normal (resolution per image) | 71 / 96 | −0.009 [−0.021 to −0.001] | 1.00 | 0.999 | −0.010 [−0.021 to −0.001] |
+| Gdańsk, non-neoplastic | 126 / 151 | −0.073 [−0.117 to −0.028] | 0.03 | 0.968 | −0.069 [−0.106 to −0.026] |
+| SinaiU-OMP, normal (as pre-specified) | 71 / 96 | −0.029 [−0.052 to −0.010] | 0.59 | 1.000 | −0.028 [−0.052 to −0.010] |
+| SinaiU-OMP, normal and benign | 195 / 96 | −0.131 [−0.174 to −0.093] | 0.00 | 0.999 | −0.132 [−0.175 to −0.094] |
+| Gdańsk, benign tumors | 168 / 151 | −0.148 [−0.213 to −0.086] | 0.00 | 0.988 | −0.146 [−0.211 to −0.084] |
+| Gdańsk, all non-malignant | 294 / 151 | −0.133 [−0.183 to −0.089] | 0.00 | 0.986 | −0.131 [−0.182 to −0.087] |
+
+## S2.15 Alexandria without the patients seen in development (analysis A1)
+
+The 542 images used in development came from normal cases 1 to 28 and carcinoma cases 1 to 4. The dataset's own page gives 66 normal cases in all; 28 at 400× and 61 at 100× therefore share at least 23. Case numbers were taken to denote the same patient at both magnifications. The scores are those of the pre-specified test; only the images evaluated differ.
+
+**Table S22. Alexandria 100×.**
+
+| Images evaluated | Negative / positive | Cases, negative / positive | Label-free method [95% interval] | In-domain |
+|---|---|---|---|---|
+| All | 424 / 421 | 61 / 41 | 0.975 [0.952 to 0.992] | 0.998 |
+| Cases not seen in development | 236 / 377 | 33 / 37 | 0.967 [0.928 to 0.992] | 0.999 |
+| Cases seen in development | 188 / 44 | 28 / 4 | 0.972 [0.894 to 1.000] | 0.989 |
+
+## S2.16 Differences between methods with laboratories resampled (analyses A3, A7)
+
+Mean difference in AUROC over the test settings; interval from 10,000 resamples of laboratories; P from an exact sign-flip test on laboratory means.
+
+**Table S23. Comparisons of components.**
+
+| Comparison | Own prevalence, 14 settings, 9 laboratories | P | Carcinoma at 10%, 11 settings, 7 laboratories | P |
+|---|---|---|---|---|
+| Ensemble − pooled classifier | 0.018 [−0.000 to 0.048] | 0.180 | 0.012 [−0.009 to 0.037] | 0.500 |
+| Unweighted average − pooled classifier | 0.012 [−0.005 to 0.039] | 0.488 | 0.011 [−0.008 to 0.035] | 0.406 |
+| Weighted − unweighted average | 0.006 [0.004 to 0.009] | 0.004 | 0.001 [−0.004 to 0.004] | 0.906 |
+| Full method − ensemble | 0.016 [0.008 to 0.028] | 0.008 | −0.064 [−0.135 to −0.021] | 0.047 |
+| Full method − pooled classifier | 0.034 [0.010 to 0.069] | 0.012 | −0.051 [−0.135 to 0.002] | 0.141 |
+| Full method − pooled classifier with self-training | 0.013 [−0.002 to 0.035] | 0.250 | 0.004 [−0.033 to 0.032] | 0.844 |
+| Anchored − ensemble | 0.015 [0.009 to 0.024] | 0.004 | −0.001 [−0.003 to −0.000] | 0.062 |
+| Anchored − full method | −0.000 [−0.005 to 0.004] | 0.730 | 0.062 [0.020 to 0.134] | 0.047 |
+| Full method − T3A, no filter | 0.011 [−0.002 to 0.030] | 0.180 | −0.034 [−0.078 to −0.003] | 0.094 |
+| Anchored − T3A, no filter | 0.010 [0.000 to 0.025] | 0.090 | 0.028 [−0.014 to 0.085] | 0.219 |
+| Anchored − T3A, M = 20 | 0.031 [0.015 to 0.054] | 0.004 | −0.001 [−0.023 to 0.021] | 0.516 |
+
+**Table S24. Adaptation methods applied to every source classifier of the ensemble.** Mean AUROC over the settings (lowest setting).
+
+| Method | Own prevalence, unweighted | Own prevalence, weighted | 10%, unweighted | 10%, weighted |
+|---|---|---|---|---|
+| None (the ensemble) | 0.925 (0.83) | 0.932 (0.84) | 0.920 (0.80) | 0.921 (0.79) |
+| Test-time normalization | 0.924 (0.83) | 0.930 (0.84) | 0.920 (0.82) | 0.920 (0.81) |
+| T3A, M = 20 | 0.911 (0.76) | 0.913 (0.77) | 0.894 (0.68) | 0.848 (0.56) |
+| T3A, M = 100 | 0.919 (0.77) | 0.919 (0.81) | 0.863 (0.52) | 0.805 (0.41) |
+| T3A, no filter | 0.923 (0.73) | 0.922 (0.77) | 0.875 (0.51) | 0.771 (0.29) |
+| Full method, for comparison | | 0.947 (0.84) | | 0.857 (0.54) |
+| Anchored self-training, for comparison | | 0.947 (0.84) | | 0.920 (0.79) |
+
+## S2.17 Published label-free estimators of performance (analysis A6)
+
+Probabilities come from the mean source-classifier score, calibrated by logistic regression on the development datasets of other laboratories, each scored by classifiers of laboratories other than its own. Rank correlation with the AUROC of the ensemble over 17 settings (14 at 10% prevalence), interval from resampled laboratories. The criterion is that of the original analysis (S2.7).
+
+**Table S25.**
+
+| Estimator | Own prevalence: rank correlation [95% interval] | Mean absolute difference from AUROC | Carcinoma at 10%: rank correlation [95% interval] | Criterion met |
+|---|---|---|---|---|
+| Average confidence | 0.29 [−0.28 to 0.69] | 0.119 | 0.13 [−0.58 to 0.65] | no |
+| Difference of confidences | 0.26 [−0.24 to 0.63] | 0.111 | 0.07 [−0.64 to 0.65] | no |
+| ATC | 0.25 [−0.35 to 0.82] | 0.111 | 0.14 [−1.00 to 0.79] | no |
+| Confidence-based AUROC | 0.34 [−0.14 to 0.87] | 0.090 | 0.42 [−0.13 to 0.81] | no |
+| Agreement of the two encoders | 0.06 [−0.60 to 0.70] | 0.100 | −0.12 [−0.93 to 0.66] | no |
+| MaNo | 0.27 [−0.27 to 0.65] | 0.217 | 0.11 [−0.60 to 0.65] | no |
+| AUROC from the covariance of ranked predictions | 0.54 [−0.19 to 0.83] | 0.042 | 0.55 [−0.56 to 0.99] | no |
+
+The first three, agreement and MaNo estimate accuracy, not AUROC; their absolute difference from AUROC is given for completeness only. Against accuracy or balanced accuracy at a probability of 0.5, none met the criterion either (highest rank correlation 0.62).
+
+## S2.18 Selection of anchored self-training, and an independent second version (analysis A9)
+
+The written rule (highest mean AUROC over datasets and prevalences, among candidates that lose no more than 0.005 to self-training at the datasets' own prevalence and no more than 0.01 to the ensemble in any cell) was applied to the stored results of the six candidates with each of the nine laboratories removed in turn, and once with the nine development settings only. It chose the reported variant in all ten cases. The candidates had, however, been designed after the failure at low prevalence had been seen on all datasets.
+
+*Second version.* In a parallel analysis of 19 December the prevalence was estimated from the ten reference images as (f − 0.1)/0.9, f being the share of the other images above the reference threshold. The reference images and the lowest-scored half of the estimated negatives served as negatives, the highest-scored half of the estimated positives as positives, and self-training was skipped when the estimate lay below 10% or above 90%. This recipe was chosen among five on the nine development settings alone and then run once on the pre-specified test sets, which had been scored before with the original method. Two marks were set beforehand: no more than 0.03 below the original result at every prevalence from 5% to 95% on at least four of five test sets (**not met, three of five**), and no more than 0.01 lost at the own prevalence on any (met). The mean of the worst AUROC over prevalences rose from 0.824 to 0.920. The figures were reproduced on 22 December from the recovered scripts.
+
+**Table S30. The second version on the pre-specified test sets.** Means of ten draws; AUROC on images other than the ten reference images.
+
+| Test set | Self-training, own prevalence | Self-training, worst from 5% to 95% | Second version, own prevalence | Second version, worst | Ensemble alone, worst |
+|---|---|---|---|---|---|
+| CPTAC, normal | 0.995 | 0.856 | 0.986 | 0.972 | 0.983 |
+| Alexandria 100× | 0.975 | 0.910 | 0.977 | 0.948 | 0.952 |
+| Alexandria 400×, further carcinomas | 1.000 | 0.986 | 1.000 | 0.998 | 1.000 |
+| SinaiU-OMP, normal | 0.972 | 0.758 | 0.970 | 0.899 | 0.862 |
+| Gdańsk, non-neoplastic | 0.900 | 0.611 | 0.891 | 0.783 | 0.787 |
+| Gdańsk, benign tumors (descriptive) | 0.843 | 0.734 | 0.898 | 0.776 | 0.794 |
+| SinaiU-OMP, normal and benign (descriptive) | 0.868 | 0.697 | 0.917 | 0.772 | 0.788 |
+
+
+## S2.19 Calibration of probabilities carried over from the source datasets (analysis A10)
+
+The calibrated probability of S2.17 adjusted to each test set's prevalence. A slope of 1 and an intercept of 0 indicate good calibration. Net benefit is compared with treating every image as positive.
+
+**Table S26.**
+
+| Test set | Slope | Intercept (slope fixed at 1) | Scaled Brier score | Net benefit at 0.1 / treat all | Net benefit at 0.3 / treat all |
+|---|---|---|---|---|---|
+| Rahman 100× | 1.53 | −0.65 | 0.22 | 0.819 / 0.819 | 0.767 / 0.767 |
+| Rahman 400× | 1.09 | −1.60 | 0.02 | 0.686 / 0.686 | 0.597 / 0.597 |
+| ORCHID, normal | 1.21 | 1.02 | 0.10 | 0.861 / 0.861 | 0.814 / 0.822 |
+| TCGA | 3.65 | −0.76 | 0.30 | 0.810 / 0.810 | 0.756 / 0.756 |
+| NDB-UFES, fine | 1.65 | −0.37 | 0.68 | 0.583 / 0.580 | 0.533 / 0.459 |
+| NDB-UFES, coarse | 1.88 | 1.84 | 0.11 | 0.515 / 0.565 | 0.446 / 0.440 |
+| Alexandria 400×, first part | 8.58 | 0.51 | 0.80 | 0.114 / 0.016 | 0.113 / −0.265 |
+| OCDC | 1.55 | −1.05 | 0.45 | 0.290 / 0.284 | 0.210 / 0.079 |
+| ORCHID, OSMF | 1.31 | 1.14 | 0.22 | 0.745 / 0.747 | 0.672 / 0.675 |
+| CPTAC | 4.33 | −0.86 | 0.59 | 0.575 / 0.574 | 0.500 / 0.452 |
+| Alexandria 100× | 3.29 | −0.08 | 0.54 | 0.443 / 0.442 | 0.394 / 0.283 |
+| Alexandria 400×, further carcinomas | 11.10 | −0.19 | 0.92 | 0.415 / 0.388 | 0.444 / 0.213 |
+| SinaiU-OMP, normal (resolution per image) | 1.78 | −0.64 | 0.51 | 0.533 / 0.528 | 0.440 / 0.393 |
+| Gdańsk, non-neoplastic | 1.58 | −1.60 | −0.11 | 0.495 / 0.495 | 0.355 / 0.350 |
+| SinaiU-OMP, normal and benign | 1.11 | −1.00 | 0.19 | 0.255 / 0.255 | 0.129 / 0.043 |
+| Gdańsk, benign tumors | 1.08 | −1.64 | −0.14 | 0.415 / 0.415 | 0.258 / 0.248 |
+| Gdańsk, all non-malignant | 1.34 | −1.57 | −0.19 | 0.267 / 0.266 | 0.079 / 0.056 |
+
+Slopes were above 1 almost everywhere and intercepts ranged from −1.6 to 1.8: ranking transferred, probabilities did not. At a threshold of 0.1 the net benefit was no better than treating every image as positive in most sets, because the prevalence in these collections is high.
+
+## S2.20 Spread of the operating point, and number of labeled images (analyses A4, A5, A11)
+
+**Table S27. Sensitivity and specificity at the reference threshold: mean [5th to 95th percentile] over 1,000 draws of the reference images; specificity at 95% sensitivity needs labels and is given for comparison.**
+
+| Test set | Sensitivity, 10 images | Specificity, 10 images | Sensitivity, 50 images | Specificity, 50 images | Specificity at 95% sensitivity |
+|---|---|---|---|---|---|
+| CPTAC | 0.98 [0.95–1.00] | 0.85 [0.66–1.00] | 0.99 [0.98–0.99] | 0.85 [0.74–1.00] | 1.00 |
+| Alexandria 100× | 0.93 [0.81–1.00] | 0.86 [0.66–0.97] | 0.93 [0.88–0.98] | 0.87 [0.82–0.94] | 0.86 |
+| Alexandria 400×, further carcinomas | 1.00 [1.00–1.00] | 0.86 [0.67–1.00] | 1.00 [1.00–1.00] | 0.86 [0.77–0.94] | 1.00 |
+| SinaiU-OMP, normal (as pre-specified) | 0.92 [0.85–0.97] | 0.85 [0.69–0.98] | 0.93 [0.92–0.94] | 0.84 [0.67–0.95] | 0.73 |
+| SinaiU-OMP, normal and benign | 0.64 [0.42–0.86] | 0.85 [0.68–0.97] | 0.64 [0.55–0.74] | 0.86 [0.78–0.92] | 0.41 |
+| Gdańsk, non-neoplastic | 0.76 [0.58–0.90] | 0.85 [0.69–0.97] | 0.77 [0.72–0.80] | 0.88 [0.76–0.95] | 0.44 |
+| Gdańsk, benign tumors | 0.57 [0.28–0.87] | 0.84 [0.68–0.96] | 0.56 [0.44–0.70] | 0.86 [0.77–0.92] | 0.52 |
+| Gdańsk, all non-malignant | 0.61 [0.29–0.85] | 0.85 [0.67–0.97] | 0.63 [0.49–0.75] | 0.86 [0.80–0.92] | 0.47 |
+| TCGA | 0.93 [0.85–0.99] | 0.88 [0.68–1.00] | too few images | too few images | 0.91 |
+| OCDC | 0.93 [0.80–0.97] | 0.86 [0.66–0.97] | 0.95 [0.92–0.96] | 0.87 [0.80–0.93] | 0.89 |
+| ORCHID, normal | 0.78 [0.66–0.88] | 0.85 [0.64–0.97] | 0.77 [0.73–0.82] | 0.88 [0.77–0.94] | 0.40 |
+| ORCHID, OSMF | 0.81 [0.69–0.91] | 0.85 [0.69–0.96] | 0.81 [0.76–0.85] | 0.87 [0.79–0.92] | 0.58 |
+| Rahman 100× | 0.77 [0.64–0.87] | 0.85 [0.67–0.96] | 0.76 [0.72–0.81] | 0.89 [0.77–0.97] | 0.41 |
+| Rahman 400× | 0.65 [0.48–0.82] | 0.85 [0.66–0.99] | 0.65 [0.58–0.71] | 0.85 [0.76–0.92] | 0.29 |
+| NDB-UFES, fine | 0.90 [0.87–0.93] | 0.87 [0.56–1.00] | too few images | too few images | 0.64 |
+| NDB-UFES, coarse | 0.88 [0.84–0.89] | 0.87 [0.58–1.00] | too few images | too few images | 0.62 |
+
+**Table S28. AUROC of a model trained on labeled images of the target dataset, half of them carcinoma, and of the same model averaged by rank with the label-free ensemble (after the stroke).** Mean over folds and draws; the label-free method is scored on the same folds.
+
+| Test set | Label-free method | 10 images | 20 images | 40 images | 80 images | 160 images |
+|---|---|---|---|---|---|---|
+| Rahman 100× | 0.907 | 0.821 / 0.910 | 0.896 / 0.931 | 0.919 / 0.936 | 0.937 / 0.942 | – |
+| Rahman 400× | 0.844 | 0.710 / 0.803 | 0.775 / 0.832 | 0.812 / 0.846 | 0.814 / 0.846 | 0.823 / 0.850 |
+| ORCHID, normal | 0.900 | 0.839 / 0.913 | 0.895 / 0.934 | 0.922 / 0.946 | 0.941 / 0.955 | – |
+| ORCHID, OSMF | 0.885 | 0.905 / 0.925 | 0.936 / 0.934 | 0.950 / 0.940 | 0.956 / 0.940 | 0.963 / 0.940 |
+| TCGA | 0.983 | 0.990 / 0.995 | 0.998 / 0.996 | 1.000 / 0.996 | – | – |
+| NDB-UFES, fine | 0.961 | 0.926 / 0.939 | 0.945 / 0.940 | 0.953 / 0.946 | – | – |
+| NDB-UFES, coarse | 0.939 | 0.928 / 0.937 | 0.947 / 0.945 | 0.964 / 0.956 | – | – |
+| Alexandria 400×, first part | 1.000 | 0.999 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 | – |
+| OCDC | 0.974 | 0.979 / 0.980 | 0.988 / 0.982 | 0.990 / 0.982 | 0.990 / 0.981 | 0.991 / 0.982 |
+| CPTAC | 0.995 | 0.938 / 0.986 | 0.984 / 0.995 | 0.997 / 0.997 | 0.999 / 0.998 | – |
+| Alexandria 100× | 0.975 | 0.937 / 0.973 | 0.967 / 0.979 | 0.978 / 0.981 | 0.988 / 0.986 | 0.995 / 0.989 |
+| Alexandria 400×, further carcinomas | 1.000 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
+| SinaiU-OMP, normal (resolution per image) | 0.991 | 0.969 / 0.983 | 0.993 / 0.989 | 0.997 / 0.990 | 0.999 / 0.990 | – |
+| Gdańsk, non-neoplastic | 0.899 | 0.788 / 0.881 | 0.832 / 0.901 | 0.882 / 0.918 | 0.941 / 0.937 | 0.958 / 0.942 |
+| SinaiU-OMP, normal (as pre-specified) | 0.971 | 0.973 / 0.977 | 0.994 / 0.983 | 0.998 / 0.983 | 0.999 / 0.981 | – |
+| SinaiU-OMP, normal and benign | 0.865 | 0.959 / 0.956 | 0.984 / 0.962 | 0.993 / 0.964 | 0.997 / 0.964 | – |
+| Gdańsk, benign tumors | 0.844 | 0.886 / 0.921 | 0.925 / 0.933 | 0.953 / 0.946 | 0.969 / 0.953 | 0.983 / 0.959 |
+| Gdańsk, all non-malignant | 0.856 | 0.810 / 0.880 | 0.867 / 0.908 | 0.917 / 0.923 | 0.955 / 0.937 | 0.974 / 0.945 |
+
+**Table S20. Predictive values implied by the pre-specified tests at three assumed prevalences (moved from the main text).** PPV / NPV.
+
+| Test (sensitivity / specificity) | 5% | 10% | 30% |
+|---|---|---|---|
+| CPTAC, normal (0.98 / 0.86) | 0.27 / 0.999 | 0.44 / 0.998 | 0.75 / 0.991 |
+| Alexandria 100×, normal (0.92 / 0.86) | 0.26 / 0.995 | 0.42 / 0.990 | 0.74 / 0.962 |
+| SinaiU-OMP, normal (0.92 / 0.85) | 0.25 / 0.995 | 0.41 / 0.989 | 0.73 / 0.959 |
+| Gdańsk, non-neoplastic (0.76 / 0.85) | 0.21 / 0.986 | 0.36 / 0.970 | 0.69 / 0.893 |
+| SinaiU-OMP, normal and benign (0.62 / 0.86) | 0.19 / 0.978 | 0.33 / 0.954 | 0.66 / 0.842 |
+
+**Table S29. Transfer from Rahman to ORCHID by image scale, with intervals: AUROC on the 1280×960 images [95% interval, patients resampled] / on all images (extends Table 2; from `evidence/scale_effect.txt`).**
+
+| Scale | Source: Rahman 100× | Source: Rahman 400× | Source: both |
+|---|---|---|---|
+| Whole image, resized | 0.51 [0.42–0.60] / 0.59 | 0.49 [0.37–0.70] / 0.63 | 0.33 [0.16–0.51] / 0.56 |
+| Nuclei at 16 pixels, two tiles | 0.87 [0.74–0.95] / 0.85 | 0.68 [0.53–0.83] / 0.65 | 0.78 [0.63–0.91] / 0.77 |
+| Nuclei at 16 pixels, dense tiles | 0.85 [0.77–0.91] / 0.81 | 0.48 [0.23–0.72] / 0.53 | 0.67 [0.51–0.82] / 0.60 |
+| Nuclei at 11 pixels, against whole images | 0.84 [0.71–0.92] / 0.87 | 0.56 [0.43–0.70] / 0.60 | 0.73 [0.60–0.82] / 0.73 |
+| Nuclei at 32 pixels, six tiles | 0.58 [0.46–0.76] / 0.53 | 0.91 [0.86–0.97] / 0.43 | 0.81 [0.59–0.95] / 0.44 |
+
+## S2.21 Dysplasia against carcinoma (analysis A12)
+
+NDB-UFES holds a third class, leukoplakia with dysplasia, which the main tests left out. The frozen method was applied to it without change, with source classifiers from other laboratories only. The stored records do not give the patient of an image, so images were resampled as if independent; with 237 images of 69 patients the intervals are too narrow by an unknown amount.
+
+**Table S30. AUROC [95% interval] against carcinoma in NDB-UFES.**
+
+| Magnification; non-malignant class | Negative / positive | Ensemble | Label-free method | In-domain model | Difference, method minus in-domain |
+|---|---|---|---|---|---|
+| Fine; dysplasia | 45 / 46 | 0.905 [0.833–0.964] | 0.896 [0.815–0.960] | 0.885 [0.808–0.949] | 0.011 [−0.027 to 0.049] |
+| Fine; no dysplasia (main text) | 28 / 46 | 0.950 [0.894–0.988] | 0.959 [0.913–0.990] | 0.958 [0.909–0.995] | 0.001 [−0.026 to 0.026] |
+| Fine; both | 73 / 46 | 0.921 [0.863–0.972] | 0.924 [0.864–0.975] | 0.921 [0.859–0.972] | 0.003 [−0.034 to 0.041] |
+| Coarse; dysplasia | 44 / 45 | 0.857 [0.767–0.933] | 0.893 [0.821–0.955] | 0.915 [0.853–0.965] | −0.021 [−0.083 to 0.030] |
+| Coarse; no dysplasia (main text) | 29 / 45 | 0.912 [0.835–0.971] | 0.939 [0.885–0.985] | 0.971 [0.930–0.998] | −0.031 [−0.080 to 0.006] |
+| Coarse; both | 73 / 45 | 0.878 [0.804–0.945] | 0.914 [0.852–0.965] | 0.929 [0.869–0.975] | −0.015 [−0.055 to 0.026] |
+
+**Table S31. Images called positive with both leukoplakia types among the negatives, anchored self-training, by the type of the ten reference images (mean of 20 draws).**
+
+| Magnification | Reference images | Carcinoma (sensitivity) | Dysplasia | No dysplasia |
+|---|---|---|---|---|
+| Fine | Leukoplakia without dysplasia | 91% | 44% | 18% |
+| Fine | Leukoplakia with dysplasia | 78% | 7% | 0% |
+| Coarse | Leukoplakia without dysplasia | 88% | 46% | 20% |
+| Coarse | Leukoplakia with dysplasia | 70% | 10% | 1% |
+
+## S2.22 The choice of margin (analysis A13)
+
+The margin of 0.03 was chosen before the tests. The table gives, for each pre-specified question, the loss against the in-domain model and the verdict at other margins, read from Table 3 of the main text.
+
+**Table S32. "Point": the point estimate lies within the margin. "Excluded": the 95% interval also does.**
+
+| Question | Loss: estimate / upper limit | 0.01 | 0.02 | 0.03 (used) | 0.05 |
+|---|---|---|---|---|---|
+| CPTAC, normal | 0.005 / 0.012 | point | excluded | excluded | excluded |
+| Alexandria 400×, further carcinomas | 0.000 / 0.000 | excluded | excluded | excluded | excluded |
+| Alexandria 100×, all | 0.022 / 0.046 | no | no | point | excluded |
+| Alexandria 100×, unseen patients (post hoc) | 0.032 / 0.070 | no | no | no | point |
+| SinaiU-OMP, normal | 0.029 / 0.052 | no | no | point | point |
+| Gdańsk, non-neoplastic | 0.073 / 0.117 | no | no | no | no |
+| SinaiU-OMP, normal and benign | 0.131 / 0.174 | no | no | no | no |
+| Gdańsk, benign tumors | 0.148 / 0.213 | no | no | no | no |
+
+## S2.23 Tumors of the mouth alone (analysis A15)
+
+TCGA, CPTAC and the Gdańsk catalog cover the head and neck. The tables repeat the main comparison for tumors of the mouth, by the grouping of Table S14 (the same site names in the Gdańsk catalog). No model was refitted; intervals resample cases (2,000). In-domain models were trained on all sites.
+
+**Table S33.**
+
+| Dataset and question | Slides, negative / positive | Cases, negative / positive | Label-free method | In-domain model | Difference |
+|---|---|---|---|---|---|
+| TCGA, all sites | 35 / 170 | 35 / 170 | 0.977 [0.955–0.994] | 0.998 [0.995–1.000] | −0.021 [−0.043 to −0.005] |
+| TCGA, mouth | 25 / 74 | 25 / 74 | 0.967 [0.930–0.994] | 0.997 [0.991–1.000] | −0.030 [−0.065 to −0.005] |
+| TCGA, larynx | 9 / 48 | 9 / 48 | 0.975 [0.911–1.000] | 1.000 [1.000–1.000] | −0.025 [−0.089 to 0.000] |
+| CPTAC, all sites | 69 / 111 | 67 / 110 | 0.995 [0.988–1.000] | 1.000 [1.000–1.000] | −0.005 [−0.012 to 0.000] |
+| CPTAC, mouth | 25 / 53 | 24 / 53 | 0.985 [0.964–0.999] | 1.000 [1.000–1.000] | −0.015 [−0.036 to −0.001] |
+| CPTAC, larynx | 38 / 50 | 37 / 49 | 1.000 [1.000–1.000] | 1.000 [1.000–1.000] | 0.000 [0.000 to 0.000] |
+| Gdańsk, non-neoplastic, all carcinomas | 126 / 151 | 59 / 37 | 0.899 [0.845–0.947] | 0.973 [0.939–0.993] | −0.073 [−0.117 to −0.031] |
+| Gdańsk, non-neoplastic, carcinomas of the mouth | 126 / 27 | 59 / 8 | 0.933 [0.845–0.992] | 0.931 [0.857–0.993] | 0.003 [−0.054 to 0.038] |
+| Gdańsk, non-neoplastic, both from the mouth | 20 / 27 | 11 / 8 | 0.980 [0.912–1.000] | 0.922 [0.793–1.000] | 0.057 [−0.023 to 0.166] |
+| Gdańsk, non-neoplastic, carcinomas from elsewhere | 126 / 124 | 59 / 29 | 0.892 [0.831–0.945] | 0.982 [0.955–0.996] | −0.090 [−0.136 to −0.042] |
+| Gdańsk, benign tumors, all carcinomas | 168 / 151 | 88 / 37 | 0.842 [0.774–0.899] | 0.990 [0.974–0.999] | −0.148 [−0.215 to −0.090] |
+| Gdańsk, benign tumors, carcinomas of the mouth | 168 / 27 | 88 / 8 | 0.843 [0.745–0.935] | 0.974 [0.942–0.999] | −0.131 [−0.231 to −0.046] |
+| Gdańsk, benign tumors, both from the mouth | 32 / 27 | 27 / 8 | 0.957 [0.901–0.997] | 0.995 [0.986–1.000] | −0.038 [−0.095 to −0.001] |
+
+In the Gdańsk catalog the carcinomas of the mouth come from eight cases, so these rows describe rather than establish. Site and diagnosis are linked there: 79 of 151 carcinoma slides are laryngeal and 66 of 126 non-neoplastic slides are tonsil.
+
+## S2.24 Patches with little tumor in OCDC (analysis A14)
+
+A patch counted as carcinoma in the main analysis if at least a quarter of it was annotated as tumor. Here the frozen method was run on all 1,020 patches, so that the 137 patches with 1% to 25% tumor also took part, unlabeled, in the combination and the self-training. Slides were resampled (seven identifiers).
+
+**Table S34.**
+
+| Carcinoma patches | Negative / positive | Ensemble | Label-free method | Called positive at the reference threshold |
+|---|---|---|---|---|
+| A quarter or more tumor | 569 / 314 | 0.943 [0.897–0.980] | 0.969 [0.931–0.991] | 94% |
+| Less than a quarter | 569 / 137 | 0.904 [0.868–0.946] | 0.925 [0.895–0.959] | 81% |
+| All | 569 / 451 | 0.931 [0.892–0.966] | 0.956 [0.927–0.980] |  |
+
+Of the tumor-free patches 15% were called positive.
+
+## S2.25 Flow of images and slides (TRIPOD+AI item 20a)
+
+![](figures/fig_flow.png)
+
+**Figure S1.** Images or slides available, left out and analyzed in the nine datasets. All selections were made before scoring, by rules in the project's code. TCGA: the slide-selection rule took one carcinoma slide per patient and at most 25 per hospital, tumors of the mouth and a higher recorded share of tumor nuclei first, from patients who had not contributed to an earlier sample used while the method was being built; the median share of tumor nuclei was 75%, as in all eligible slides.
+
+## S2.26 A planned test on cervical biopsies (TissueNet)
+
+**Record.** The plan was written on December 22, 2026, at 12:03 Indian Standard Time and committed with its scripts at 16:35 (`470ac36`), before the first image was opened; the slide list followed (`adaf29d`), then the features (`066c521`) and, after one scoring run that ended at 22:04, the result (`2483f12`). The commits were local: none was public when the test was run, so the order rests on the authors' word. Settings, source classifiers and code were those frozen for the Gdańsk analyses. Before the run the encoders were checked on four Gdańsk slides and reproduced the stored features.
+
+**Slides.** Only slides whose file names begin with S11 were used, read as one contributing hospital; that reading is an inference from the names. Another source appears to hold only carcinomas, so pooling would let the source stand in for the diagnosis. Of 205 planned slides 192 were scored: 92 benign, 26 low-grade, 30 high-grade and 44 invasive. Thirteen were left out by the plan's rule (fewer than three tissue tiles found): nine benign, three low-grade and one high-grade. On eight of them no tissue tile was found at all, on five one or two. Pale or very small biopsies missed by the tissue detector are a possible cause; it was not examined, since changing the reader after the fact would have been tuning. No carcinoma was lost. Because nine benign slides were missing, a tenth meant 10 invasive slides, not the 11 planned.
+
+**Reading the intervals.** Every figure is the mean of 20 draws of ten reference slides, scored on the slides not drawn; for the rare-carcinoma question each draw also took ten of the 44 invasive slides anew. Slides were resampled 1,000 times. The interval for that question therefore describes the average over such pools and is narrower than what one pool with ten carcinomas would show. Patients are not identified, so slides were treated as independent.
+
+**Table S35. AUROC [95% interval].**
+
+| Question (non-invasive / invasive) | Method | 16 tiles, top 30% | 64 tiles, maximum |
+|---|---|---|---|
+| Benign against invasive (92 / 44) | Ensemble | 0.979 [0.953–0.997] | 0.989 [0.976–0.998] |
+| Benign against invasive (92 / 44) | Original self-training | 0.990 [0.973–0.999] | 0.990 [0.971–0.999] |
+| Benign against invasive (92 / 44) | Anchored self-training | 0.982 [0.960–0.997] | 0.992 [0.980–0.999] |
+| Benign against invasive (92 / 44) | In-domain model | 0.996 [0.985–1.000] | 0.996 [0.988–1.000] |
+| The same, a tenth invasive (92 / 10) | Ensemble | 0.972 [0.940–0.996] | 0.985 [0.966–0.998] |
+| The same, a tenth invasive (92 / 10) | Original self-training | 0.909 [0.858–0.953] | 0.917 [0.866–0.961] |
+| The same, a tenth invasive (92 / 10) | Anchored self-training | 0.972 [0.940–0.996] | 0.985 [0.966–0.998] |
+| All non-invasive against invasive (148 / 44) | Ensemble | 0.971 [0.939–0.993] | 0.980 [0.958–0.995] |
+| All non-invasive against invasive (148 / 44) | Original self-training | 0.955 [0.922–0.981] | 0.967 [0.939–0.989] |
+| All non-invasive against invasive (148 / 44) | Anchored self-training | 0.971 [0.941–0.993] | 0.982 [0.960–0.995] |
+| All non-invasive against invasive (148 / 44) | In-domain model | 0.994 [0.984–1.000] | 0.991 [0.976–1.000] |
+| Low-grade against invasive (26 / 44) | Ensemble | – | 0.976 |
+| High-grade against invasive (30 / 44) | Ensemble | – | 0.957 |
+
+**Table S36. Differences [95% interval].** The rows that decide the criteria are marked A, B and C.
+
+| Comparison | Benign against invasive | The same, a tenth invasive | All non-invasive against invasive |
+|---|---|---|---|
+| Ensemble: 64 tiles, maximum, minus 16 tiles, top 30% | 0.010 [0.000 to 0.027] (A) | 0.013 [0.000 to 0.033] | 0.010 [0.000 to 0.025] |
+| Original self-training: 64 tiles, maximum, minus 16 tiles, top 30% | 0.000 [−0.005 to 0.005] | 0.008 [−0.016 to 0.032] | 0.012 [−0.001 to 0.028] |
+| Anchored self-training: 64 tiles, maximum, minus 16 tiles, top 30% | 0.010 [0.001 to 0.023] | 0.013 [0.000 to 0.032] | 0.011 [0.001 to 0.026] |
+| Anchored minus original self-training, 64 tiles | 0.002 [−0.004 to 0.013] | 0.068 [0.035 to 0.106] (B) | 0.015 [0.002 to 0.030] |
+| Anchored minus ensemble, 64 tiles | 0.003 [0.000 to 0.006] | 0.000 [0.000 to 0.000] (B) | 0.001 [−0.001 to 0.005] |
+| Anchored minus in-domain model, 64 tiles | −0.004 [−0.012 to 0.001] (C) | – | −0.009 [−0.024 to 0.005] |
+| Anchored minus original self-training, 16 tiles | −0.007 [−0.019 to 0.000] | 0.062 [0.032 to 0.100] | 0.016 [−0.001 to 0.035] |
+| Anchored minus ensemble, 16 tiles | 0.003 [−0.001 to 0.010] | 0.000 [0.000 to 0.000] | 0.001 [−0.001 to 0.003] |
+| Anchored minus in-domain model, 16 tiles | −0.014 [−0.029 to −0.003] | – | −0.023 [−0.048 to −0.005] |
+
+**Table S37. Mean sensitivity / specificity at the threshold set by ten benign reference slides.**
+
+| Method | Benign against invasive | The same, a tenth invasive | All non-invasive against invasive |
+|---|---|---|---|
+| Ensemble, 64 tiles | 0.95 / 0.90 | 0.93 / 0.86 | 0.96 / 0.81 |
+| Original self-training, 64 tiles | 0.96 / 0.90 | 0.72 / 0.87 | 0.93 / 0.86 |
+| Anchored self-training, 64 tiles | 0.95 / 0.90 | 0.93 / 0.86 | 0.96 / 0.81 |
+| Ensemble, 16 tiles | 0.93 / 0.89 | 0.91 / 0.85 | 0.93 / 0.84 |
+| Original self-training, 16 tiles | 0.96 / 0.90 | 0.74 / 0.85 | 0.88 / 0.86 |
+| Anchored self-training, 16 tiles | 0.94 / 0.89 | 0.91 / 0.85 | 0.94 / 0.84 |
+
+**Outcome against the plan.** The expectation written down was that A and B would be met and C would not. A was not informative, because the ensemble with 16 tiles already stood above the limit of 0.97; there was no harm. B and C were met. Benign slides here are normal or nearly normal tissue, so nothing follows for benign tumors or for the mouth.
+
+## S3. TRIPOD+AI checklist, revised (replaces S3)
+
+Items follow the TRIPOD+AI checklist (version of January 11, 2024). Section names are those of the revised manuscript; page numbers are to be added on the journal's form.
+
+| Item | Topic | Where reported |
+|---|---|---|
+| 1 | Title | Title; the study design is stated in the abstract |
+| 2 | Abstract | Abstract (unstructured, as the journal requires) |
+| 3a | Background: context and rationale | Introduction, paragraphs 1 to 3 |
+| 3b | Target population, intended purpose and users | Introduction, paragraph 1 (triage or second reading of slides); Discussion, Implications |
+| 3c | Health inequalities | Partly: age and sex are published for three datasets only and were analyzed descriptively (S2.11); no other sociodemographic data (Limitations) |
+| 4 | Objectives | Introduction, last paragraph |
+| 5a | Data sources, rationale, representativeness | Methods, Datasets and reference standard; Table 1; Discussion, Public data as test data |
+| 5b | Dates of data collection | Not reported by most dataset providers; see the dataset references |
+| 6a | Setting and centers | Table 1; Methods, Datasets (anatomic sites) |
+| 6b | Eligibility | Methods, Datasets (eligibility and exclusions) |
+| 6c | Treatments | Not applicable (diagnostic study) |
+| 7 | Data pre-processing and quality checks | Methods, Datasets and Image preparation; S1.5; Results, Benchmark artifacts |
+| 8a | Outcome | Methods, Datasets (reference standard); no time horizon |
+| 8b | Outcome assessors | The dataset providers' pathologists; qualifications not reported. Independent review: [to be completed when the reading is in] |
+| 8c | Blinding of outcome assessment | The reference standard was set by the providers independently of this study |
+| 9a | Choice of predictors | Methods, Image preparation and features: two frozen encoders; no pre-selection |
+| 9b | Definition of predictors | Methods, Image preparation and features; S1.1 |
+| 9c | Predictor assessors | Not applicable (automated) |
+| 10 | Sample size | Methods, Study design: fixed by the available datasets; small sets named in the Limitations |
+| 11 | Missing data | Methods, Datasets: images without an estimable resolution or enough tissue were left out; Figure S1 |
+| 12a | Use and partitioning of data | Methods, Model and Evaluation; Table 1 (role) |
+| 12b | Handling of predictors | Methods, Model; S1.1 to S1.3 |
+| 12c | Model type, building steps, tuning, internal validation | Methods, Model; S1.1 to S1.7; settings chosen on the development datasets (Pre-specification) |
+| 12d | Heterogeneity across clusters | Table 3; Results by site and lesion type; S2.11 and S2.23; resampling by case and by laboratory |
+| 12e | Performance measures | Methods, Metrics; calibration in S2.19; decision curves in S2.19 |
+| 12f | Model updating | Methods, Self-training and Anchored self-training |
+| 12g | How predictions were calculated | S1; code repository |
+| 13 | Class imbalance | Methods, Model (balanced class weights) and Prevalence |
+| 14 | Fairness | Performance by sex and age group in three datasets (S2.11); not otherwise addressed |
+| 15 | Model output and threshold | Methods, Decision threshold; S2.20 |
+| 16 | Differences between development and evaluation data | Table 1; Methods, Datasets; S2.23 |
+| 17 | Ethical approval | Ethics statement [to be completed by the authors] |
+| 18a | Funding | Funding [to be completed] |
+| 18b | Conflicts of interest | Declarations of interest [to be completed] |
+| 18c | Protocol | Methods, Pre-specification; protocol in the repository; S1.8; S2.26 |
+| 18d | Registration | Methods, Pre-specification: not registered; the plan of S2.26 was in a local commit only |
+| 18e | Data sharing | Data availability |
+| 18f | Code sharing | Code availability |
+| 19 | Patient and public involvement | No patients or members of the public were involved |
+| 20a | Flow of participants | Figure S1; Table 1 |
+| 20b | Characteristics | Table 1; age and sex in Table S12; tumor sites in Methods, Datasets and Table S33 |
+| 20c | Comparison of development and evaluation data | Table 1; Table S12 |
+| 21 | Participants and events in each analysis | Table 1; Table 3 |
+| 22 | Full model specification | Code repository; S1 |
+| 23a | Performance with confidence intervals, subgroups | Table 3; Tables S3, S13, S21 and S33 |
+| 23b | Heterogeneity in performance | Table 3; Table S1; Tables S21 and S23 |
+| 24 | Results of model updating | Results, Components and When carcinoma is rare; Tables S1 and S2 |
+| 25 | Interpretation | Discussion, Principal findings and Relation to previous work |
+| 26 | Limitations | Discussion, Limitations |
+| 27a | Poor quality or unavailable input data | S1.5; the tool leaves out and reports images without an estimable resolution |
+| 27b | User interaction and expertise | Methods, Decision threshold: the user supplies ten images known to be non-malignant, which requires a pathologist |
+| 27c | Next steps | Discussion, Limitations and Conclusion |

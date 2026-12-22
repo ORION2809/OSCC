@@ -1,0 +1,979 @@
+{
+ "own": {
+  "raw|spec": {
+   "mean": 0.9316,
+   "min": 0.841,
+   "vs full": [
+    -0.016,
+    -0.027,
+    -0.007
+   ],
+   "vs anchored": [
+    -0.015,
+    -0.024,
+    -0.009
+   ]
+  },
+  "raw|avg": {
+   "mean": 0.9254,
+   "min": 0.83,
+   "vs full": [
+    -0.022,
+    -0.036,
+    -0.011
+   ],
+   "vs anchored": [
+    -0.022,
+    -0.034,
+    -0.013
+   ]
+  },
+  "ttn|spec": {
+   "mean": 0.9299,
+   "min": 0.838,
+   "vs full": [
+    -0.017,
+    -0.029,
+    -0.009
+   ],
+   "vs anchored": [
+    -0.017,
+    -0.027,
+    -0.009
+   ]
+  },
+  "ttn|avg": {
+   "mean": 0.9243,
+   "min": 0.833,
+   "vs full": [
+    -0.023,
+    -0.037,
+    -0.012
+   ],
+   "vs anchored": [
+    -0.023,
+    -0.036,
+    -0.013
+   ]
+  },
+  "t3a20|spec": {
+   "mean": 0.9126,
+   "min": 0.765,
+   "vs full": [
+    -0.035,
+    -0.081,
+    -0.006
+   ],
+   "vs anchored": [
+    -0.034,
+    -0.081,
+    -0.007
+   ]
+  },
+  "t3a20|avg": {
+   "mean": 0.9114,
+   "min": 0.755,
+   "vs full": [
+    -0.036,
+    -0.073,
+    -0.011
+   ],
+   "vs anchored": [
+    -0.036,
+    -0.072,
+    -0.012
+   ]
+  },
+  "t3a100|spec": {
+   "mean": 0.9192,
+   "min": 0.805,
+   "vs full": [
+    -0.028,
+    -0.065,
+    -0.002
+   ],
+   "vs anchored": [
+    -0.028,
+    -0.063,
+    -0.003
+   ]
+  },
+  "t3a100|avg": {
+   "mean": 0.9189,
+   "min": 0.77,
+   "vs full": [
+    -0.028,
+    -0.059,
+    -0.006
+   ],
+   "vs anchored": [
+    -0.028,
+    -0.056,
+    -0.008
+   ]
+  },
+  "t3anone|spec": {
+   "mean": 0.922,
+   "min": 0.77,
+   "vs full": [
+    -0.025,
+    -0.061,
+    -0.0
+   ],
+   "vs anchored": [
+    -0.025,
+    -0.057,
+    -0.003
+   ]
+  },
+  "t3anone|avg": {
+   "mean": 0.923,
+   "min": 0.732,
+   "vs full": [
+    -0.024,
+    -0.057,
+    -0.001
+   ],
+   "vs anchored": [
+    -0.024,
+    -0.052,
+    -0.003
+   ]
+  },
+  "paper: frozen method": {
+   "mean": 0.9474,
+   "min": 0.84,
+   "vs full": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "vs anchored": [
+    0.0,
+    -0.004,
+    0.005
+   ]
+  },
+  "paper: version 2": {
+   "mean": 0.9471,
+   "min": 0.845,
+   "vs full": [
+    -0.0,
+    -0.005,
+    0.004
+   ],
+   "vs anchored": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "paper: one pooled model, pooled standardisation": {
+   "mean": 0.9131,
+   "min": 0.769,
+   "vs full": [
+    -0.034,
+    -0.068,
+    -0.01
+   ],
+   "vs anchored": [
+    -0.034,
+    -0.07,
+    -0.011
+   ]
+  },
+  "paper: combination": {
+   "mean": 0.9316,
+   "min": 0.841,
+   "vs full": [
+    -0.016,
+    -0.027,
+    -0.007
+   ],
+   "vs anchored": [
+    -0.015,
+    -0.024,
+    -0.009
+   ]
+  },
+  "pooled T3A, M = 20": {
+   "mean": 0.9165,
+   "min": 0.813,
+   "vs full": [
+    -0.031,
+    -0.053,
+    -0.016
+   ],
+   "vs anchored": [
+    -0.031,
+    -0.054,
+    -0.015
+   ]
+  },
+  "pooled T3A, M = 100": {
+   "mean": 0.9288,
+   "min": 0.835,
+   "vs full": [
+    -0.019,
+    -0.03,
+    -0.01
+   ],
+   "vs anchored": [
+    -0.018,
+    -0.027,
+    -0.01
+   ]
+  },
+  "pooled T3A, no filter": {
+   "mean": 0.9368,
+   "min": 0.806,
+   "vs full": [
+    -0.011,
+    -0.03,
+    0.002
+   ],
+   "vs anchored": [
+    -0.01,
+    -0.025,
+    -0.0
+   ]
+  },
+  "by_set": {
+   "raw|spec": {
+    "rahman100": 0.8832844036697247,
+    "rahman400": 0.8408074534161492,
+    "orchid": 0.8778143622237309,
+    "tcga": 0.9823529411764707,
+    "ndbfine": 0.9487922705314009,
+    "ndbcoarse": 0.9169590643274853,
+    "alexandria400": 1.0,
+    "ocdc": 0.9413932978590065,
+    "orchid_osmf": 0.9009308144133954,
+    "cptac": 0.9898610474881661,
+    "alexandria 100x": 0.9653516472167716,
+    "alexandria 400x": 0.9999836752462319,
+    "sinai, normal against OSCC": 0.9525273224043715,
+    "gumed, non-tumour against carcinoma": 0.8429664306919387
+   },
+   "raw|avg": {
+    "rahman100": 0.8809785932721713,
+    "rahman400": 0.8363998159650332,
+    "orchid": 0.8662065323979784,
+    "tcga": 0.9793411764705882,
+    "ndbfine": 0.9492753623188406,
+    "ndbcoarse": 0.9069005847953215,
+    "alexandria400": 1.0,
+    "ocdc": 0.9344775133028727,
+    "orchid_osmf": 0.8859164432545036,
+    "cptac": 0.9878149335776454,
+    "alexandria 100x": 0.9584300090651429,
+    "alexandria 400x": 0.9999836752462317,
+    "sinai, normal against OSCC": 0.9401297814207649,
+    "gumed, non-tumour against carcinoma": 0.8302980132450332
+   },
+   "ttn|spec": {
+    "rahman100": 0.8793761467889908,
+    "rahman400": 0.8380653324131584,
+    "orchid": 0.866997435317191,
+    "tcga": 0.9804705882352941,
+    "ndbfine": 0.9516908212560388,
+    "ndbcoarse": 0.9155555555555557,
+    "alexandria400": 1.0,
+    "ocdc": 0.9392454679078881,
+    "orchid_osmf": 0.8895600599901925,
+    "cptac": 0.9879370896320048,
+    "alexandria 100x": 0.9650337934753921,
+    "alexandria 400x": 0.9999727920770528,
+    "sinai, normal against OSCC": 0.9532445355191257,
+    "gumed, non-tumour against carcinoma": 0.8516327928750856
+   },
+   "ttn|avg": {
+    "rahman100": 0.8770642201834862,
+    "rahman400": 0.8328249367379801,
+    "orchid": 0.857275401674587,
+    "tcga": 0.9775529411764705,
+    "ndbfine": 0.9516908212560387,
+    "ndbcoarse": 0.9083040935672514,
+    "alexandria400": 1.0,
+    "ocdc": 0.931605574102982,
+    "orchid_osmf": 0.8765790377945372,
+    "cptac": 0.9848526492594288,
+    "alexandria 100x": 0.9596130675754757,
+    "alexandria 400x": 0.9999727920770528,
+    "sinai, normal against OSCC": 0.9398224043715848,
+    "gumed, non-tumour against carcinoma": 0.8423441424982873
+   },
+   "t3a20|spec": {
+    "rahman100": 0.8220000000000001,
+    "rahman400": 0.8502139406487231,
+    "orchid": 0.9546760202157352,
+    "tcga": 0.9856470588235293,
+    "ndbfine": 0.952415458937198,
+    "ndbcoarse": 0.8926315789473683,
+    "alexandria400": 1.0,
+    "ocdc": 0.9328840171826396,
+    "orchid_osmf": 0.9318064349861658,
+    "cptac": 0.7645442052221714,
+    "alexandria 100x": 0.9371659380127829,
+    "alexandria 400x": 0.9999836752462319,
+    "sinai, normal against OSCC": 0.9588456284153006,
+    "gumed, non-tumour against carcinoma": 0.793251883991779
+   },
+   "t3a20|avg": {
+    "rahman100": 0.8301712538226299,
+    "rahman400": 0.8363112491373361,
+    "orchid": 0.9439909104623971,
+    "tcga": 0.9825411764705881,
+    "ndbfine": 0.9538647342995169,
+    "ndbcoarse": 0.8821052631578947,
+    "alexandria400": 1.0,
+    "ocdc": 0.9287832002096555,
+    "orchid_osmf": 0.9212127611595718,
+    "cptac": 0.8353489082302641,
+    "alexandria 100x": 0.9258706553295009,
+    "alexandria 400x": 0.9999836752462319,
+    "sinai, normal against OSCC": 0.9650273224043715,
+    "gumed, non-tumour against carcinoma": 0.7547727791733273
+   },
+   "t3a100|spec": {
+    "rahman100": 0.8412660550458716,
+    "rahman400": 0.8450103519668737,
+    "orchid": 0.9572384400693974,
+    "tcga": 0.9852235294117648,
+    "ndbfine": 0.9502415458937199,
+    "ndbcoarse": 0.8912280701754387,
+    "alexandria400": 1.0,
+    "ocdc": 0.9449996011986828,
+    "orchid_osmf": 0.9438264866006392,
+    "cptac": 0.8277905023667735,
+    "alexandria 100x": 0.9416617898493349,
+    "alexandria 400x": 0.9999836752462319,
+    "sinai, normal against OSCC": 0.9353825136612022,
+    "gumed, non-tumour against carcinoma": 0.8049554692852249
+   },
+   "t3a100|avg": {
+    "rahman100": 0.8424464831804283,
+    "rahman400": 0.8379549114331724,
+    "orchid": 0.9497395715471072,
+    "tcga": 0.9848941176470589,
+    "ndbfine": 0.952415458937198,
+    "ndbcoarse": 0.875672514619883,
+    "alexandria400": 1.0,
+    "ocdc": 0.9384182400328157,
+    "orchid_osmf": 0.932530898886459,
+    "cptac": 0.8846999541914796,
+    "alexandria 100x": 0.9290205055825215,
+    "alexandria 400x": 0.9999836752462319,
+    "sinai, normal against OSCC": 0.9669569672131146,
+    "gumed, non-tumour against carcinoma": 0.7704384562685545
+   },
+   "t3anone|spec": {
+    "rahman100": 0.8559694189602446,
+    "rahman400": 0.835730388773867,
+    "orchid": 0.9408067436071509,
+    "tcga": 0.9895058823529412,
+    "ndbfine": 0.941304347826087,
+    "ndbcoarse": 0.8867836257309942,
+    "alexandria400": 1.0,
+    "ocdc": 0.9652871939199891,
+    "orchid_osmf": 0.9516987676239088,
+    "cptac": 0.972087341578867,
+    "alexandria 100x": 0.9458604427002649,
+    "alexandria 400x": 0.999961908907874,
+    "sinai, normal against OSCC": 0.8521857923497269,
+    "gumed, non-tumour against carcinoma": 0.7701301667047271
+   },
+   "t3anone|avg": {
+    "rahman100": 0.8546452599388379,
+    "rahman400": 0.828268921095008,
+    "orchid": 0.94411593874934,
+    "tcga": 0.9900705882352941,
+    "ndbfine": 0.9413043478260871,
+    "ndbcoarse": 0.8808187134502923,
+    "alexandria400": 1.0,
+    "ocdc": 0.9563073276893451,
+    "orchid_osmf": 0.945557736980947,
+    "cptac": 0.9657352267521759,
+    "alexandria 100x": 0.9294708940066784,
+    "alexandria 400x": 0.9999575556402023,
+    "sinai, normal against OSCC": 0.9538251366120217,
+    "gumed, non-tumour against carcinoma": 0.7316168074902946
+   },
+   "paper: frozen method": {
+    "rahman100": 0.8943,
+    "rahman400": 0.8403,
+    "orchid": 0.8994,
+    "tcga": 0.9811,
+    "ndbfine": 0.9563,
+    "ndbcoarse": 0.9387,
+    "alexandria400": 1.0,
+    "ocdc": 0.9716,
+    "orchid_osmf": 0.9243,
+    "cptac": 0.9944,
+    "alexandria 100x": 0.975,
+    "alexandria 400x": 1.0,
+    "sinai, normal against OSCC": 0.9891,
+    "gumed, non-tumour against carcinoma": 0.8985
+   },
+   "paper: version 2": {
+    "rahman100": 0.8986,
+    "rahman400": 0.8445,
+    "orchid": 0.9109,
+    "tcga": 0.9951,
+    "ndbfine": 0.9534,
+    "ndbcoarse": 0.9343,
+    "alexandria400": 1.0,
+    "ocdc": 0.9629,
+    "orchid_osmf": 0.9238,
+    "cptac": 0.9973,
+    "alexandria 100x": 0.9747,
+    "alexandria 400x": 1.0,
+    "sinai, normal against OSCC": 0.9845,
+    "gumed, non-tumour against carcinoma": 0.8789
+   },
+   "paper: one pooled model, pooled standardisation": {
+    "rahman100": 0.8837,
+    "rahman400": 0.8398,
+    "orchid": 0.769,
+    "tcga": 0.9831,
+    "ndbfine": 0.9663,
+    "ndbcoarse": 0.8808,
+    "alexandria400": 1.0,
+    "ocdc": 0.9208,
+    "orchid_osmf": 0.8094,
+    "cptac": 0.9934,
+    "alexandria 100x": 0.9656,
+    "alexandria 400x": 0.9997,
+    "sinai, normal against OSCC": 0.9152,
+    "gumed, non-tumour against carcinoma": 0.8572
+   },
+   "paper: combination": {
+    "rahman100": 0.8832,
+    "rahman400": 0.8407,
+    "orchid": 0.8778,
+    "tcga": 0.9825,
+    "ndbfine": 0.9488,
+    "ndbcoarse": 0.917,
+    "alexandria400": 1.0,
+    "ocdc": 0.9415,
+    "orchid_osmf": 0.9009,
+    "cptac": 0.9899,
+    "alexandria 100x": 0.9652,
+    "alexandria 400x": 1.0,
+    "sinai, normal against OSCC": 0.9524,
+    "gumed, non-tumour against carcinoma": 0.8429
+   },
+   "pooled T3A, M = 20": {
+    "rahman100": 0.8377,
+    "rahman400": 0.838,
+    "orchid": 0.832,
+    "tcga": 0.976,
+    "ndbfine": 0.9583,
+    "ndbcoarse": 0.8885,
+    "alexandria400": 1.0,
+    "ocdc": 0.9557,
+    "orchid_osmf": 0.8134,
+    "cptac": 0.9884,
+    "alexandria 100x": 0.9414,
+    "alexandria 400x": 0.9998,
+    "sinai, normal against OSCC": 0.9469,
+    "gumed, non-tumour against carcinoma": 0.8551
+   },
+   "pooled T3A, M = 100": {
+    "rahman100": 0.8437,
+    "rahman400": 0.8434,
+    "orchid": 0.89,
+    "tcga": 0.9824,
+    "ndbfine": 0.9527,
+    "ndbcoarse": 0.9091,
+    "alexandria400": 1.0,
+    "ocdc": 0.9643,
+    "orchid_osmf": 0.8782,
+    "cptac": 0.9974,
+    "alexandria 100x": 0.9486,
+    "alexandria 400x": 0.9998,
+    "sinai, normal against OSCC": 0.9584,
+    "gumed, non-tumour against carcinoma": 0.8347
+   },
+   "pooled T3A, no filter": {
+    "rahman100": 0.8933,
+    "rahman400": 0.8489,
+    "orchid": 0.9166,
+    "tcga": 0.9848,
+    "ndbfine": 0.9459,
+    "ndbcoarse": 0.8916,
+    "alexandria400": 1.0,
+    "ocdc": 0.9668,
+    "orchid_osmf": 0.9345,
+    "cptac": 0.9924,
+    "alexandria 100x": 0.9679,
+    "alexandria 400x": 1.0,
+    "sinai, normal against OSCC": 0.9666,
+    "gumed, non-tumour against carcinoma": 0.8065
+   }
+  }
+ },
+ "tenth": {
+  "raw|spec": {
+   "mean": 0.9211,
+   "min": 0.79,
+   "vs full": [
+    0.064,
+    0.021,
+    0.134
+   ],
+   "vs anchored": [
+    0.001,
+    0.001,
+    0.003
+   ]
+  },
+  "raw|avg": {
+   "mean": 0.9198,
+   "min": 0.801,
+   "vs full": [
+    0.062,
+    0.017,
+    0.14
+   ],
+   "vs anchored": [
+    0.0,
+    -0.004,
+    0.006
+   ]
+  },
+  "ttn|spec": {
+   "mean": 0.9205,
+   "min": 0.806,
+   "vs full": [
+    0.063,
+    0.019,
+    0.14
+   ],
+   "vs anchored": [
+    0.001,
+    -0.003,
+    0.006
+   ]
+  },
+  "ttn|avg": {
+   "mean": 0.9204,
+   "min": 0.82,
+   "vs full": [
+    0.063,
+    0.017,
+    0.144
+   ],
+   "vs anchored": [
+    0.001,
+    -0.005,
+    0.011
+   ]
+  },
+  "t3a20|spec": {
+   "mean": 0.8484,
+   "min": 0.561,
+   "vs full": [
+    -0.009,
+    -0.097,
+    0.06
+   ],
+   "vs anchored": [
+    -0.071,
+    -0.196,
+    0.0
+   ]
+  },
+  "t3a20|avg": {
+   "mean": 0.8942,
+   "min": 0.684,
+   "vs full": [
+    0.037,
+    0.0,
+    0.094
+   ],
+   "vs anchored": [
+    -0.026,
+    -0.068,
+    0.008
+   ]
+  },
+  "t3a100|spec": {
+   "mean": 0.805,
+   "min": 0.412,
+   "vs full": [
+    -0.052,
+    -0.144,
+    0.004
+   ],
+   "vs anchored": [
+    -0.115,
+    -0.27,
+    -0.021
+   ]
+  },
+  "t3a100|avg": {
+   "mean": 0.8634,
+   "min": 0.519,
+   "vs full": [
+    0.006,
+    -0.035,
+    0.056
+   ],
+   "vs anchored": [
+    -0.056,
+    -0.139,
+    0.001
+   ]
+  },
+  "t3anone|spec": {
+   "mean": 0.7709,
+   "min": 0.289,
+   "vs full": [
+    -0.086,
+    -0.21,
+    -0.005
+   ],
+   "vs anchored": [
+    -0.149,
+    -0.336,
+    -0.029
+   ]
+  },
+  "t3anone|avg": {
+   "mean": 0.8747,
+   "min": 0.513,
+   "vs full": [
+    0.017,
+    -0.021,
+    0.07
+   ],
+   "vs anchored": [
+    -0.045,
+    -0.128,
+    0.012
+   ]
+  },
+  "paper: frozen method": {
+   "mean": 0.8573,
+   "min": 0.542,
+   "vs full": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "vs anchored": [
+    -0.062,
+    -0.134,
+    -0.02
+   ]
+  },
+  "paper: version 2": {
+   "mean": 0.9198,
+   "min": 0.789,
+   "vs full": [
+    0.062,
+    0.02,
+    0.134
+   ],
+   "vs anchored": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "paper: one pooled model, pooled standardisation": {
+   "mean": 0.9088,
+   "min": 0.808,
+   "vs full": [
+    0.051,
+    -0.002,
+    0.134
+   ],
+   "vs anchored": [
+    -0.011,
+    -0.036,
+    0.01
+   ]
+  },
+  "paper: combination": {
+   "mean": 0.921,
+   "min": 0.79,
+   "vs full": [
+    0.064,
+    0.02,
+    0.135
+   ],
+   "vs anchored": [
+    0.001,
+    0.0,
+    0.003
+   ]
+  },
+  "pooled T3A, M = 20": {
+   "mean": 0.9208,
+   "min": 0.786,
+   "vs full": [
+    0.063,
+    0.015,
+    0.154
+   ],
+   "vs anchored": [
+    0.001,
+    -0.021,
+    0.024
+   ]
+  },
+  "pooled T3A, M = 100": {
+   "mean": 0.901,
+   "min": 0.761,
+   "vs full": [
+    0.044,
+    0.007,
+    0.106
+   ],
+   "vs anchored": [
+    -0.019,
+    -0.052,
+    0.008
+   ]
+  },
+  "pooled T3A, no filter": {
+   "mean": 0.8914,
+   "min": 0.607,
+   "vs full": [
+    0.034,
+    0.003,
+    0.078
+   ],
+   "vs anchored": [
+    -0.028,
+    -0.086,
+    0.014
+   ]
+  },
+  "by_set": {
+   "raw|spec": {
+    "rahman100": 0.8752592592592594,
+    "rahman400": 0.8366402116402115,
+    "orchid": 0.8738112305854241,
+    "alexandria400": 1.0,
+    "ocdc": 0.9640855268762246,
+    "orchid_osmf": 0.8889361818980668,
+    "cptac": 0.9813559322033898,
+    "alexandria 100x": 0.9782814266625552,
+    "alexandria 400x": 0.9999759132878363,
+    "sinai, normal against OSCC": 0.9438524590163935,
+    "gumed, non-tumour against carcinoma": 0.789716748768473
+   },
+   "raw|avg": {
+    "rahman100": 0.868962962962963,
+    "rahman400": 0.8290476190476189,
+    "orchid": 0.8680406212664277,
+    "alexandria400": 1.0,
+    "ocdc": 0.9568901382854872,
+    "orchid_osmf": 0.8838752196836556,
+    "cptac": 0.9847457627118643,
+    "alexandria 100x": 0.9733991160448145,
+    "alexandria 400x": 0.9999678843837817,
+    "sinai, normal against OSCC": 0.9511270491803279,
+    "gumed, non-tumour against carcinoma": 0.8014162561576355
+   },
+   "ttn|spec": {
+    "rahman100": 0.8737777777777778,
+    "rahman400": 0.8327777777777777,
+    "orchid": 0.8637753882915172,
+    "alexandria400": 1.0,
+    "ocdc": 0.9628815628815628,
+    "orchid_osmf": 0.8837900922671353,
+    "cptac": 0.9792372881355933,
+    "alexandria 100x": 0.9782608695652174,
+    "alexandria 400x": 0.9999759132878363,
+    "sinai, normal against OSCC": 0.9452868852459018,
+    "gumed, non-tumour against carcinoma": 0.8060344827586207
+   },
+   "ttn|avg": {
+    "rahman100": 0.870074074074074,
+    "rahman400": 0.8251058201058201,
+    "orchid": 0.8625567502986857,
+    "alexandria400": 1.0,
+    "ocdc": 0.9559928443649375,
+    "orchid_osmf": 0.880264169595782,
+    "cptac": 0.9828389830508474,
+    "alexandria 100x": 0.9750693802035151,
+    "alexandria 400x": 0.9999678843837817,
+    "sinai, normal against OSCC": 0.9526639344262294,
+    "gumed, non-tumour against carcinoma": 0.8199815270935961
+   },
+   "t3a20|spec": {
+    "rahman100": 0.7543703703703704,
+    "rahman400": 0.7962698412698412,
+    "orchid": 0.949689366786141,
+    "alexandria400": 1.0,
+    "ocdc": 0.95955930374535,
+    "orchid_osmf": 0.898863137082601,
+    "cptac": 0.5605932203389831,
+    "alexandria 100x": 0.9725614143282968,
+    "alexandria 400x": 1.0,
+    "sinai, normal against OSCC": 0.6752049180327868,
+    "gumed, non-tumour against carcinoma": 0.7653325123152709
+   },
+   "t3a20|avg": {
+    "rahman100": 0.7715555555555554,
+    "rahman400": 0.8044973544973546,
+    "orchid": 0.9367980884109915,
+    "alexandria400": 1.0,
+    "ocdc": 0.9455035920152198,
+    "orchid_osmf": 0.9080980887521968,
+    "cptac": 0.8741525423728813,
+    "alexandria 100x": 0.9548026518655567,
+    "alexandria 400x": 1.0,
+    "sinai, normal against OSCC": 0.957172131147541,
+    "gumed, non-tumour against carcinoma": 0.6841133004926109
+   },
+   "t3a100|spec": {
+    "rahman100": 0.7376296296296296,
+    "rahman400": 0.781005291005291,
+    "orchid": 0.9251971326164876,
+    "alexandria400": 1.0,
+    "ocdc": 0.9720561092654115,
+    "orchid_osmf": 0.9004228910369069,
+    "cptac": 0.5908898305084745,
+    "alexandria 100x": 0.9736560797615376,
+    "alexandria 400x": 1.0,
+    "sinai, normal against OSCC": 0.5620901639344262,
+    "gumed, non-tumour against carcinoma": 0.4123152709359605
+   },
+   "t3a100|avg": {
+    "rahman100": 0.718,
+    "rahman400": 0.7848677248677249,
+    "orchid": 0.9315292712066906,
+    "alexandria400": 1.0,
+    "ocdc": 0.9562086492319051,
+    "orchid_osmf": 0.9082683435852374,
+    "cptac": 0.7673728813559322,
+    "alexandria 100x": 0.9572309589885908,
+    "alexandria 400x": 1.0,
+    "sinai, normal against OSCC": 0.9543032786885245,
+    "gumed, non-tumour against carcinoma": 0.5191502463054187
+   },
+   "t3anone|spec": {
+    "rahman100": 0.7519999999999999,
+    "rahman400": 0.5679365079365079,
+    "orchid": 0.9314814814814815,
+    "alexandria400": 1.0,
+    "ocdc": 0.982741289718034,
+    "orchid_osmf": 0.9210841388400702,
+    "cptac": 0.6029661016949153,
+    "alexandria 100x": 0.9748946448761437,
+    "alexandria 400x": 1.0,
+    "sinai, normal against OSCC": 0.45737704918032784,
+    "gumed, non-tumour against carcinoma": 0.2894704433497537
+   },
+   "t3anone|avg": {
+    "rahman100": 0.7558518518518518,
+    "rahman400": 0.7762433862433863,
+    "orchid": 0.9358183990442054,
+    "alexandria400": 1.0,
+    "ocdc": 0.9723741374904165,
+    "orchid_osmf": 0.9340688159050966,
+    "cptac": 0.8127118644067796,
+    "alexandria 100x": 0.9557482783430981,
+    "alexandria 400x": 0.9999919710959453,
+    "sinai, normal against OSCC": 0.9657786885245901,
+    "gumed, non-tumour against carcinoma": 0.5131773399014778
+   },
+   "paper: frozen method": {
+    "rahman100": 0.7781,
+    "rahman400": 0.8237,
+    "orchid": 0.8643,
+    "alexandria400": 1.0,
+    "ocdc": 0.9762,
+    "orchid_osmf": 0.8508,
+    "cptac": 0.8375,
+    "alexandria 100x": 0.9689,
+    "alexandria 400x": 1.0,
+    "sinai, normal against OSCC": 0.7895,
+    "gumed, non-tumour against carcinoma": 0.5418
+   },
+   "paper: version 2": {
+    "rahman100": 0.8744,
+    "rahman400": 0.8365,
+    "orchid": 0.8737,
+    "alexandria400": 1.0,
+    "ocdc": 0.9621,
+    "orchid_osmf": 0.886,
+    "cptac": 0.9752,
+    "alexandria 100x": 0.9771,
+    "alexandria 400x": 0.9994,
+    "sinai, normal against OSCC": 0.9439,
+    "gumed, non-tumour against carcinoma": 0.789
+   },
+   "paper: one pooled model, pooled standardisation": {
+    "rahman100": 0.8901,
+    "rahman400": 0.826,
+    "orchid": 0.8077,
+    "alexandria400": 1.0,
+    "ocdc": 0.9342,
+    "orchid_osmf": 0.8285,
+    "cptac": 0.9892,
+    "alexandria 100x": 0.9801,
+    "alexandria 400x": 0.9997,
+    "sinai, normal against OSCC": 0.9107,
+    "gumed, non-tumour against carcinoma": 0.8308
+   },
+   "paper: combination": {
+    "rahman100": 0.8744,
+    "rahman400": 0.8365,
+    "orchid": 0.8737,
+    "alexandria400": 1.0,
+    "ocdc": 0.9642,
+    "orchid_osmf": 0.889,
+    "cptac": 0.9814,
+    "alexandria 100x": 0.9782,
+    "alexandria 400x": 1.0,
+    "sinai, normal against OSCC": 0.9434,
+    "gumed, non-tumour against carcinoma": 0.79
+   },
+   "pooled T3A, M = 20": {
+    "rahman100": 0.8253,
+    "rahman400": 0.7857,
+    "orchid": 0.8777,
+    "alexandria400": 1.0,
+    "ocdc": 0.9708,
+    "orchid_osmf": 0.9033,
+    "cptac": 0.9863,
+    "alexandria 100x": 0.9788,
+    "alexandria 400x": 1.0,
+    "sinai, normal against OSCC": 0.9488,
+    "gumed, non-tumour against carcinoma": 0.8518
+   },
+   "pooled T3A, M = 100": {
+    "rahman100": 0.7761,
+    "rahman400": 0.791,
+    "orchid": 0.9096,
+    "alexandria400": 1.0,
+    "ocdc": 0.9702,
+    "orchid_osmf": 0.9105,
+    "cptac": 0.8924,
+    "alexandria 100x": 0.9823,
+    "alexandria 400x": 1.0,
+    "sinai, normal against OSCC": 0.918,
+    "gumed, non-tumour against carcinoma": 0.7606
+   },
+   "pooled T3A, no filter": {
+    "rahman100": 0.8068,
+    "rahman400": 0.7493,
+    "orchid": 0.9235,
+    "alexandria400": 1.0,
+    "ocdc": 0.9755,
+    "orchid_osmf": 0.9398,
+    "cptac": 0.893,
+    "alexandria 100x": 0.979,
+    "alexandria 400x": 1.0,
+    "sinai, normal against OSCC": 0.9315,
+    "gumed, non-tumour against carcinoma": 0.6067
+   }
+  }
+ }
+}

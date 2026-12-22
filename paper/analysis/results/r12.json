@@ -1,0 +1,230 @@
+{
+ "fine, with dysplasia": {
+  "n": [
+   45,
+   46
+  ],
+  "cases": [
+   45,
+   46
+  ],
+  "combination": [
+   0.905,
+   0.833,
+   0.964
+  ],
+  "self-training": [
+   0.896,
+   0.815,
+   0.96
+  ],
+  "in-domain": [
+   0.885,
+   0.808,
+   0.949
+  ],
+  "self-training minus in-domain": [
+   0.011,
+   -0.027,
+   0.049
+  ],
+  "anchored on Leukoplakia with dysplasia": {
+   "auroc": 0.905,
+   "sensitivity": 0.791,
+   "dysplasia called positive": 0.093,
+   "no dysplasia called positive": NaN
+  }
+ },
+ "fine, without dysplasia": {
+  "n": [
+   28,
+   46
+  ],
+  "cases": [
+   28,
+   46
+  ],
+  "combination": [
+   0.95,
+   0.894,
+   0.988
+  ],
+  "self-training": [
+   0.959,
+   0.913,
+   0.99
+  ],
+  "in-domain": [
+   0.958,
+   0.909,
+   0.995
+  ],
+  "self-training minus in-domain": [
+   0.001,
+   -0.026,
+   0.026
+  ],
+  "anchored on Leukoplakia without dysplasia": {
+   "auroc": 0.954,
+   "sensitivity": 0.91,
+   "dysplasia called positive": NaN,
+   "no dysplasia called positive": 0.197
+  }
+ },
+ "fine, both": {
+  "n": [
+   73,
+   46
+  ],
+  "cases": [
+   73,
+   46
+  ],
+  "combination": [
+   0.921,
+   0.863,
+   0.972
+  ],
+  "self-training": [
+   0.924,
+   0.864,
+   0.975
+  ],
+  "in-domain": [
+   0.921,
+   0.859,
+   0.972
+  ],
+  "self-training minus in-domain": [
+   0.003,
+   -0.034,
+   0.041
+  ],
+  "anchored on Leukoplakia with dysplasia": {
+   "auroc": 0.925,
+   "sensitivity": 0.775,
+   "dysplasia called positive": 0.073,
+   "no dysplasia called positive": 0.0
+  },
+  "anchored on Leukoplakia without dysplasia": {
+   "auroc": 0.919,
+   "sensitivity": 0.908,
+   "dysplasia called positive": 0.441,
+   "no dysplasia called positive": 0.181
+  }
+ },
+ "coarse, with dysplasia": {
+  "n": [
+   44,
+   45
+  ],
+  "cases": [
+   44,
+   45
+  ],
+  "combination": [
+   0.857,
+   0.767,
+   0.933
+  ],
+  "self-training": [
+   0.893,
+   0.821,
+   0.955
+  ],
+  "in-domain": [
+   0.915,
+   0.853,
+   0.965
+  ],
+  "self-training minus in-domain": [
+   -0.021,
+   -0.083,
+   0.03
+  ],
+  "anchored on Leukoplakia with dysplasia": {
+   "auroc": 0.868,
+   "sensitivity": 0.731,
+   "dysplasia called positive": 0.115,
+   "no dysplasia called positive": NaN
+  }
+ },
+ "coarse, without dysplasia": {
+  "n": [
+   29,
+   45
+  ],
+  "cases": [
+   29,
+   45
+  ],
+  "combination": [
+   0.912,
+   0.835,
+   0.971
+  ],
+  "self-training": [
+   0.939,
+   0.885,
+   0.985
+  ],
+  "in-domain": [
+   0.971,
+   0.93,
+   0.998
+  ],
+  "self-training minus in-domain": [
+   -0.031,
+   -0.08,
+   0.006
+  ],
+  "anchored on Leukoplakia without dysplasia": {
+   "auroc": 0.932,
+   "sensitivity": 0.843,
+   "dysplasia called positive": NaN,
+   "no dysplasia called positive": 0.145
+  }
+ },
+ "coarse, both": {
+  "n": [
+   73,
+   45
+  ],
+  "cases": [
+   73,
+   45
+  ],
+  "combination": [
+   0.878,
+   0.804,
+   0.945
+  ],
+  "self-training": [
+   0.914,
+   0.852,
+   0.965
+  ],
+  "in-domain": [
+   0.929,
+   0.869,
+   0.975
+  ],
+  "self-training minus in-domain": [
+   -0.015,
+   -0.055,
+   0.026
+  ],
+  "anchored on Leukoplakia with dysplasia": {
+   "auroc": 0.888,
+   "sensitivity": 0.702,
+   "dysplasia called positive": 0.101,
+   "no dysplasia called positive": 0.01
+  },
+  "anchored on Leukoplakia without dysplasia": {
+   "auroc": 0.881,
+   "sensitivity": 0.883,
+   "dysplasia called positive": 0.461,
+   "no dysplasia called positive": 0.197
+  }
+ }
+}

@@ -1,0 +1,338 @@
+{
+ "own share: ensemble - pooled": {
+  "mean": 0.0185,
+  "ci_labs": [
+   -0.0,
+   0.0483
+  ],
+  "p_signflip": 0.18,
+  "labs": 9,
+  "sets": 14,
+  "positive": 7,
+  "by_lab_mean": 0.0166
+ },
+ "own share: plain average - pooled": {
+  "mean": 0.0123,
+  "ci_labs": [
+   -0.005,
+   0.0387
+  ],
+  "p_signflip": 0.488,
+  "labs": 9,
+  "sets": 14,
+  "positive": 6,
+  "by_lab_mean": 0.0099
+ },
+ "own share: weighted - plain average": {
+  "mean": 0.0062,
+  "ci_labs": [
+   0.0037,
+   0.0095
+  ],
+  "p_signflip": 0.004,
+  "labs": 9,
+  "sets": 14,
+  "positive": 12,
+  "by_lab_mean": 0.0067
+ },
+ "own share: full - ensemble": {
+  "mean": 0.0157,
+  "ci_labs": [
+   0.0077,
+   0.0277
+  ],
+  "p_signflip": 0.008,
+  "labs": 9,
+  "sets": 14,
+  "positive": 10,
+  "by_lab_mean": 0.019
+ },
+ "own share: full - pooled": {
+  "mean": 0.0342,
+  "ci_labs": [
+   0.0101,
+   0.0688
+  ],
+  "p_signflip": 0.012,
+  "labs": 9,
+  "sets": 14,
+  "positive": 11,
+  "by_lab_mean": 0.0356
+ },
+ "own share: full - pooled+selftraining": {
+  "mean": 0.0132,
+  "ci_labs": [
+   -0.0022,
+   0.0349
+  ],
+  "p_signflip": 0.25,
+  "labs": 9,
+  "sets": 14,
+  "positive": 8,
+  "by_lab_mean": 0.0107
+ },
+ "own share: anchored - ensemble": {
+  "mean": 0.0154,
+  "ci_labs": [
+   0.0089,
+   0.0242
+  ],
+  "p_signflip": 0.004,
+  "labs": 9,
+  "sets": 14,
+  "positive": 12,
+  "by_lab_mean": 0.0179
+ },
+ "own share: anchored - full": {
+  "mean": -0.0003,
+  "ci_labs": [
+   -0.0052,
+   0.0039
+  ],
+  "p_signflip": 0.73,
+  "labs": 9,
+  "sets": 14,
+  "positive": 5,
+  "by_lab_mean": -0.0011
+ },
+ "own share: anchored - pooled": {
+  "mean": 0.0339,
+  "ci_labs": [
+   0.0108,
+   0.0697
+  ],
+  "p_signflip": 0.004,
+  "labs": 9,
+  "sets": 14,
+  "positive": 12,
+  "by_lab_mean": 0.0345
+ },
+ "own share: full - T3A no filter": {
+  "mean": 0.0105,
+  "ci_labs": [
+   -0.0024,
+   0.0298
+  ],
+  "p_signflip": 0.18,
+  "labs": 9,
+  "sets": 14,
+  "positive": 8,
+  "by_lab_mean": 0.0146
+ },
+ "own share: anchored - T3A no filter": {
+  "mean": 0.0102,
+  "ci_labs": [
+   0.0002,
+   0.0252
+  ],
+  "p_signflip": 0.09,
+  "labs": 9,
+  "sets": 14,
+  "positive": 8,
+  "by_lab_mean": 0.0135
+ },
+ "own share: anchored - T3A M=20": {
+  "mean": 0.0306,
+  "ci_labs": [
+   0.015,
+   0.0542
+  ],
+  "p_signflip": 0.004,
+  "labs": 9,
+  "sets": 14,
+  "positive": 12,
+  "by_lab_mean": 0.0285
+ },
+ "own share: ensemble - single mean": {
+  "mean": 0.0986,
+  "ci_labs": [
+   0.0745,
+   0.1295
+  ],
+  "p_signflip": 0.004,
+  "labs": 9,
+  "sets": 14,
+  "positive": 14,
+  "by_lab_mean": 0.1102
+ },
+ "own share: ensemble - single best": {
+  "mean": -0.0192,
+  "ci_labs": [
+   -0.0306,
+   -0.0097
+  ],
+  "p_signflip": 0.004,
+  "labs": 9,
+  "sets": 14,
+  "positive": 1,
+  "by_lab_mean": -0.02
+ },
+ "10%: ensemble - pooled": {
+  "mean": 0.0122,
+  "ci_labs": [
+   -0.0091,
+   0.0372
+  ],
+  "p_signflip": 0.5,
+  "labs": 7,
+  "sets": 11,
+  "positive": 6,
+  "by_lab_mean": 0.0106
+ },
+ "10%: plain average - pooled": {
+  "mean": 0.0111,
+  "ci_labs": [
+   -0.0079,
+   0.0354
+  ],
+  "p_signflip": 0.406,
+  "labs": 7,
+  "sets": 11,
+  "positive": 6,
+  "by_lab_mean": 0.011
+ },
+ "10%: weighted - plain average": {
+  "mean": 0.0011,
+  "ci_labs": [
+   -0.0039,
+   0.0044
+  ],
+  "p_signflip": 0.906,
+  "labs": 7,
+  "sets": 11,
+  "positive": 6,
+  "by_lab_mean": -0.0004
+ },
+ "10%: full - ensemble": {
+  "mean": -0.0636,
+  "ci_labs": [
+   -0.1351,
+   -0.0214
+  ],
+  "p_signflip": 0.047,
+  "labs": 7,
+  "sets": 11,
+  "positive": 1,
+  "by_lab_mean": -0.0879
+ },
+ "10%: full - pooled": {
+  "mean": -0.0515,
+  "ci_labs": [
+   -0.1349,
+   0.0017
+  ],
+  "p_signflip": 0.141,
+  "labs": 7,
+  "sets": 11,
+  "positive": 4,
+  "by_lab_mean": -0.0773
+ },
+ "10%: full - pooled+selftraining": {
+  "mean": 0.0042,
+  "ci_labs": [
+   -0.0325,
+   0.0317
+  ],
+  "p_signflip": 0.844,
+  "labs": 7,
+  "sets": 11,
+  "positive": 6,
+  "by_lab_mean": -0.0047
+ },
+ "10%: anchored - ensemble": {
+  "mean": -0.0012,
+  "ci_labs": [
+   -0.0027,
+   -0.0004
+  ],
+  "p_signflip": 0.062,
+  "labs": 7,
+  "sets": 11,
+  "positive": 1,
+  "by_lab_mean": -0.0016
+ },
+ "10%: anchored - full": {
+  "mean": 0.0624,
+  "ci_labs": [
+   0.02,
+   0.134
+  ],
+  "p_signflip": 0.047,
+  "labs": 7,
+  "sets": 11,
+  "positive": 8,
+  "by_lab_mean": 0.0864
+ },
+ "10%: anchored - pooled": {
+  "mean": 0.0109,
+  "ci_labs": [
+   -0.0099,
+   0.0355
+  ],
+  "p_signflip": 0.5,
+  "labs": 7,
+  "sets": 11,
+  "positive": 5,
+  "by_lab_mean": 0.009
+ },
+ "10%: full - T3A no filter": {
+  "mean": -0.034,
+  "ci_labs": [
+   -0.0783,
+   -0.0031
+  ],
+  "p_signflip": 0.094,
+  "labs": 7,
+  "sets": 11,
+  "positive": 2,
+  "by_lab_mean": -0.0452
+ },
+ "10%: anchored - T3A no filter": {
+  "mean": 0.0284,
+  "ci_labs": [
+   -0.0141,
+   0.0853
+  ],
+  "p_signflip": 0.219,
+  "labs": 7,
+  "sets": 11,
+  "positive": 5,
+  "by_lab_mean": 0.0412
+ },
+ "10%: anchored - T3A M=20": {
+  "mean": -0.001,
+  "ci_labs": [
+   -0.0232,
+   0.0212
+  ],
+  "p_signflip": 0.516,
+  "labs": 7,
+  "sets": 11,
+  "positive": 2,
+  "by_lab_mean": -0.007
+ },
+ "10%: ensemble - single mean": {
+  "mean": 0.0933,
+  "ci_labs": [
+   0.069,
+   0.1206
+  ],
+  "p_signflip": 0.016,
+  "labs": 7,
+  "sets": 11,
+  "positive": 11,
+  "by_lab_mean": 0.1031
+ },
+ "10%: ensemble - single best": {
+  "mean": -0.041,
+  "ci_labs": [
+   -0.0658,
+   -0.0186
+  ],
+  "p_signflip": 0.016,
+  "labs": 7,
+  "sets": 11,
+  "positive": 1,
+  "by_lab_mean": -0.046
+ }
+}

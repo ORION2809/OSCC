@@ -102,3 +102,7 @@ work/
 # The paper's figures, drawn by tools/portability/figures.py from the evidence files
 !docs/portability/figures/*.png
 !docs/portability/figures/*.pdf
+# The revised paper (paper/): built files and figures are kept
+!paper/*.pdf
+!paper/source/figures/*.png
+!paper/source/figures/*.pdf

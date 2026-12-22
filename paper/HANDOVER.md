@@ -1,0 +1,45 @@
+# Handover: the oral cancer transfer paper
+
+Read this first. It is written for whoever picks the work up next, on any computer. Updated 22 December 2026.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| The current paper | `paper/OSCC_manuscript_revised.pdf` and `.docx` |
+| Additions to the supplement (S2.14 to S2.26, Tables S20 to S37, Figure S1, TRIPOD+AI checklist) | `paper/OSCC_supplement_additions.pdf` and `.docx` |
+| The text to edit | `paper/source/MANUSCRIPT.src.md`, `paper/source/SUPPLEMENT_ADDITIONS.md` |
+| Build Word and PDF | `python3 paper/source/build.py` (needs pandoc, LibreOffice, python-docx) |
+| Plan of the analyses of 22 December, written before each was computed | `paper/analysis/PLAN_22DEC.md` |
+| Their scripts and results | `paper/analysis/`, `paper/analysis/results/` |
+| The TissueNet test (second organ) | plan `docs/portability/PLAN_TISSUENET.md`, scripts `tools/portability/tissuenet_features.py` and `confirm_tissuenet.py`, result `docs/portability/evidence/confirm_tissuenet.json` |
+| Earlier supplement (S1 to S4, Tables S1 to S19), still valid | `docs/portability/SUPPLEMENT.md` |
+| Earlier manuscript, replaced by `paper/` | `docs/portability/MANUSCRIPT.md` |
+
+The scripts in `paper/analysis/` were run on another machine and hold its paths. Before running one here, replace
+`/home/claude/orion2809/oscc` with this repository's folder, `/home/user/work/oral` with the feature store that
+`tools/portability/sync_stores.py restore` fills, and `/home/user/an` with a folder of your own. `base.py` comes first: it
+refits the method on the stored features and writes `base.pkl`, which most of the others read. `/mnt/project-files/oscc-paper` is `paper/`.
+
+## State
+
+- Text, figures, supplement and checklist are complete apart from the parts only the authors can write: names, affiliations,
+  ethics, funding, interests, contributions and the statement on AI help.
+- TissueNet was scored once under a plan committed first. Rare carcinoma: met. Within 0.03 of a model trained inside: met.
+  64 tiles against 16: not informative, no harm. It is in the paper.
+- Not confirmed on new oral material: the 64-tile rule, the anchored step and the benign-aware classifier. The paper says so.
+- Still to come: an independent blinded reading of the disputed images.
+
+## Branches
+
+- `main`: everything finished up to 22 December 2026.
+- `work/after-22-dec`: everything after that. Save there after each finished step. It starts with the test of the
+  benign-aware classifier on CATCH (skin tumors of dogs).
+
+## Rules that keep the results valid
+
+1. A plan, its pass mark and its scoring script are committed before any image of a new test set is opened, and are not edited afterwards.
+2. A new test set is scored once. The result goes into the paper whichever way it falls, failures included.
+3. Nothing is tuned on a set that is reported as a test.
+4. Never commit tokens, or slide images whose license does not allow it. Do not open or publish the keys of the blinded reading sheets.
+5. No force pushes and no rewritten history.

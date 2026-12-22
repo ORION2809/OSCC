@@ -1,0 +1,221 @@
+{
+ "nstar": {
+  "rahman100": 40,
+  "rahman400": ">160",
+  "orchid": 40,
+  "orchid_osmf": 10,
+  "tcga": 10,
+  "ndbfine": ">40",
+  "ndbcoarse": 20,
+  "alexandria400": 20,
+  "ocdc": 10,
+  "cptac": 40,
+  "alexandria 100x": 40,
+  "alexandria 400x": 10,
+  "sinai, normal against OSCC": 20,
+  "gumed, non-tumour against carcinoma": 80,
+  "T sinai normal and benign lesions against OSCC": 10,
+  "T gumed benign": 10,
+  "T gumed all": 20
+ },
+ "main10": {
+  "sets": 14,
+  "method": 0.947,
+  "ensemble": 0.931,
+  "few": 0.909,
+  "few_r5": 0.909,
+  "fused": 0.945,
+  "fused-few": [
+   0.035,
+   0.015,
+   0.06
+  ],
+  "fused-method": [
+   -0.002,
+   -0.011,
+   0.009
+  ],
+  "few-method": [
+   -0.037,
+   -0.068,
+   -0.014
+  ],
+  "pos fused>few": 14,
+  "pos fused>method": 5
+ },
+ "main20": {
+  "sets": 14,
+  "method": 0.947,
+  "ensemble": 0.931,
+  "few": 0.94,
+  "few_r5": 0.94,
+  "fused": 0.954,
+  "fused-few": [
+   0.015,
+   0.002,
+   0.031
+  ],
+  "fused-method": [
+   0.008,
+   -0.001,
+   0.02
+  ],
+  "few-method": [
+   -0.007,
+   -0.024,
+   0.008
+  ],
+  "pos fused>few": 7,
+  "pos fused>method": 9
+ },
+ "main40": {
+  "sets": 14,
+  "method": 0.947,
+  "ensemble": 0.931,
+  "few": 0.955,
+  "few_r5": 0.955,
+  "fused": 0.96,
+  "fused-few": [
+   0.005,
+   -0.003,
+   0.014
+  ],
+  "fused-method": [
+   0.013,
+   0.004,
+   0.027
+  ],
+  "few-method": [
+   0.008,
+   -0.003,
+   0.021
+  ],
+  "pos fused>few": 7,
+  "pos fused>method": 10
+ },
+ "main80": {
+  "sets": 11,
+  "method": 0.943,
+  "ensemble": 0.929,
+  "few": 0.96,
+  "few_r5": 0.96,
+  "fused": 0.961,
+  "fused-few": [
+   0.001,
+   -0.005,
+   0.008
+  ],
+  "fused-method": [
+   0.019,
+   0.005,
+   0.037
+  ],
+  "few-method": [
+   0.018,
+   0.004,
+   0.037
+  ],
+  "pos fused>few": 3,
+  "pos fused>method": 8
+ },
+ "benign10": {
+  "sets": 3,
+  "method": 0.855,
+  "ensemble": 0.834,
+  "few": 0.885,
+  "few_r5": 0.885,
+  "fused": 0.919,
+  "fused-few": [
+   0.034,
+   -0.003,
+   0.053
+  ],
+  "fused-method": [
+   0.064,
+   0.051,
+   0.091
+  ],
+  "few-method": [
+   0.03,
+   -0.002,
+   0.094
+  ],
+  "pos fused>few": 2,
+  "pos fused>method": 3
+ },
+ "benign20": {
+  "sets": 3,
+  "method": 0.855,
+  "ensemble": 0.834,
+  "few": 0.925,
+  "few_r5": 0.925,
+  "fused": 0.935,
+  "fused-few": [
+   0.009,
+   -0.022,
+   0.025
+  ],
+  "fused-method": [
+   0.08,
+   0.071,
+   0.097
+  ],
+  "few-method": [
+   0.07,
+   0.046,
+   0.119
+  ],
+  "pos fused>few": 2,
+  "pos fused>method": 3
+ },
+ "benign40": {
+  "sets": 3,
+  "method": 0.855,
+  "ensemble": 0.834,
+  "few": 0.954,
+  "few_r5": 0.954,
+  "fused": 0.944,
+  "fused-few": [
+   -0.01,
+   -0.029,
+   -0.001
+  ],
+  "fused-method": [
+   0.089,
+   0.084,
+   0.099
+  ],
+  "few-method": [
+   0.099,
+   0.085,
+   0.128
+  ],
+  "pos fused>few": 1,
+  "pos fused>method": 3
+ },
+ "benign80": {
+  "sets": 3,
+  "method": 0.855,
+  "ensemble": 0.834,
+  "few": 0.974,
+  "few_r5": 0.974,
+  "fused": 0.951,
+  "fused-few": [
+   -0.023,
+   -0.033,
+   -0.018
+  ],
+  "fused-method": [
+   0.096,
+   0.095,
+   0.099
+  ],
+  "few-method": [
+   0.119,
+   0.112,
+   0.132
+  ],
+  "pos fused>few": 0,
+  "pos fused>method": 3
+ }
+}
