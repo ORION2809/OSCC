@@ -75,3 +75,6 @@ R23 The means over 14 settings recomputed with SinaiU-OMP as pre-specified inste
 Added 23 December, 02:35 IST, after the CATCH result had been read and before this was computed:
 R24 The acquisition audit of R16 applied to the two planned tests on new slides, CATCH and TissueNet: AUROC from scan resolution alone, and from resolution with
     the scanned width and height (which also depend on the size of the specimen). Reported whatever it shows.
+    Result: resolution alone 0.59 for trichoblastoma against carcinoma, because 49 of 50 carcinomas but only 35 of 50 trichoblastomas come from one of the two
+    scanners. Added before it was computed: the figures of mark D on the slides of that scanner alone (35 against 49), scores refitted by the unchanged code of
+    confirm_catch.py on all slides and only the evaluation restricted. The verdict of the single run stands in any case.
