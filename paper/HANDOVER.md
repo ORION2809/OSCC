@@ -7,7 +7,7 @@ Read this first. It is written for whoever picks the work up next, on any comput
 | What | Where |
 |---|---|
 | The current paper | `paper/OSCC_manuscript_revised.pdf` and `.docx` |
-| Additions to the supplement (S2.14 to S2.26, Tables S20 to S37, Figure S1, TRIPOD+AI checklist) | `paper/OSCC_supplement_additions.pdf` and `.docx` |
+| Additions to the supplement (S2.14 to S2.34, Tables S20 to S47, Figures S1 and S2, TRIPOD+AI checklist) | `paper/OSCC_supplement_additions.pdf` and `.docx` |
 | The text to edit | `paper/source/MANUSCRIPT.src.md`, `paper/source/SUPPLEMENT_ADDITIONS.md` |
 | Build Word and PDF | `python3 paper/source/build.py` (needs pandoc, LibreOffice, python-docx) |
 | Plan of the analyses of 22 December, written before each was computed | `paper/analysis/PLAN_22DEC.md` |
@@ -27,6 +27,11 @@ refits the method on the stored features and writes `base.pkl`, which most of th
   ethics, funding, interests, contributions and the statement on AI help.
 - TissueNet was scored once under a plan committed first. Rare carcinoma: met. Within 0.03 of a model trained inside: met.
   64 tiles against 16: not informative, no harm. It is in the paper.
+- 22 December, late: two critical readings of the draft led to analyses R16 to R23 (`paper/analysis/PLAN_22DEC.md`, scripts `r16.py`,
+  `r16c.py`, `r19.py`, `r21t.py`, `supp_r16.py`). Main results: image size alone separates carcinoma from normal tissue in SinaiU-OMP (0.96),
+  so its pass is no evidence of transfer; CPTAC is clean (0.54); with normal references about 70% of ameloblastomas and pleomorphic adenomas
+  are called carcinoma; the ensemble has no advantage over a pooled classifier with self-training on the pre-specified tests; the anchored step
+  works by withholding self-training. Title, abstract, results and discussion were rewritten around this.
 - Not confirmed on new oral material: the 64-tile rule, the anchored step and the benign-aware classifier. The paper says so.
 - Still to come: an independent blinded reading of the disputed images.
 

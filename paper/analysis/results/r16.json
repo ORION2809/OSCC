@@ -1,0 +1,892 @@
+{
+ "R16": {
+  "rahman100": {
+   "image size": [
+    0.481,
+    0.481,
+    0.481
+   ],
+   "size, scale, sharpness": [
+    0.467,
+    0.463,
+    0.471
+   ],
+   "label-free method": 0.893
+  },
+  "rahman400": {
+   "image size": [
+    0.494,
+    0.494,
+    0.495
+   ],
+   "size, scale, sharpness": [
+    0.485,
+    0.483,
+    0.487
+   ],
+   "label-free method": 0.841
+  },
+  "orchid": {
+   "image size": [
+    0.878,
+    0.865,
+    0.891
+   ],
+   "size, scale, sharpness": [
+    0.879,
+    0.857,
+    0.9
+   ],
+   "within 1280x960: size, scale, sharpness": [
+    0.506,
+    0.479,
+    0.528
+   ],
+   "label-free method": 0.898
+  },
+  "tcga": {
+   "scanner scale and hospital": [
+    0.915,
+    0.908,
+    0.919
+   ],
+   "label-free method": 0.977
+  },
+  "ndbfine": {
+   "image size": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "size, scale, sharpness": [
+    0.764,
+    0.744,
+    0.786
+   ],
+   "label-free method": 0.959
+  },
+  "ndbcoarse": {
+   "image size": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "size, scale, sharpness": [
+    0.817,
+    0.772,
+    0.838
+   ],
+   "label-free method": 0.939
+  },
+  "alexandria400": {
+   "image size": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "size, scale, sharpness": [
+    0.377,
+    0.359,
+    0.422
+   ],
+   "label-free method": 1.0
+  },
+  "ocdc": {
+   "image size": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "size, scale, sharpness": [
+    0.553,
+    0.552,
+    0.554
+   ],
+   "label-free method": 0.972
+  },
+  "orchid_osmf": {
+   "image size": [
+    0.804,
+    0.778,
+    0.83
+   ],
+   "size, scale, sharpness": [
+    0.831,
+    0.824,
+    0.843
+   ],
+   "within 1280x960: size, scale, sharpness": [
+    0.499,
+    0.485,
+    0.513
+   ],
+   "label-free method": 0.925
+  },
+  "cptac": {
+   "scanner scale and tissue bank": [
+    0.537,
+    0.53,
+    0.544
+   ],
+   "label-free method": 0.995
+  },
+  "alexandria 100x": {
+   "image size": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "size, scale, sharpness": [
+    0.627,
+    0.616,
+    0.639
+   ],
+   "label-free method": 0.975
+  },
+  "alexandria 400x": {
+   "image size": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "size, scale, sharpness": [
+    0.762,
+    0.761,
+    0.763
+   ],
+   "label-free method": 1.0
+  },
+  "sinai, normal against OSCC": {
+   "image size": [
+    0.964,
+    0.959,
+    0.968
+   ],
+   "size, scale, sharpness": [
+    0.992,
+    0.991,
+    0.993
+   ],
+   "label-free method": 0.99
+  },
+  "gumed, non-tumour against carcinoma": {
+   "scanner and scale": [
+    0.506,
+    0.471,
+    0.522
+   ],
+   "organ name": [
+    0.791,
+    0.772,
+    0.806
+   ],
+   "label-free method": 0.899
+  },
+  "T sinai normal against OSCC": {
+   "image size": [
+    0.964,
+    0.959,
+    0.968
+   ],
+   "size, scale, sharpness": [
+    0.991,
+    0.989,
+    0.994
+   ],
+   "label-free method": 0.971
+  },
+  "T sinai normal and benign lesions against OSCC": {
+   "image size": [
+    0.844,
+    0.832,
+    0.853
+   ],
+   "size, scale, sharpness": [
+    0.944,
+    0.937,
+    0.952
+   ],
+   "label-free method": 0.867
+  },
+  "T gumed benign": {
+   "scanner and scale": [
+    0.447,
+    0.401,
+    0.551
+   ],
+   "organ name": [
+    0.957,
+    0.95,
+    0.96
+   ],
+   "label-free method": 0.842
+  },
+  "T gumed all": {
+   "scanner and scale": [
+    0.513,
+    0.5,
+    0.531
+   ],
+   "organ name": [
+    0.855,
+    0.846,
+    0.865
+   ],
+   "label-free method": 0.856
+  }
+ },
+ "R17": {
+  "T sinai normal against OSCC": {
+   "n": [
+    6,
+    31
+   ],
+   "scores as in the paper: method": 0.96,
+   "combination": 0.871,
+   "method run on these alone": 0.962,
+   "combination on these alone": 0.909,
+   "in-domain, scores as in the paper": 1.0,
+   "in-domain refitted, both scales": [
+    1.0,
+    1.0
+   ],
+   "paired, scores as in the paper against refitted": {
+    "method": [
+     0.96,
+     0.882,
+     1.0
+    ],
+    "in-domain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "difference": [
+     -0.04,
+     -0.118,
+     0.0
+    ]
+   },
+   "against normal": [
+    6,
+    0.96,
+    0.871,
+    1.0
+   ]
+  },
+  "T sinai normal and benign lesions against OSCC": {
+   "n": [
+    124,
+    31
+   ],
+   "scores as in the paper: method": 0.788,
+   "combination": 0.713,
+   "method run on these alone": 0.813,
+   "combination on these alone": 0.742,
+   "in-domain, scores as in the paper": 0.999,
+   "in-domain refitted, both scales": [
+    1.0,
+    1.0
+   ],
+   "paired, scores as in the paper against refitted": {
+    "method": [
+     0.788,
+     0.689,
+     0.869
+    ],
+    "in-domain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "difference": [
+     -0.212,
+     -0.311,
+     -0.131
+    ]
+   },
+   "against ameloblastoma (plexiform)": [
+    22,
+    0.707,
+    0.644,
+    1.0
+   ],
+   "against normal": [
+    6,
+    0.984,
+    0.909,
+    0.995
+   ],
+   "against odontogenic keratocyst": [
+    52,
+    0.844,
+    0.78,
+    0.999
+   ],
+   "against pleomorphic adenoma": [
+    44,
+    0.736,
+    0.643,
+    1.0
+   ],
+   "all benign, no normal": {
+    "n": [
+     118,
+     31
+    ],
+    "method": 0.778,
+    "combination": 0.703,
+    "in-domain": 1.0
+   }
+  }
+ },
+ "R18": {
+  "gumed, non-tumour against carcinoma": {
+   "by slide": {
+    "method": [
+     0.899,
+     0.845,
+     0.947
+    ],
+    "in-domain": [
+     0.973,
+     0.939,
+     0.993
+    ],
+    "difference": [
+     -0.073,
+     -0.117,
+     -0.031
+    ]
+   },
+   "by case": {
+    "method": [
+     0.948,
+     0.901,
+     0.984
+    ],
+    "in-domain": [
+     0.97,
+     0.934,
+     0.996
+    ],
+    "difference": [
+     -0.022,
+     -0.052,
+     0.002
+    ],
+    "cases": [
+     59,
+     37
+    ]
+   },
+   "within organ": {
+    "FLOOR OF MOUTH": {
+     "slides": [
+      1,
+      12
+     ],
+     "cases": [
+      1,
+      1
+     ],
+     "method": 1.0,
+     "in-domain": 1.0
+    },
+    "LARYNX": {
+     "slides": [
+      13,
+      79
+     ],
+     "cases": [
+      13,
+      7
+     ],
+     "method": 0.957,
+     "in-domain": 0.997
+    },
+    "OTHER AND ILL-DEFINED SITES IN LIP, ORAL CAVITY AND PHARYNX": {
+     "slides": [
+      4,
+      4
+     ],
+     "cases": [
+      1,
+      4
+     ],
+     "method": 0.875,
+     "in-domain": 0.625
+    },
+    "OTHER AND UNSPECIFIED PARTS OF TONGUE": {
+     "slides": [
+      2,
+      11
+     ],
+     "cases": [
+      2,
+      3
+     ],
+     "method": 1.0,
+     "in-domain": 1.0
+    },
+    "TONSIL": {
+     "slides": [
+      66,
+      32
+     ],
+     "cases": [
+      26,
+      14
+     ],
+     "method": 0.977,
+     "in-domain": 0.994
+    }
+   },
+   "pairs within the same organ": {
+    "method": 0.97,
+    "in-domain": 0.993,
+    "pairs": 3189,
+    "share of all pairs": 0.168
+   }
+  },
+  "T gumed benign": {
+   "by slide": {
+    "method": [
+     0.842,
+     0.774,
+     0.899
+    ],
+    "in-domain": [
+     0.99,
+     0.974,
+     0.999
+    ],
+    "difference": [
+     -0.148,
+     -0.215,
+     -0.09
+    ]
+   },
+   "by case": {
+    "method": [
+     0.896,
+     0.834,
+     0.943
+    ],
+    "in-domain": [
+     0.994,
+     0.982,
+     1.0
+    ],
+    "difference": [
+     -0.098,
+     -0.16,
+     -0.049
+    ],
+    "cases": [
+     88,
+     37
+    ]
+   },
+   "within organ": {
+    "LARYNX": {
+     "slides": [
+      2,
+      79
+     ],
+     "cases": [
+      2,
+      7
+     ],
+     "method": 0.981,
+     "in-domain": 1.0
+    },
+    "NASOPHARYNX": {
+     "slides": [
+      4,
+      4
+     ],
+     "cases": [
+      1,
+      4
+     ],
+     "method": 1.0,
+     "in-domain": 1.0
+    },
+    "OROPHARYNX": {
+     "slides": [
+      1,
+      4
+     ],
+     "cases": [
+      1,
+      1
+     ],
+     "method": 0.75,
+     "in-domain": 1.0
+    },
+    "OTHER AND ILL-DEFINED SITES IN LIP, ORAL CAVITY AND PHARYNX": {
+     "slides": [
+      5,
+      4
+     ],
+     "cases": [
+      5,
+      4
+     ],
+     "method": 0.95,
+     "in-domain": 1.0
+    },
+    "OTHER AND UNSPECIFIED PARTS OF TONGUE": {
+     "slides": [
+      4,
+      11
+     ],
+     "cases": [
+      4,
+      3
+     ],
+     "method": 1.0,
+     "in-domain": 1.0
+    },
+    "TONSIL": {
+     "slides": [
+      1,
+      32
+     ],
+     "cases": [
+      1,
+      14
+     ],
+     "method": 1.0,
+     "in-domain": 1.0
+    }
+   },
+   "pairs within the same organ": {
+    "method": 0.982,
+    "in-domain": 1.0,
+    "pairs": 274,
+    "share of all pairs": 0.011
+   }
+  },
+  "T gumed all": {
+   "by slide": {
+    "method": [
+     0.856,
+     0.805,
+     0.901
+    ],
+    "in-domain": [
+     0.989,
+     0.975,
+     0.997
+    ],
+    "difference": [
+     -0.133,
+     -0.182,
+     -0.087
+    ]
+   },
+   "by case": {
+    "method": [
+     0.896,
+     0.843,
+     0.942
+    ],
+    "in-domain": [
+     0.989,
+     0.976,
+     0.998
+    ],
+    "difference": [
+     -0.094,
+     -0.143,
+     -0.05
+    ],
+    "cases": [
+     146,
+     37
+    ]
+   },
+   "within organ": {
+    "FLOOR OF MOUTH": {
+     "slides": [
+      1,
+      12
+     ],
+     "cases": [
+      1,
+      1
+     ],
+     "method": 0.917,
+     "in-domain": 1.0
+    },
+    "LARYNX": {
+     "slides": [
+      15,
+      79
+     ],
+     "cases": [
+      15,
+      7
+     ],
+     "method": 0.97,
+     "in-domain": 1.0
+    },
+    "NASOPHARYNX": {
+     "slides": [
+      4,
+      4
+     ],
+     "cases": [
+      1,
+      4
+     ],
+     "method": 0.875,
+     "in-domain": 0.938
+    },
+    "OROPHARYNX": {
+     "slides": [
+      1,
+      4
+     ],
+     "cases": [
+      1,
+      1
+     ],
+     "method": 1.0,
+     "in-domain": 1.0
+    },
+    "OTHER AND ILL-DEFINED SITES IN LIP, ORAL CAVITY AND PHARYNX": {
+     "slides": [
+      9,
+      4
+     ],
+     "cases": [
+      6,
+      4
+     ],
+     "method": 0.944,
+     "in-domain": 0.917
+    },
+    "OTHER AND UNSPECIFIED PARTS OF TONGUE": {
+     "slides": [
+      6,
+      11
+     ],
+     "cases": [
+      6,
+      3
+     ],
+     "method": 1.0,
+     "in-domain": 1.0
+    },
+    "TONSIL": {
+     "slides": [
+      67,
+      32
+     ],
+     "cases": [
+      27,
+      14
+     ],
+     "method": 0.987,
+     "in-domain": 0.99
+    }
+   },
+   "pairs within the same organ": {
+    "method": 0.98,
+    "in-domain": 0.992,
+    "pairs": 3463,
+    "share of all pairs": 0.078
+   }
+  }
+ },
+ "R22": {
+  "T sinai normal against OSCC": {
+   "left out": 5,
+   "all": {
+    "method": [
+     0.971,
+     0.948,
+     0.989
+    ],
+    "in-domain": [
+     1.0,
+     0.999,
+     1.0
+    ],
+    "difference": [
+     -0.029,
+     -0.052,
+     -0.011
+    ]
+   },
+   "without": {
+    "method": [
+     0.973,
+     0.95,
+     0.99
+    ],
+    "in-domain": [
+     1.0,
+     0.999,
+     1.0
+    ],
+    "difference": [
+     -0.027,
+     -0.05,
+     -0.01
+    ]
+   }
+  },
+  "T sinai normal and benign lesions against OSCC": {
+   "left out": 6,
+   "all": {
+    "method": [
+     0.867,
+     0.821,
+     0.908
+    ],
+    "in-domain": [
+     0.999,
+     0.996,
+     1.0
+    ],
+    "difference": [
+     -0.131,
+     -0.177,
+     -0.092
+    ]
+   },
+   "without": {
+    "method": [
+     0.869,
+     0.824,
+     0.909
+    ],
+    "in-domain": [
+     0.999,
+     0.996,
+     1.0
+    ],
+    "difference": [
+     -0.13,
+     -0.175,
+     -0.089
+    ]
+   }
+  },
+  "alexandria 100x": {
+   "left out": 1,
+   "all": {
+    "method": [
+     0.975,
+     0.952,
+     0.992
+    ],
+    "in-domain": [
+     0.998,
+     0.994,
+     1.0
+    ],
+    "difference": [
+     -0.022,
+     -0.044,
+     -0.007
+    ]
+   },
+   "without": {
+    "method": [
+     0.975,
+     0.952,
+     0.992
+    ],
+    "in-domain": [
+     0.998,
+     0.994,
+     1.0
+    ],
+    "difference": [
+     -0.022,
+     -0.044,
+     -0.007
+    ]
+   }
+  },
+  "alexandria 400x": {
+   "left out": 3,
+   "all": {
+    "method": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "in-domain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "difference": [
+     0.0,
+     -0.0,
+     0.0
+    ]
+   },
+   "without": {
+    "method": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "in-domain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "difference": [
+     0.0,
+     -0.0,
+     0.0
+    ]
+   }
+  },
+  "alexandria400": {
+   "left out": 0,
+   "all": {
+    "method": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "in-domain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "difference": [
+     0.0,
+     -0.0,
+     0.0
+    ]
+   },
+   "without": {
+    "method": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "in-domain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "difference": [
+     0.0,
+     -0.0,
+     0.0
+    ]
+   }
+  }
+ }
+}

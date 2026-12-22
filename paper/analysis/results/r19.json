@@ -1,0 +1,1256 @@
+{
+ "R19": {
+  "own share, development": {
+   "means": {
+    "single experts, mean": 0.8286,
+    "single experts, highest": 0.9437,
+    "one pooled model, pooled standardisation": 0.8948,
+    "one pooled model, then frozen self-teaching": 0.9122,
+    "plain average": 0.9154,
+    "combination": 0.9214,
+    "frozen method": 0.934,
+    "version 2": 0.9359
+   },
+   "combination - pooled": {
+    "mean": 0.0266,
+    "ci": [
+     0.002,
+     0.064
+    ],
+    "p": 0.1875,
+    "sets": 9,
+    "laboratories": 6,
+    "positive": 5,
+    "each": {
+     "rahman100": -0.0005,
+     "rahman400": 0.0009,
+     "orchid": 0.1088,
+     "orchid_osmf": 0.0915,
+     "tcga": -0.0006,
+     "ndbfine": -0.0175,
+     "ndbcoarse": 0.0362,
+     "alexandria400": 0.0,
+     "ocdc": 0.0207
+    }
+   },
+   "full - pooled": {
+    "mean": 0.0392,
+    "ci": [
+     0.0069,
+     0.0815
+    ],
+    "p": 0.125,
+    "sets": 9,
+    "laboratories": 6,
+    "positive": 6,
+    "each": {
+     "rahman100": 0.0106,
+     "rahman400": 0.0005,
+     "orchid": 0.1304,
+     "orchid_osmf": 0.1149,
+     "tcga": -0.002,
+     "ndbfine": -0.01,
+     "ndbcoarse": 0.0579,
+     "alexandria400": 0.0,
+     "ocdc": 0.0508
+    }
+   },
+   "full - pooled with self-training": {
+    "mean": 0.0218,
+    "ci": [
+     -0.0008,
+     0.0511
+    ],
+    "p": 0.125,
+    "sets": 9,
+    "laboratories": 6,
+    "positive": 7,
+    "each": {
+     "rahman100": 0.0007,
+     "rahman400": -0.0203,
+     "orchid": 0.0827,
+     "orchid_osmf": 0.0688,
+     "tcga": 0.0086,
+     "ndbfine": -0.0032,
+     "ndbcoarse": 0.0353,
+     "alexandria400": 0.016,
+     "ocdc": 0.008
+    }
+   },
+   "full - combination": {
+    "mean": 0.0126,
+    "ci": [
+     0.0045,
+     0.0204
+    ],
+    "p": 0.125,
+    "sets": 9,
+    "laboratories": 6,
+    "positive": 6,
+    "each": {
+     "rahman100": 0.0111,
+     "rahman400": -0.0004,
+     "orchid": 0.0216,
+     "orchid_osmf": 0.0234,
+     "tcga": -0.0014,
+     "ndbfine": 0.0075,
+     "ndbcoarse": 0.0217,
+     "alexandria400": 0.0,
+     "ocdc": 0.0301
+    }
+   },
+   "combination - plain average": {
+    "mean": 0.006,
+    "ci": [
+     0.0028,
+     0.0097
+    ],
+    "p": 0.0625,
+    "sets": 9,
+    "laboratories": 6,
+    "positive": 8,
+    "each": {
+     "rahman100": 0.0022,
+     "rahman400": 0.0043,
+     "orchid": 0.0113,
+     "orchid_osmf": 0.0149,
+     "tcga": 0.0032,
+     "ndbfine": 0.0007,
+     "ndbcoarse": 0.0107,
+     "alexandria400": 0.0,
+     "ocdc": 0.0069
+    }
+   },
+   "anchored - combination": {
+    "mean": 0.0146,
+    "ci": [
+     0.0079,
+     0.0221
+    ],
+    "p": 0.0625,
+    "sets": 9,
+    "laboratories": 6,
+    "positive": 8,
+    "each": {
+     "rahman100": 0.0154,
+     "rahman400": 0.0038,
+     "orchid": 0.0331,
+     "orchid_osmf": 0.0229,
+     "tcga": 0.0126,
+     "ndbfine": 0.0046,
+     "ndbcoarse": 0.0173,
+     "alexandria400": 0.0,
+     "ocdc": 0.0214
+    }
+   }
+  },
+  "own share, pre-specified tests": {
+   "means": {
+    "single experts, mean": 0.8411,
+    "single experts, highest": 0.9636,
+    "one pooled model, pooled standardisation": 0.9462,
+    "one pooled model, then frozen self-teaching": 0.9738,
+    "plain average": 0.9435,
+    "combination": 0.9501,
+    "frozen method": 0.9714,
+    "version 2": 0.9671
+   },
+   "combination - pooled": {
+    "mean": 0.0039,
+    "ci": [
+     -0.0089,
+     0.0243
+    ],
+    "p": 1.0,
+    "sets": 5,
+    "laboratories": 4,
+    "positive": 2,
+    "each": {
+     "cptac": -0.0035,
+     "alexandria 100x": -0.0004,
+     "alexandria 400x": 0.0003,
+     "sinai, normal against OSCC": 0.0372,
+     "gumed, non-tumour against carcinoma": -0.0143
+    }
+   },
+   "full - pooled": {
+    "mean": 0.0252,
+    "ci": [
+     0.0036,
+     0.0576
+    ],
+    "p": 0.125,
+    "sets": 5,
+    "laboratories": 4,
+    "positive": 5,
+    "each": {
+     "cptac": 0.001,
+     "alexandria 100x": 0.0094,
+     "alexandria 400x": 0.0003,
+     "sinai, normal against OSCC": 0.0739,
+     "gumed, non-tumour against carcinoma": 0.0413
+    }
+   },
+   "full - pooled with self-training": {
+    "mean": -0.0024,
+    "ci": [
+     -0.0091,
+     0.0061
+    ],
+    "p": 0.625,
+    "sets": 5,
+    "laboratories": 4,
+    "positive": 1,
+    "each": {
+     "cptac": -0.005,
+     "alexandria 100x": -0.0061,
+     "alexandria 400x": 0.0,
+     "sinai, normal against OSCC": 0.0122,
+     "gumed, non-tumour against carcinoma": -0.0131
+    }
+   },
+   "full - combination": {
+    "mean": 0.0213,
+    "ci": [
+     0.0048,
+     0.0461
+    ],
+    "p": 0.125,
+    "sets": 5,
+    "laboratories": 4,
+    "positive": 4,
+    "each": {
+     "cptac": 0.0045,
+     "alexandria 100x": 0.0098,
+     "alexandria 400x": 0.0,
+     "sinai, normal against OSCC": 0.0367,
+     "gumed, non-tumour against carcinoma": 0.0556
+    }
+   },
+   "combination - plain average": {
+    "mean": 0.0066,
+    "ci": [
+     0.0029,
+     0.0121
+    ],
+    "p": 0.125,
+    "sets": 5,
+    "laboratories": 4,
+    "positive": 4,
+    "each": {
+     "cptac": 0.0018,
+     "alexandria 100x": 0.0069,
+     "alexandria 400x": 0.0,
+     "sinai, normal against OSCC": 0.0119,
+     "gumed, non-tumour against carcinoma": 0.0123
+    }
+   },
+   "anchored - combination": {
+    "mean": 0.017,
+    "ci": [
+     0.0056,
+     0.0341
+    ],
+    "p": 0.125,
+    "sets": 5,
+    "laboratories": 4,
+    "positive": 4,
+    "each": {
+     "cptac": 0.0074,
+     "alexandria 100x": 0.0095,
+     "alexandria 400x": 0.0,
+     "sinai, normal against OSCC": 0.0321,
+     "gumed, non-tumour against carcinoma": 0.036
+    }
+   }
+  },
+  "a tenth, development": {
+   "means": {
+    "single experts, mean": 0.8136,
+    "single experts, highest": 0.9525,
+    "one pooled model, pooled standardisation": 0.8811,
+    "one pooled model, then frozen self-teaching": 0.8441,
+    "plain average": 0.9013,
+    "combination": 0.9063,
+    "frozen method": 0.8822,
+    "version 2": 0.9055
+   },
+   "combination - pooled": {
+    "mean": 0.0252,
+    "ci": [
+     -0.0017,
+     0.0542
+    ],
+    "p": 0.5,
+    "sets": 6,
+    "laboratories": 4,
+    "positive": 4,
+    "each": {
+     "rahman100": -0.0157,
+     "rahman400": 0.0105,
+     "orchid": 0.066,
+     "orchid_osmf": 0.0605,
+     "alexandria400": 0.0,
+     "ocdc": 0.03
+    }
+   },
+   "full - pooled": {
+    "mean": 0.0011,
+    "ci": [
+     -0.043,
+     0.0403
+    ],
+    "p": 1.0,
+    "sets": 6,
+    "laboratories": 4,
+    "positive": 3,
+    "each": {
+     "rahman100": -0.112,
+     "rahman400": -0.0023,
+     "orchid": 0.0566,
+     "orchid_osmf": 0.0223,
+     "alexandria400": 0.0,
+     "ocdc": 0.042
+    }
+   },
+   "full - pooled with self-training": {
+    "mean": 0.0381,
+    "ci": [
+     0.02,
+     0.0691
+    ],
+    "p": 0.125,
+    "sets": 6,
+    "laboratories": 4,
+    "positive": 5,
+    "each": {
+     "rahman100": -0.0004,
+     "rahman400": 0.0333,
+     "orchid": 0.0548,
+     "orchid_osmf": 0.0249,
+     "alexandria400": 0.0271,
+     "ocdc": 0.0886
+    }
+   },
+   "full - combination": {
+    "mean": -0.0241,
+    "ci": [
+     -0.0468,
+     0.006
+    ],
+    "p": 0.5,
+    "sets": 6,
+    "laboratories": 4,
+    "positive": 1,
+    "each": {
+     "rahman100": -0.0963,
+     "rahman400": -0.0128,
+     "orchid": -0.0094,
+     "orchid_osmf": -0.0382,
+     "alexandria400": 0.0,
+     "ocdc": 0.012
+    }
+   },
+   "combination - plain average": {
+    "mean": 0.005,
+    "ci": [
+     0.0021,
+     0.0065
+    ],
+    "p": 0.25,
+    "sets": 6,
+    "laboratories": 4,
+    "positive": 5,
+    "each": {
+     "rahman100": 0.0052,
+     "rahman400": 0.0074,
+     "orchid": 0.0056,
+     "orchid_osmf": 0.0049,
+     "alexandria400": 0.0,
+     "ocdc": 0.007
+    }
+   },
+   "anchored - combination": {
+    "mean": -0.0008,
+    "ci": [
+     -0.0017,
+     0.0
+    ],
+    "p": 0.5,
+    "sets": 6,
+    "laboratories": 4,
+    "positive": 0,
+    "each": {
+     "rahman100": 0.0,
+     "rahman400": 0.0,
+     "orchid": 0.0,
+     "orchid_osmf": -0.003,
+     "alexandria400": 0.0,
+     "ocdc": -0.0021
+    }
+   }
+  },
+  "a tenth, pre-specified tests": {
+   "means": {
+    "single experts, mean": 0.8446,
+    "single experts, highest": 0.9733,
+    "one pooled model, pooled standardisation": 0.9421,
+    "one pooled model, then frozen self-teaching": 0.864,
+    "plain average": 0.9422,
+    "combination": 0.9386,
+    "frozen method": 0.8275,
+    "version 2": 0.9369
+   },
+   "combination - pooled": {
+    "mean": -0.0035,
+    "ci": [
+     -0.0248,
+     0.0193
+    ],
+    "p": 0.625,
+    "sets": 5,
+    "laboratories": 4,
+    "positive": 2,
+    "each": {
+     "cptac": -0.0078,
+     "alexandria 100x": -0.0019,
+     "alexandria 400x": 0.0003,
+     "sinai, normal against OSCC": 0.0327,
+     "gumed, non-tumour against carcinoma": -0.0408
+    }
+   },
+   "full - pooled": {
+    "mean": -0.1146,
+    "ci": [
+     -0.2471,
+     -0.0263
+    ],
+    "p": 0.125,
+    "sets": 5,
+    "laboratories": 4,
+    "positive": 1,
+    "each": {
+     "cptac": -0.1517,
+     "alexandria 100x": -0.0112,
+     "alexandria 400x": 0.0003,
+     "sinai, normal against OSCC": -0.1212,
+     "gumed, non-tumour against carcinoma": -0.289
+    }
+   },
+   "full - pooled with self-training": {
+    "mean": -0.0364,
+    "ci": [
+     -0.0788,
+     -0.0077
+    ],
+    "p": 0.25,
+    "sets": 5,
+    "laboratories": 4,
+    "positive": 1,
+    "each": {
+     "cptac": -0.0318,
+     "alexandria 100x": -0.0045,
+     "alexandria 400x": 0.0116,
+     "sinai, normal against OSCC": -0.075,
+     "gumed, non-tumour against carcinoma": -0.0825
+    }
+   },
+   "full - combination": {
+    "mean": -0.1111,
+    "ci": [
+     -0.2221,
+     -0.026
+    ],
+    "p": 0.125,
+    "sets": 5,
+    "laboratories": 4,
+    "positive": 0,
+    "each": {
+     "cptac": -0.1439,
+     "alexandria 100x": -0.0093,
+     "alexandria 400x": 0.0,
+     "sinai, normal against OSCC": -0.1539,
+     "gumed, non-tumour against carcinoma": -0.2482
+    }
+   },
+   "combination - plain average": {
+    "mean": -0.0036,
+    "ci": [
+     -0.0097,
+     0.0009
+    ],
+    "p": 0.25,
+    "sets": 5,
+    "laboratories": 4,
+    "positive": 1,
+    "each": {
+     "cptac": -0.0033,
+     "alexandria 100x": 0.0048,
+     "alexandria 400x": 0.0,
+     "sinai, normal against OSCC": -0.0078,
+     "gumed, non-tumour against carcinoma": -0.0117
+    }
+   },
+   "anchored - combination": {
+    "mean": -0.0017,
+    "ci": [
+     -0.0045,
+     -0.0
+    ],
+    "p": 0.25,
+    "sets": 5,
+    "laboratories": 4,
+    "positive": 1,
+    "each": {
+     "cptac": -0.0062,
+     "alexandria 100x": -0.0011,
+     "alexandria 400x": -0.0006,
+     "sinai, normal against OSCC": 0.0005,
+     "gumed, non-tumour against carcinoma": -0.001
+    }
+   }
+  }
+ },
+ "R20": {
+  "SinaiU-OMP, full, ten normal": {
+   "ameloblastoma (plexiform)": [
+    0.7223,
+    0.6818,
+    0.8182,
+    22
+   ],
+   "carcinoma": [
+    0.9313,
+    0.8646,
+    0.9688,
+    96
+   ],
+   "normal": [
+    0.1442,
+    0.0328,
+    0.3279,
+    71
+   ],
+   "odontogenic keratocyst": [
+    0.5787,
+    0.3846,
+    0.7308,
+    52
+   ],
+   "pleomorphic adenoma": [
+    0.6966,
+    0.479,
+    0.88,
+    50
+   ],
+   "all non-malignant": [
+    0.4844,
+    0.3243,
+    0.6486,
+    195
+   ]
+  },
+  "SinaiU-OMP, full, ten of all non-malignant": {
+   "ameloblastoma (plexiform)": [
+    0.3387,
+    0.0,
+    0.6818,
+    22
+   ],
+   "carcinoma": [
+    0.6429,
+    0.375,
+    0.8646,
+    96
+   ],
+   "normal": [
+    0.0086,
+    0.0,
+    0.0462,
+    71
+   ],
+   "odontogenic keratocyst": [
+    0.1368,
+    0.0,
+    0.4314,
+    52
+   ],
+   "pleomorphic adenoma": [
+    0.3034,
+    0.0651,
+    0.5116,
+    50
+   ],
+   "all non-malignant": [
+    0.1561,
+    0.0162,
+    0.3459,
+    195
+   ]
+  },
+  "Gdansk, full, ten non-neoplastic": {
+   "benign jaw tumour": [
+    0.5344,
+    0.3611,
+    0.6389,
+    36
+   ],
+   "benign salivary tumour": [
+    0.2564,
+    0.1474,
+    0.3684,
+    95
+   ],
+   "carcinoma": [
+    0.7496,
+    0.5629,
+    0.8543,
+    151
+   ],
+   "cyst": [
+    0.0293,
+    0.0,
+    0.1429,
+    16
+   ],
+   "inflamed tonsil or throat": [
+    0.0816,
+    0.0,
+    0.2615,
+    72
+   ],
+   "other benign tumour": [
+    0.0493,
+    0.05,
+    0.05,
+    20
+   ],
+   "other non-tumour lesion": [
+    0.2423,
+    0.0908,
+    0.4286,
+    38
+   ],
+   "papilloma": [
+    0.0132,
+    0.0,
+    0.0588,
+    17
+   ],
+   "all non-malignant": [
+    0.2082,
+    0.1092,
+    0.331,
+    294
+   ]
+  },
+  "Gdansk, full, ten of all non-malignant": {
+   "benign jaw tumour": [
+    0.4371,
+    0.2286,
+    0.6571,
+    36
+   ],
+   "benign salivary tumour": [
+    0.1926,
+    0.0109,
+    0.3846,
+    95
+   ],
+   "carcinoma": [
+    0.625,
+    0.3179,
+    0.8609,
+    151
+   ],
+   "cyst": [
+    0.0201,
+    0.0,
+    0.125,
+    16
+   ],
+   "inflamed tonsil or throat": [
+    0.05,
+    0.0,
+    0.2714,
+    72
+   ],
+   "other benign tumour": [
+    0.0389,
+    0.0,
+    0.0556,
+    20
+   ],
+   "other non-tumour lesion": [
+    0.1736,
+    0.0,
+    0.4169,
+    38
+   ],
+   "papilloma": [
+    0.0078,
+    0.0,
+    0.0625,
+    17
+   ],
+   "all non-malignant": [
+    0.1548,
+    0.0317,
+    0.338,
+    294
+   ]
+  },
+  "SinaiU-OMP, ens, ten normal": {
+   "ameloblastoma (plexiform)": [
+    0.6912,
+    0.4545,
+    0.9091,
+    22
+   ],
+   "carcinoma": [
+    0.8424,
+    0.75,
+    0.9062,
+    96
+   ],
+   "normal": [
+    0.1223,
+    0.0164,
+    0.377,
+    71
+   ],
+   "odontogenic keratocyst": [
+    0.4603,
+    0.2692,
+    0.6731,
+    52
+   ],
+   "pleomorphic adenoma": [
+    0.6096,
+    0.38,
+    0.8,
+    50
+   ],
+   "all non-malignant": [
+    0.4167,
+    0.2378,
+    0.6378,
+    195
+   ]
+  },
+  "SinaiU-OMP, ens, ten of all non-malignant": {
+   "ameloblastoma (plexiform)": [
+    0.2678,
+    0.0,
+    0.6364,
+    22
+   ],
+   "carcinoma": [
+    0.6093,
+    0.3438,
+    0.8125,
+    96
+   ],
+   "normal": [
+    0.0176,
+    0.0,
+    0.0455,
+    71
+   ],
+   "odontogenic keratocyst": [
+    0.1062,
+    0.0,
+    0.3617,
+    52
+   ],
+   "pleomorphic adenoma": [
+    0.305,
+    0.0682,
+    0.5102,
+    50
+   ],
+   "all non-malignant": [
+    0.1436,
+    0.0162,
+    0.3138,
+    195
+   ]
+  },
+  "Gdansk, ens, ten non-neoplastic": {
+   "benign jaw tumour": [
+    0.3858,
+    0.3611,
+    0.4444,
+    36
+   ],
+   "benign salivary tumour": [
+    0.1859,
+    0.1158,
+    0.2737,
+    95
+   ],
+   "carcinoma": [
+    0.7124,
+    0.6026,
+    0.8013,
+    151
+   ],
+   "cyst": [
+    0.1216,
+    0.0,
+    0.3077,
+    16
+   ],
+   "inflamed tonsil or throat": [
+    0.1011,
+    0.0143,
+    0.309,
+    72
+   ],
+   "other benign tumour": [
+    0.0169,
+    0.0,
+    0.05,
+    20
+   ],
+   "other non-tumour lesion": [
+    0.1248,
+    0.0,
+    0.3235,
+    38
+   ],
+   "papilloma": [
+    0.0004,
+    0.0,
+    0.0,
+    17
+   ],
+   "all non-malignant": [
+    0.1576,
+    0.088,
+    0.2817,
+    294
+   ]
+  },
+  "Gdansk, ens, ten of all non-malignant": {
+   "benign jaw tumour": [
+    0.3604,
+    0.1714,
+    0.4857,
+    36
+   ],
+   "benign salivary tumour": [
+    0.1688,
+    0.0549,
+    0.3034,
+    95
+   ],
+   "carcinoma": [
+    0.6675,
+    0.4702,
+    0.8146,
+    151
+   ],
+   "cyst": [
+    0.105,
+    0.0,
+    0.4667,
+    16
+   ],
+   "inflamed tonsil or throat": [
+    0.0938,
+    0.0,
+    0.4143,
+    72
+   ],
+   "other benign tumour": [
+    0.0166,
+    0.0,
+    0.0556,
+    20
+   ],
+   "other non-tumour lesion": [
+    0.106,
+    0.0,
+    0.3518,
+    38
+   ],
+   "papilloma": [
+    0.0027,
+    0.0,
+    0.0,
+    17
+   ],
+   "all non-malignant": [
+    0.1424,
+    0.0421,
+    0.3417,
+    294
+   ]
+  }
+ },
+ "R21": {
+  "rahman100": {
+   "own": {
+    "no self-training at all": 0.0,
+    "mean weight of the new classifier": 0.4531,
+    "surely carcinoma, median": 245.0,
+    "gain over the combination": 0.0124
+   },
+   "0.1": {
+    "no self-training at all": 1.0,
+    "mean weight of the new classifier": 0.0,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0
+   }
+  },
+  "rahman400": {
+   "own": {
+    "no self-training at all": 0.15,
+    "mean weight of the new classifier": 0.3818,
+    "surely carcinoma, median": 221.5,
+    "gain over the combination": 0.0036
+   },
+   "0.1": {
+    "no self-training at all": 0.95,
+    "mean weight of the new classifier": 0.0132,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": -0.0004
+   },
+   "0.05": {
+    "no self-training at all": 1.0,
+    "mean weight of the new classifier": 0.0,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0
+   }
+  },
+  "orchid": {
+   "own": {
+    "no self-training at all": 0.0,
+    "mean weight of the new classifier": 0.489,
+    "surely carcinoma, median": 1221.0,
+    "gain over the combination": 0.0337
+   },
+   "0.1": {
+    "no self-training at all": 0.9,
+    "mean weight of the new classifier": 0.0364,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": -0.0022
+   },
+   "0.05": {
+    "no self-training at all": 0.9,
+    "mean weight of the new classifier": 0.025,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": -0.0008
+   },
+   "0.02": {
+    "no self-training at all": 0.95,
+    "mean weight of the new classifier": 0.0175,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0004
+   }
+  },
+  "tcga": {
+   "own": {
+    "no self-training at all": 0.0,
+    "mean weight of the new classifier": 0.424,
+    "surely carcinoma, median": 146.0,
+    "gain over the combination": 0.0164
+   }
+  },
+  "ndbfine": {
+   "own": {
+    "no self-training at all": 0.0,
+    "mean weight of the new classifier": 0.2854,
+    "surely carcinoma, median": 32.5,
+    "gain over the combination": 0.0075
+   }
+  },
+  "ndbcoarse": {
+   "own": {
+    "no self-training at all": 0.0,
+    "mean weight of the new classifier": 0.2591,
+    "surely carcinoma, median": 27.0,
+    "gain over the combination": 0.0206
+   }
+  },
+  "alexandria400": {
+   "own": {
+    "no self-training at all": 0.95,
+    "mean weight of the new classifier": 0.0198,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": -0.0001
+   },
+   "0.1": {
+    "no self-training at all": 0.95,
+    "mean weight of the new classifier": 0.0154,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0
+   },
+   "0.05": {
+    "no self-training at all": 1.0,
+    "mean weight of the new classifier": 0.0,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0
+   },
+   "0.02": {
+    "no self-training at all": 1.0,
+    "mean weight of the new classifier": 0.0,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0
+   }
+  },
+  "ocdc": {
+   "own": {
+    "no self-training at all": 0.45,
+    "mean weight of the new classifier": 0.2437,
+    "surely carcinoma, median": 131.0,
+    "gain over the combination": 0.0185
+   },
+   "0.1": {
+    "no self-training at all": 1.0,
+    "mean weight of the new classifier": 0.0,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0
+   },
+   "0.05": {
+    "no self-training at all": 1.0,
+    "mean weight of the new classifier": 0.0,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0
+   },
+   "0.02": {
+    "no self-training at all": 1.0,
+    "mean weight of the new classifier": 0.0,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0
+   }
+  },
+  "orchid_osmf": {
+   "own": {
+    "no self-training at all": 0.0,
+    "mean weight of the new classifier": 0.4881,
+    "surely carcinoma, median": 997.5,
+    "gain over the combination": 0.023
+   },
+   "0.1": {
+    "no self-training at all": 0.95,
+    "mean weight of the new classifier": 0.0212,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": -0.0011
+   },
+   "0.05": {
+    "no self-training at all": 0.95,
+    "mean weight of the new classifier": 0.0202,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0003
+   },
+   "0.02": {
+    "no self-training at all": 0.95,
+    "mean weight of the new classifier": 0.019,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.001
+   }
+  },
+  "cptac": {
+   "own": {
+    "no self-training at all": 0.0,
+    "mean weight of the new classifier": 0.3927,
+    "surely carcinoma, median": 91.5,
+    "gain over the combination": 0.0072
+   },
+   "0.1": {
+    "no self-training at all": 0.85,
+    "mean weight of the new classifier": 0.0266,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": -0.0037
+   }
+  },
+  "alexandria 100x": {
+   "own": {
+    "no self-training at all": 0.0,
+    "mean weight of the new classifier": 0.4572,
+    "surely carcinoma, median": 296.0,
+    "gain over the combination": 0.0091
+   },
+   "0.1": {
+    "no self-training at all": 0.85,
+    "mean weight of the new classifier": 0.0566,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": -0.0021
+   },
+   "0.05": {
+    "no self-training at all": 0.95,
+    "mean weight of the new classifier": 0.0211,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": -0.0012
+   },
+   "0.02": {
+    "no self-training at all": 0.95,
+    "mean weight of the new classifier": 0.0208,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": -0.0012
+   }
+  },
+  "alexandria 400x": {
+   "own": {
+    "no self-training at all": 0.0,
+    "mean weight of the new classifier": 0.456,
+    "surely carcinoma, median": 256.0,
+    "gain over the combination": 0.0
+   },
+   "0.1": {
+    "no self-training at all": 1.0,
+    "mean weight of the new classifier": 0.0,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0
+   },
+   "0.05": {
+    "no self-training at all": 1.0,
+    "mean weight of the new classifier": 0.0,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0
+   },
+   "0.02": {
+    "no self-training at all": 1.0,
+    "mean weight of the new classifier": 0.0,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0
+   }
+  },
+  "gumed, non-tumour against carcinoma": {
+   "own": {
+    "no self-training at all": 0.15,
+    "mean weight of the new classifier": 0.3007,
+    "surely carcinoma, median": 65.5,
+    "gain over the combination": 0.0379
+   },
+   "0.1": {
+    "no self-training at all": 0.95,
+    "mean weight of the new classifier": 0.0049,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.001
+   },
+   "0.05": {
+    "no self-training at all": 1.0,
+    "mean weight of the new classifier": 0.0,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0
+   }
+  },
+  "T sinai normal against OSCC": {
+   "own": {
+    "no self-training at all": 0.0,
+    "mean weight of the new classifier": 0.3558,
+    "surely carcinoma, median": 61.5,
+    "gain over the combination": 0.0421
+   },
+   "0.1": {
+    "no self-training at all": 0.9,
+    "mean weight of the new classifier": 0.0206,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": -0.0011
+   }
+  },
+  "T sinai normal and benign lesions against OSCC": {
+   "own": {
+    "no self-training at all": 0.75,
+    "mean weight of the new classifier": 0.0949,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0083
+   },
+   "0.1": {
+    "no self-training at all": 0.95,
+    "mean weight of the new classifier": 0.0155,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0
+   },
+   "0.05": {
+    "no self-training at all": 0.95,
+    "mean weight of the new classifier": 0.0086,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": -0.0013
+   }
+  },
+  "T gumed benign": {
+   "own": {
+    "no self-training at all": 0.45,
+    "mean weight of the new classifier": 0.2035,
+    "surely carcinoma, median": 40.5,
+    "gain over the combination": 0.0135
+   },
+   "0.1": {
+    "no self-training at all": 0.85,
+    "mean weight of the new classifier": 0.0389,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": -0.0116
+   },
+   "0.05": {
+    "no self-training at all": 0.9,
+    "mean weight of the new classifier": 0.0276,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": -0.0068
+   }
+  },
+  "T gumed all": {
+   "own": {
+    "no self-training at all": 0.9,
+    "mean weight of the new classifier": 0.0427,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": -0.0004
+   },
+   "0.1": {
+    "no self-training at all": 1.0,
+    "mean weight of the new classifier": 0.0,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0
+   },
+   "0.05": {
+    "no self-training at all": 1.0,
+    "mean weight of the new classifier": 0.0,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0
+   },
+   "0.02": {
+    "no self-training at all": 1.0,
+    "mean weight of the new classifier": 0.0,
+    "surely carcinoma, median": 0.0,
+    "gain over the combination": 0.0
+   }
+  }
+ },
+ "R23": {
+  "combination": {
+   "as in the draft": 0.9316,
+   "SinaiU-OMP as pre-specified": 0.9294,
+   "SinaiU-OMP itself": [
+    0.9524,
+    0.9206
+   ]
+  },
+  "frozen method": {
+   "as in the draft": 0.9474,
+   "SinaiU-OMP as pre-specified": 0.9461,
+   "SinaiU-OMP itself": [
+    0.9891,
+    0.9713
+   ]
+  },
+  "plain average": {
+   "as in the draft": 0.9254,
+   "SinaiU-OMP as pre-specified": 0.9224,
+   "SinaiU-OMP itself": [
+    0.9405,
+    0.8982
+   ]
+  },
+  "one pooled model, pooled standardisation": {
+   "as in the draft": 0.9131,
+   "SinaiU-OMP as pre-specified": 0.9099,
+   "SinaiU-OMP itself": [
+    0.9152,
+    0.8699
+   ]
+  }
+ }
+}

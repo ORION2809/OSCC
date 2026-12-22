@@ -246,11 +246,11 @@ def fig_method() -> None:
     for i, name in enumerate(names):
         box(1 + i * 12.35, 42.5, 11.2, 7.2, name)
         arrow(1 + i * 12.35 + 5.6, 42.5, 1 + i * 12.35 + 5.6, 39.6)
-    box(1, 31, 98, 8.6, "One base classifier per source dataset, encoder and resolution: 8 × 2 × 2 = 32",
+    box(1, 31, 98, 8.6, "One source classifier per dataset, encoder and resolution: 8 × 2 × 2 = 32",
         "tiles at about 0.40 and 0.57 µm per pixel  ·  two frozen encoders (UNI, Phikon-v2)  ·  tile-level logistic regression, each trained on one dataset alone")
-    ax.text(1, 27.3, "Target laboratory (no labels used)", fontsize=8, color=INK2, va="center")
+    ax.text(1, 27.3, "Target laboratory (no carcinoma labels)", fontsize=8, color=INK2, va="center")
     box(1, 12.5, 21, 12.5, "Target images", "unlabelled, resampled to\nthe same two resolutions", fill=WASH, edge=SLOT1)
-    box(27.5, 12.5, 21.5, 12.5, "Unsupervised ensemble", "32 base classifiers weighted\nby their mutual agreement\non the target images")
+    box(27.5, 12.5, 21.5, 12.5, "Unsupervised ensemble", "32 source classifiers weighted\nby their mutual agreement\non the target images")
     box(54, 12.5, 21.5, 12.5, "Self-training", "confidently scored images\ntrain a classifier on the\ntarget's own features")
     box(80.5, 12.5, 18.5, 12.5, "Score and call", "one score per image;\npositive above threshold")
     arrow(22, 18.75, 27.5, 18.75)
