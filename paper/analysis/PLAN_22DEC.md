@@ -85,3 +85,14 @@ F1  A figure with histology. SinaiU-OMP only (data record CC BY 4.0; the Gdansk 
     Central field of 400 um, at the resolution estimated for the image; the whole image if it is smaller. Each panel gives the diagnosis of the provider, the score as a percentile
     of all 291 images, and how often it was called carcinoma in the 1,000 draws of ten normal references. No panel is exchanged after viewing, unless a printed mark hides
     the tissue, which would be said.
+
+Added 23 December, 03:00 IST, after a fresh cold reading of the rewritten draft, before any of these was computed. Known already (*): the 14-setting means move by at most 0.003 (R23).
+All post hoc; every figure is reported whatever it shows.
+R25 Is it this method, or any detector? Shares called carcinoma by diagnosis as in R20 (ten normal or non-neoplastic references, 1,000 draws) for: the ensemble, the pooled
+    classifier, the pooled classifier with self-training, the in-domain model (out-of-fold scores), and models trained on ten labeled images (five carcinomas, five drawn from
+    all non-malignant images; 40 draws, cases of the training and reference images left out of the scoring).
+R26 SinaiU-OMP: do size and camera explain the false alarms? AUROC of image size alone for benign against normal; shares called carcinoma by diagnosis and image size, the six
+    normal images of the shared size included.
+R27 Intervals for the shares of Table 3 that include the sampling of cases: cases resampled within each diagnosis and ten references drawn anew, 2,000 times. Number of cases a diagnosis.
+R28 The label-free statistics and estimators held against the AUROC of the full method, not only of the ensemble (17 settings; 10% prevalence as in R6).
+R29 R19 with SinaiU-OMP in the version that was tested first, at its own prevalence and at 10%.
