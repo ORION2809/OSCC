@@ -109,7 +109,7 @@ CATCH (skin tumors of dogs, one laboratory) tested the revised benign-aware clas
 
 *Pre-specified tests.* Table 2 gives the results. Against normal tissue the point criterion was met in CPTAC, in SinaiU-OMP by 0.001, and in Alexandria as a whole. It was missed on the surgical slides of the Gdańsk catalog and wherever benign lesions were among the negatives [N86–N157]. Only in CPTAC, and in Alexandria at 400× where both models scored 1.000, did the interval of the difference exclude a loss of 0.03.
 
-*How far each result can be trusted.* The datasets are not equally good tests, and we checked what their files reveal without the tissue (last column of Table 2) [A16].
+*How far each result can be trusted.* The datasets are not equally good tests, and we checked what their files reveal without the tissue (Table 2) [A16].
 
 CPTAC is the soundest: scan resolution and the prefix of the patient number, the only such data recorded, revealed nothing (0.54). For its patients with a tumor of the mouth the point criterion was met as well (0.985 against 1.000), but the interval of the difference reached −0.036 [A15].
 
@@ -119,55 +119,37 @@ Alexandria's files reveal nothing (0.50), but patients recur. Restricted to the 
 
 In the Gdańsk catalog the diagnosis is recorded per case, while the criterion was applied per slide, and a slide of a carcinoma case need not show tumor. By case the label-free method scored 0.954 against 0.969 in-domain, inside the margin (difference −0.014 [−0.045 to 0.010]). Organ and diagnosis are linked as well: among tonsil slides alone it scored 0.977 against 0.994 (26 and 14 cases) [A18]. Both readings are post hoc. The planned verdict stands, but the shortfall on non-neoplastic tissue is smaller than it looks.
 
-**Table 2. Pre-specified tests: AUROC [95% interval] of the label-free method and paired difference from a model trained in the target dataset.** Last column: AUROC reached from acquisition data alone (0.5: they reveal nothing). Post hoc rows are marked.
+**Table 2. Pre-specified tests: AUROC [95% interval] of the label-free method and paired difference from a model trained in the target dataset.** Files alone: AUROC reached from acquisition data, without the tissue (0.5: they reveal nothing). Sensitivity and specificity: means over 1,000 draws of the ten reference images, taken from all negatives of the row (Supplement, Table S27). Post hoc rows are marked.
 
-| Test set | Negative / positive | Label-free method | In-domain | Difference [95% interval] | Within 0.03 | Acquisition data alone |
-|---|---|---|---|---|---|---|
-| CPTAC, normal (primary) | 69 / 111 | 0.995 [0.988–1.000] | 1.000 | −0.005 [−0.012 to 0.000] | yes; loss of 0.03 excluded | 0.54 |
-| CPTAC, tumors of the mouth alone (post hoc) | 25 / 53 | 0.985 [0.964–0.999] | 1.000 | −0.015 [−0.036 to −0.001] | yes; loss of 0.03 not excluded | – |
-| SinaiU-OMP, normal (primary) | 71 / 96 | 0.971 [0.950–0.990] | 1.000 | −0.029 [−0.052 to −0.010] | yes, by 0.001; confounded | **0.96** |
-| Alexandria 100×, all (primary) | 424 / 421 | 0.975 [0.950–0.993] | 0.998 | −0.022 [−0.046 to −0.007] | yes; patients partly seen | 0.50 |
-| Alexandria 100×, unseen patients (post hoc) | 236 / 377 | 0.967 [0.928–0.992] | 0.999 | −0.032 [−0.070 to −0.008] | no, by 0.002 | – |
-| Alexandria 400×, further carcinomas | 480 / 391 | 1.000 | 1.000 | 0.000 | yes; normals seen | 0.50 |
-| Gdańsk, non-neoplastic, by slide (primary) | 126 / 151 | 0.898 [0.845–0.945] | 0.973 | −0.073 [−0.117 to −0.028] | **no** | 0.51 |
-| Gdańsk, non-neoplastic, by case (post hoc) | 57 / 37 | 0.954 [0.910–0.987] | 0.969 | −0.014 [−0.045 to 0.010] | yes; loss of 0.03 not excluded | – |
-| Gdańsk, benign tumors | 168 / 151 | 0.841 [0.770–0.898] | 0.990 | −0.148 [−0.213 to −0.086] | **no** | 0.45 |
-| Gdańsk, all non-malignant | 294 / 151 | 0.855 [0.799–0.902] | 0.989 | −0.133 [−0.183 to −0.089] | **no** | 0.51 |
-| SinaiU-OMP, normal and benign | 195 / 96 | 0.867 [0.818–0.909] | 0.999 | −0.131 [−0.174 to −0.093] | **no** | **0.84** |
+| Test set | Negative / positive | Label-free method | In-domain | Difference [95% interval] | Within 0.03 | Files alone | Sensitivity / specificity, % |
+|-------------------|-----------|---------------|----------|----------------|---------------|------------|------------|
+| CPTAC, normal (primary) | 69 / 111 | 0.995 [0.988–1.000] | 1.000 | −0.005 [−0.012 to 0.000] | yes; loss of 0.03 excluded | 0.54 | 98 / 85 |
+| CPTAC, tumors of the mouth alone (post hoc) | 25 / 53 | 0.985 [0.964–0.999] | 1.000 | −0.015 [−0.036 to −0.001] | yes; loss of 0.03 not excluded | – | – |
+| SinaiU-OMP, normal (primary) | 71 / 96 | 0.971 [0.950–0.990] | 1.000 | −0.029 [−0.052 to −0.010] | yes, by 0.001; confounded | **0.96** | 92 / 85 |
+| Alexandria 100×, all (primary) | 424 / 421 | 0.975 [0.950–0.993] | 0.998 | −0.022 [−0.046 to −0.007] | yes; patients partly seen | 0.50 | 93 / 86 |
+| Alexandria 100×, unseen patients (post hoc) | 236 / 377 | 0.967 [0.928–0.992] | 0.999 | −0.032 [−0.070 to −0.008] | no, by 0.002 | – | – |
+| Alexandria 400×, further carcinomas | 480 / 391 | 1.000 | 1.000 | 0.000 | yes; normals seen | 0.50 | 100 / 86 |
+| Gdańsk, non-neoplastic, by slide (primary) | 126 / 151 | 0.898 [0.845–0.945] | 0.973 | −0.073 [−0.117 to −0.028] | **no** | 0.51 | 76 / 85 |
+| Gdańsk, non-neoplastic, by case (post hoc) | 57 / 37 | 0.954 [0.910–0.987] | 0.969 | −0.014 [−0.045 to 0.010] | yes; loss of 0.03 not excluded | – | – |
+| Gdańsk, benign tumors | 168 / 151 | 0.841 [0.770–0.898] | 0.990 | −0.148 [−0.213 to −0.086] | **no** | 0.45 | 57 / 84 |
+| Gdańsk, all non-malignant | 294 / 151 | 0.855 [0.799–0.902] | 0.989 | −0.133 [−0.183 to −0.089] | **no** | 0.51 | 61 / 85 |
+| SinaiU-OMP, normal and benign | 195 / 96 | 0.867 [0.818–0.909] | 0.999 | −0.131 [−0.174 to −0.093] | **no** | **0.84** | 64 / 85 |
 
-*Further readings.* The margin decided only the close cases: at 0.02 instead of 0.03, CPTAC alone among the primary questions on normal tissue would have met the criterion; at 0.05, Gdańsk by slide and both questions with benign lesions would still have failed (Supplement S2.22) [A13]. Classifiers trained only on photomicrographs from India, Brazil and Egypt reached 0.976 [0.959–0.992] on the CPTAC slides. The 27 Gdańsk carcinoma slides from the mouth (eight cases) scored 0.933 [0.845–0.992] against non-neoplastic tissue and those from elsewhere 0.892 (Supplement S2.23) [A15]. OCDC holds seven slides, so its intervals are unreliable. By sex and age group AUROC stayed between 0.972 and 1.000 in TCGA and CPTAC; in Gdańsk it was 0.913 in men and 0.842 [0.636–0.968] in women, who contributed seven of the 37 carcinoma cases (Supplement S2.11) [N91–N94, N101, N123–N136, N166–N171, N365–N396].
+*Further readings.* The margin decided only the close cases: at 0.02 instead of 0.03, CPTAC alone among the primary questions on normal tissue would have met the criterion; at 0.05, Gdańsk by slide and every question with benign lesions would still have failed (Supplement S2.22) [A13]. Classifiers trained only on photomicrographs from India, Brazil and Egypt reached 0.976 [0.959–0.992] on the CPTAC slides. The 27 Gdańsk carcinoma slides from the mouth (eight cases) scored 0.933 [0.845–0.992] against non-neoplastic tissue and those from elsewhere 0.892 (Supplement S2.23) [A15]. OCDC holds seven slides, so its intervals are unreliable. By sex and age group AUROC stayed between 0.972 and 1.000 in TCGA and CPTAC; in Gdańsk it was 0.913 in men and 0.842 [0.636–0.968] in women, who contributed seven of the 37 carcinoma cases (Supplement S2.11) [N91–N94, N101, N123–N136, N166–N171, N365–N396].
 
 ### Benign tumors
 
-No development dataset contains a benign tumor, and the method does not reliably separate carcinoma from one (Table 3, Figure 2). In the Gdańsk catalog, benign odontogenic and jaw tumors scored 0.673 [0.457–0.869] against carcinoma and benign salivary gland tumors 0.856, whereas papillomas (0.984) and cysts (0.953) were little affected. In SinaiU-OMP, within the one image size shared by its lesions and carcinomas, ameloblastoma scored 0.707, pleomorphic adenoma 0.736 and odontogenic keratocyst 0.844 [N159–N165, N282–N285] [A17].
+No development dataset contains a benign tumor, and the method does not reliably separate carcinoma from one (Figure 2). In the Gdańsk catalog, benign odontogenic and jaw tumors scored 0.673 [0.457–0.869] against carcinoma and benign salivary gland tumors 0.856, whereas papillomas (0.984) and cysts (0.953) were little affected. In SinaiU-OMP, within the one image size shared by its lesions and carcinomas, ameloblastoma scored 0.707, pleomorphic adenoma 0.736 and odontogenic keratocyst 0.844 [N159–N165, N282–N285] [A17].
 
-How often a benign tumor is called carcinoma depends on the ten reference images. With the threshold set on normal tissue, 72% of ameloblastomas and 70% of pleomorphic adenomas were called carcinoma in SinaiU-OMP, against 14% of normal images, and 54% of benign jaw tumors in Gdańsk (Table 3) [A20, A27]. Image size does not explain this: in the one size that all classes share, 72% of ameloblastomas but 10% of normal images were called, although only six normal images have that size (Supplement S2.36) [A26]. With references drawn from all non-malignant images, benign tumors included, these shares fall to 33%, 30% and 43%, but sensitivity falls too, from 93% to 65% in SinaiU-OMP and from 76% to 62% in Gdańsk.
+How often a benign tumor is called carcinoma depends on the ten reference images. With the threshold set on normal tissue, 72% of ameloblastomas and 70% of pleomorphic adenomas were called carcinoma in SinaiU-OMP, against 14% of normal images, and 54% of benign jaw tumors in Gdańsk (Figure 2) [A20, A27]. Image size does not explain this: in the one size that all classes share, 72% of ameloblastomas but 10% of normal images were called, although only six normal images have that size (Supplement S2.36) [A26]. With references drawn from all non-malignant images, benign tumors included, these shares fall to 33%, 30% and 43%, but sensitivity falls too, from 93% to 65% in SinaiU-OMP and from 76% to 62% in Gdańsk.
 
 Nor is it peculiar to this method. The pooled classifier with the same self-training called 46% of ameloblastomas, 66% of pleomorphic adenomas and 60% of benign jaw tumors carcinoma; it spared only the keratocysts. Models trained inside each dataset, with benign lesions among their negatives, called at most 16% of any benign group. Ten labeled images sufficed to lower the false alarms, but at a sensitivity of 77% and 45% [A25].
 
-**Table 3. Share of images called carcinoma at the threshold set by ten normal or non-neoplastic reference images, by diagnosis (post hoc).** Label-free method: mean [95% interval; cases and reference images resampled]. Other columns: mean over draws. SinaiU-OMP does not identify patients.
+![](figures/fig_calls.png)
 
-| Dataset, diagnosis | Images / cases | Label-free method | Pooled classifier with self-training | In-domain model | Model trained on ten labeled images |
-|---|---|---|---|---|---|
-| SinaiU-OMP: carcinoma (sensitivity) | 96 | 93% [84–99] | 79% | 100% | 77% |
-| Normal tissue | 71 | 14% [0–40] | 14% | 12% | 12% |
-| Ameloblastoma | 22 | 72% [50–91] | 46% | 1% | 4% |
-| Pleomorphic adenoma | 50 | 70% [40–94] | 66% | 11% | 7% |
-| Odontogenic keratocyst | 52 | 58% [33–81] | 0% | 2% | 4% |
-| Gdańsk: carcinoma (sensitivity) | 151 / 37 | 76% [53–90] | 73% | 94% | 45% |
-| Inflamed tonsil or pharynx | 72 / 26 | 9% [0–38] | 6% | 13% | 16% |
-| Cyst | 16 / 8 | 3% [0–27] | 12% | 1% | 2% |
-| Other non-neoplastic lesion | 38 / 25 | 22% [0–56] | 24% | 17% | 10% |
-| Benign odontogenic or jaw tumor | 36 / 12 | 54% [21–85] | 60% | 16% | 13% |
-| Benign salivary gland tumor | 95 / 47 | 25% [8–45] | 32% | 2% | 2% |
-| Papilloma | 17 / 15 | 2% [0–13] | 2% | 0% | 3% |
-| Other benign tumor | 20 / 14 | 5% [0–18] | 5% | 2% | 3% |
+**Figure 2.** Share of images called carcinoma at the threshold set by ten normal (SinaiU-OMP) or non-neoplastic (Gdańsk) reference images, by diagnosis (post hoc). Circles and figures on the right: label-free method, mean, with the 95% interval from resampled cases and reference images. After each diagnosis, the number of images and, for Gdańsk, of cases; SinaiU-OMP does not identify patients. The in-domain model had benign lesions of the same dataset among its training images. Values are in the Supplement, Tables S50 and S51.
 
-![](figures/fig_benign.png)
-
-**Figure 2.** Gdańsk catalog, by type of non-malignant slide, each against the 151 carcinoma slides: the pre-specified method and the method with the benign-aware auxiliary classifier (recipe fixed beforehand, tested once). Both were run here on all slides together, so values differ slightly from those in the text, which come from the separate questions.
-
-The benign-aware classifier, fixed on SinaiU-OMP and tested once on Gdańsk, raised the AUROC for benign tumors from 0.841 to 0.945 [0.914–0.974] but lowered that for non-neoplastic tissue from 0.898 to 0.846 and so failed its safety condition. A revised recipe reached 0.93 to 0.94 on the benign questions in development and, tested once, did no harm on three test sets without benign tumors; its benefit on human oral tissue is unconfirmed [N172–N205].
+The benign-aware classifier, fixed on SinaiU-OMP and tested once on Gdańsk, raised the AUROC for benign tumors from 0.841 to 0.945 [0.914–0.974] but lowered that for non-neoplastic tissue from 0.898 to 0.846 and so failed its safety condition (Supplement, Figure S3). A revised recipe reached 0.93 to 0.94 on the benign questions in development and, tested once, did no harm on three test sets without benign tumors; its benefit on human oral tissue is unconfirmed [N172–N205].
 
 In both datasets benign tumors and carcinomas differ in more than the diagnosis. In Gdańsk the name of the organ alone separates them (0.96), because most benign tumors lie in the parotid or the jaws and most carcinomas in the larynx or tonsil [A18]. The in-domain values of 0.99 to 1.00 are therefore too high a yardstick, and the size of the gap is uncertain; by case it was 0.098 (0.896 against 0.994). The false alarms need no yardstick, but differences in stain and organ may contribute to them.
 

@@ -25,7 +25,7 @@ def polish(path,lines=False):
             z={'Heading 1':16,'Heading 2':13,'Heading 3':11.5}.get(st.name)
             st.font.size=Pt(z or 11)
     for t in d.tables:
-        w=[max(len(c.text) for c in col.cells) for col in t.columns]; w=[min(max(x,14),46) for x in w]; tot=sum(w); t.autofit=False
+        w=[max(len(c.text) for c in col.cells) for col in t.columns]; w=[min(max(x,14),46) for x in w]; w=[max(x,int(2.0*max(len(q) for q in col.cells[0].text.split() or ['']))) for x,col in zip(w,t.columns)] if len(w)>7 else w; tot=sum(w); t.autofit=False
         pr=t._tbl.tblPr; bd=OxmlElement('w:tblBorders')
         for a in ('top','bottom','insideH'):
             e=OxmlElement('w:'+a); e.set(qn('w:val'),'single'); e.set(qn('w:sz'),'4'); e.set(qn('w:color'),'999999' if a!='insideH' else 'DDDDDD'); bd.append(e)

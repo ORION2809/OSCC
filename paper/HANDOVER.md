@@ -7,7 +7,7 @@ Read this first. It is written for whoever picks the work up next, on any comput
 | What | Where |
 |---|---|
 | The current paper | `paper/OSCC_manuscript_revised.pdf` and `.docx` |
-| Additions to the supplement (S2.14 to S2.36, Tables S20 to S53, Figures S1 and S2, TRIPOD+AI checklist) | `paper/OSCC_supplement_additions.pdf` and `.docx` |
+| Additions to the supplement (S2.14 to S2.36, Tables S20 to S53, Figures S1 to S3, TRIPOD+AI checklist) | `paper/OSCC_supplement_additions.pdf` and `.docx` |
 | The text to edit | `paper/source/MANUSCRIPT.src.md`, `paper/source/SUPPLEMENT_ADDITIONS.md` |
 | Build Word and PDF | `python3 paper/source/build.py` (needs pandoc, LibreOffice, python-docx) |
 | Plan of the analyses of 22 December, written before each was computed | `paper/analysis/PLAN_22DEC.md` |

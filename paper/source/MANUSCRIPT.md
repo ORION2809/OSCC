@@ -109,7 +109,7 @@ CATCH (skin tumors of dogs, one laboratory) tested the revised benign-aware clas
 
 *Pre-specified tests.* Table 2 gives the results. Against normal tissue the point criterion was met in CPTAC, in SinaiU-OMP by 0.001, and in Alexandria as a whole. It was missed on the surgical slides of the Gdańsk catalog and wherever benign lesions were among the negatives [N86–N157]. Only in CPTAC, and in Alexandria at 400× where both models scored 1.000, did the interval of the difference exclude a loss of 0.03.
 
-*How far each result can be trusted.* The datasets are not equally good tests, and we checked what their files reveal without the tissue (last column of Table 2) [A16].
+*How far each result can be trusted.* The datasets are not equally good tests, and we checked what their files reveal without the tissue (Table 2) [A16].
 
 CPTAC is the soundest: scan resolution and the prefix of the patient number, the only such data recorded, revealed nothing (0.54). For its patients with a tumor of the mouth the point criterion was met as well (0.985 against 1.000), but the interval of the difference reached −0.036 [A15].
 
@@ -119,55 +119,37 @@ Alexandria's files reveal nothing (0.50), but patients recur. Restricted to the 
 
 In the Gdańsk catalog the diagnosis is recorded per case, while the criterion was applied per slide, and a slide of a carcinoma case need not show tumor. By case the label-free method scored 0.954 against 0.969 in-domain, inside the margin (difference −0.014 [−0.045 to 0.010]). Organ and diagnosis are linked as well: among tonsil slides alone it scored 0.977 against 0.994 (26 and 14 cases) [A18]. Both readings are post hoc. The planned verdict stands, but the shortfall on non-neoplastic tissue is smaller than it looks.
 
-**Table 2. Pre-specified tests: AUROC [95% interval] of the label-free method and paired difference from a model trained in the target dataset.** Last column: AUROC reached from acquisition data alone (0.5: they reveal nothing). Post hoc rows are marked.
+**Table 2. Pre-specified tests: AUROC [95% interval] of the label-free method and paired difference from a model trained in the target dataset.** Files alone: AUROC reached from acquisition data, without the tissue (0.5: they reveal nothing). Sensitivity and specificity: means over 1,000 draws of the ten reference images, taken from all negatives of the row (Supplement, Table S27). Post hoc rows are marked.
 
-| Test set | Negative / positive | Label-free method | In-domain | Difference [95% interval] | Within 0.03 | Acquisition data alone |
-|---|---|---|---|---|---|---|
-| CPTAC, normal (primary) | 69 / 111 | 0.995 [0.988–1.000] | 1.000 | −0.005 [−0.012 to 0.000] | yes; loss of 0.03 excluded | 0.54 |
-| CPTAC, tumors of the mouth alone (post hoc) | 25 / 53 | 0.985 [0.964–0.999] | 1.000 | −0.015 [−0.036 to −0.001] | yes; loss of 0.03 not excluded | – |
-| SinaiU-OMP, normal (primary) | 71 / 96 | 0.971 [0.950–0.990] | 1.000 | −0.029 [−0.052 to −0.010] | yes, by 0.001; confounded | **0.96** |
-| Alexandria 100×, all (primary) | 424 / 421 | 0.975 [0.950–0.993] | 0.998 | −0.022 [−0.046 to −0.007] | yes; patients partly seen | 0.50 |
-| Alexandria 100×, unseen patients (post hoc) | 236 / 377 | 0.967 [0.928–0.992] | 0.999 | −0.032 [−0.070 to −0.008] | no, by 0.002 | – |
-| Alexandria 400×, further carcinomas | 480 / 391 | 1.000 | 1.000 | 0.000 | yes; normals seen | 0.50 |
-| Gdańsk, non-neoplastic, by slide (primary) | 126 / 151 | 0.898 [0.845–0.945] | 0.973 | −0.073 [−0.117 to −0.028] | **no** | 0.51 |
-| Gdańsk, non-neoplastic, by case (post hoc) | 57 / 37 | 0.954 [0.910–0.987] | 0.969 | −0.014 [−0.045 to 0.010] | yes; loss of 0.03 not excluded | – |
-| Gdańsk, benign tumors | 168 / 151 | 0.841 [0.770–0.898] | 0.990 | −0.148 [−0.213 to −0.086] | **no** | 0.45 |
-| Gdańsk, all non-malignant | 294 / 151 | 0.855 [0.799–0.902] | 0.989 | −0.133 [−0.183 to −0.089] | **no** | 0.51 |
-| SinaiU-OMP, normal and benign | 195 / 96 | 0.867 [0.818–0.909] | 0.999 | −0.131 [−0.174 to −0.093] | **no** | **0.84** |
+| Test set | Negative / positive | Label-free method | In-domain | Difference [95% interval] | Within 0.03 | Files alone | Sensitivity / specificity, % |
+|-------------------|-----------|---------------|----------|----------------|---------------|------------|------------|
+| CPTAC, normal (primary) | 69 / 111 | 0.995 [0.988–1.000] | 1.000 | −0.005 [−0.012 to 0.000] | yes; loss of 0.03 excluded | 0.54 | 98 / 85 |
+| CPTAC, tumors of the mouth alone (post hoc) | 25 / 53 | 0.985 [0.964–0.999] | 1.000 | −0.015 [−0.036 to −0.001] | yes; loss of 0.03 not excluded | – | – |
+| SinaiU-OMP, normal (primary) | 71 / 96 | 0.971 [0.950–0.990] | 1.000 | −0.029 [−0.052 to −0.010] | yes, by 0.001; confounded | **0.96** | 92 / 85 |
+| Alexandria 100×, all (primary) | 424 / 421 | 0.975 [0.950–0.993] | 0.998 | −0.022 [−0.046 to −0.007] | yes; patients partly seen | 0.50 | 93 / 86 |
+| Alexandria 100×, unseen patients (post hoc) | 236 / 377 | 0.967 [0.928–0.992] | 0.999 | −0.032 [−0.070 to −0.008] | no, by 0.002 | – | – |
+| Alexandria 400×, further carcinomas | 480 / 391 | 1.000 | 1.000 | 0.000 | yes; normals seen | 0.50 | 100 / 86 |
+| Gdańsk, non-neoplastic, by slide (primary) | 126 / 151 | 0.898 [0.845–0.945] | 0.973 | −0.073 [−0.117 to −0.028] | **no** | 0.51 | 76 / 85 |
+| Gdańsk, non-neoplastic, by case (post hoc) | 57 / 37 | 0.954 [0.910–0.987] | 0.969 | −0.014 [−0.045 to 0.010] | yes; loss of 0.03 not excluded | – | – |
+| Gdańsk, benign tumors | 168 / 151 | 0.841 [0.770–0.898] | 0.990 | −0.148 [−0.213 to −0.086] | **no** | 0.45 | 57 / 84 |
+| Gdańsk, all non-malignant | 294 / 151 | 0.855 [0.799–0.902] | 0.989 | −0.133 [−0.183 to −0.089] | **no** | 0.51 | 61 / 85 |
+| SinaiU-OMP, normal and benign | 195 / 96 | 0.867 [0.818–0.909] | 0.999 | −0.131 [−0.174 to −0.093] | **no** | **0.84** | 64 / 85 |
 
-*Further readings.* The margin decided only the close cases: at 0.02 instead of 0.03, CPTAC alone among the primary questions on normal tissue would have met the criterion; at 0.05, Gdańsk by slide and both questions with benign lesions would still have failed (Supplement S2.22) [A13]. Classifiers trained only on photomicrographs from India, Brazil and Egypt reached 0.976 [0.959–0.992] on the CPTAC slides. The 27 Gdańsk carcinoma slides from the mouth (eight cases) scored 0.933 [0.845–0.992] against non-neoplastic tissue and those from elsewhere 0.892 (Supplement S2.23) [A15]. OCDC holds seven slides, so its intervals are unreliable. By sex and age group AUROC stayed between 0.972 and 1.000 in TCGA and CPTAC; in Gdańsk it was 0.913 in men and 0.842 [0.636–0.968] in women, who contributed seven of the 37 carcinoma cases (Supplement S2.11) [N91–N94, N101, N123–N136, N166–N171, N365–N396].
+*Further readings.* The margin decided only the close cases: at 0.02 instead of 0.03, CPTAC alone among the primary questions on normal tissue would have met the criterion; at 0.05, Gdańsk by slide and every question with benign lesions would still have failed (Supplement S2.22) [A13]. Classifiers trained only on photomicrographs from India, Brazil and Egypt reached 0.976 [0.959–0.992] on the CPTAC slides. The 27 Gdańsk carcinoma slides from the mouth (eight cases) scored 0.933 [0.845–0.992] against non-neoplastic tissue and those from elsewhere 0.892 (Supplement S2.23) [A15]. OCDC holds seven slides, so its intervals are unreliable. By sex and age group AUROC stayed between 0.972 and 1.000 in TCGA and CPTAC; in Gdańsk it was 0.913 in men and 0.842 [0.636–0.968] in women, who contributed seven of the 37 carcinoma cases (Supplement S2.11) [N91–N94, N101, N123–N136, N166–N171, N365–N396].
 
 ### Benign tumors
 
-No development dataset contains a benign tumor, and the method does not reliably separate carcinoma from one (Table 3, Figure 2). In the Gdańsk catalog, benign odontogenic and jaw tumors scored 0.673 [0.457–0.869] against carcinoma and benign salivary gland tumors 0.856, whereas papillomas (0.984) and cysts (0.953) were little affected. In SinaiU-OMP, within the one image size shared by its lesions and carcinomas, ameloblastoma scored 0.707, pleomorphic adenoma 0.736 and odontogenic keratocyst 0.844 [N159–N165, N282–N285] [A17].
+No development dataset contains a benign tumor, and the method does not reliably separate carcinoma from one (Figure 2). In the Gdańsk catalog, benign odontogenic and jaw tumors scored 0.673 [0.457–0.869] against carcinoma and benign salivary gland tumors 0.856, whereas papillomas (0.984) and cysts (0.953) were little affected. In SinaiU-OMP, within the one image size shared by its lesions and carcinomas, ameloblastoma scored 0.707, pleomorphic adenoma 0.736 and odontogenic keratocyst 0.844 [N159–N165, N282–N285] [A17].
 
-How often a benign tumor is called carcinoma depends on the ten reference images. With the threshold set on normal tissue, 72% of ameloblastomas and 70% of pleomorphic adenomas were called carcinoma in SinaiU-OMP, against 14% of normal images, and 54% of benign jaw tumors in Gdańsk (Table 3) [A20, A27]. Image size does not explain this: in the one size that all classes share, 72% of ameloblastomas but 10% of normal images were called, although only six normal images have that size (Supplement S2.36) [A26]. With references drawn from all non-malignant images, benign tumors included, these shares fall to 33%, 30% and 43%, but sensitivity falls too, from 93% to 65% in SinaiU-OMP and from 76% to 62% in Gdańsk.
+How often a benign tumor is called carcinoma depends on the ten reference images. With the threshold set on normal tissue, 72% of ameloblastomas and 70% of pleomorphic adenomas were called carcinoma in SinaiU-OMP, against 14% of normal images, and 54% of benign jaw tumors in Gdańsk (Figure 2) [A20, A27]. Image size does not explain this: in the one size that all classes share, 72% of ameloblastomas but 10% of normal images were called, although only six normal images have that size (Supplement S2.36) [A26]. With references drawn from all non-malignant images, benign tumors included, these shares fall to 33%, 30% and 43%, but sensitivity falls too, from 93% to 65% in SinaiU-OMP and from 76% to 62% in Gdańsk.
 
 Nor is it peculiar to this method. The pooled classifier with the same self-training called 46% of ameloblastomas, 66% of pleomorphic adenomas and 60% of benign jaw tumors carcinoma; it spared only the keratocysts. Models trained inside each dataset, with benign lesions among their negatives, called at most 16% of any benign group. Ten labeled images sufficed to lower the false alarms, but at a sensitivity of 77% and 45% [A25].
 
-**Table 3. Share of images called carcinoma at the threshold set by ten normal or non-neoplastic reference images, by diagnosis (post hoc).** Label-free method: mean [95% interval; cases and reference images resampled]. Other columns: mean over draws. SinaiU-OMP does not identify patients.
+![](figures/fig_calls.png)
 
-| Dataset, diagnosis | Images / cases | Label-free method | Pooled classifier with self-training | In-domain model | Model trained on ten labeled images |
-|---|---|---|---|---|---|
-| SinaiU-OMP: carcinoma (sensitivity) | 96 | 93% [84–99] | 79% | 100% | 77% |
-| Normal tissue | 71 | 14% [0–40] | 14% | 12% | 12% |
-| Ameloblastoma | 22 | 72% [50–91] | 46% | 1% | 4% |
-| Pleomorphic adenoma | 50 | 70% [40–94] | 66% | 11% | 7% |
-| Odontogenic keratocyst | 52 | 58% [33–81] | 0% | 2% | 4% |
-| Gdańsk: carcinoma (sensitivity) | 151 / 37 | 76% [53–90] | 73% | 94% | 45% |
-| Inflamed tonsil or pharynx | 72 / 26 | 9% [0–38] | 6% | 13% | 16% |
-| Cyst | 16 / 8 | 3% [0–27] | 12% | 1% | 2% |
-| Other non-neoplastic lesion | 38 / 25 | 22% [0–56] | 24% | 17% | 10% |
-| Benign odontogenic or jaw tumor | 36 / 12 | 54% [21–85] | 60% | 16% | 13% |
-| Benign salivary gland tumor | 95 / 47 | 25% [8–45] | 32% | 2% | 2% |
-| Papilloma | 17 / 15 | 2% [0–13] | 2% | 0% | 3% |
-| Other benign tumor | 20 / 14 | 5% [0–18] | 5% | 2% | 3% |
+**Figure 2.** Share of images called carcinoma at the threshold set by ten normal (SinaiU-OMP) or non-neoplastic (Gdańsk) reference images, by diagnosis (post hoc). Circles and figures on the right: label-free method, mean, with the 95% interval from resampled cases and reference images. After each diagnosis, the number of images and, for Gdańsk, of cases; SinaiU-OMP does not identify patients. The in-domain model had benign lesions of the same dataset among its training images. Values are in the Supplement, Tables S50 and S51.
 
-![](figures/fig_benign.png)
-
-**Figure 2.** Gdańsk catalog, by type of non-malignant slide, each against the 151 carcinoma slides: the pre-specified method and the method with the benign-aware auxiliary classifier (recipe fixed beforehand, tested once). Both were run here on all slides together, so values differ slightly from those in the text, which come from the separate questions.
-
-The benign-aware classifier, fixed on SinaiU-OMP and tested once on Gdańsk, raised the AUROC for benign tumors from 0.841 to 0.945 [0.914–0.974] but lowered that for non-neoplastic tissue from 0.898 to 0.846 and so failed its safety condition. A revised recipe reached 0.93 to 0.94 on the benign questions in development and, tested once, did no harm on three test sets without benign tumors; its benefit on human oral tissue is unconfirmed [N172–N205].
+The benign-aware classifier, fixed on SinaiU-OMP and tested once on Gdańsk, raised the AUROC for benign tumors from 0.841 to 0.945 [0.914–0.974] but lowered that for non-neoplastic tissue from 0.898 to 0.846 and so failed its safety condition (Supplement, Figure S3). A revised recipe reached 0.93 to 0.94 on the benign questions in development and, tested once, did no harm on three test sets without benign tumors; its benefit on human oral tissue is unconfirmed [N172–N205].
 
 In both datasets benign tumors and carcinomas differ in more than the diagnosis. In Gdańsk the name of the organ alone separates them (0.96), because most benign tumors lie in the parotid or the jaws and most carcinomas in the larynx or tonsil [A18]. The in-domain values of 0.99 to 1.00 are therefore too high a yardstick, and the size of the gap is uncertain; by case it was 0.098 (0.896 against 0.994). The false alarms need no yardstick, but differences in stain and organ may contribute to them.
 
@@ -293,7 +275,7 @@ Data used in this publication were generated by the National Cancer Institute Cl
 
 1. Sung H, Filho AM, Laversanne M, Ferlay J, Siegel RL, Soerjomataram I, Jemal A, Bray F. Global cancer statistics 2024: GLOBOCAN estimates of incidence and mortality worldwide for 34 cancers in 186 countries. *CA Cancer J Clin.* 2026;76(4):e70090. doi:10.3322/caac.70090.
 2. Hua Z, Zhou Y. Domain-generalizable oral cancer classification: bridging multi-center histopathological datasets. *Front Med.* 2026;13:1951350. doi:10.3389/fmed.2026.1951350.
-3. Sumon RI, Akter S, Mozumder AQ, Ali Al-Onaizan MH, Chelloug SA, Muthanna M. Few-shot prototype adaptation of frozen pathology foundation models for cross-tissue and cross-cancer transfer: from oral squamous cell carcinoma to breast cancer lymph node metastases. *Cancers (Basel).* 2026;18(22):3624. doi:10.3390/cancers18223624.
+3. Sumon RI, Akter S, Mozumder AQ, Al-Onaizan MHA, Chelloug SA, Muthanna M. Few-shot prototype adaptation of frozen pathology foundation models for cross-tissue and cross-cancer transfer: from oral squamous cell carcinoma to breast cancer lymph node metastases. *Cancers (Basel).* 2026;18(22):3624. doi:10.3390/cancers18223624.
 4. Ren Y, Li R, Chen D. A histopathology image-based computer-aided classification study for oral squamous cell carcinoma. *Front Oncol.* 2026;16:1806332. doi:10.3389/fonc.2026.1806332.
 5. Nogueira M, Gomes EF. Data leakage concerns in training and evaluation protocols for oral cancer image classification. *SN Comput Sci.* 2026;7(5):530. doi:10.1007/s42979-026-05141-y.
 6. Howard FM, Dolezal J, Kochanny S, et al. The impact of site-specific digital histology signatures on deep learning model accuracy and bias. *Nat Commun.* 2021;12:4423. doi:10.1038/s41467-021-24698-1.
@@ -304,7 +286,7 @@ Data used in this publication were generated by the National Cancer Institute Cl
 11. Waytowich NR, Lawhern VJ, Bohannon AW, Ball KR, Lance BJ. Spectral transfer learning using information geometry for a user-independent brain-computer interface. *Front Neurosci.* 2016;10:430. doi:10.3389/fnins.2016.00430.
 12. Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. *BMJ.* 2024;385:e078378. doi:10.1136/bmj-2023-078378.
 13. Loménie N, Bertrand C, Fick RHJ, et al. Can AI predict epithelial lesion categories via automated analysis of cervical biopsies: the TissueNet challenge? *J Pathol Inform.* 2022;13:100149. Data: Société Française de Pathologie, doi:10.60597/eaqa-k904.
-14. Wilm F, Fragoso M, Marzahl C, et al. Pan-tumor CAnine cuTaneous Cancer Histology (CATCH) dataset. *Sci Data.* 2022;9:588. doi:10.1038/s41597-022-01692-w. DICOM version: Imaging Data Commons, doi:10.7937/TCIA.2M93-FX66.
+14. Wilm F, Fragoso M, Marzahl C, et al. Pan-tumor CAnine cuTaneous Cancer Histology (CATCH) dataset. *Sci Data.* 2022;9:588. doi:10.1038/s41597-022-01692-w. Data: The Cancer Imaging Archive, doi:10.7937/TCIA.2M93-FX66; read as the DICOM version in the Imaging Data Commons, Zenodo, doi:10.5281/zenodo.18526942.
 15. Huang Z, Xia T, Wu T, et al. Dental odontogenic lesion CBCT and histopathology integrated dataset for benchmarking deep learning algorithms. *Sci Data.* 2026;13:758. doi:10.1038/s41597-026-07112-7. Data: figshare. doi:10.6084/m9.figshare.30156622.
 16. Guan J, Guo J, Chen Q, et al. A high magnifications histopathology image dataset for oral squamous cell carcinoma diagnosis and prognosis. *Sci Data.* 2026;13(1):371. doi:10.1038/s41597-026-06736-z.
 17. Huang C, Chen L, Savage SR, et al. Proteogenomic insights into the biology and treatment of HPV-negative head and neck squamous cell carcinoma. *Cancer Cell.* 2021;39(3):361-379.e16. doi:10.1016/j.ccell.2020.12.007. Slides: National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Head and Neck Squamous Cell Carcinoma Collection (CPTAC-HNSCC) (Version 19) [dataset]. The Cancer Imaging Archive; 2018. doi:10.7937/k9/tcia.2018.uw45nh81.
@@ -313,10 +295,10 @@ Data used in this publication were generated by the National Cancer Institute Cl
 20. Chaudhary N, Rai A, Rao AM, et al. High-resolution AI image dataset for diagnosing oral submucous fibrosis and squamous cell carcinoma. *Sci Data.* 2024;11(1):1050. doi:10.1038/s41597-024-03836-6. Preprint: medRxiv 2023.08.14.23294094.
 21. The Cancer Genome Atlas Network. Comprehensive genomic characterization of head and neck squamous cell carcinomas. *Nature.* 2015;517(7536):576-582. doi:10.1038/nature14129.
 22. Ribeiro-de-Assis MCF, Soares JP, de Lima LM, et al. NDB-UFES: an oral cancer and leukoplakia dataset composed of histopathological images and patient data. *Data Brief.* 2023;48:109128. doi:10.1016/j.dib.2023.109128. Data: Mendeley Data, bbmmm4wgr8 (version 4).
-23. dos Santos DFD, Loyola A, Cardoso S, de Faria PR, Travençolo BAN, do Nascimento MZ. H&E-stained oral squamous cell carcinoma histological images dataset. Mendeley Data, V1; 2022. doi:10.17632/9bsc36jyrt.1. Described in: dos Santos DFD, de Faria PR, Travençolo BAN, do Nascimento MZ. *J Digit Imaging.* 2023;36(4):1608-1623. doi:10.1007/s10278-023-00814-z.
+23. Freire D, de Faria PR, Loyola A, Cardoso S, Travençolo BAN, do Nascimento MZ. H&E-stained oral squamous cell carcinoma histological images dataset. Mendeley Data, V1; 2022. doi:10.17632/9bsc36jyrt.1. Described in: dos Santos DFD, de Faria PR, Travençolo BAN, do Nascimento MZ. *J Digit Imaging.* 2023;36(4):1608-1623. doi:10.1007/s10278-023-00814-z.
 24. Bahaa S. A histopathological image dataset for oral squamous cell carcinoma and normal tissue analysis. *Machine Learning for Biomedical Imaging (MELBA).* 2026:758-763. doi:10.59275/j.melba.2026-273d. Data: Mendeley Data, 7m9zkcx539.
 25. Hammad M, Ghoneim MM, Shaker WM, Meshoul S, Arafa MM. SinaiU-OMP dataset: a curated histopathological image dataset for oral and maxillofacial pathology to support AI research. *Sci Rep.* 2026;16(1):31147. doi:10.1038/s41598-026-70053-z. Data: Mendeley Data, y9cjhmf8rz.
-26. Gdański Uniwersytet Medyczny. Tissue images deposited in ZMDL-GUMED [datasets, one per slide; DOI prefix 10.34808]. Open research data catalogue of the Bridge of Knowledge portal, Gdańsk University of Technology; 2021-2022. https://mostwiedzy.pl/en/open-research-data.
+26. Gdański Uniwersytet Medyczny. Tissue images deposited in ZMDL-GUMED [datasets, one per slide; DOI prefix 10.34808; the slides used are listed with their DOIs in our repository]. Open research data catalogue of the Bridge of Knowledge portal, Gdańsk University of Technology; 2021-2022. https://mostwiedzy.pl/en/open-research-data.
 27. Chen RJ, Ding T, Lu MY, et al. Towards a general-purpose foundation model for computational pathology. *Nat Med.* 2024;30(3):850-862. doi:10.1038/s41591-024-02857-3.
 28. Filiot A, Jacob P, Mac Kain A, Saillard C. Phikon-v2, a large and public feature extractor for biomarker prediction. arXiv:2409.09173; 2024.
 29. Elkan C, Noto K. Learning classifiers from only positive and unlabeled data. In: *Proceedings of the 14th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*; 2008. p. 213-220. doi:10.1145/1401890.1401920.
@@ -326,9 +308,9 @@ Data used in this publication were generated by the National Cancer Institute Cl
 33. Wang D, Shelhamer E, Liu S, Olshausen B, Darrell T. Tent: fully test-time adaptation by entropy minimization. In: *International Conference on Learning Representations (ICLR)*. 2021. https://openreview.net/forum?id=uXl3bZLkr3c.
 34. Liang J, Hu D, Feng J. Do we really need to access the source data? Source hypothesis transfer for unsupervised domain adaptation. In: *Proceedings of the 37th International Conference on Machine Learning (ICML)*. PMLR 119; 2020. p. 6028-6039.
 35. Ganin Y, Ustinova E, Ajakan H, Germain P, Larochelle H, Laviolette F, Marchand M, Lempitsky V. Domain-adversarial training of neural networks. *J Mach Learn Res.* 2016;17(59):1-35.
-36. Guillory D, Shankar V, Ebrahimi S, Darrell T, Schmidt L. Predicting with confidence on unseen distributions. arXiv:2107.03315; 2021.
-37. Garg S, Balakrishnan S, Lipton ZC, Neyshabur B, Sedghi H. Leveraging unlabeled data to predict out-of-distribution performance. arXiv:2201.04234; 2022.
-38. Xie R, Odonnat A, Feofanov V, Deng W, Zhang J, An B. MaNo: exploiting matrix norm for unsupervised accuracy estimation under distribution shifts. arXiv:2405.18979; 2024.
+36. Guillory D, Shankar V, Ebrahimi S, Darrell T, Schmidt L. Predicting with confidence on unseen distributions. In: *Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)*; 2021:1134-1144.
+37. Garg S, Balakrishnan S, Lipton ZC, Neyshabur B, Sedghi H. Leveraging unlabeled data to predict out-of-distribution performance. In: *International Conference on Learning Representations (ICLR)*; 2022. arXiv:2201.04234.
+38. Xie R, Odonnat A, Feofanov V, Deng W, Zhang J, An B. MaNo: exploiting matrix norm for unsupervised accuracy estimation under distribution shifts. In: *Advances in Neural Information Processing Systems* 37; 2024:41767-41802.
 39. Yan J, Sun L, Wang S. A weakly supervised deep learning model for OSCC diagnosis and lesion highlighting in histopathology images. *Transl Cancer Res.* 2026;15(7):531. doi:10.21037/tcr-2026-0470.
 40. Campanella G, Hanna MG, Geneslaw L, et al. Clinical-grade computational pathology using weakly supervised deep learning on whole slide images. *Nat Med.* 2019;25(8):1301-1309. doi:10.1038/s41591-019-0508-1.
 41. Kiyasseh D, Cohen A, Jiang C, Altieri N. A framework for evaluating clinical artificial intelligence systems without ground-truth annotations. *Nat Commun.* 2024;15:1808. doi:10.1038/s41467-024-46000-9.

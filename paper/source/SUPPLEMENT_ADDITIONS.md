@@ -616,6 +616,10 @@ Every classifier that was carried over called many benign jaw and salivary tumor
 
 SinaiU-OMP does not name patients, so each image counts as a case there.
 
+![](figures/fig_benign.png)
+
+**Figure S3.** Gdańsk catalog, by type of non-malignant slide, each against the 151 carcinoma slides: AUROC of the pre-specified method and of the method with the benign-aware auxiliary classifier (recipe fixed beforehand, tested once; S1.6). Moved from the main text. Both were run on all slides together, so values differ slightly from those of the separate questions.
+
 **Estimators against the full method (A28).** Section S2.17 holds the statistics against the AUROC of the ensemble before self-training, as in the original analysis. Here they are held against the AUROC of the full method.
 
 **Table S52. Rank correlation with the AUROC of the full method [interval from resampled laboratories].**
@@ -635,7 +639,7 @@ SinaiU-OMP does not name patients, so each image counts as a case there.
 
 None met the criterion of S2.7. At 10% prevalence self-training itself lowers the AUROC, and no statistic flagged this: the full method fell to 0.384 on Gdańsk's non-neoplastic slides in the sample drawn here.
 
-**The five pre-specified settings with SinaiU-OMP as first tested (A29).** In the comparison of methods (S2.30) SinaiU-OMP entered with resolution estimated per image, which was done after its test. Table S53 repeats the comparison on the pre-specified tests with the version that was tested first; it replaces the pre-specified columns of Table S42 in the main text.
+**The five pre-specified settings with SinaiU-OMP as first tested (A29).** In the comparison of methods (S2.30) SinaiU-OMP entered with resolution estimated per image, which was done after its test. Table S53 repeats the comparison on the pre-specified tests with the version that was tested first; the main text quotes these figures and not the pre-specified columns of Table S42.
 
 **Table S53. Mean AUROC over the five settings, and mean difference [interval from resampled laboratories; settings in which it is positive].**
 
