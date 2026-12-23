@@ -96,3 +96,20 @@ R26 SinaiU-OMP: do size and camera explain the false alarms? AUROC of image size
 R27 Intervals for the shares of Table 3 that include the sampling of cases: cases resampled within each diagnosis and ten references drawn anew, 2,000 times. Number of cases a diagnosis.
 R28 The label-free statistics and estimators held against the AUROC of the full method, not only of the ensemble (17 settings; 10% prevalence as in R6).
 R29 R19 with SinaiU-OMP in the version that was tested first, at its own prevalence and at 10%.
+
+Added 23 December, 09:24 IST, after the author asked how the false alarms on benign tumors can be fixed. Checked first: no result file holds the revised benign-aware classifier
+together with the 64-tile rule, nor the shares called carcinoma by diagnosis after any of the three repairs; only AUROCs were reported (benign-aware 0.93 to 0.94, 64 tiles 0.942,
+ten labels added to the ensemble 0.919, on overlapping data). Nothing below was computed before this was committed. Exploratory: both collections have been scored many times and
+the repairs were developed on them. Reported whichever way it falls.
+R30 The repairs together. Gdansk (445 slides; benign teacher SinaiU-OMP) and SinaiU-OMP (291 images; benign teacher Gdansk), each run once on all its images, as in R20.
+    Arms. A: label-free method as in the paper. B: A with the revised benign-aware classifier (round 3, two_judges). C: 64 tiles and their maximum, then self-training (Gdansk only;
+    photomicrographs hold too few tiles). D: C with the revised benign-aware classifier, its judges also reading 64 tiles and their maximum (Gdansk only). **D in Gdansk and B in
+    SinaiU-OMP are the combination under test.** Beside them, without a criterion: C and D anchored on the ten references; each of A to D averaged by rank with a model trained on
+    ten labeled images (five carcinomas, five drawn from all non-malignant images; 40 draws); the in-domain model on the same tiles.
+    Threshold: ten normal (SinaiU-OMP) or non-neoplastic (Gdansk) references, 1,000 draws, as in R20.
+    Read-outs. Share called carcinoma by diagnosis, sensitivity, share of normal or non-neoplastic images called; AUROC for each question; the same shares at the threshold that
+    calls 90% of carcinomas (needs labels; shows whether a change is more than a shift of the threshold). Paired differences from A with cases and references resampled (2,000).
+    Called a repair only if, in both collections, the share of benign tumors called carcinoma falls and the interval excludes zero, sensitivity falls by no more than 5 points, and
+    the share of normal or non-neoplastic images called rises by no more than 5 points. Otherwise the paper says which of these failed.
+R31 Case numbers for a confirmation in human tissue from one department: exact binomial for the share of benign tumors called carcinoma (all, and by diagnosis) and for sensitivity,
+    at the rates found in R30 and at worse ones; simulation from the scores of R30 for the AUROC difference. Power 0.8 and 0.9, two-sided 5%.
