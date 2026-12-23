@@ -51,3 +51,11 @@ refits the method on the stored features and writes `base.pkl`, which most of th
 3. Nothing is tuned on a set that is reported as a test.
 4. Never commit tokens, or slide images whose license does not allow it. Do not open or publish the keys of the blinded reading sheets.
 5. No force pushes and no rewritten history.
+
+## State on 23 December 2026, evening
+
+The planned test on COBRA (both repairs for benign tumors together) missed its criterion; it is in the abstract, the results, the limitations and Supplement S2.38. Before submission:
+- add the COBRA features (`store_cobra`, `store_cobra__phikon`) and `confirm_cobra_scores.npz` to the repository; the data availability statement says they are there. COBRA is CC BY-NC-SA 4.0: state this licence beside them;
+- the authors' own sections (names, ethics, funding, interests, contributions, AI statement) and the pathologist's readings;
+- recheck volume and pages of the newest references at proof.
+Supplement generators run in this order: supp_catch.py, supp_r25.py, supp_r30.py, supp_cobra.py (all in `analysis/`), then `source/build.py`.

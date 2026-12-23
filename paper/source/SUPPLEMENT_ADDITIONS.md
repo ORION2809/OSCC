@@ -1,6 +1,6 @@
-# Additions to the Supplement (sections S2.14 to S2.37, and a new S3)
+# Additions to the Supplement (sections S2.14 to S2.38, and a new S3)
 
-*To be appended to the existing Supplement (S1 to S4, Tables S1 to S19), which otherwise stands; the checklist at the end replaces its S3. Every analysis in S2.14 to S2.25 and S2.27 to S2.34 was run on 22 December 2026 on the stored features of the repository at commit 786540f, after all datasets of the main text had been scored; the plan was written before each result was seen and is in `analysis/PLAN_22DEC.md`. All of these are post hoc and descriptive; S2.26 and S2.35 are planned tests on new slides. Sections S2.27 to S2.34 answer two critical readings of the draft; some of their figures were known when their plan was written, as it says. Operating points here average 1,000 draws of the reference images, those of S1.7 200. The scripts are in `analysis/`. The refitted method reproduced the recorded AUROC of every test set to within 0.002.*
+*To be appended to the existing Supplement (S1 to S4, Tables S1 to S19), which otherwise stands; the checklist at the end replaces its S3. Every analysis in S2.14 to S2.25 and S2.27 to S2.34 was run on 22 December 2026 on the stored features of the repository at commit 786540f, after all datasets of the main text had been scored; the plan was written before each result was seen and is in `analysis/PLAN_22DEC.md`. All of these are post hoc and descriptive; S2.26, S2.35 and S2.38 are planned tests on new slides. Sections S2.27 to S2.34 answer two critical readings of the draft; some of their figures were known when their plan was written, as it says. Operating points here average 1,000 draws of the reference images, those of S1.7 200. The scripts are in `analysis/`. The refitted method reproduced the recorded AUROC of every test set to within 0.002.*
 
 ## S2.14 The success criterion with its uncertainty, and a stronger in-domain reference (analyses A2, A8)
 
@@ -705,6 +705,51 @@ The gain is more than a shift of the threshold. At the threshold that calls 90% 
 | Pleomorphic adenoma, SinaiU-OMP | 21% | 1% | 48 / 56 |
 
 A paired fall needs few cases. A useful rate needs more: to show that fewer than 20% of a benign diagnosis are called carcinoma takes 48 cases if the true share is 5% and 75 if it is 8% (exact 95% interval, power 0.8). For sensitivity, 48 carcinomas suffice to show more than 60% if the true value is 80%, and 113 to show more than 80% if it is 90%. A sound confirmation would therefore take, from one department and one scanner, about 50 to 75 cases each of ameloblastoma, pleomorphic adenoma and odontogenic keratocyst, at least 50 and better 110 squamous cell carcinomas of the mouth, and 60 non-neoplastic cases, ten of them as references. Such a set was not openly available.
+
+## S2.38 A planned test of the two repairs together on human skin (COBRA) (analysis A32)
+
+**Why this collection.** COBRA (Radboud University Medical Center, Nijmegen) holds whole slides of human skin from one laboratory, all scanned on one model of scanner at 0.485 µm per pixel, open without a request under CC BY-NC-SA 4.0. Its public description names cancers only; the benign tumors appear only in its label tables and report conclusions, which is why the search of December 22 missed it. It had no part in the development of any component. It can show whether the repairs, taught on jaw and salivary tumors of two laboratories, lower false alarms on benign epithelial tumors of human tissue in a third. It can't show this for ameloblastoma or pleomorphic adenoma.
+
+**Record.** Plan, slide list, reader, scoring code and criterion were committed on December 23, 2026 at 09:42 Indian Standard Time (`da4144f`; on the machine that read the slides `def0a61`), before any image was opened; the commits were not public at the time. One scoring run, the same evening at about 21:05. The recorded expectation was that false alarms would fall, mostly through the adnexal tumors, and that the condition on sensitivity was close to even.
+
+**Slides.** One slide a patient, 281 entries in all, chosen from the tables and the Dutch report conclusions alone, in the order of a hash of the file name: 80 biopsies of squamous cell carcinoma; 81 benign epithelial tumors, of which 41 adnexal (22 sebaceous adenomas, 8 cylindromas, 6 syringomas, 4 trichilemmomas, 1 trichoepithelioma) and 40 epidermal (28 seborrheic keratoses, 6 inverted follicular keratoses, 6 clear cell acanthomas); 80 biopsies of inflammation, ulcer, scar or eczema whose report excludes malignancy; and 40 basal cell carcinomas as a control. Reports with doubt, a second diagnosis, dysplasia or a nevus were left out. The reports were read by software and not by a pathologist. Not read: 1, a control file that holds an empty image. **An error in the list:** one sebaceous adenoma was entered twice, because its file name stands in the image tables of both packages. It was read once and counted twice, so 80 benign tumors were distinct. The run was not repeated. If that slide were always or never called carcinoma, the shares without the duplicate would lie between 21.8% and 23.1% for A and between 10.9% and 12.1% for D, against 22.8% and 12.0% as scored; the interval was not recomputed.
+
+**Criterion.** Combination (D) against the label-free method (A), as defined in S2.37, both benign teachers used. Met if the share of benign tumors called carcinoma falls with an interval excluding zero, sensitivity falls by no more than 5 points and the share of non-neoplastic slides called rises by no more than 5 points. Not informative if A calls fewer than 15% of the benign tumors, if its AUROC against non-neoplastic skin is below 0.80, or if the in-domain model's AUROC against benign tumors is below 0.90. **Result: not met.**
+
+**Table S56. Share called carcinoma at the threshold set by ten non-neoplastic slides: mean [5th to 95th percentile over 1,000 draws], in percent; last column: D minus A in percentage points [95% interval, patients and reference slides resampled].**
+
+| Slides (number) | A | B | C | D | In-domain | D minus A |
+|---|---|---|---|---|---|---|
+| Squamous cell carcinoma (sensitivity) (80) | 89 [69–99] | 87 [68–99] | 95 [81–100] | 94 [79–100] | 99 [96–100] | 5 [−7 to 20] |
+| Non-neoplastic skin (80) | 15 [3–34] | 15 [1–36] | 15 [1–36] | 15 [3–34] | 15 [1–34] | −1 [−15 to 14] |
+| All benign epithelial tumors (criterion) (81) | 23 [11–44] | 9 [0–26] | 23 [11–43] | 12 [2–28] | 11 [2–27] | −11 [−29 to 2] |
+| Benign adnexal tumors (41) | 31 [15–59] | 6 [0–22] | 26 [10–46] | 8 [0–24] | 12 [5–24] | −22 [−46 to −3] |
+| Those of the same package as the carcinomas (29) | 39 [21–66] | 6 [0–21] | 29 [14–48] | 6 [0–21] | 5 [0–14] | −33 [−59 to −9] |
+| Benign epidermal tumors (40) | 15 [8–30] | 12 [0–30] | 20 [13–40] | 16 [5–33] | 11 [0–30] | 1 [−14 to 14] |
+| Clear cell acanthoma (6) | 16 [0–33] | 9 [0–33] | 14 [0–33] | 8 [0–17] | 13 [0–33] | −8 [−50 to 0] |
+| Cylindroma (8) | 39 [13–88] | 0 [0–0] | 6 [0–25] | 0 [0–0] | 5 [0–13] | −38 [−100 to 0] |
+| Inverted follicular keratosis (6) | 53 [33–83] | 41 [0–67] | 56 [50–83] | 47 [17–67] | 29 [0–50] | −7 [−60 to 36] |
+| Sebaceous adenoma (22) | 39 [23–59] | 9 [0–32] | 37 [18–59] | 9 [0–27] | 9 [0–18] | −30 [−57 to −4] |
+| Seborrheic keratosis (28) | 6 [4–18] | 7 [0–21] | 13 [7–32] | 11 [4–29] | 6 [0–25] | 4 [−10 to 21] |
+| Syringoma (6) | 1 [0–0] | 0 [0–0] | 0 [0–0] | 0 [0–0] | 1 [0–17] | 0 [0 to 0] |
+
+**Table S57. AUROC [95% interval] against squamous cell carcinoma.**
+
+| Method | All benign tumors | Benign adnexal tumors | Non-neoplastic skin |
+|---|---|---|---|
+| Ensemble | 0.875 [0.821–0.925] | 0.827 [0.750–0.897] | 0.943 [0.909–0.973] |
+| A: label-free method | 0.924 [0.880–0.960] | 0.904 [0.843–0.953] | 0.958 [0.927–0.982] |
+| B: A with the benign-aware classifier | 0.977 [0.956–0.993] | 0.987 [0.968–0.998] | 0.959 [0.931–0.982] |
+| Ensemble, 64 tiles and maximum | 0.933 [0.895–0.965] | 0.914 [0.861–0.957] | 0.982 [0.966–0.994] |
+| C: the same, then self-training | 0.962 [0.935–0.983] | 0.964 [0.933–0.988] | 0.982 [0.964–0.995] |
+| D: C with the benign-aware classifier | 0.984 [0.969–0.996] | 0.995 [0.986–1.000] | 0.982 [0.966–0.995] |
+| In-domain model | 0.993 [0.979–1.000] | 0.987 [0.959–1.000] | 0.996 [0.991–1.000] |
+
+At the threshold that calls 90% of the carcinomas the share of benign tumors called was 17% (A), 14% (C) and 6% (D). Anchored on the ten reference slides, D called 19% of the benign tumors at a sensitivity of 98%, C 32% at 99%.
+
+**Reading.** The first condition failed: −11 [−29 to 2] points. The other two held (sensitivity 89% to 94%, non-neoplastic 15% and 15%). The gain lay in the adnexal tumors (−22 [−46 to −3]); epidermal tumors did not gain (1 [−14 to 14]). It came from the classifier (D minus C: −11 [−23 to −1]) and not from the additional tiles (C minus A: 0 [−11 to 11]), although both raised the AUROC. The classifier alone on 16 tiles (B minus A: −14 [−29 to −3], sensitivity −1 [−14 to 9]) would have met the three conditions; it was not the arm under test and can't take its place afterwards. Between draws of ten references the share of benign tumors called by A ranged from 11% to 44%, which is why a halving of false alarms could not be shown with confidence.
+
+**Do the two packages differ?** The carcinomas come from one package of the collection, the epidermal tumors and the non-neoplastic slides from the other. Basal cell carcinomas of the two packages (19 and 20 slides), scored by the parts that do not adapt to the collection, were compared: an AUROC of 0.5 means no difference, and beyond 0.35 to 0.65 the plan speaks of a package effect. The ensemble gave 0.566 with 16 tiles and 0.505 with 64, the benign-aware classifier 0.303 and 0.375. File data alone (width, height and size of the file, which grow with the amount of tissue on the slide) separated benign tumors against carcinoma with 0.683 [0.594–0.769]; adnexal tumors against carcinoma with 0.645 [0.521–0.754]; epidermal tumors against carcinoma with 0.742 [0.638–0.834]; adnexal tumors of the same package against carcinoma with 0.575 [0.440–0.700]; non-neoplastic against carcinoma with 0.850 [0.784–0.911]; control: basal cell carcinoma, package bcc against package ood with 0.525 [0.336–0.724]. By the plan's limits the ensemble and the 64-tile classifier show no package effect and the 16-tile classifier does: it scored basal cell carcinomas of the carcinomas' package lower. That works against sensitivity, but it could favor the 29 adnexal tumors that come from the same package. Compared with the carcinomas of that package alone they were called in 39% before and 6% after (−33 [−59 to −9] points).
 
 ## S3. TRIPOD+AI checklist, revised (replaces S3)
 
