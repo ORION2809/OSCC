@@ -1,0 +1,146 @@
+{
+ "benign share": {
+  "true 2%, shown to be below 20%": [
+   26,
+   34
+  ],
+  "true 2%, shown to be below 30%": [
+   17,
+   17
+  ],
+  "true 5%, shown to be below 20%": [
+   48,
+   55
+  ],
+  "true 5%, shown to be below 30%": [
+   22,
+   27
+  ],
+  "true 8%, shown to be below 20%": [
+   75,
+   101
+  ],
+  "true 8%, shown to be below 30%": [
+   31,
+   36
+  ],
+  "true 10%, shown to be below 20%": [
+   113,
+   149
+  ],
+  "true 10%, shown to be below 30%": [
+   36,
+   49
+  ],
+  "true 15%, shown to be below 20%": [
+   494,
+   641
+  ],
+  "true 15%, shown to be below 30%": [
+   70,
+   90
+  ],
+  "true 20%, shown to be below 30%": [
+   167,
+   212
+  ]
+ },
+ "sensitivity": {
+  "true 70%, shown to be above 60%": [
+   195,
+   255
+  ],
+  "true 80%, shown to be above 60%": [
+   48,
+   60
+  ],
+  "true 80%, shown to be above 70%": [
+   167,
+   212
+  ],
+  "true 90%, shown to be above 60%": [
+   19,
+   23
+  ],
+  "true 90%, shown to be above 70%": [
+   36,
+   49
+  ],
+  "true 90%, shown to be above 80%": [
+   113,
+   149
+  ]
+ },
+ "paired fall": {
+  "gumed: benign jaw tumour": {
+   "only before the repair": 0.45,
+   "only after": 0.001,
+   "cases for power 0.8, 0.9": [
+    18,
+    20
+   ]
+  },
+  "gumed: benign salivary tumour": {
+   "only before the repair": 0.241,
+   "only after": 0.0,
+   "cases for power 0.8, 0.9": [
+    32,
+    38
+   ]
+  },
+  "sinai: ameloblastoma (plexiform)": {
+   "only before the repair": 0.042,
+   "only after": 0.029,
+   "cases for power 0.8, 0.9": [
+    null,
+    null
+   ]
+  },
+  "sinai: odontogenic keratocyst": {
+   "only before the repair": 0.419,
+   "only after": 0.002,
+   "cases for power 0.8, 0.9": [
+    18,
+    22
+   ]
+  },
+  "sinai: pleomorphic adenoma": {
+   "only before the repair": 0.205,
+   "only after": 0.014,
+   "cases for power 0.8, 0.9": [
+    48,
+    56
+   ]
+  }
+ },
+ "AUROC, power by cases of each class (Gdansk scores)": [
+  [
+   20,
+   0.938
+  ],
+  [
+   30,
+   0.99
+  ],
+  [
+   40,
+   1.0
+  ],
+  [
+   50,
+   1.0
+  ],
+  [
+   60,
+   1.0
+  ],
+  [
+   80,
+   1.0
+  ],
+  [
+   100,
+   1.0
+  ]
+ ]
+}

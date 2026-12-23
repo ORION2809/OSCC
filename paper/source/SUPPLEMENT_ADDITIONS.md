@@ -522,7 +522,7 @@ For OCDC the earlier Supplement gives 0.969, from a run that also held the 137 p
 
 ## S2.35 A planned test on skin tumors of dogs (CATCH), and the acquisition audit of both planned tests (analysis A24)
 
-**Why dogs.** The revised benign-aware classifier (S1.6) was developed on the only two open sources that hold benign oral or jaw tumors beside squamous cell carcinoma. About 45 collections were checked on December 22, 2026; no open collection of human tissue had enough squamous cell carcinomas and benign epithelial tumors from one laboratory without an access request or terms to accept. CATCH holds 350 slides of seven skin tumors from 282 dogs, from the biopsy archive of one laboratory, under CC BY 4.0. It can show whether classifiers taught on benign human jaw and salivary tumors reduce false alarms on a benign epithelial tumor in a laboratory, organ and species they never saw. It can't confirm anything for human oral slides, and a failure could have come from the species.
+**Why dogs.** The revised benign-aware classifier (S1.6) was developed on the only two open sources that hold benign oral or jaw tumors beside squamous cell carcinoma. About 45 collections were checked on December 22, 2026; none of human tissue was found that had enough squamous cell carcinomas and benign epithelial tumors from one laboratory without an access request or terms to accept. One had been overlooked, because its public description does not name its benign tumors; it is used in S2.38. CATCH holds 350 slides of seven skin tumors from 282 dogs, from the biopsy archive of one laboratory, under CC BY 4.0. It can show whether classifiers taught on benign human jaw and salivary tumors reduce false alarms on a benign epithelial tumor in a laboratory, organ and species they never saw. It can't confirm anything for human oral slides, and a failure could have come from the species.
 
 **Record.** The plan was written on December 22, 2026, at 22:19 Indian Standard Time and committed with its scripts at 22:33 (`f59d765`) before any image, preview or annotation of the collection was opened; the slide list followed (`4f6b560`), then the features (`b3284cf`) and, after one scoring run on December 23 at about 02:28, the result (`7059c80`). The commits were local and not public at the time. The recorded expectation was that the criterion would not be met.
 
@@ -657,6 +657,52 @@ None met the criterion of S2.7. At 10% prevalence self-training itself lowers th
 | Weighted − unweighted | 0.009 [0.003 to 0.018; 4 of 5] | −0.003 [−0.010 to 0.001; 1 of 5] |
 
 Thinned to 10% carcinoma, SinaiU-OMP as first tested fell from 0.970 to 0.873 with self-training; the ensemble stayed at 0.912.
+
+## S2.37 The two repairs for benign tumors together, and case numbers for a confirmation (analyses A30, A31)
+
+Planned in the repository on December 23, 2026, before any of these figures was computed. The two changes that had raised the AUROC on benign tumors, the revised benign-aware classifier (S1.6) and 64 tiles with their maximum, had been tested only one at a time and mostly by AUROC. Both datasets had been used to develop them, so **these are development results**. For each test dataset the classifier was taught on the benign lesions of the other one.
+
+A: label-free method of the main text. B: A with the benign-aware classifier. C: 64 tiles and their maximum, then self-training. D: C with the benign-aware classifier, itself reading 64 tiles and their maximum. Photomicrographs hold too few tiles for C and D, so the combination under test was D in Gdańsk and B in SinaiU-OMP. Threshold: ten normal or non-neoplastic reference images, 1,000 draws. In-domain model on the same tiles.
+
+**Table S54. Share called carcinoma: mean [5th to 95th percentile over draws], in percent; last column: difference from A in percentage points [95% interval, cases and reference images resampled].**
+
+| Diagnosis | A | B | C | D | In-domain | Combination minus A |
+|---|---|---|---|---|---|---|
+| SinaiU-OMP: Carcinoma (sensitivity) | 93 [86–98] | 96 [92–100] | – | – | 100 [99–100] | 3 [0 to 10] |
+| SinaiU-OMP: Normal tissue | 14 [3–33] | 15 [0–34] | – | – | 12 [2–30] | 1 [−12 to 15] |
+| SinaiU-OMP: All benign lesions | 66 [49–81] | 41 [29–57] | – | – | 6 [4–7] | −25 [−39 to −11] |
+| SinaiU-OMP: Ameloblastoma | 73 [68–82] | 71 [59–86] | – | – | 1 [0–5] | 0 [−20 to 17] |
+| SinaiU-OMP: Pleomorphic adenoma | 72 [48–90] | 52 [44–62] | – | – | 11 [10–12] | −20 [−40 to 0] |
+| SinaiU-OMP: Odontogenic keratocyst | 58 [42–73] | 17 [2–40] | – | – | 2 [0–4] | −41 [−60 to −21] |
+| SinaiU-OMP: AUROC, benign against carcinoma | 0.805 | 0.918 | – | – | 0.998 | 0.113 |
+| SinaiU-OMP: AUROC, normal or non-neoplastic against carcinoma | 0.974 | 0.991 | – | – | 0.999 | 0.016 |
+| Gdańsk: Carcinoma (sensitivity) | 74 [54–86] | 66 [40–83] | 80 [65–91] | 70 [48–89] | 94 [88–99] | −5 [−29 to 17] |
+| Gdańsk: Non-neoplastic tissue | 12 [3–29] | 13 [3–34] | 11 [2–27] | 12 [0–29] | 12 [3–28] | 0 [−20 to 19] |
+| Gdańsk: All benign tumors | 26 [15–36] | 9 [1–18] | 19 [11–27] | 2 [0–7] | 3 [1–10] | −24 [−38 to −10] |
+| Gdańsk: Benign odontogenic or jaw tumor | 53 [33–64] | 21 [3–39] | 42 [31–56] | 8 [0–22] | 13 [3–31] | −46 [−82 to −13] |
+| Gdańsk: Benign salivary gland tumor | 25 [14–37] | 8 [1–18] | 17 [8–25] | 1 [0–4] | 1 [0–4] | −24 [−43 to −7] |
+| Gdańsk: Papilloma | 1 [0–6] | 0 [0–0] | 0 [0–0] | 0 [0–0] | 0 [0–0] | −1 [−13 to 0] |
+| Gdańsk: Other benign tumor | 5 [5–5] | 0 [0–0] | 2 [0–5] | 0 [0–0] | 1 [0–5] | −5 [−19 to 0] |
+| Gdańsk: AUROC, benign against carcinoma | 0.826 | 0.913 | 0.891 | 0.968 | 0.996 | 0.142 |
+| Gdańsk: AUROC, normal or non-neoplastic against carcinoma | 0.891 | 0.871 | 0.924 | 0.893 | 0.986 | 0.002 |
+
+The plan called the combination a repair only if, in both datasets, the share of benign tumors called carcinoma fell with an interval excluding zero, sensitivity fell by no more than 5 points and the share of normal or non-neoplastic images called rose by no more than 5 points. All three held. Limits remain. Ameloblastomas in SinaiU-OMP were called as often as before (73% and 71%). In Gdańsk sensitivity fell by 4.2 points, close to the limit, and the interval allows a fall of 29. The fall is not stable: when the code of the next test was rehearsed on eight ninths of the same slides, sensitivity fell from 73% to 63%. And the classifier takes back some of what more tiles gain on non-neoplastic tissue in Gdańsk, where the AUROC was 0.924 without it (C) and 0.893 with it (D).
+
+The gain is more than a shift of the threshold. At the threshold that calls 90% of carcinomas, which needs labels, the share of benign tumors called fell from 38% to 11% in Gdańsk and from 52% to 27% in SinaiU-OMP. Anchored on the ten reference images, the combination called 5% of benign tumors in Gdańsk at a sensitivity of 79% (without the classifier 14% at 86%), and 53% in SinaiU-OMP at 91%. Averaged with a model trained on ten labeled images, it called 3% at a sensitivity of 63% in Gdańsk and 16% at 96% in SinaiU-OMP.
+
+**Case numbers for a confirmation (A31).** Table S55 gives the cases of one benign diagnosis needed to show a lower share of false alarms after the repair, one slide a case, at the rates of discordant calls found in Table S54 (exact McNemar test, two-sided 5%).
+
+**Table S55. Cases needed of each benign diagnosis.**
+
+| Diagnosis, rates from | Called only before | Called only after | Cases for power 0.8 / 0.9 |
+|---|---|---|---|
+| Benign jaw tumor, Gdańsk | 45% | 0% | 18 / 20 |
+| Benign salivary gland tumor, Gdańsk | 24% | 0% | 32 / 38 |
+| Ameloblastoma, SinaiU-OMP | 4% | 3% | more than 600 |
+| Odontogenic keratocyst, SinaiU-OMP | 42% | 0% | 18 / 22 |
+| Pleomorphic adenoma, SinaiU-OMP | 21% | 1% | 48 / 56 |
+
+A paired fall needs few cases. A useful rate needs more: to show that fewer than 20% of a benign diagnosis are called carcinoma takes 48 cases if the true share is 5% and 75 if it is 8% (exact 95% interval, power 0.8). For sensitivity, 48 carcinomas suffice to show more than 60% if the true value is 80%, and 113 to show more than 80% if it is 90%. A sound confirmation would therefore take, from one department and one scanner, about 50 to 75 cases each of ameloblastoma, pleomorphic adenoma and odontogenic keratocyst, at least 50 and better 110 squamous cell carcinomas of the mouth, and 60 non-neoplastic cases, ten of them as references. Such a set was not openly available.
 
 ## S3. TRIPOD+AI checklist, revised (replaces S3)
 

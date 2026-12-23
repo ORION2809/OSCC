@@ -1,0 +1,44 @@
+{
+ "benign tumors against carcinoma": [
+  81,
+  80,
+  0.683,
+  0.594,
+  0.769
+ ],
+ "adnexal tumors against carcinoma": [
+  41,
+  80,
+  0.645,
+  0.521,
+  0.754
+ ],
+ "epidermal tumors against carcinoma": [
+  40,
+  80,
+  0.742,
+  0.638,
+  0.834
+ ],
+ "adnexal tumors of the same package against carcinoma": [
+  29,
+  80,
+  0.575,
+  0.44,
+  0.7
+ ],
+ "non-neoplastic against carcinoma": [
+  80,
+  80,
+  0.85,
+  0.784,
+  0.911
+ ],
+ "control: basal cell carcinoma, package bcc against package ood": [
+  20,
+  20,
+  0.525,
+  0.336,
+  0.724
+ ]
+}
