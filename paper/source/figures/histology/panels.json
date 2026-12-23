@@ -1,0 +1,98 @@
+[
+ {
+  "panel": 1,
+  "name": "SinaiU-OMP Dataset/Images/Class_0 Normal/img062.jpg",
+  "class": "normal",
+  "rule": "median",
+  "field_um": 368.3,
+  "crop": [
+   0,
+   150,
+   1200
+  ],
+  "size_seen": [
+   1200,
+   1500
+  ]
+ },
+ {
+  "panel": 2,
+  "name": "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img060.tif",
+  "class": "oral squamous cell carcinoma",
+  "rule": "median",
+  "field_um": 399.9,
+  "crop": [
+   293,
+   37,
+   1461
+  ],
+  "size_seen": [
+   2048,
+   1536
+  ]
+ },
+ {
+  "panel": 3,
+  "name": "SinaiU-OMP Dataset/Images/Class_3 Ameloblastoma (Plexiform)/img001.jpg",
+  "class": "ameloblastoma (plexiform)",
+  "rule": "median",
+  "field_um": 399.9,
+  "crop": [
+   293,
+   37,
+   1461
+  ],
+  "size_seen": [
+   2048,
+   1536
+  ]
+ },
+ {
+  "panel": 4,
+  "name": "SinaiU-OMP Dataset/Images/Class_4 Pleomorphic Adenoma/img003.jpg",
+  "class": "pleomorphic adenoma",
+  "rule": "median",
+  "field_um": 399.9,
+  "crop": [
+   293,
+   37,
+   1461
+  ],
+  "size_seen": [
+   2048,
+   1536
+  ]
+ },
+ {
+  "panel": 5,
+  "name": "SinaiU-OMP Dataset/Images/Class_2 Odontogenic Keratocyst/img045.jpg",
+  "class": "odontogenic keratocyst",
+  "rule": "median",
+  "field_um": 399.9,
+  "crop": [
+   293,
+   37,
+   1461
+  ],
+  "size_seen": [
+   2048,
+   1536
+  ]
+ },
+ {
+  "panel": 6,
+  "name": "SinaiU-OMP Dataset/Images/Class_1 Oral Squamous Cell Carcinoma/img027.jpg",
+  "class": "oral squamous cell carcinoma",
+  "rule": "lowest",
+  "field_um": 297.3,
+  "crop": [
+   420,
+   0,
+   1080
+  ],
+  "size_seen": [
+   1920,
+   1080
+  ]
+ }
+]
