@@ -10,7 +10,7 @@ W('''## S2.37 The two repairs for benign tumors together, and case numbers for a
 
 Planned in the repository on December 23, 2026, before any of these figures was computed. The two changes that had raised the AUROC on benign tumors, the revised benign-aware classifier (S1.6) and 64 tiles with their maximum, had been tested only one at a time and mostly by AUROC. Both datasets had been used to develop them, so **these are development results**. For each test dataset the classifier was taught on the benign lesions of the other one.
 
-A: label-free method of the main text. B: A with the benign-aware classifier. C: 64 tiles and their maximum, then self-training. D: C with the benign-aware classifier, itself reading 64 tiles and their maximum. Photomicrographs hold too few tiles for C and D, so the combination under test was D in Gdańsk and B in SinaiU-OMP. Threshold: ten normal or non-neoplastic reference images, 1,000 draws. In-domain model on the same tiles.
+A: label-free method of the main text. B: A with the benign-aware classifier. C: 64 tiles and their maximum, then self-training. D: C with the benign-aware classifier, itself reading 64 tiles and their maximum. Photomicrographs hold too few tiles for C and D, so the combination under test was D in Gdańsk and B in SinaiU-OMP. Threshold: ten normal or non-neoplastic reference images, 1,000 draws. In-domain model on the same tiles. Column A was computed anew with other draws; it differs from Tables S43 and S50 by up to two points.
 
 **Table S54. Share called carcinoma: mean [5th to 95th percentile over draws], in percent; last column: difference from A in percentage points [95% interval, cases and reference images resampled].**
 
@@ -39,5 +39,5 @@ b,se=N['benign share'],N['sensitivity']
 W(f'''
 A paired fall needs few cases. A useful rate needs more: to show that fewer than 20% of a benign diagnosis are called carcinoma takes {b['true 5%, shown to be below 20%'][0]} cases if the true share is 5% and {b['true 8%, shown to be below 20%'][0]} if it is 8% (exact 95% interval, power 0.8). For sensitivity, {se['true 80%, shown to be above 60%'][0]} carcinomas suffice to show more than 60% if the true value is 80%, and {se['true 90%, shown to be above 80%'][0]} to show more than 80% if it is 90%. A sound confirmation would therefore take, from one department and one scanner, about 50 to 75 cases each of ameloblastoma, pleomorphic adenoma and odontogenic keratocyst, at least 50 and better 110 squamous cell carcinomas of the mouth, and 60 non-neoplastic cases, ten of them as references. Such a set was not openly available.
 ''')
-P=H.parent/'source/SUPPLEMENT_ADDITIONS.md'; t=P.read_text(); t=re.sub(r'## S2\.37 .*?(?=## S3\. )','',t,flags=re.S); assert '## S3. ' in t
+P=H.parent/'source/SUPPLEMENT_ADDITIONS.md'; t=P.read_text(); t=t.replace('(sections S2.14 to S2.36, and a new S3)','(sections S2.14 to S2.37, and a new S3)'); t=re.sub(r'## S2\.37 .*?(?=## S3\. )','',t,flags=re.S); assert '## S3. ' in t
 P.write_text(t.replace('## S3. ','\n'.join(w)+'\n## S3. ',1)); print('\n'.join(w)[:9000])

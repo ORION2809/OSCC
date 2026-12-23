@@ -1,4 +1,4 @@
-"""Assemble the histology figure from the panels f1_crops.py wrote. python f1_figure.py [panel folder] [output]"""
+"""No scale bars: the dataset records no magnification and the two estimates of it disagree (R33). Assemble the histology figure from the panels f1_crops.py wrote. python f1_figure.py [panel folder] [output]"""
 import json, sys
 from pathlib import Path
 import matplotlib; matplotlib.use("Agg")
@@ -14,8 +14,6 @@ for k, (i, a) in enumerate(zip(order, ax.flat)):
     r, p = ch[i], pa[i]; assert p["name"] == r["name"]
     im = plt.imread(src / f"panel_{i+1}.jpg"); a.imshow(im); a.set_xticks([]); a.set_yticks([])
     for s in a.spines.values(): s.set_linewidth(.5); s.set_color("#888")
-    n = im.shape[1]; L = 100 / p["field_um"] * n
-    a.plot([n*.95 - L, n*.95], [n*.95]*2, color="white", lw=4.2, solid_capstyle="butt"); a.plot([n*.95 - L, n*.95], [n*.95]*2, color="black", lw=2, solid_capstyle="butt")
     t = name(r["cls"]); t = t[0].upper() + t[1:]
     if t.startswith("Oral squamous"): t = "OSCC" + (", lowest score" if r["rule"] != "median" else "")
     a.set_title(f"{'ABCDEF'[k]}  {t}", fontsize=8, loc="left", pad=3, fontweight="bold")

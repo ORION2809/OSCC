@@ -1,0 +1,125 @@
+{
+ "ameloblastoma (plexiform)": {
+  "images": 22,
+  "coarser by more than 1.5": [
+   17,
+   0.699
+  ],
+  "within 1.5": [
+   2,
+   1.0
+  ],
+  "finer": [
+   3,
+   0.667
+  ],
+  "rank correlation of ratio and score": -0.499,
+  "p": 0.017956703286998624
+ },
+ "carcinoma": {
+  "images": 96,
+  "coarser by more than 1.5": [
+   29,
+   0.872
+  ],
+  "within 1.5": [
+   60,
+   0.952
+  ],
+  "finer": [
+   7,
+   1.0
+  ],
+  "rank correlation of ratio and score": -0.49,
+  "p": 4.1345783721969455e-07
+ },
+ "normal": {
+  "images": 71,
+  "coarser by more than 1.5": [
+   9,
+   0.005
+  ],
+  "within 1.5": [
+   43,
+   0.169
+  ],
+  "finer": [
+   19,
+   0.154
+  ],
+  "rank correlation of ratio and score": -0.076,
+  "p": 0.5307673788237188
+ },
+ "odontogenic keratocyst": {
+  "images": 52,
+  "coarser by more than 1.5": [
+   1,
+   1.0
+  ],
+  "within 1.5": [
+   48,
+   0.566
+  ],
+  "finer": [
+   3,
+   0.635
+  ],
+  "rank correlation of ratio and score": -0.061,
+  "p": 0.6698203968495412
+ },
+ "pleomorphic adenoma": {
+  "images": 50,
+  "coarser by more than 1.5": [
+   9,
+   0.576
+  ],
+  "within 1.5": [
+   32,
+   0.728
+  ],
+  "finer": [
+   9,
+   0.704
+  ],
+  "rank correlation of ratio and score": 0.038,
+  "p": 0.7958712007127459
+ },
+ "panels": [
+  {
+   "class": "normal",
+   "rule": "median",
+   "used": 0.307,
+   "image by image": 0.079
+  },
+  {
+   "class": "oral squamous cell carcinoma",
+   "rule": "median",
+   "used": 0.274,
+   "image by image": 0.274
+  },
+  {
+   "class": "ameloblastoma (plexiform)",
+   "rule": "median",
+   "used": 0.274,
+   "image by image": 0.367
+  },
+  {
+   "class": "pleomorphic adenoma",
+   "rule": "median",
+   "used": 0.274,
+   "image by image": 0.43
+  },
+  {
+   "class": "odontogenic keratocyst",
+   "rule": "median",
+   "used": 0.274,
+   "image by image": 0.391
+  },
+  {
+   "class": "oral squamous cell carcinoma",
+   "rule": "lowest",
+   "used": 0.275,
+   "image by image": 1.258
+  }
+ ]
+}

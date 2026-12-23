@@ -1,4 +1,4 @@
-# Additions to the Supplement (sections S2.14 to S2.36, and a new S3)
+# Additions to the Supplement (sections S2.14 to S2.37, and a new S3)
 
 *To be appended to the existing Supplement (S1 to S4, Tables S1 to S19), which otherwise stands; the checklist at the end replaces its S3. Every analysis in S2.14 to S2.25 and S2.27 to S2.34 was run on 22 December 2026 on the stored features of the repository at commit 786540f, after all datasets of the main text had been scored; the plan was written before each result was seen and is in `analysis/PLAN_22DEC.md`. All of these are post hoc and descriptive; S2.26 and S2.35 are planned tests on new slides. Sections S2.27 to S2.34 answer two critical readings of the draft; some of their figures were known when their plan was written, as it says. Operating points here average 1,000 draws of the reference images, those of S1.7 200. The scripts are in `analysis/`. The refitted method reproduced the recorded AUROC of every test set to within 0.002.*
 
@@ -564,7 +564,7 @@ For OCDC the earlier Supplement gives 0.969, from a run that also held the 137 p
 
 **Acquisition audit (post hoc).** Two scanners of one maker were used, at 0.2533 and 0.2524 µm per pixel. All but one of the 50 carcinomas, but only 35 of the trichoblastomas and 31 of the histiocytomas, came from the first. Scan resolution alone therefore gave an AUROC of 0.589 for trichoblastoma against carcinoma and 0.626 for both benign tumors; with the scanned width and height, which also reflect specimen size, 0.671 and 0.757. On the slides of the first scanner alone (35 and 49) the pre-specified method scored 0.962 [0.919 to 0.992], the revised classifier 1.000 [1.000 to 1.000] and the difference was 0.038 [0.008 to 0.081]. In TissueNet all slides scored had one scan resolution and one nominal size (0.500).
 
-## S2.36 False alarms of other classifiers, of image size, and further checks after a second reading (analyses A25 to A29)
+## S2.36 False alarms of other classifiers, of image size, and further checks after a second reading (analyses A25 to A29, A33)
 
 Planned in the repository on December 23, 2026, after a critical reading of the rewritten manuscript and before any of these figures was computed. All are post hoc.
 
@@ -658,11 +658,13 @@ None met the criterion of S2.7. At 10% prevalence self-training itself lowers th
 
 Thinned to 10% carcinoma, SinaiU-OMP as first tested fell from 0.970 to 0.873 with self-training; the ensemble stayed at 0.912.
 
+**Images read at the wrong resolution (A33).** Prompted by Figure 3, panel F, in which the nuclei are too small for the resolution assumed. In the test SinaiU-OMP had one resolution per image size (0.275 µm per pixel for this image); the estimate made later image by image is 1.258. Of the 96 carcinomas, 29 had a later estimate more than 1.5 times coarser. They were called carcinoma in 87%, against 95% of 60 for which the two estimates agreed within a factor of 1.5 (the remaining 7 were finer), and the coarser the later estimate, the lower the score (rank correlation −0.49). This agrees with the higher AUROC against normal tissue once resolution was estimated per image (0.989 instead of 0.971). It does not account for the false alarms: where the estimates agreed, 73% of 32 pleomorphic adenomas and 57% of 48 keratocysts were called carcinoma. For ameloblastoma nothing can be said, because the estimates agreed for only 2 of 22 images; 70% of 17 with a coarser later estimate were called. The image-by-image estimate can itself be wrong: for the normal image of Figure 3 it is 3.9 times finer.
+
 ## S2.37 The two repairs for benign tumors together, and case numbers for a confirmation (analyses A30, A31)
 
 Planned in the repository on December 23, 2026, before any of these figures was computed. The two changes that had raised the AUROC on benign tumors, the revised benign-aware classifier (S1.6) and 64 tiles with their maximum, had been tested only one at a time and mostly by AUROC. Both datasets had been used to develop them, so **these are development results**. For each test dataset the classifier was taught on the benign lesions of the other one.
 
-A: label-free method of the main text. B: A with the benign-aware classifier. C: 64 tiles and their maximum, then self-training. D: C with the benign-aware classifier, itself reading 64 tiles and their maximum. Photomicrographs hold too few tiles for C and D, so the combination under test was D in Gdańsk and B in SinaiU-OMP. Threshold: ten normal or non-neoplastic reference images, 1,000 draws. In-domain model on the same tiles.
+A: label-free method of the main text. B: A with the benign-aware classifier. C: 64 tiles and their maximum, then self-training. D: C with the benign-aware classifier, itself reading 64 tiles and their maximum. Photomicrographs hold too few tiles for C and D, so the combination under test was D in Gdańsk and B in SinaiU-OMP. Threshold: ten normal or non-neoplastic reference images, 1,000 draws. In-domain model on the same tiles. Column A was computed anew with other draws; it differs from Tables S43 and S50 by up to two points.
 
 **Table S54. Share called carcinoma: mean [5th to 95th percentile over draws], in percent; last column: difference from A in percentage points [95% interval, cases and reference images resampled].**
 
@@ -733,7 +735,7 @@ Items follow the TRIPOD+AI checklist (version of January 11, 2024). Section name
 | 12a | Use and partitioning of data | Methods, Model and Evaluation; Table 1 (role) |
 | 12b | Handling of predictors | Methods, Model; S1.1 to S1.3 |
 | 12c | Model type, building steps, tuning, internal validation | Methods, Model; S1.1 to S1.7; settings chosen on the development datasets (Pre-specification) |
-| 12d | Heterogeneity across clusters | Tables 2 and 3; Results by site and lesion type; S2.11, S2.23 and S2.29; resampling by case and by laboratory |
+| 12d | Heterogeneity across clusters | Table 2 and Figure 2; Results by site and lesion type; S2.11, S2.23 and S2.29; resampling by case and by laboratory |
 | 12e | Performance measures | Methods, Metrics; calibration in S2.19; decision curves in S2.19 |
 | 12f | Model updating | Methods, Self-training and Anchored self-training |
 | 12g | How predictions were calculated | S1; code repository |
@@ -754,7 +756,7 @@ Items follow the TRIPOD+AI checklist (version of January 11, 2024). Section name
 | 20c | Comparison of development and evaluation data | Table 1; Table S12 |
 | 21 | Participants and events in each analysis | Table 1; Table 2 |
 | 22 | Full model specification | Code repository; S1 |
-| 23a | Performance with confidence intervals, subgroups | Tables 2 and 3; Tables S3, S13, S21, S33, S40 and S46 |
+| 23a | Performance with confidence intervals, subgroups | Table 2 and Figure 2; Tables S3, S13, S21, S33, S40 and S46 |
 | 23b | Heterogeneity in performance | Table 2; Table S1; Tables S21, S23 and S42 |
 | 24 | Results of model updating | Results, Components and When carcinoma is rare; Tables S1 and S2 |
 | 25 | Interpretation | Discussion, Principal findings and Relation to previous work |

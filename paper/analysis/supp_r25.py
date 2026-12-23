@@ -6,7 +6,7 @@ f=lambda x:f'{x:.3f}'.replace('-','−'); pc=lambda x:f'{100*x+1e-9:.0f}'; w=[];
 SI=[('carcinoma','Carcinoma (sensitivity)'),('normal','Normal tissue'),('ameloblastoma (plexiform)','Ameloblastoma'),('pleomorphic adenoma','Pleomorphic adenoma'),('odontogenic keratocyst','Odontogenic keratocyst')]
 GD=[('carcinoma','Carcinoma (sensitivity)'),('inflamed tonsil or throat','Inflamed tonsil or pharynx'),('cyst','Cyst'),('other non-tumour lesion','Other non-neoplastic lesion'),('benign jaw tumour','Benign odontogenic or jaw tumor'),('benign salivary tumour','Benign salivary gland tumor'),('papilloma','Papilloma'),('other benign tumour','Other benign tumor')]
 M=[('full','Label-free method'),('ens','Ensemble'),('pooled','Pooled classifier'),('pooled_st','Pooled, self-training'),('indomain','In-domain model'),('ten labels','Ten labeled images')]
-W('''## S2.36 False alarms of other classifiers, of image size, and further checks after a second reading (analyses A25 to A29)
+W('''## S2.36 False alarms of other classifiers, of image size, and further checks after a second reading (analyses A25 to A29, A33)
 
 Planned in the repository on December 23, 2026, after a critical reading of the rewritten manuscript and before any of these figures was computed. All are post hoc.
 
@@ -64,6 +64,9 @@ for x,y,n in(('pooled',P,'Pooled classifier'),('pooled_st',PS,'Pooled classifier
 for x,y,n in(('ens - pooled',f'combination - {P}','Ensemble − pooled'),('full - pooled',f'frozen method - {P}','Full method − pooled'),('full - pooled_st',f'frozen method - {PS}','Full method − pooled with self-training'),('full - ens','frozen method - combination','Full method − ensemble'),('ens - avg','combination - plain average','Weighted − unweighted')): W(f'| {n} | {iv(o[x])} | {iv(t[y])} |')
 W(f'''
 Thinned to 10% carcinoma, SinaiU-OMP as first tested fell from {f(s['own']['frozen method'])} to {f(s['tenth']['frozen method'])} with self-training; the ensemble stayed at {f(s['tenth']['combination'])}.
+''')
+v=J('r33'); g=lambda k,c:'{}% of {}'.format(pc(v[k][c][1]),v[k][c][0])
+W(f'''**Images read at the wrong resolution (A33).** Prompted by Figure 3, panel F, in which the nuclei are too small for the resolution assumed. In the test SinaiU-OMP had one resolution per image size ({v['panels'][5]['used']} µm per pixel for this image); the estimate made later image by image is {v['panels'][5]['image by image']}. Of the 96 carcinomas, {v['carcinoma']['coarser by more than 1.5'][0]} had a later estimate more than 1.5 times coarser. They were called carcinoma in {pc(v['carcinoma']['coarser by more than 1.5'][1])}%, against {g('carcinoma','within 1.5')} for which the two estimates agreed within a factor of 1.5 (the remaining {v['carcinoma']['finer'][0]} were finer), and the coarser the later estimate, the lower the score (rank correlation {f(v['carcinoma']['rank correlation of ratio and score'])[:-1]}). This agrees with the higher AUROC against normal tissue once resolution was estimated per image (0.989 instead of 0.971). It does not account for the false alarms: where the estimates agreed, {g('pleomorphic adenoma','within 1.5')} pleomorphic adenomas and {g('odontogenic keratocyst','within 1.5')} keratocysts were called carcinoma. For ameloblastoma nothing can be said, because the estimates agreed for only {v['ameloblastoma (plexiform)']['within 1.5'][0]} of 22 images; {g('ameloblastoma (plexiform)','coarser by more than 1.5')} with a coarser later estimate were called. The image-by-image estimate can itself be wrong: for the normal image of Figure 3 it is 3.9 times finer.
 ''')
 q=H.parent/'source'/'SUPPLEMENT_ADDITIONS.md'; S=q.read_text(); S=re.sub(r'## S2\.36 .*?(?=## S3\. )','',S,flags=re.S)
 def rep(x,y):

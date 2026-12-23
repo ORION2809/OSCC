@@ -113,3 +113,8 @@ R30 The repairs together. Gdansk (445 slides; benign teacher SinaiU-OMP) and Sin
     the share of normal or non-neoplastic images called rises by no more than 5 points. Otherwise the paper says which of these failed.
 R31 Case numbers for a confirmation in human tissue from one department: exact binomial for the share of benign tumors called carcinoma (all, and by diagnosis) and for sensitivity,
     at the rates found in R30 and at worse ones; simulation from the scores of R30 for the AUROC difference. Power 0.8 and 0.9, two-sided 5%.
+
+Added 23 December, 18:50 IST, after the six panels of F1 had been seen. No panel was exchanged. Changes to F1: no scale bar is drawn, because in panel F the nuclei are far too small for the
+resolution assumed, so the bar would be wrong; the caption gives the reason. This led to one more look, post hoc and prompted by the picture:
+R33 Was the lowest-scoring carcinoma read at the wrong resolution, and are missed carcinomas or false alarms in SinaiU-OMP explained by this? Resolution used in the test (one value per
+    image size) against the value estimated image by image after it; share called carcinoma (1,000 draws, as R20) where the second is more than 1.5 times coarser, within 1.5, or finer.
