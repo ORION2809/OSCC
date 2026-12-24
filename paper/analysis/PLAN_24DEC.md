@@ -22,3 +22,9 @@ the features to single precision moves its AUROC for non-neoplastic slides from 
 R37 More candidates, for the score. s0 as it is; s1 standardized unranked scores averaged in place of ranks in self-training; s2 self-training repeated on 25 samples of 80% of the cases and averaged;
     s1+s2 together; s3 no self-training after the two judges are joined (lower of the two ranks). Each with the benign teachers it had and with COBRA added (Gdansk, SinaiU-OMP). Thresholds: 1.28 SD; the higher
     of 1.28 SD and the mixture's 0.5 point; the same with 0.9. Same choice rule.
+
+Added 24 December, 12:00 IST, after R37 had been seen. No candidate with a mixture threshold passes the rule: where carcinoma and normal tissue are far apart (CPTAC, SinaiU-OMP) that point calls almost no
+normal tissue and loses 7 to 13 points of sensitivity. s1 (scores averaged unranked) with 64 tiles is as good or better than s0 on every collection but one figure.
+R38 Last candidates. Threshold halfway: the reference threshold, or, if the mixture's 0.5 point is higher, the middle between the two. With s0 and s1, 16 tiles for photomicrographs and CPTAC, 64 tiles and
+    their maximum for slides that have them, benign teachers as in R37. Then the choice rule over R35 to R38, and the check with 5% and 10% carcinoma (Gdansk, COBRA, CPTAC; 20 samples each). No further
+    candidates after this.
