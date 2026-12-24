@@ -1,0 +1,289 @@
+cobra (uni, phikon): 0 slides in the store, 281 to read
+  1/281 non-neoplastic 64 tiles, 9.7 MB, 121s
+  2/281 non-neoplastic 64 tiles, 10.7 MB, 238s
+  3/281 carcinoma 64 tiles, 11.8 MB, 355s
+  4/281 non-neoplastic 64 tiles, 8.9 MB, 479s
+  5/281 carcinoma 64 tiles, 11.7 MB, 590s
+  6/281 carcinoma 64 tiles, 12.3 MB, 698s
+  7/281 carcinoma 64 tiles, 12.1 MB, 802s
+  8/281 carcinoma 64 tiles, 10.6 MB, 906s
+  9/281 non-neoplastic 64 tiles, 10.2 MB, 1010s
+  10/281 non-neoplastic 64 tiles, 9.6 MB, 1117s
+  11/281 carcinoma 64 tiles, 12.8 MB, 1236s
+  12/281 carcinoma 64 tiles, 12.7 MB, 1350s
+  13/281 non-neoplastic 64 tiles, 8.4 MB, 1475s
+  14/281 non-neoplastic 64 tiles, 10.7 MB, 1589s
+  15/281 non-neoplastic 64 tiles, 12.6 MB, 1707s
+  16/281 non-neoplastic 64 tiles, 10.6 MB, 1818s
+  17/281 benign 64 tiles, 14.2 MB, 1934s
+  18/281 non-neoplastic 64 tiles, 13.3 MB, 2048s
+  19/281 non-neoplastic 64 tiles, 10.3 MB, 2162s
+  20/281 carcinoma 64 tiles, 11.9 MB, 2279s
+  21/281 carcinoma 64 tiles, 13.3 MB, 2399s
+  22/281 non-neoplastic 64 tiles, 8.6 MB, 2515s
+  23/281 non-neoplastic 64 tiles, 13.3 MB, 2630s
+  24/281 non-neoplastic 64 tiles, 14.9 MB, 2731s
+  25/281 benign 64 tiles, 9.9 MB, 2829s
+  26/281 carcinoma 64 tiles, 10.5 MB, 2923s
+  27/281 carcinoma 64 tiles, 13.3 MB, 3028s
+  28/281 non-neoplastic 64 tiles, 11.8 MB, 3134s
+  29/281 carcinoma 64 tiles, 11.7 MB, 3249s
+  30/281 non-neoplastic 64 tiles, 13.1 MB, 3363s
+  31/281 benign 64 tiles, 6.8 MB, 3477s
+  32/281 non-neoplastic 64 tiles, 9.4 MB, 3581s
+  33/281 carcinoma 64 tiles, 13.4 MB, 3678s
+  34/281 carcinoma 64 tiles, 11.3 MB, 3779s
+  35/281 benign 64 tiles, 14.3 MB, 3887s
+  36/281 benign 64 tiles, 9.7 MB, 3996s
+  37/281 carcinoma 64 tiles, 11.8 MB, 4133s
+  38/281 carcinoma 64 tiles, 12.2 MB, 4260s
+  39/281 benign 64 tiles, 15.6 MB, 4388s
+  40/281 non-neoplastic 64 tiles, 10.5 MB, 4514s
+  41/281 benign 64 tiles, 12.3 MB, 4634s
+  42/281 carcinoma 64 tiles, 11.5 MB, 4758s
+  43/281 carcinoma 64 tiles, 10.3 MB, 4860s
+  44/281 carcinoma 64 tiles, 12.2 MB, 4963s
+  45/281 non-neoplastic 64 tiles, 13.3 MB, 5068s
+  46/281 non-neoplastic 64 tiles, 12.5 MB, 5174s
+  47/281 non-neoplastic 64 tiles, 12.4 MB, 5284s
+  48/281 carcinoma 64 tiles, 13.6 MB, 5389s
+  49/281 non-neoplastic 64 tiles, 9.9 MB, 5510s
+  50/281 non-neoplastic 64 tiles, 10.2 MB, 5614s
+  51/281 carcinoma 64 tiles, 11.2 MB, 5729s
+  52/281 carcinoma 64 tiles, 12.1 MB, 5838s
+  53/281 carcinoma 64 tiles, 11.9 MB, 5944s
+  54/281 non-neoplastic 64 tiles, 12.0 MB, 6041s
+  55/281 carcinoma 64 tiles, 12.5 MB, 6139s
+  56/281 non-neoplastic 64 tiles, 11.7 MB, 6242s
+  57/281 benign 64 tiles, 15.3 MB, 6354s
+  58/281 non-neoplastic 52 tiles, 8.1 MB, 6447s
+  59/281 non-neoplastic 64 tiles, 11.6 MB, 6541s
+  60/281 carcinoma 64 tiles, 11.7 MB, 6650s
+  61/281 carcinoma 64 tiles, 11.5 MB, 6763s
+  62/281 carcinoma 64 tiles, 10.9 MB, 6863s
+  63/281 carcinoma 64 tiles, 13.5 MB, 6972s
+  64/281 carcinoma 64 tiles, 11.4 MB, 7084s
+  65/281 carcinoma 64 tiles, 11.7 MB, 7192s
+  66/281 non-neoplastic 64 tiles, 9.8 MB, 7308s
+  67/281 carcinoma 64 tiles, 11.4 MB, 7422s
+  68/281 carcinoma 64 tiles, 11.1 MB, 7543s
+  69/281 carcinoma 64 tiles, 10.7 MB, 7651s
+  70/281 non-neoplastic 64 tiles, 10.5 MB, 7756s
+  71/281 benign 64 tiles, 10.8 MB, 7868s
+  72/281 carcinoma 64 tiles, 11.2 MB, 7974s
+  73/281 non-neoplastic 64 tiles, 12.3 MB, 8085s
+  74/281 carcinoma 64 tiles, 11.5 MB, 8176s
+  75/281 carcinoma 64 tiles, 11.9 MB, 8266s
+  76/281 non-neoplastic 64 tiles, 11.0 MB, 8358s
+  77/281 carcinoma 64 tiles, 13.4 MB, 8460s
+  78/281 benign 64 tiles, 12.4 MB, 8562s
+  79/281 carcinoma 64 tiles, 11.8 MB, 8661s
+  80/281 non-neoplastic 64 tiles, 12.7 MB, 8762s
+  81/281 carcinoma 64 tiles, 12.0 MB, 8861s
+  82/281 benign 64 tiles, 11.4 MB, 8958s
+  83/281 non-neoplastic 64 tiles, 7.9 MB, 9069s
+  84/281 carcinoma 64 tiles, 12.8 MB, 9177s
+  85/281 benign 64 tiles, 10.7 MB, 9292s
+  86/281 carcinoma 64 tiles, 12.4 MB, 9399s
+  87/281 non-neoplastic 64 tiles, 14.2 MB, 9497s
+  88/281 benign 64 tiles, 7.4 MB, 9596s
+  89/281 carcinoma 64 tiles, 13.3 MB, 9705s
+  90/281 non-neoplastic 64 tiles, 11.4 MB, 9816s
+  91/281 non-neoplastic 64 tiles, 9.4 MB, 9927s
+  92/281 carcinoma 64 tiles, 12.2 MB, 10036s
+  93/281 benign 64 tiles, 12.4 MB, 10143s
+  94/281 benign 64 tiles, 12.1 MB, 10246s
+  95/281 carcinoma 64 tiles, 11.9 MB, 10342s
+  96/281 carcinoma 64 tiles, 11.1 MB, 10442s
+  97/281 carcinoma 64 tiles, 11.3 MB, 10544s
+  98/281 carcinoma 64 tiles, 11.1 MB, 10659s
+  99/281 benign 64 tiles, 13.1 MB, 10773s
+  100/281 non-neoplastic 64 tiles, 10.9 MB, 10887s
+  101/281 carcinoma 64 tiles, 12.6 MB, 11006s
+  102/281 carcinoma 64 tiles, 10.9 MB, 11131s
+  103/281 non-neoplastic 64 tiles, 8.5 MB, 11245s
+  104/281 non-neoplastic 64 tiles, 10.9 MB, 11357s
+  105/281 carcinoma 64 tiles, 12.7 MB, 11470s
+  106/281 benign 64 tiles, 9.6 MB, 11592s
+  107/281 carcinoma 64 tiles, 11.9 MB, 11702s
+  108/281 carcinoma 64 tiles, 11.9 MB, 11799s
+  109/281 non-neoplastic 64 tiles, 12.0 MB, 11895s
+  110/281 benign 64 tiles, 11.4 MB, 11978s
+  111/281 carcinoma 64 tiles, 12.1 MB, 12072s
+  112/281 non-neoplastic 64 tiles, 13.6 MB, 12176s
+  113/281 benign 64 tiles, 11.4 MB, 12278s
+  114/281 carcinoma 64 tiles, 12.4 MB, 12364s
+  115/281 carcinoma 64 tiles, 10.3 MB, 12456s
+  116/281 non-neoplastic 64 tiles, 13.4 MB, 12549s
+  117/281 benign 64 tiles, 12.9 MB, 12644s
+  118/281 benign 64 tiles, 9.9 MB, 12739s
+  119/281 benign 64 tiles, 7.9 MB, 12829s
+  120/281 carcinoma 64 tiles, 13.9 MB, 12922s
+  121/281 non-neoplastic 59 tiles, 5.3 MB, 13013s
+  122/281 benign 64 tiles, 11.1 MB, 13102s
+  123/281 carcinoma 64 tiles, 11.5 MB, 13204s
+  124/281 carcinoma 64 tiles, 12.4 MB, 13301s
+  125/281 benign 64 tiles, 10.3 MB, 13399s
+  126/281 carcinoma 64 tiles, 12.5 MB, 13492s
+  127/281 non-neoplastic 64 tiles, 9.6 MB, 13587s
+  128/281 non-neoplastic 64 tiles, 11.9 MB, 13693s
+  129/281 benign 64 tiles, 11.8 MB, 13793s
+  130/281 benign 64 tiles, 10.1 MB, 13888s
+  131/281 non-neoplastic 64 tiles, 10.9 MB, 13985s
+  132/281 carcinoma 64 tiles, 13.7 MB, 14080s
+  133/281 non-neoplastic 64 tiles, 11.2 MB, 14182s
+  134/281 benign 64 tiles, 13.4 MB, 14280s
+  135/281 carcinoma 64 tiles, 12.4 MB, 14370s
+  136/281 carcinoma 64 tiles, 12.1 MB, 14471s
+  137/281 non-neoplastic 64 tiles, 9.3 MB, 14587s
+  138/281 carcinoma 64 tiles, 11.9 MB, 14701s
+  139/281 benign 64 tiles, 12.4 MB, 14812s
+  140/281 non-neoplastic 64 tiles, 8.9 MB, 14921s
+  141/281 benign 64 tiles, 11.5 MB, 15023s
+  142/281 benign 64 tiles, 9.7 MB, 15127s
+  143/281 carcinoma 64 tiles, 11.8 MB, 15236s
+  144/281 benign 64 tiles, 14.0 MB, 15346s
+  145/281 non-neoplastic 64 tiles, 7.5 MB, 15473s
+  146/281 benign 64 tiles, 7.6 MB, 15588s
+  147/281 non-neoplastic 64 tiles, 10.9 MB, 15703s
+  148/281 carcinoma 64 tiles, 13.9 MB, 15827s
+  149/281 carcinoma 64 tiles, 12.8 MB, 15943s
+  150/281 non-neoplastic 64 tiles, 10.2 MB, 16052s
+  151/281 carcinoma 64 tiles, 10.0 MB, 16159s
+  152/281 non-neoplastic 64 tiles, 12.5 MB, 16262s
+  153/281 non-neoplastic 64 tiles, 14.5 MB, 16364s
+  154/281 benign 64 tiles, 10.9 MB, 16453s
+  155/281 carcinoma 64 tiles, 10.4 MB, 16539s
+  156/281 carcinoma 64 tiles, 10.6 MB, 16633s
+  157/281 non-neoplastic 64 tiles, 11.4 MB, 16748s
+  158/281 carcinoma 64 tiles, 11.8 MB, 16842s
+  159/281 benign 64 tiles, 12.9 MB, 16923s
+  160/281 non-neoplastic 64 tiles, 10.1 MB, 17007s
+  161/281 benign 64 tiles, 12.2 MB, 17096s
+  162/281 carcinoma 64 tiles, 11.3 MB, 17190s
+  163/281 carcinoma 64 tiles, 11.0 MB, 17288s
+  164/281 carcinoma 64 tiles, 12.1 MB, 17385s
+  165/281 carcinoma 64 tiles, 12.1 MB, 17479s
+  166/281 non-neoplastic 64 tiles, 10.2 MB, 17571s
+  167/281 carcinoma 64 tiles, 12.1 MB, 17669s
+  168/281 benign 64 tiles, 15.3 MB, 17773s
+  169/281 non-neoplastic 64 tiles, 11.2 MB, 17891s
+  170/281 non-neoplastic 64 tiles, 11.9 MB, 17991s
+  171/281 carcinoma 64 tiles, 13.2 MB, 18098s
+  172/281 benign 64 tiles, 10.8 MB, 18202s
+  173/281 carcinoma 64 tiles, 13.0 MB, 18311s
+  174/281 carcinoma 64 tiles, 11.9 MB, 18425s
+  175/281 carcinoma 64 tiles, 12.5 MB, 18540s
+  176/281 carcinoma 64 tiles, 11.3 MB, 18645s
+  177/281 non-neoplastic 64 tiles, 9.3 MB, 18766s
+  178/281 benign 64 tiles, 6.8 MB, 18883s
+  179/281 non-neoplastic 64 tiles, 12.0 MB, 18999s
+  180/281 non-neoplastic 64 tiles, 12.8 MB, 19106s
+  181/281 benign 64 tiles, 11.5 MB, 19222s
+  182/281 non-neoplastic 64 tiles, 12.1 MB, 19329s
+  183/281 non-neoplastic 64 tiles, 12.4 MB, 19442s
+  184/281 non-neoplastic 64 tiles, 9.7 MB, 19551s
+  185/281 non-neoplastic 64 tiles, 12.4 MB, 19669s
+  186/281 non-neoplastic 64 tiles, 10.0 MB, 19786s
+  187/281 non-neoplastic 64 tiles, 10.4 MB, 19898s
+  188/281 non-neoplastic 64 tiles, 10.1 MB, 20010s
+  189/281 non-neoplastic 64 tiles, 13.0 MB, 20117s
+  190/281 non-neoplastic 64 tiles, 10.2 MB, 20214s
+  191/281 non-neoplastic 64 tiles, 8.4 MB, 20313s
+  192/281 non-neoplastic 64 tiles, 13.3 MB, 20411s
+  193/281 benign 64 tiles, 10.2 MB, 20529s
+  194/281 non-neoplastic 64 tiles, 11.5 MB, 20635s
+  195/281 non-neoplastic 64 tiles, 12.2 MB, 20746s
+  196/281 non-neoplastic 64 tiles, 12.2 MB, 20850s
+  197/281 non-neoplastic 64 tiles, 11.5 MB, 20951s
+  198/281 non-neoplastic 64 tiles, 12.3 MB, 21068s
+  199/281 non-neoplastic 64 tiles, 11.0 MB, 21190s
+  200/281 non-neoplastic 64 tiles, 9.1 MB, 21305s
+  201/281 benign 64 tiles, 12.6 MB, 21418s
+  202/281 benign 64 tiles, 11.6 MB, 21523s
+  203/281 benign 64 tiles, 8.6 MB, 21624s
+  204/281 benign 64 tiles, 14.7 MB, 21729s
+  205/281 benign 64 tiles, 11.5 MB, 21844s
+  206/281 benign 64 tiles, 11.5 MB, 21948s
+  207/281 benign 64 tiles, 12.5 MB, 22046s
+  208/281 benign 64 tiles, 8.8 MB, 22152s
+  209/281 benign 64 tiles, 11.5 MB, 22256s
+  210/281 benign 64 tiles, 14.1 MB, 22358s
+  211/281 benign 64 tiles, 13.4 MB, 22477s
+  212/281 benign 64 tiles, 10.5 MB, 22592s
+  213/281 benign 64 tiles, 10.9 MB, 22714s
+  214/281 benign 64 tiles, 12.7 MB, 22830s
+  215/281 benign 64 tiles, 13.2 MB, 22946s
+  216/281 benign 64 tiles, 14.9 MB, 23068s
+  217/281 benign 64 tiles, 12.2 MB, 23198s
+  218/281 benign 64 tiles, 12.0 MB, 23320s
+  219/281 benign 64 tiles, 12.2 MB, 23440s
+  220/281 benign 64 tiles, 12.6 MB, 23560s
+  221/281 benign 64 tiles, 14.8 MB, 23660s
+  222/281 benign 64 tiles, 12.5 MB, 23758s
+  223/281 benign 64 tiles, 6.8 MB, 23858s
+  224/281 benign 64 tiles, 9.5 MB, 23955s
+  225/281 benign 64 tiles, 11.7 MB, 24057s
+  226/281 benign 64 tiles, 13.6 MB, 24164s
+  227/281 benign 64 tiles, 10.9 MB, 24266s
+  228/281 benign 64 tiles, 13.0 MB, 24370s
+  229/281 benign 64 tiles, 11.7 MB, 24488s
+  230/281 benign 64 tiles, 12.8 MB, 24608s
+  231/281 benign 64 tiles, 12.1 MB, 24715s
+  232/281 benign 64 tiles, 8.8 MB, 24822s
+  233/281 benign 64 tiles, 11.6 MB, 24924s
+  234/281 benign 64 tiles, 12.6 MB, 25017s
+  235/281 benign 64 tiles, 14.3 MB, 25122s
+  236/281 benign 64 tiles, 11.5 MB, 25237s
+  237/281 benign 64 tiles, 12.8 MB, 25350s
+  238/281 benign 64 tiles, 11.3 MB, 25457s
+  239/281 benign 64 tiles, 13.1 MB, 25564s
+  240/281 benign 64 tiles, 10.0 MB, 25677s
+  241/281 bcc control 64 tiles, 7.5 MB, 25799s
+  242/281 benign 64 tiles, 10.9 MB, 25910s
+  243/281 bcc control 64 tiles, 12.0 MB, 26025s
+  244/281 bcc control 64 tiles, 9.6 MB, 26125s
+  245/281 bcc control 64 tiles, 12.0 MB, 26227s
+  246/281 bcc control 64 tiles, 10.9 MB, 26331s
+  247/281 bcc control 64 tiles, 10.4 MB, 26431s
+  248/281 bcc control 64 tiles, 9.3 MB, 26534s
+  249/281 bcc control 64 tiles, 11.2 MB, 26634s
+  250/281 bcc control 64 tiles, 10.9 MB, 26745s
+  251/281 bcc control 64 tiles, 11.1 MB, 26858s
+  252/281 bcc control 64 tiles, 12.3 MB, 26970s
+  253/281 bcc control 64 tiles, 8.4 MB, 27092s
+  254/281 bcc control 64 tiles, 10.2 MB, 27201s
+  255/281 bcc control 64 tiles, 14.1 MB, 27311s
+  256/281 bcc control 64 tiles, 11.3 MB, 27426s
+  257/281 bcc control 64 tiles, 11.7 MB, 27527s
+  258/281 bcc control 64 tiles, 11.2 MB, 27635s
+  259/281 bcc control 64 tiles, 10.2 MB, 27742s
+  260/281 bcc control 64 tiles, 11.7 MB, 27848s
+  261/281 bcc control 64 tiles, 11.6 MB, 27963s
+  262/281 bcc control 64 tiles, 11.9 MB, 28081s
+  263/281 bcc control 64 tiles, 12.4 MB, 28198s
+  264/281 bcc control 64 tiles, 10.8 MB, 28314s
+  265/281 bcc control 64 tiles, 10.5 MB, 28441s
+  266/281 bcc control 64 tiles, 10.8 MB, 28551s
+  267/281 bcc control 64 tiles, 13.9 MB, 28663s
+  268/281 bcc control 64 tiles, 11.7 MB, 28778s
+  269/281 bcc control 64 tiles, 12.4 MB, 28888s
+  skipped: 92481fb12c0046f9ac22d3fffc351f81 (bcc control): only 0 tissue tiles
+  271/281 bcc control 64 tiles, 6.9 MB, 28998s
+  272/281 bcc control 64 tiles, 13.6 MB, 29102s
+  273/281 bcc control 64 tiles, 11.3 MB, 29198s
+  274/281 bcc control 64 tiles, 13.2 MB, 29294s
+  275/281 bcc control 64 tiles, 11.0 MB, 29400s
+  276/281 bcc control 64 tiles, 11.0 MB, 29508s
+  277/281 bcc control 64 tiles, 10.6 MB, 29619s
+  278/281 bcc control 64 tiles, 11.2 MB, 29729s
+  279/281 bcc control 64 tiles, 7.9 MB, 29842s
+  280/281 bcc control 64 tiles, 8.3 MB, 29946s
+  281/281 bcc control 64 tiles, 12.0 MB, 30057s
+done: 280 of 281 planned slides in the store; run again to retry any that were skipped
+=== pass 1 done ===
+cobra (uni, phikon): 280 slides in the store, 1 to read
+  skipped: 92481fb12c0046f9ac22d3fffc351f81 (bcc control): only 0 tissue tiles
+done: 280 of 281 planned slides in the store; run again to retry any that were skipped
+=== pass 2 done ===
+LOOP ENDED

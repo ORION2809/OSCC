@@ -1,13 +1,13 @@
 # Handover: the oral cancer transfer paper
 
-Read this first. It is written for whoever picks the work up next, on any computer. Updated 22 December 2026.
+Read this first. It is written for whoever picks the work up next, on any computer. Updated 24 December 2026.
 
 ## Where things are
 
 | What | Where |
 |---|---|
 | The current paper | `paper/OSCC_manuscript_revised.pdf` and `.docx` |
-| Additions to the supplement (S2.14 to S2.36, Tables S20 to S53, Figures S1 to S3, TRIPOD+AI checklist) | `paper/OSCC_supplement_additions.pdf` and `.docx` |
+| Additions to the supplement (S2.14 to S2.38, Tables S20 to S57, Figures S1 to S3, TRIPOD+AI checklist) | `paper/OSCC_supplement_additions.pdf` and `.docx` |
 | The text to edit | `paper/source/MANUSCRIPT.src.md`, `paper/source/SUPPLEMENT_ADDITIONS.md` |
 | Build Word and PDF | `python3 paper/source/build.py` (needs pandoc, LibreOffice, python-docx) |
 | Plan of the analyses of 22 December, written before each was computed | `paper/analysis/PLAN_22DEC.md` |
@@ -34,15 +34,14 @@ refits the method on the stored features and writes `base.pkl`, which most of th
   works by withholding self-training. Title, abstract, results and discussion were rewritten around this.
 - CATCH (skin tumors of dogs) was scored once on 23 December under a plan committed first (`docs/portability/PLAN_CATCH.md`). Criterion met:
   trichoblastoma against carcinoma 0.998 with the revised benign-aware classifier, 0.956 without. Histiocytoma, without a criterion: 0.549. It is in the paper (S2.35).
-- Next: the histology figure. The six images are chosen by rule (F1 in the plan, `paper/analysis/results/f1_choice.json`). Run `python paper/analysis/f1_crops.py`
-  where data.mendeley.com can be reached, look at the panels, commit `paper/source/figures/histology/`.
+- The histology figure is Figure 3 (`paper/analysis/f1_figure.py`, panels in `paper/source/figures/histology/`).
 - Not confirmed on new oral material: the 64-tile rule, the anchored step and the benign-aware classifier. The paper says so.
 - Still to come: an independent blinded reading of the disputed images.
 
 ## Branches
 
 - `main`: everything finished up to 22 December 2026.
-- `work/after-22-dec`: everything after that. Save there after each finished step. It holds analyses R16 to R29, the CATCH test and the rewritten paper.
+- `work/after-22-dec`: everything after that. Save there after each finished step. It holds analyses R16 to R33, the CATCH and COBRA tests and the rewritten paper.
 
 ## Rules that keep the results valid
 
@@ -55,7 +54,8 @@ refits the method on the stored features and writes `base.pkl`, which most of th
 ## State on 23 December 2026, evening
 
 The planned test on COBRA (both repairs for benign tumors together) missed its criterion; it is in the abstract, the results, the limitations and Supplement S2.38. Before submission:
-- add the COBRA features (`store_cobra`, `store_cobra__phikon`) and `confirm_cobra_scores.npz` to the repository; the data availability statement says they are there. COBRA is CC BY-NC-SA 4.0: state this licence beside them;
+- done on 24 December: the COBRA features and `confirm_cobra_scores.npz` are in the repository, with their license (`features/portability/out/README_COBRA.md`);
+- Elsevier asks that code written with AI is described in Methods (tool, version, maker), besides the declaration before the references. The text lacks that sentence, and the main text is at its limit of 7,000 words;
 - the authors' own sections (names, ethics, funding, interests, contributions, AI statement) and the pathologist's readings;
 - recheck volume and pages of the newest references at proof.
 Supplement generators run in this order: supp_catch.py, supp_r25.py, supp_r30.py, supp_cobra.py (all in `analysis/`), then `source/build.py`.

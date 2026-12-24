@@ -7,6 +7,7 @@ Not covered by that licence:
   - Trained weights (trained_models/) and encoder features (features/). They derive from third-party
     models and image collections and remain subject to those sources' own terms; several are for
     non-commercial research use only. See docs/DATASETS.md and docs/portability/MANUSCRIPT_TODO.md.
+    The COBRA features are under CC BY-NC-SA 4.0 (see features/portability/out/README_COBRA.md).
   - The manuscript draft and the other documents and figures under docs/ and releases/. They are
     copyright of the authors; quote them with attribution.
 
