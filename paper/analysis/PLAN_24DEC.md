@@ -34,3 +34,11 @@ Added 24 December, 12:15 IST, after R38 had been seen. Without the check at 5% a
 Gdansk and CPTAC. The line "no further candidates" is therefore broken once, for a form the paper already prescribes when carcinoma is rare:
 R39 The same recipe anchored on the ten references (adapt2.judges_adapt, soft weight 25): as it is on ranks, and with scores averaged unranked (s1); reference and halfway threshold; ten references drawn 40 times, at each
     collection's own share and at 5% and 10%. Same rule. If one of them passes, it is the choice; if none does, the choice is s1 with the halfway threshold for collections where carcinoma is common, and the paper says so.
+
+Added 24 December, 12:30 IST, after R39. By the rule the choice is R39's s1 with the halfway threshold: it is the only kind of candidate that also holds with rare carcinoma (Gdansk 57 and 63% sensitivity at 5 and 10%
+carcinoma against 31 and 47% for A; COBRA 95 and 96 against 67 and 77; CPTAC 91 and 91 against 28 and 50). But on benign tumors it is no better than the earlier repair (COBRA 13 against 11%, Gdansk 5 against 2%,
+SinaiU-OMP 47 against 49%; ameloblastoma 66%). More scoring tricks on the same inputs are not expected to change that. So one change of what the laboratory supplies:
+R40 Known benign tumors of the laboratory's own, still no carcinoma label. Beside the ten non-neoplastic references, b = 5, 10 or 20 images of benign tumors (drawn at random from the laboratory's own, whole cases) teach
+    "not carcinoma" in the self-training of R39's choice: with the same weight as any other image, or with a third of the weight of the negatives. Threshold unchanged, and also: not below the mean plus 1.28 SD
+    of the known benign tumors' own out-of-fold scores. 40 draws; known cases left out of the scoring. Read-outs as R39b, ameloblastoma apart. Benign tumors of the target laboratory are known by diagnosis from
+    its archive, as the ten references are. Same choice rule against R39's choice.
