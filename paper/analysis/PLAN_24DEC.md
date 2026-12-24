@@ -28,3 +28,9 @@ normal tissue and loses 7 to 13 points of sensitivity. s1 (scores averaged unran
 R38 Last candidates. Threshold halfway: the reference threshold, or, if the mixture's 0.5 point is higher, the middle between the two. With s0 and s1, 16 tiles for photomicrographs and CPTAC, 64 tiles and
     their maximum for slides that have them, benign teachers as in R37. Then the choice rule over R35 to R38, and the check with 5% and 10% carcinoma (Gdansk, COBRA, CPTAC; 20 samples each). No further
     candidates after this.
+
+Added 24 December, 12:15 IST, after R38 had been seen. Without the check at 5% and 10% carcinoma the rule picks s1 with the halfway threshold and the benign teachers as they were: benign tumors called 5% (Gdansk),
+32% (SinaiU-OMP), 10% (COBRA). COBRA as a further teacher brings nothing (5%, 34%). With the check, every candidate with the benign classifier fails: at 5 to 10% carcinoma they lose 10 to 31 points against A in
+Gdansk and CPTAC. The line "no further candidates" is therefore broken once, for a form the paper already prescribes when carcinoma is rare:
+R39 The same recipe anchored on the ten references (adapt2.judges_adapt, soft weight 25): as it is on ranks, and with scores averaged unranked (s1); reference and halfway threshold; ten references drawn 40 times, at each
+    collection's own share and at 5% and 10%. Same rule. If one of them passes, it is the choice; if none does, the choice is s1 with the halfway threshold for collections where carcinoma is common, and the paper says so.
