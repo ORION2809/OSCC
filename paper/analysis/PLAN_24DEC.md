@@ -14,3 +14,11 @@ R36 Repairs of the teaching: COBRA as a third benign teacher (tested on Gdańsk 
 Choice rule: on every collection with benign tumors (Gdańsk, SinaiU-OMP, COBRA, each never its own teacher), sensitivity at least 0.90 of arm A's, i.e. no more than 5 points lower, and the
 non-neoplastic share no higher; among those take the candidate whose largest benign share over the three collections is smallest. It must also cost no more than 5 points of sensitivity on
 TissueNet and CPTAC, and with 5% and 10% carcinoma. If two are within 1 point, the simpler. Every candidate is reported.
+
+Added 24 December, 11:45 IST, after a first look at R34 and R35. Seen: in COBRA the excess of benign tumors called over inflamed skin lies in the adnexal tumors and the six inverted follicular
+keratoses; seborrheic keratoses are called less often than inflamed skin in every arm. The draw of ten references makes up about 60% of the variance of D minus A. Taking the higher of the reference
+threshold and the point where the mixture gives 0.9 for carcinoma cuts the scatter between draws to a third, but costs CPTAC a third of its sensitivity on ranks. Arm D in Gdansk is unstable: rounding
+the features to single precision moves its AUROC for non-neoplastic slides from 0.893 to 0.862.
+R37 More candidates, for the score. s0 as it is; s1 standardized unranked scores averaged in place of ranks in self-training; s2 self-training repeated on 25 samples of 80% of the cases and averaged;
+    s1+s2 together; s3 no self-training after the two judges are joined (lower of the two ranks). Each with the benign teachers it had and with COBRA added (Gdansk, SinaiU-OMP). Thresholds: 1.28 SD; the higher
+    of 1.28 SD and the mixture's 0.5 point; the same with 0.9. Same choice rule.
