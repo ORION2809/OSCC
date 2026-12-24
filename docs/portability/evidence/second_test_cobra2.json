@@ -1,0 +1,998 @@
+{
+ "collection": "cobra2",
+ "arms": {
+  "A": "label-free method",
+  "D": "first fix",
+  "N": "steadier fix"
+ },
+ "not_read": [],
+ "slides": {
+  "carcinoma": 80,
+  "benign": 105,
+  "non-neoplastic": 80,
+  "diagnosis: seborrheic keratosis": 89,
+  "diagnosis: viral wart": 16
+ },
+ "patients": {
+  "carcinoma": 80,
+  "benign": 105,
+  "non-neoplastic": 80,
+  "diagnosis: seborrheic keratosis": 89,
+  "diagnosis: viral wart": 16
+ },
+ "mixes": {
+  "as collected": {
+   "carcinomas in a drawing": 80,
+   "share_called": {
+    "A": {
+     "carcinoma": 0.8062,
+     "benign": 0.0525,
+     "non-neoplastic": 0.1335,
+     "diagnosis: seborrheic keratosis": 0.0618,
+     "diagnosis: viral wart": 0.0009
+    },
+    "D": {
+     "carcinoma": 0.8549,
+     "benign": 0.0827,
+     "non-neoplastic": 0.1508,
+     "diagnosis: seborrheic keratosis": 0.0902,
+     "diagnosis: viral wart": 0.0408
+    },
+    "N": {
+     "carcinoma": 0.9501,
+     "benign": 0.1324,
+     "non-neoplastic": 0.1349,
+     "diagnosis: seborrheic keratosis": 0.1376,
+     "diagnosis: viral wart": 0.1031
+    }
+   },
+   "share_called_tenth_and_ninetieth_drawing": {
+    "A": {
+     "carcinoma": [
+      0.6625,
+      0.975
+     ],
+     "benign": [
+      0.0095,
+      0.1238
+     ],
+     "non-neoplastic": [
+      0.0143,
+      0.2571
+     ]
+    },
+    "D": {
+     "carcinoma": [
+      0.675,
+      0.9875
+     ],
+     "benign": [
+      0.0095,
+      0.1905
+     ],
+     "non-neoplastic": [
+      0.0286,
+      0.3157
+     ]
+    },
+    "N": {
+     "carcinoma": [
+      0.9,
+      0.9875
+     ],
+     "benign": [
+      0.0286,
+      0.22
+     ],
+     "non-neoplastic": [
+      0.0286,
+      0.2429
+     ]
+    }
+   },
+   "auroc": {
+    "A": {
+     "benign": 0.9775,
+     "non-neoplastic": 0.9497
+    },
+    "D": {
+     "benign": 0.9806,
+     "non-neoplastic": 0.9587
+    },
+    "N": {
+     "benign": 0.9826,
+     "non-neoplastic": 0.9836
+    }
+   },
+   "interval_of_the_share": {
+    "A": {
+     "carcinoma": [
+      0.7375,
+      0.8705
+     ],
+     "benign": [
+      0.0257,
+      0.086
+     ],
+     "non-neoplastic": [
+      0.0795,
+      0.1943
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.0302,
+      0.1004
+     ],
+     "diagnosis: viral wart": [
+      0.0,
+      0.0023
+     ]
+    },
+    "D": {
+     "carcinoma": [
+      0.8019,
+      0.9042
+     ],
+     "benign": [
+      0.0507,
+      0.1195
+     ],
+     "non-neoplastic": [
+      0.0951,
+      0.2134
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.053,
+      0.1328
+     ],
+     "diagnosis: viral wart": [
+      0.008,
+      0.0852
+     ]
+    },
+    "N": {
+     "carcinoma": [
+      0.9142,
+      0.9789
+     ],
+     "benign": [
+      0.086,
+      0.1868
+     ],
+     "non-neoplastic": [
+      0.0805,
+      0.1957
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.0848,
+      0.198
+     ],
+     "diagnosis: viral wart": [
+      0.0044,
+      0.2397
+     ]
+    }
+   },
+   "difference": {
+    "N minus A": {
+     "carcinoma": [
+      0.1439,
+      0.0894,
+      0.2021
+     ],
+     "benign": [
+      0.0799,
+      0.0447,
+      0.1221
+     ],
+     "non-neoplastic": [
+      0.0014,
+      -0.0306,
+      0.0316
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.0758,
+      0.0384,
+      0.1186
+     ],
+     "diagnosis: viral wart": [
+      0.1022,
+      0.0044,
+      0.2372
+     ]
+    },
+    "N minus D": {
+     "carcinoma": [
+      0.0952,
+      0.0563,
+      0.1375
+     ],
+     "benign": [
+      0.0497,
+      0.0252,
+      0.0792
+     ],
+     "non-neoplastic": [
+      -0.0159,
+      -0.0461,
+      0.0167
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.0474,
+      0.0226,
+      0.0782
+     ],
+     "diagnosis: viral wart": [
+      0.0623,
+      -0.0068,
+      0.1575
+     ]
+    },
+    "D minus A": {
+     "carcinoma": [
+      0.0487,
+      0.0061,
+      0.0952
+     ],
+     "benign": [
+      0.0302,
+      0.0067,
+      0.056
+     ],
+     "non-neoplastic": [
+      0.0173,
+      -0.0092,
+      0.0425
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.0284,
+      0.0015,
+      0.0575
+     ],
+     "diagnosis: viral wart": [
+      0.0399,
+      0.008,
+      0.0829
+     ]
+    }
+   },
+   "difference, patients and one drawing resampled together": {
+    "N minus A": {
+     "carcinoma": [
+      0.1439,
+      -0.0118,
+      0.3521
+     ],
+     "benign": [
+      0.0799,
+      -0.02,
+      0.2391
+     ],
+     "non-neoplastic": [
+      0.0014,
+      -0.1294,
+      0.1429
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.0758,
+      -0.033,
+      0.2421
+     ],
+     "diagnosis: viral wart": [
+      0.1022,
+      0.0,
+      0.3333
+     ]
+    },
+    "N minus D": {
+     "carcinoma": [
+      0.0952,
+      -0.0357,
+      0.3448
+     ],
+     "benign": [
+      0.0497,
+      -0.098,
+      0.2105
+     ],
+     "non-neoplastic": [
+      -0.0159,
+      -0.1636,
+      0.1266
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.0474,
+      -0.101,
+      0.2143
+     ],
+     "diagnosis: viral wart": [
+      0.0623,
+      -0.125,
+      0.3
+     ]
+    },
+    "D minus A": {
+     "carcinoma": [
+      0.0487,
+      -0.1059,
+      0.1944
+     ],
+     "benign": [
+      0.0302,
+      -0.0463,
+      0.1852
+     ],
+     "non-neoplastic": [
+      0.0173,
+      -0.1091,
+      0.1549
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.0284,
+      -0.0581,
+      0.1667
+     ],
+     "diagnosis: viral wart": [
+      0.0399,
+      0.0,
+      0.353
+     ]
+    }
+   }
+  },
+  "10% carcinoma": {
+   "carcinomas in a drawing": 21,
+   "share_called": {
+    "A": {
+     "carcinoma": 0.5344,
+     "benign": 0.0273,
+     "non-neoplastic": 0.114,
+     "diagnosis: seborrheic keratosis": 0.0322,
+     "diagnosis: viral wart": 0.0
+    },
+    "D": {
+     "carcinoma": 0.7808,
+     "benign": 0.1202,
+     "non-neoplastic": 0.1537,
+     "diagnosis: seborrheic keratosis": 0.1319,
+     "diagnosis: viral wart": 0.0553
+    },
+    "N": {
+     "carcinoma": 0.9388,
+     "benign": 0.1772,
+     "non-neoplastic": 0.1512,
+     "diagnosis: seborrheic keratosis": 0.186,
+     "diagnosis: viral wart": 0.128
+    }
+   },
+   "share_called_tenth_and_ninetieth_drawing": {
+    "A": {
+     "carcinoma": [
+      0.1429,
+      0.8571
+     ],
+     "benign": [
+      0.0,
+      0.0762
+     ],
+     "non-neoplastic": [
+      0.0,
+      0.2429
+     ]
+    },
+    "D": {
+     "carcinoma": [
+      0.4762,
+      1.0
+     ],
+     "benign": [
+      0.019,
+      0.2762
+     ],
+     "non-neoplastic": [
+      0.0143,
+      0.3286
+     ]
+    },
+    "N": {
+     "carcinoma": [
+      0.8571,
+      1.0
+     ],
+     "benign": [
+      0.019,
+      0.3524
+     ],
+     "non-neoplastic": [
+      0.0286,
+      0.2871
+     ]
+    }
+   },
+   "auroc": {
+    "A": {
+     "benign": 0.9603,
+     "non-neoplastic": 0.8781
+    },
+    "D": {
+     "benign": 0.9569,
+     "non-neoplastic": 0.943
+    },
+    "N": {
+     "benign": 0.9796,
+     "non-neoplastic": 0.981
+    }
+   },
+   "interval_of_the_share": {
+    "A": {
+     "carcinoma": [
+      0.4674,
+      0.6044
+     ],
+     "benign": [
+      0.0112,
+      0.0497
+     ],
+     "non-neoplastic": [
+      0.0688,
+      0.163
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.0133,
+      0.058
+     ],
+     "diagnosis: viral wart": [
+      0.0,
+      0.0
+     ]
+    },
+    "D": {
+     "carcinoma": [
+      0.7281,
+      0.8406
+     ],
+     "benign": [
+      0.0808,
+      0.1646
+     ],
+     "non-neoplastic": [
+      0.0986,
+      0.2137
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.0862,
+      0.1845
+     ],
+     "diagnosis: viral wart": [
+      0.0187,
+      0.1
+     ]
+    },
+    "N": {
+     "carcinoma": [
+      0.9074,
+      0.9699
+     ],
+     "benign": [
+      0.1273,
+      0.2331
+     ],
+     "non-neoplastic": [
+      0.0933,
+      0.2139
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.1297,
+      0.2487
+     ],
+     "diagnosis: viral wart": [
+      0.0112,
+      0.263
+     ]
+    }
+   },
+   "difference": {
+    "N minus A": {
+     "carcinoma": [
+      0.4044,
+      0.3417,
+      0.4697
+     ],
+     "benign": [
+      0.1499,
+      0.1046,
+      0.2008
+     ],
+     "non-neoplastic": [
+      0.0372,
+      -0.0012,
+      0.0759
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.1538,
+      0.1046,
+      0.2088
+     ],
+     "diagnosis: viral wart": [
+      0.128,
+      0.0112,
+      0.263
+     ]
+    },
+    "N minus D": {
+     "carcinoma": [
+      0.158,
+      0.1108,
+      0.2063
+     ],
+     "benign": [
+      0.057,
+      0.0258,
+      0.0929
+     ],
+     "non-neoplastic": [
+      -0.0025,
+      -0.0397,
+      0.0356
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.0541,
+      0.0205,
+      0.0916
+     ],
+     "diagnosis: viral wart": [
+      0.0727,
+      -0.0131,
+      0.1723
+     ]
+    },
+    "D minus A": {
+     "carcinoma": [
+      0.2464,
+      0.1952,
+      0.3074
+     ],
+     "benign": [
+      0.0929,
+      0.0599,
+      0.1309
+     ],
+     "non-neoplastic": [
+      0.0397,
+      0.0069,
+      0.0729
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.0997,
+      0.0604,
+      0.1448
+     ],
+     "diagnosis: viral wart": [
+      0.0553,
+      0.0187,
+      0.1
+     ]
+    }
+   },
+   "difference, patients and one drawing resampled together": {
+    "N minus A": {
+     "carcinoma": [
+      0.4044,
+      0.0,
+      0.9167
+     ],
+     "benign": [
+      0.1499,
+      0.0,
+      0.3782
+     ],
+     "non-neoplastic": [
+      0.0372,
+      -0.1343,
+      0.2222
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.1538,
+      0.0,
+      0.3951
+     ],
+     "diagnosis: viral wart": [
+      0.128,
+      0.0,
+      0.4
+     ]
+    },
+    "N minus D": {
+     "carcinoma": [
+      0.158,
+      -0.0833,
+      0.6429
+     ],
+     "benign": [
+      0.057,
+      -0.0874,
+      0.2364
+     ],
+     "non-neoplastic": [
+      -0.0025,
+      -0.1714,
+      0.1558
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.0541,
+      -0.0941,
+      0.2469
+     ],
+     "diagnosis: viral wart": [
+      0.0727,
+      -0.1538,
+      0.3333
+     ]
+    },
+    "D minus A": {
+     "carcinoma": [
+      0.2464,
+      -0.1667,
+      0.7223
+     ],
+     "benign": [
+      0.0929,
+      -0.0098,
+      0.3186
+     ],
+     "non-neoplastic": [
+      0.0397,
+      -0.1235,
+      0.2143
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.0997,
+      -0.0116,
+      0.3169
+     ],
+     "diagnosis: viral wart": [
+      0.0553,
+      0.0,
+      0.4211
+     ]
+    }
+   }
+  },
+  "5% carcinoma": {
+   "carcinomas in a drawing": 10,
+   "share_called": {
+    "A": {
+     "carcinoma": 0.214,
+     "benign": 0.0179,
+     "non-neoplastic": 0.101,
+     "diagnosis: seborrheic keratosis": 0.0212,
+     "diagnosis: viral wart": 0.0
+    },
+    "D": {
+     "carcinoma": 0.743,
+     "benign": 0.117,
+     "non-neoplastic": 0.144,
+     "diagnosis: seborrheic keratosis": 0.1292,
+     "diagnosis: viral wart": 0.0492
+    },
+    "N": {
+     "carcinoma": 0.9085,
+     "benign": 0.1699,
+     "non-neoplastic": 0.147,
+     "diagnosis: seborrheic keratosis": 0.18,
+     "diagnosis: viral wart": 0.1141
+    }
+   },
+   "share_called_tenth_and_ninetieth_drawing": {
+    "A": {
+     "carcinoma": [
+      0.0,
+      0.5
+     ],
+     "benign": [
+      0.0,
+      0.039
+     ],
+     "non-neoplastic": [
+      0.0,
+      0.2714
+     ]
+    },
+    "D": {
+     "carcinoma": [
+      0.3,
+      1.0
+     ],
+     "benign": [
+      0.0095,
+      0.2667
+     ],
+     "non-neoplastic": [
+      0.0129,
+      0.2857
+     ]
+    },
+    "N": {
+     "carcinoma": [
+      0.8,
+      1.0
+     ],
+     "benign": [
+      0.019,
+      0.3248
+     ],
+     "non-neoplastic": [
+      0.0286,
+      0.2714
+     ]
+    }
+   },
+   "auroc": {
+    "A": {
+     "benign": 0.882,
+     "non-neoplastic": 0.6842
+    },
+    "D": {
+     "benign": 0.9511,
+     "non-neoplastic": 0.9413
+    },
+    "N": {
+     "benign": 0.9792,
+     "non-neoplastic": 0.98
+    }
+   },
+   "interval_of_the_share": {
+    "A": {
+     "carcinoma": [
+      0.1642,
+      0.2592
+     ],
+     "benign": [
+      0.005,
+      0.0355
+     ],
+     "non-neoplastic": [
+      0.0642,
+      0.1417
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.006,
+      0.0421
+     ],
+     "diagnosis: viral wart": [
+      0.0,
+      0.0
+     ]
+    },
+    "D": {
+     "carcinoma": [
+      0.686,
+      0.7948
+     ],
+     "benign": [
+      0.0781,
+      0.1616
+     ],
+     "non-neoplastic": [
+      0.0914,
+      0.2025
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.0837,
+      0.1819
+     ],
+     "diagnosis: viral wart": [
+      0.0137,
+      0.0943
+     ]
+    },
+    "N": {
+     "carcinoma": [
+      0.8774,
+      0.9422
+     ],
+     "benign": [
+      0.1202,
+      0.2251
+     ],
+     "non-neoplastic": [
+      0.0893,
+      0.2108
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.1241,
+      0.2424
+     ],
+     "diagnosis: viral wart": [
+      0.0052,
+      0.2398
+     ]
+    }
+   },
+   "difference": {
+    "N minus A": {
+     "carcinoma": [
+      0.6945,
+      0.6518,
+      0.7492
+     ],
+     "benign": [
+      0.152,
+      0.1035,
+      0.2056
+     ],
+     "non-neoplastic": [
+      0.046,
+      0.0008,
+      0.0964
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.1588,
+      0.1048,
+      0.2174
+     ],
+     "diagnosis: viral wart": [
+      0.1141,
+      0.0052,
+      0.2398
+     ]
+    },
+    "N minus D": {
+     "carcinoma": [
+      0.1655,
+      0.1258,
+      0.2202
+     ],
+     "benign": [
+      0.0529,
+      0.0206,
+      0.0892
+     ],
+     "non-neoplastic": [
+      0.003,
+      -0.0356,
+      0.0414
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.0508,
+      0.016,
+      0.0897
+     ],
+     "diagnosis: viral wart": [
+      0.0649,
+      -0.017,
+      0.1581
+     ]
+    },
+    "D minus A": {
+     "carcinoma": [
+      0.529,
+      0.4766,
+      0.5867
+     ],
+     "benign": [
+      0.0991,
+      0.0611,
+      0.1412
+     ],
+     "non-neoplastic": [
+      0.043,
+      -0.0025,
+      0.0922
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.108,
+      0.0632,
+      0.1575
+     ],
+     "diagnosis: viral wart": [
+      0.0492,
+      0.0137,
+      0.0943
+     ]
+    }
+   },
+   "difference, patients and one drawing resampled together": {
+    "N minus A": {
+     "carcinoma": [
+      0.6945,
+      0.0,
+      1.0
+     ],
+     "benign": [
+      0.152,
+      0.0,
+      0.3883
+     ],
+     "non-neoplastic": [
+      0.046,
+      -0.197,
+      0.2576
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.1588,
+      0.0,
+      0.4124
+     ],
+     "diagnosis: viral wart": [
+      0.1141,
+      0.0,
+      0.3846
+     ]
+    },
+    "N minus D": {
+     "carcinoma": [
+      0.1655,
+      -0.1667,
+      0.75
+     ],
+     "benign": [
+      0.0529,
+      -0.08,
+      0.2286
+     ],
+     "non-neoplastic": [
+      0.003,
+      -0.1607,
+      0.1594
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.0508,
+      -0.09,
+      0.2359
+     ],
+     "diagnosis: viral wart": [
+      0.0649,
+      -0.1538,
+      0.3333
+     ]
+    },
+    "D minus A": {
+     "carcinoma": [
+      0.529,
+      0.0,
+      1.0
+     ],
+     "benign": [
+      0.0991,
+      -0.017,
+      0.337
+     ],
+     "non-neoplastic": [
+      0.043,
+      -0.2319,
+      0.2951
+     ],
+     "diagnosis: seborrheic keratosis": [
+      0.108,
+      -0.02,
+      0.3418
+     ],
+     "diagnosis: viral wart": [
+      0.0492,
+      0.0,
+      0.4
+     ]
+    }
+   }
+  }
+ },
+ "auroc of a model trained inside, carcinoma against benign": 0.9986,
+ "mark R (rare carcinoma)": {
+  "sensitivity rises when 10% are carcinoma, interval above zero": true,
+  "sensitivity rises when 5% are carcinoma, interval above zero": true,
+  "no more than 25% of benign growths called at any of the three mixes": true,
+  "no more than 20% of non-neoplastic slides called at any of the three mixes": true,
+  "result": "met"
+ },
+ "mark G (benign tumors)": {
+  "benign share falls against A, interval below zero": false,
+  "sensitivity falls by no more than 5 points": true,
+  "non-neoplastic share rises by no more than 5 points": true,
+  "result": "not informative"
+ },
+ "enough patients, and the detector carries over": [
+  true,
+  true
+ ],
+ "room for mark G": false
+}
