@@ -7,7 +7,7 @@ Read this first. It is written for whoever picks the work up next, on any comput
 | What | Where |
 |---|---|
 | The current paper | `paper/OSCC_manuscript_revised.pdf` and `.docx` |
-| Additions to the supplement (S2.14 to S2.38, Tables S20 to S57, Figures S1 to S3, TRIPOD+AI checklist) | `paper/OSCC_supplement_additions.pdf` and `.docx` |
+| Additions to the supplement (S2.14 to S2.39, Tables S20 to S60, Figures S1 to S3, TRIPOD+AI checklist) | `paper/OSCC_supplement_additions.pdf` and `.docx` |
 | The text to edit | `paper/source/MANUSCRIPT.src.md`, `paper/source/SUPPLEMENT_ADDITIONS.md` |
 | Build Word and PDF | `python3 paper/source/build.py` (needs pandoc, LibreOffice, python-docx) |
 | Plan of the analyses of 22 December, written before each was computed | `paper/analysis/PLAN_22DEC.md` |
@@ -59,3 +59,12 @@ The planned test on COBRA (both repairs for benign tumors together) missed its c
 - the authors' own sections (names, ethics, funding, interests, contributions, AI statement) and the pathologist's readings;
 - recheck volume and pages of the newest references at proof.
 Supplement generators run in this order: supp_catch.py, supp_r25.py, supp_r30.py, supp_cobra.py (all in `analysis/`), then `source/build.py`.
+
+## State on 24 December 2026, evening
+
+- Cause of the missed COBRA criterion: mostly the threshold set on ten reference slides (`paper/analysis/PLAN_24DEC.md`, R34 to R42; scripts in `paper/analysis/dec24/`).
+- The steadier form of the repairs (`tools/portability/steady.py`) was scored once on 265 new COBRA patients under `docs/portability/PLAN_SECOND.md`. Criterion R (rare carcinoma) met;
+  more benign growths called than by the label-free method. Post hoc, the ensemble on 64 tiles without any repair did as well (R42). It is in the paper (S2.39, Tables S58 to S60).
+- Open: a test on gland, hair-follicle or jaw tumors of a new laboratory. The plan for the Addis Ababa photomicrographs is fixed in the same file, `tools/portability/addis_features.py` reads them, no picture
+  has been opened. The table of patients has to be made from file names first and committed.
+- `paper/source/SUPPLEMENT_ADDITIONS.md` now holds S2.39 as text; do not rerun the older supplement generators over it.

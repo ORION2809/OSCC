@@ -1,4 +1,4 @@
-# Additions to the Supplement (sections S2.14 to S2.38, and a new S3)
+# Additions to the Supplement (sections S2.14 to S2.39, and a new S3)
 
 *To be appended to the existing Supplement (S1 to S4, Tables S1 to S19), which otherwise stands; the checklist at the end replaces its S3. Every analysis in S2.14 to S2.25 and S2.27 to S2.34 was run on 22 December 2026 on the stored features of the repository at commit 786540f, after all datasets of the main text had been scored; the plan was written before each result was seen and is in `analysis/PLAN_22DEC.md`. All of these are post hoc and descriptive; S2.26, S2.35 and S2.38 are planned tests on new slides. Sections S2.27 to S2.34 answer two critical readings of the draft; some of their figures were known when their plan was written, as it says. Operating points here average 1,000 draws of the reference images, those of S1.7 200. The scripts are in `analysis/`. The refitted method reproduced the recorded AUROC of every test set to within 0.002.*
 
@@ -750,6 +750,71 @@ At the threshold that calls 90% of the carcinomas the share of benign tumors cal
 **Reading.** The first condition failed: −11 [−29 to 2] points. The other two held (sensitivity 89% to 94%, non-neoplastic 15% and 15%). The gain lay in the adnexal tumors (−22 [−46 to −3]); epidermal tumors did not gain (1 [−14 to 14]). It came from the classifier (D minus C: −11 [−23 to −1]) and not from the additional tiles (C minus A: 0 [−11 to 11]), although both raised the AUROC. The classifier alone on 16 tiles (B minus A: −14 [−29 to −3], sensitivity −1 [−14 to 9]) would have met the three conditions; it was not the arm under test and can't take its place afterwards. Between draws of ten references the share of benign tumors called by A ranged from 11% to 44%, which is why a halving of false alarms could not be shown with confidence.
 
 **Do the two packages differ?** The carcinomas come from one package of the collection, the epidermal tumors and the non-neoplastic slides from the other. Basal cell carcinomas of the two packages (19 and 20 slides), scored by the parts that do not adapt to the collection, were compared: an AUROC of 0.5 means no difference, and beyond 0.35 to 0.65 the plan speaks of a package effect. The ensemble gave 0.566 with 16 tiles and 0.505 with 64, the benign-aware classifier 0.303 and 0.375. File data alone (width, height and size of the file, which grow with the amount of tissue on the slide) separated benign tumors against carcinoma with 0.683 [0.594–0.769]; adnexal tumors against carcinoma with 0.645 [0.521–0.754]; epidermal tumors against carcinoma with 0.742 [0.638–0.834]; adnexal tumors of the same package against carcinoma with 0.575 [0.440–0.700]; non-neoplastic against carcinoma with 0.850 [0.784–0.911]; control: basal cell carcinoma, package bcc against package ood with 0.525 [0.336–0.724]. By the plan's limits the ensemble and the 64-tile classifier show no package effect and the 16-tile classifier does: it scored basal cell carcinomas of the carcinomas' package lower. That works against sensitivity, but it could favor the 29 adnexal tumors that come from the same package. Compared with the carcinomas of that package alone they were called in 39% before and 6% after (−33 [−59 to −9] points).
+
+## S2.39 A steadier form of the two repairs, tested on further COBRA patients (analysis A34)
+
+**Why it was made.** After the test of S2.38 had missed its criterion, its slides were used to find out why, together with those of Gdańsk and SinaiU-OMP. Most of the uncertainty came from the threshold, which rests on ten reference slides. A second weakness was found on the way: where carcinoma is rare, both the label-free method (A) and the first form of the repairs (D) lose much of their sensitivity, because self-training then teaches from false positives.
+
+**The steadier form (N).** It keeps 64 tiles with their maximum and the benign-aware classifier of S2.37, and changes three things. The self-training is anchored on the ten reference slides, and the target-specific classifier's weight shrinks when few slides are confidently positive. The scores of successive steps are averaged after standardization, not as ranks, which preserves the gap between the groups. The threshold is that of the reference slides or, where the point at which a two-component mixture is even lies higher, halfway between the two. It was chosen on slides already scored and is therefore a product of development.
+
+**Record.** The plan, the list of slides, the criteria and the scoring code were committed on December 24, 2026 before any of these slides was opened (`da253f9`; on the machine that read them `42b4699`), again in commits that were not public. The plan recorded the expectation that false alarms on epidermal growths would not fall. There was one scoring run.
+
+**Slides.** 265 slides of 265 patients, none of them in the first list, chosen from the tables and report conclusions alone: 80 squamous cell carcinomas, 105 benign growths (89 seborrheic keratoses, 16 viral warts) and 80 non-neoplastic biopsies. All 265 were read. The laboratory is the one whose other slides had helped to choose the steadier form, so the test speaks for new patients, not for a new laboratory.
+
+**Criterion R.** At 10% and at 5% carcinoma the sensitivity of N exceeds that of A, with intervals above zero; at none of three mixes (as collected, 10%, 5%) does N call more than 25% of benign growths or 20% of non-neoplastic slides. **Result: met.** A second criterion, fewer false alarms than A on benign tumors, was planned for another collection and only computed here. It is not informative, because A calls 5% of these growths, below the 15% that the plan required.
+
+**The intervals differ from those of S2.38.** There, patients and one draw of the reference slides were resampled together. Here, the criterion uses patients alone, each slide standing for the share of 400 draws in which it was called, so the interval speaks of the average over draws. The plan said so beforehand. The stricter interval is given beside it. By that one the gain in sensitivity is not shown at any mix.
+
+**Table S58. Share called carcinoma, in percent, mean over 400 draws of ten reference slides and, in the rarer mixes, of the carcinomas.** The two ensembles use the threshold rule of A. They were not part of the plan's comparison (post hoc).
+
+| Slides | A: label-free method | D: first form | N: steadier form | Ensemble, 16 tiles | Ensemble, 64 tiles and maximum |
+|---|---|---|---|---|---|
+| **As collected** | | | | | |
+| Squamous cell carcinoma (sensitivity) | 81 | 85 | 95 | 84 | 94 |
+| Benign growths | 5 | 8 | 13 | 10 | 15 |
+| Non-neoplastic skin | 13 | 15 | 13 | 13 | 15 |
+| **10% carcinoma** | | | | | |
+| Squamous cell carcinoma (sensitivity) | 53 | 78 | 94 | 75 | 92 |
+| Benign growths | 3 | 12 | 18 | 8 | 15 |
+| Non-neoplastic skin | 11 | 15 | 15 | 13 | 15 |
+| **5% carcinoma** | | | | | |
+| Squamous cell carcinoma (sensitivity) | 21 | 74 | 91 | 62 | 89 |
+| Benign growths | 2 | 12 | 17 | 6 | 14 |
+| Non-neoplastic skin | 10 | 14 | 15 | 12 | 15 |
+
+**Table S59. Differences in percentage points [95% interval].**
+
+| Slides | N − A, patients resampled (**criterion**) | N − A, patients and one draw resampled | N − D, patients resampled | N − ensemble of 64 tiles, patients resampled (post hoc) |
+|---|---|---|---|---|
+| **As collected** | | | | |
+| Squamous cell carcinoma (sensitivity) | 14 [9 to 20] | 14 [−1 to 35] | 10 [6 to 14] | 1 [−1 to 3] |
+| Benign growths | 8 [4 to 12] | 8 [−2 to 24] | 5 [3 to 8] | −2 [−4 to 1] |
+| Non-neoplastic skin | 0 [−3 to 3] | 0 [−13 to 14] | −2 [−5 to 2] | −1 [−5 to 2] |
+| **10% carcinoma** | | | | |
+| Squamous cell carcinoma (sensitivity) | 40 [34 to 47] | 40 [0 to 92] | 16 [11 to 21] | 2 [0 to 4] |
+| Benign growths | 15 [10 to 20] | 15 [0 to 38] | 6 [3 to 9] | 3 [0 to 6] |
+| Non-neoplastic skin | 4 [0 to 8] | 4 [−13 to 22] | 0 [−4 to 4] | 0 [−3 to 3] |
+| **5% carcinoma** | | | | |
+| Squamous cell carcinoma (sensitivity) | 69 [65 to 75] | 69 [0 to 100] | 17 [13 to 22] | 2 [0 to 4] |
+| Benign growths | 15 [10 to 21] | 15 [0 to 39] | 5 [2 to 9] | 3 [0 to 6] |
+| Non-neoplastic skin | 5 [0 to 10] | 5 [−20 to 26] | 0 [−4 to 4] | 0 [−3 to 3] |
+
+Between the tenth and the ninetieth percentile of draws, sensitivity ranged as follows. As collected: A 66% to 98%, D 68% to 99%, N 90% to 99%; 10% carcinoma: A 14% to 86%, D 48% to 100%, N 86% to 100%; 5% carcinoma: A 0% to 50%, D 30% to 100%, N 80% to 100%. The AUROC of N against benign growths was 0.983, 0.980 and 0.979 at the three mixes, that of A 0.978, 0.960 and 0.882. A model trained inside the collection reached 0.999. The whole run was repeated on a second computer and gave the same shares.
+
+**What the repairs contributed.** Criterion R compared N with A, which was already known to fail when carcinoma is rare. The ensemble on 64 tiles, without any self-training and without the benign-aware classifier, is the harder comparison, and it did as well: N differed from it by 1 to 2 points in sensitivity and by −2 to 3 points on benign growths. On these slides, the gain over A thus came from reading more tiles and from not letting the method teach itself. Table S60 shows where the benign-aware classifier does add something: on the slides of development, which include adnexal, salivary and jaw tumors, it lowered the share of benign tumors called, at a cost in sensitivity in Gdańsk.
+
+**Table S60. Development only: squamous cell carcinoma / benign tumors / non-neoplastic slides called carcinoma, in percent, mean over 60 draws.**
+
+| Slides already scored; share of carcinoma | Ensemble, 16 tiles | A: label-free method | Ensemble, 64 tiles | 64 tiles, anchored, no classifier for benign tumors | D: first form | N: steadier form |
+|---|---|---|---|---|---|---|
+| COBRA, first list, as collected | 84 / 29 / 15 | 87 / 22 / 15 | 94 / 34 / 14 | 97 / 27 / 13 | 93 / 12 / 13 | 96 / 13 / 11 |
+| the same, 10% | 83 / 31 / 16 | 78 / 27 / 17 | 96 / 38 / 17 | 96 / 36 / 16 | 86 / 15 / 17 | 96 / 26 / 15 |
+| the same, 5% | 84 / 30 / 15 | 71 / 26 / 16 | 95 / 38 / 15 | 95 / 37 / 15 | 82 / 14 / 16 | 96 / 27 / 15 |
+| Gdańsk, as collected | 70 / 19 / 11 | 75 / 26 / 12 | 85 / 16 / 13 | 86 / 13 / 8 | 69 / 2 / 12 | 77 / 4 / 9 |
+| the same, 10% | 63 / 16 / 8 | 44 / 19 / 9 | 80 / 15 / 11 | 80 / 15 / 10 | 21 / 1 / 9 | 64 / 3 / 10 |
+| the same, 5% | 63 / 19 / 12 | 31 / 18 / 12 | 78 / 15 / 12 | 78 / 15 / 12 | 8 / 1 / 8 | 56 / 4 / 11 |
+
+**Reading.** For a laboratory in which carcinoma is rare, the safest reading of these figures is to take the ensemble on many tiles and to leave out self-training. The benign-aware classifier is worth its cost only where gland, hair-follicle or jaw tumors are expected, and this has been shown in development alone and, for one tumor type, in dogs (S2.35).
 
 ## S3. TRIPOD+AI checklist, revised (replaces S3)
 
