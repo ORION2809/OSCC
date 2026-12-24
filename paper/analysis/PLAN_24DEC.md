@@ -50,3 +50,28 @@ Gdansk 77/5/10 against 74/26/12; SinaiU-OMP 94/46/8 against 97/69/14; COBRA 96/1
 Not better than the earlier repair on benign tumors themselves; in COBRA the interval against A still includes zero (-9 points [-28 to 6]).
 COBRA as a further benign teacher (R36, in R37 and R38): no gain. Known benign tumors of the laboratory's own (R40), 20 of them with a third of the weight: SinaiU-OMP 46 to 37% (ameloblastoma 66 to 59%), COBRA 13 to 12%, Gdansk
 unchanged, sensitivity unchanged. Used for the threshold as well, they bring SinaiU-OMP to 12% and ameloblastoma to 24%, but at a sensitivity of 78% instead of 94%.
+
+## R41, development slides, written after computing (24 December, evening)
+
+Which part of the steadier fix does what (60 drawings; carcinoma / benign / non-neoplastic called carcinoma, %):
+
+| Slides, share of carcinoma | Ensemble, 16 tiles | A | Ensemble, 64 tiles and maximum | the same, anchored, no benign classifier | D | N |
+|---|---|---|---|---|---|---|
+| COBRA first list, as collected | 84/29/15 | 87/22/15 | 94/34/14 | 97/27/13 | 93/12/13 | 96/13/11 |
+| 10% | 83/31/16 | 78/27/17 | 96/38/17 | 96/36/16 | 86/15/17 | 96/26/15 |
+| 5% | 84/30/15 | 71/26/16 | 95/38/15 | 95/37/15 | 82/14/16 | 96/27/15 |
+| Gdansk, as collected | 70/19/11 | 75/26/12 | 85/16/13 | 86/13/8 | 69/2/12 | 77/4/9 |
+| 10% | 63/16/8 | 44/19/9 | 80/15/11 | 80/15/10 | 21/1/9 | 64/3/10 |
+| 5% | 63/19/12 | 31/18/12 | 78/15/12 | 78/15/12 | 8/1/8 | 56/4/11 |
+
+The sensitivity comes from reading 64 tiles and from not self-training where carcinoma is rare. What the benign-aware part adds is fewer
+benign tumors called, at a cost in sensitivity in Gdansk. The comparison of mark R, against A, does not show this.
+
+## R42, post hoc on the second COBRA list: written before it is computed
+
+The second COBRA test compared N with A and D only. The fairer yardstick for a sensitivity gain is the ensemble on 64 tiles with their maximum,
+which has no self-training and no benign classifier. It is no new version of the fix, it was computed inside the scoring run and not printed. It
+is now scored with the same drawings and the same threshold rule as A (the reference threshold), and so is the ensemble on 16 tiles. Reported as
+post hoc, whichever way it falls: N minus ensemble (64 tiles) for carcinoma, benign and non-neoplastic slides at the three mixes, with the
+same two intervals. Nothing is chosen with it, the verdicts of the plan stand. The run also recomputes A, D and N, to check that the
+result can be reproduced on another computer.
