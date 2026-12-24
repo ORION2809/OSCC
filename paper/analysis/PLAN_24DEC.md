@@ -42,3 +42,11 @@ R40 Known benign tumors of the laboratory's own, still no carcinoma label. Besid
     "not carcinoma" in the self-training of R39's choice: with the same weight as any other image, or with a third of the weight of the negatives. Threshold unchanged, and also: not below the mean plus 1.28 SD
     of the known benign tumors' own out-of-fold scores. 40 draws; known cases left out of the scoring. Read-outs as R39b, ameloblastoma apart. Benign tumors of the target laboratory are known by diagnosis from
     its archive, as the ten references are. Same choice rule against R39's choice.
+
+## Results, 24 December, 13:00 IST (development only)
+Cause (R34): no excess of epidermal tumors over inflamed skin in any arm of COBRA (15% each); the threshold is built to call about 10 to 15% of all non-carcinoma; ten references carry about 60% of the variance of D minus A.
+Choice (R39): two judges with the anchored step, scores averaged unranked, threshold halfway between the reference threshold and the mixture's even point. Against the label-free method A, sensitivity / benign / non-neoplastic:
+Gdansk 77/5/10 against 74/26/12; SinaiU-OMP 94/46/8 against 97/69/14; COBRA 96/13/11 against 89/23/16; TissueNet 94/-/13 against 89/-/15; CPTAC 98/-/6 against 98/-/14. With 5 and 10% carcinoma far better than A.
+Not better than the earlier repair on benign tumors themselves; in COBRA the interval against A still includes zero (-9 points [-28 to 6]).
+COBRA as a further benign teacher (R36, in R37 and R38): no gain. Known benign tumors of the laboratory's own (R40), 20 of them with a third of the weight: SinaiU-OMP 46 to 37% (ameloblastoma 66 to 59%), COBRA 13 to 12%, Gdansk
+unchanged, sensitivity unchanged. Used for the threshold as well, they bring SinaiU-OMP to 12% and ameloblastoma to 24%, but at a sensitivity of 78% instead of 94%.
