@@ -1,0 +1,555 @@
+[
+{
+"id": "PMC10112079",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 2,
+"um": [
+0.1224,
+0.1125
+],
+"tiles": 2
+},
+{
+"id": "PMC10377094",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 2,
+"um": [
+0.9458,
+0.8948
+],
+"tiles": 4
+},
+{
+"id": "PMC2612977",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"panels": 1,
+"um": [
+0.5714
+],
+"tiles": 5
+},
+{
+"id": "PMC2674456",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+1.0362
+],
+"tiles": 12
+},
+{
+"id": "PMC2800876",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"panels": 1,
+"um": [
+0.7018
+],
+"tiles": 9
+},
+{
+"id": "PMC2807541",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+1.0754
+],
+"tiles": 12
+},
+{
+"id": "PMC3582936",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"panels": 1,
+"um": [
+0.9637
+],
+"tiles": 6
+},
+{
+"id": "PMC3662925",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"panels": 1,
+"um": [
+0.7806
+],
+"tiles": 2
+},
+{
+"id": "PMC3892654",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+1.0473
+],
+"tiles": 8
+},
+{
+"id": "PMC3927338",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+0.6559
+],
+"tiles": 4
+},
+{
+"id": "PMC4029256",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichoepithelioma",
+"panels": 1,
+"um": [
+1.0372
+],
+"tiles": 12
+},
+{
+"id": "PMC4155959",
+"group": "benign",
+"site": "",
+"diagnosis": "Desmoplastic trichilemmoma",
+"panels": 2,
+"um": [
+0.4601,
+0.8032
+],
+"tiles": 17
+},
+{
+"id": "PMC4196284",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 2,
+"um": [
+0.265,
+0.3485
+],
+"tiles": 2
+},
+{
+"id": "PMC4211221",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+0.4664
+],
+"tiles": 2
+},
+{
+"id": "PMC4339831",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"panels": 2,
+"um": [
+0.4,
+0.7727
+],
+"tiles": 2
+},
+{
+"id": "PMC4352436",
+"group": "cyst",
+"site": "",
+"diagnosis": "Median raphe cyst",
+"panels": 1,
+"um": [
+0.3605
+],
+"tiles": 2
+},
+{
+"id": "PMC4560541",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichofolliculoma",
+"panels": 4,
+"um": [
+0.3018,
+0.4487,
+0.6342,
+0.1785
+],
+"tiles": 9
+},
+{
+"id": "PMC4578120",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+0.8876
+],
+"tiles": 11
+},
+{
+"id": "PMC4872925",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"panels": 1,
+"um": [
+1.0624
+],
+"tiles": 13
+},
+{
+"id": "PMC4989541",
+"group": "carcinoma",
+"site": "mouth or throat, and skin",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 2,
+"um": [
+0.248,
+0.3054
+],
+"tiles": 2
+},
+{
+"id": "PMC4989568",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 2,
+"um": [
+0.4058,
+0.2222
+],
+"tiles": 3
+},
+{
+"id": "PMC5121571",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+0.7583
+],
+"tiles": 12
+},
+{
+"id": "PMC5139838",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 2,
+"um": [
+0.6782,
+0.7355
+],
+"tiles": 3
+},
+{
+"id": "PMC5406803",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+0.8455
+],
+"tiles": 14
+},
+{
+"id": "PMC5414439",
+"group": "benign",
+"site": "",
+"diagnosis": "Hidradenoma papilliferum",
+"panels": 1,
+"um": [
+0.8462
+],
+"tiles": 6
+},
+{
+"id": "PMC5556742",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"panels": 1,
+"um": [
+0.9736
+],
+"tiles": 13
+},
+{
+"id": "PMC5647852",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine spiradenoma",
+"panels": 1,
+"um": [
+0.8076
+],
+"tiles": 12
+},
+{
+"id": "PMC5674711",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"panels": 1,
+"um": [
+0.7839
+],
+"tiles": 8
+},
+{
+"id": "PMC6031952",
+"group": "cyst",
+"site": "",
+"diagnosis": "Steatocystomas",
+"panels": 1,
+"um": [
+1.063
+],
+"tiles": 6
+},
+{
+"id": "PMC6306603",
+"group": "benign",
+"site": "",
+"diagnosis": "Benign chondroid syringoma",
+"panels": 1,
+"um": [
+0.8052
+],
+"tiles": 9
+},
+{
+"id": "PMC6311229",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+1.0379
+],
+"tiles": 2
+},
+{
+"id": "PMC6421909",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+0.9328
+],
+"tiles": 16
+},
+{
+"id": "PMC6852818",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+0.9104
+],
+"tiles": 16
+},
+{
+"id": "PMC6941837",
+"group": "cyst",
+"site": "",
+"diagnosis": "Steatocystomas",
+"panels": 1,
+"um": [
+1.0269
+],
+"tiles": 3
+},
+{
+"id": "PMC6957034",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+0.5727
+],
+"tiles": 6
+},
+{
+"id": "PMC7247623",
+"group": "cyst",
+"site": "",
+"diagnosis": "Median raphe cyst",
+"panels": 1,
+"um": [
+0.7914
+],
+"tiles": 6
+},
+{
+"id": "PMC7269303",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 3,
+"um": [
+0.8018,
+0.9785,
+0.6606
+],
+"tiles": 16
+},
+{
+"id": "PMC7402879",
+"group": "cyst",
+"site": "",
+"diagnosis": "Pilar cyst",
+"panels": 1,
+"um": [
+0.9484
+],
+"tiles": 15
+},
+{
+"id": "PMC7691066",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+0.9709
+],
+"tiles": 12
+},
+{
+"id": "PMC7933721",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+0.5871
+],
+"tiles": 4
+},
+{
+"id": "PMC7992576",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"panels": 1,
+"um": [
+0.7304
+],
+"tiles": 4
+},
+{
+"id": "PMC8272494",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+0.4399
+],
+"tiles": 4
+},
+{
+"id": "PMC8531791",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+1.0366
+],
+"tiles": 6
+},
+{
+"id": "PMC8883970",
+"group": "benign",
+"site": "",
+"diagnosis": "Dermal duct tumor",
+"panels": 1,
+"um": [
+0.7355
+],
+"tiles": 12
+},
+{
+"id": "PMC9205272",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+1.0296
+],
+"tiles": 6
+},
+{
+"id": "PMC9364461",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"panels": 1,
+"um": [
+1.0041
+],
+"tiles": 11
+},
+{
+"id": "PMC9596167",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"panels": 2,
+"um": [
+0.8789,
+0.8301
+],
+"tiles": 12
+},
+{
+"id": "PMC9718607",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"panels": 1,
+"um": [
+0.628
+],
+"tiles": 4
+},
+{
+"id": "PMC9902027",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"panels": 1,
+"um": [
+0.7148
+],
+"tiles": 5
+}
+]

@@ -1,0 +1,69 @@
+{
+ "pictures, by group and why left out": {
+  "benign": {
+   "caption does not name H&E": 98,
+   "kept": 312,
+   "caption names another stain or method": 73,
+   "caption or title names a cancer": 42,
+   "licence unclear": 4,
+   "the diagnosis is in neither caption nor title": 2
+  },
+  "cyst": {
+   "kept": 110,
+   "caption names another stain or method": 13,
+   "caption does not name H&E": 15,
+   "caption or title names a cancer": 5,
+   "licence unclear": 1
+  },
+  "carcinoma": {
+   "caption does not name H&E": 467,
+   "caption names another stain or method": 362,
+   "kept": 294,
+   "caption names another state of the tissue": 247,
+   "another organ": 159,
+   "licence unclear": 17
+  }
+ },
+ "articles left out": {
+  "picture shared with another article or another kind of diagnosis": 71,
+  "article in two of the groups": 4
+ },
+ "articles kept": {
+  "carcinoma": 177,
+  "benign": 175,
+  "cyst": 74
+ },
+ "carcinoma by site": {
+  "mouth or throat": 82,
+  "site not named": 46,
+  "skin": 41,
+  "mouth or throat, and skin": 8
+ },
+ "benign by diagnosis": {
+  "Pilomatricoma": 19,
+  "Trichoepithelioma": 12,
+  "Eccrine Poroma": 20,
+  "Syringoma": 32,
+  "Pilomatrixoma": 19,
+  "Hidradenoma papilliferum": 12,
+  "Fibrofolliculoma": 3,
+  "Eccrine spiradenoma": 6,
+  "Syringocystadenoma papilliferum": 17,
+  "Trichoadenoma": 1,
+  "Cutaneous lymphadenoma": 3,
+  "Desmoplastic trichilemmoma": 3,
+  "Tumor of follicular infundibulum": 1,
+  "Eccrine acrospiroma": 2,
+  "Syringofibroadenoma": 6,
+  "Trichofolliculoma": 4,
+  "Hidroacanthoma simplex": 1,
+  "Acanthoma, Pilar Sheath": 1,
+  "Sebaceoma": 4,
+  "Desmoplastic Trichoepithelioma": 2,
+  "Adenoma, Sweat Gland": 1,
+  "Benign chondroid syringoma": 2,
+  "Trichilemmoma": 2,
+  "Eccrine papillary adenoma": 1,
+  "Dermal duct tumor": 1
+ }
+}

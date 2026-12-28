@@ -1,0 +1,30 @@
+   scale read on 50 of 243 pictures, 270s
+   scale read on 100 of 243 pictures, 540s
+   scale read on 150 of 243 pictures, 805s
+   scale read on 200 of 243 pictures, 1068s
+   scale read on 243 of 243 pictures, 1298s
+   small panels: scale read on 50 of 318
+   small panels: scale read on 100 of 318
+   small panels: scale read on 150 of 318
+   small panels: scale read on 200 of 318
+   small panels: scale read on 250 of 318
+   small panels: scale read on 300 of 318
+   small panels: scale read on 318 of 318
+   features of 40 of 75 pictures, 736s
+   features of 75 of 75 pictures, 1989s
+{
+ "panels": 561,
+ "no scale": 18,
+ "outside (0.1, 1.1)": 468,
+ "articles usable": {
+  "carcinoma": 25,
+  "benign": 18,
+  "cyst": 6
+ },
+ "carcinoma by site": {
+  "mouth or throat": 16,
+  "site not named": 5,
+  "skin": 3,
+  "mouth or throat, and skin": 1
+ }
+}

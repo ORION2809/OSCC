@@ -1,0 +1,16 @@
+{
+ "panels": 561,
+ "no scale": 18,
+ "outside (0.1, 1.1)": 468,
+ "articles usable": {
+  "carcinoma": 25,
+  "benign": 18,
+  "cyst": 6
+ },
+ "carcinoma by site": {
+  "mouth or throat": 16,
+  "site not named": 5,
+  "skin": 3,
+  "mouth or throat, and skin": 1
+ }
+}

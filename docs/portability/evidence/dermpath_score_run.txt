@@ -1,0 +1,108 @@
+16 tiles: read by every classifier
+{
+ "articles": {
+  "carcinoma": 25,
+  "benign": 18,
+  "cyst": 6
+ },
+ "carcinoma against benign": {
+  "articles": [
+   25,
+   18
+  ],
+  "auroc": {
+   "P": [
+    0.7778,
+    0.6267,
+    0.9067
+   ],
+   "Q": [
+    0.8133,
+    0.6711,
+    0.9333
+   ],
+   "judges alone": [
+    0.7711,
+    0.62,
+    0.8978
+   ],
+   "A": [
+    0.8067,
+    0.6644,
+    0.9267
+   ]
+  },
+  "Q minus P": [
+   0.0356,
+   -0.04,
+   0.1222
+  ],
+  "judges alone minus P": [
+   -0.0067,
+   -0.1489,
+   0.1311
+  ]
+ },
+ "carcinoma against cysts": null,
+ "skin carcinoma against benign": null,
+ "mouth or throat carcinoma against benign": {
+  "articles": [
+   16,
+   18
+  ],
+  "auroc": {
+   "P": [
+    0.8056,
+    0.625,
+    0.9479
+   ],
+   "Q": [
+    0.8125,
+    0.6389,
+    0.9514
+   ],
+   "judges alone": [
+    0.7535,
+    0.5729,
+    0.9028
+   ],
+   "A": [
+    0.7986,
+    0.6181,
+    0.941
+   ]
+  },
+  "Q minus P": [
+   0.0069,
+   -0.0833,
+   0.1042
+  ],
+  "judges alone minus P": [
+   -0.0521,
+   -0.2083,
+   0.1007
+  ]
+ },
+ "by diagnosis": {
+  "Benign chondroid syringoma": null,
+  "Dermal duct tumor": null,
+  "Desmoplastic trichilemmoma": null,
+  "Eccrine Poroma": null,
+  "Eccrine spiradenoma": null,
+  "Hidradenoma papilliferum": null,
+  "Pilomatricoma": null,
+  "Pilomatrixoma": null,
+  "Syringocystadenoma papilliferum": null,
+  "Syringoma": null,
+  "Trichoepithelioma": null,
+  "Trichofolliculoma": null
+ },
+ "median scale at most 0.6 um per pixel": null,
+ "auroc of a model trained inside, carcinoma against benign": 0.8844,
+ "mark S": {
+  "1. Q above P, interval above zero": false,
+  "2. by at least 0.03": true,
+  "able to tell": false,
+  "result": "not informative"
+ }
+}
