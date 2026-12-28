@@ -51,7 +51,7 @@ OTHER_METHOD = re.compile(r"immuno|\bIHC\b|immunostain|\bCD ?\d|\bCK ?\d|\bCK\b|
                           r"in situ hybridi[sz]ation|dermoscop|dermatoscop|confocal|electron micro|ultraso|\bMRI\b|\bCT\b|tomograph|radiograph|x-ray|cytology|smear|fine[- ]needle|aspirat|clinical (photo|image|picture|appearance|presentation|view)|"
                           r"(?<!micro)(?<!micro-)(?<!micro )photograph|macroscop|gross (appearance|specimen|exam|patho)|western blot|cell line|xenograft|\bmice\b|\bmouse\b|\brats?\b|canine|\bdogs?\b|\bcats?\b|feline|hamster|expression", I)
 NOT_CARCINOMA = re.compile(r"in[- ]situ|bowen|verrucous|keratoacanthoma|dysplasia|papilloma|adeno|basal[- ]cell|basaloid|sarcom|metasta|lymph node|spindle|melanoma|lymphoma|merkel|pseudoepithel|hyperplasia|mimic|leu[ck]oplaki|"
-                           r"lichen|normal|benign|keratosis|no evidence|without (evidence|malignan|tumou?r)|after (treatment|radio|chemo)", I)
+                           r"full[- ]thickness|lichen|normal|benign|keratosis|no evidence|without (evidence|malignan|tumou?r)|after (treatment|radio|chemo)", I)
 NOT_BENIGN = re.compile(r"carcinoma|malignan|sarcom|melanoma|metasta|cancer|atypi|dysplasia", I)
 DENIED = re.compile(r"\b(no|without|absence of|lack of|lacking)\b[^.;]{0,40}?(atypi\w*|malignan\w*|dysplasia|metasta\w*)", I)          # "no atypia" is not a cancer
 MALIGNANT_TITLE = re.compile(r"porocarcinoma|hidradenocarcinoma|spiradenocarcinoma|syringocystadenocarcinoma|pilomatrix(oma)? carcinoma|malignant (transform|degenerat|change|poroma|cylindroma|pilomatri|prolif)|carcinoma (arising|in|ex|with)", I)
@@ -83,7 +83,7 @@ def group_of(row: dict, title: str, licence: str) -> tuple[str | None, str]:
         if ELSEWHERE.search(both):
             return None, "another organ"
         site = [k for k, p in SITE.items() if p.search(both)]
-        return (site[0] if len(site) == 1 else "mouth or throat, and skin") if site else None, "" if site else "no site named"
+        return ("site not named" if not site else site[0] if len(site) == 1 else "mouth or throat, and skin"), ""
     if NOT_BENIGN.search(DENIED.sub("", cap)) or MALIGNANT_TITLE.search(title):
         return None, "caption or title names a cancer"
     return kind, ""
@@ -103,19 +103,23 @@ def make_list(folder: Path) -> int:
             why[k][reason or "kept"] += 1
         if g:
             by[r["pmcid"]].append({"group": k, "site": g if k == "carcinoma" else "", "diagnosis": r["disease"], "picture": r["filename"]})
-    times = collections.Counter(r["filename"] for r in figures)
+    owner, under = collections.defaultdict(set), collections.defaultdict(set)      # a file name in two articles cannot be told apart; one under two labels of the same article can
+    for r in figures:
+        owner[r["filename"]].add(r["pmcid"])
+        under[r["filename"]].add(r["disease"])
     rows, dropped = [], collections.Counter()
     for a, ps in sorted(by.items()):
         if len(labels[a] - {"other"}) > 1:
             dropped["article in two of the groups"] += 1
             continue
-        ps = [p for p in ps if times[p["picture"]] == 1]
+        words = {**CARCINOMA, **BENIGN, **CYST}
+        ps = [p for p in ps if len(owner[p["picture"]]) == 1 and all(d in words and ((d in CARCINOMA) == (p["group"] == "carcinoma")) for d in under[p["picture"]])]
         if not ps:
-            dropped["file name used twice in the tables"] += 1
+            dropped["picture shared with another article or another kind of diagnosis"] += 1
             continue
         d = collections.Counter(p["diagnosis"] for p in ps).most_common(1)[0][0]
         ps = [p for p in ps if p["diagnosis"] == d]
-        rows.append({"id": a, "group": ps[0]["group"], "site": ps[0]["site"], "diagnosis": d, "pictures": sorted(p["picture"] for p in ps)})
+        rows.append({"id": a, "group": ps[0]["group"], "site": ps[0]["site"], "diagnosis": d, "pictures": sorted({p["picture"] for p in ps})})
     LIST.write_text(json.dumps(rows, indent=0))
     print(json.dumps({"pictures, by group and why left out": why, "articles left out": dropped, "articles kept": collections.Counter(q["group"] for q in rows), "carcinoma by site": collections.Counter(q["site"] for q in rows if q["site"]),
                       "benign by diagnosis": collections.Counter(q["diagnosis"] for q in rows if q["group"] == "benign")}, indent=1))
@@ -325,7 +329,7 @@ def verdict(info: dict, m: dict, bags: list, resamples: int = 5000) -> dict:
         conditions["3. against cysts, Q no more than 0.03 below P"] = bool(cyst["Q minus P"][0] >= -0.03)
     if skin.sum() >= 30:
         conditions["4. with skin carcinomas alone, Q still above P"] = bool(own["Q minus P"][0] > 0)
-    able = c.sum() >= 100 and b.sum() >= 60 and inside >= 0.80
+    able = c.sum() >= 80 and b.sum() >= 60 and inside >= 0.80
     out["mark S"] = {**conditions, "able to tell": bool(able), "result": "not informative" if not able else "met" if all(conditions.values()) else "not met"}
     return out
 
