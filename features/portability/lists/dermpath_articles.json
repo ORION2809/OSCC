@@ -1,0 +1,3988 @@
+[
+{
+"id": "PMC10018444",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0015-00000034954-i02.jpg"
+]
+},
+{
+"id": "PMC10024566",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"PAMJ-43-208-g006.jpg"
+]
+},
+{
+"id": "PMC10043652",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"IJD-67-807-g002.jpg",
+"IJD-67-807-g005.jpg"
+]
+},
+{
+"id": "PMC10046013",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cancers-15-01645-g001.jpg",
+"cancers-15-01645-g002.jpg",
+"cancers-15-01645-g003.jpg"
+]
+},
+{
+"id": "PMC10046979",
+"group": "cyst",
+"site": "",
+"diagnosis": "Epidermal inclusion cyst",
+"pictures": [
+"diagnostics-13-01204-g012.jpg"
+]
+},
+{
+"id": "PMC10075344",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichoepithelioma",
+"pictures": [
+"IJT-14-221-g003.jpg"
+]
+},
+{
+"id": "PMC10112079",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-26-598-g001.jpg",
+"JOMFP-26-598-g002.jpg"
+]
+},
+{
+"id": "PMC10122175",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"cureus-0015-00000036563-i02.jpg"
+]
+},
+{
+"id": "PMC10126865",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"amjcaserep-24-e939411-g003.jpg"
+]
+},
+{
+"id": "PMC10132855",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"cureus-0015-00000036763-i13.jpg"
+]
+},
+{
+"id": "PMC10170660",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"jomr-14-e5-g005.jpg"
+]
+},
+{
+"id": "PMC10186057",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"ABR-12-71-g001.jpg"
+]
+},
+{
+"id": "PMC10193881",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0015-00000037762-i04.jpg"
+]
+},
+{
+"id": "PMC10202599",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"CRIPA2023-3378044.002.jpg"
+]
+},
+{
+"id": "PMC10238167",
+"group": "cyst",
+"site": "",
+"diagnosis": "Pilar cyst",
+"pictures": [
+"cureus-0015-00000038508-i13.jpg"
+]
+},
+{
+"id": "PMC10259689",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0015-00000038898-i01.jpg"
+]
+},
+{
+"id": "PMC10259728",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0015-00000038941-i02.jpg"
+]
+},
+{
+"id": "PMC10266695",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"cureus-0015-00000039043-i02.jpg",
+"cureus-0015-00000039043-i03.jpg"
+]
+},
+{
+"id": "PMC10305896",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"JCytol-40-88-g001.jpg",
+"JCytol-40-88-g004.jpg"
+]
+},
+{
+"id": "PMC10317080",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"cureus-0015-00000039909-i04.jpg"
+]
+},
+{
+"id": "PMC10338572",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"403_2023_2537_Fig2_HTML.jpg",
+"403_2023_2537_Fig3_HTML.jpg",
+"403_2023_2537_Fig4_HTML.jpg"
+]
+},
+{
+"id": "PMC10362784",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0015-00000040794-i06.jpg"
+]
+},
+{
+"id": "PMC10377094",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"biomolecules-13-01090-g002.jpg"
+]
+},
+{
+"id": "PMC10403008",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"medi-102-e33797-g001.jpg"
+]
+},
+{
+"id": "PMC10471809",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"UA-15-337-g003.jpg"
+]
+},
+{
+"id": "PMC10474610",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0015-00000042887-i01.jpg"
+]
+},
+{
+"id": "PMC10499289",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"AMS-13-98-g004.jpg"
+]
+},
+{
+"id": "PMC10505832",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"cureus-0015-00000043736-i03.jpg"
+]
+},
+{
+"id": "PMC10513981",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"12105_2023_1571_Fig1_HTML.jpg"
+]
+},
+{
+"id": "PMC10514022",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"12105_2023_1557_Fig3_HTML.jpg"
+]
+},
+{
+"id": "PMC2584079",
+"group": "benign",
+"site": "",
+"diagnosis": "Hidradenoma papilliferum",
+"pictures": [
+"1757-1626-1-282-1.jpg",
+"1757-1626-1-282-2.jpg",
+"1757-1626-1-282-3.jpg",
+"1757-1626-1-282-4.jpg"
+]
+},
+{
+"id": "PMC2612977",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"IndianJOphthalmol-56-509-g003.jpg",
+"IndianJOphthalmol-56-509-g004.jpg"
+]
+},
+{
+"id": "PMC2629673",
+"group": "benign",
+"site": "",
+"diagnosis": "Fibrofolliculoma",
+"pictures": [
+"kjo-21-169-g002.jpg"
+]
+},
+{
+"id": "PMC2636049",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"IndianJOphthalmol-56-83-g002.jpg"
+]
+},
+{
+"id": "PMC2637255",
+"group": "cyst",
+"site": "",
+"diagnosis": "Hidrocystoma",
+"pictures": [
+"1757-1626-2-79-3.jpg"
+]
+},
+{
+"id": "PMC2674456",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"1745-6673-4-7-3.jpg"
+]
+},
+{
+"id": "PMC2733970",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine spiradenoma",
+"pictures": [
+"jkms-21-172-g002.jpg",
+"jkms-21-172-g003.jpg"
+]
+},
+{
+"id": "PMC2798670",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JO2009-310132.002.jpg"
+]
+},
+{
+"id": "PMC2800876",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"IJD-54-65-g002.jpg",
+"IJD-54-65-g006.jpg"
+]
+},
+{
+"id": "PMC2807541",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"12105_2008_93_Fig1_HTML.jpg"
+]
+},
+{
+"id": "PMC2840921",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"JCAS-02-36-g002.jpg"
+]
+},
+{
+"id": "PMC2956952",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"pictures": [
+"JCAS-3-111-g002.jpg"
+]
+},
+{
+"id": "PMC3004393",
+"group": "benign",
+"site": "",
+"diagnosis": "Hidradenoma papilliferum",
+"pictures": [
+"DRP2010-709371.003.jpg",
+"DRP2010-709371.005.jpg"
+]
+},
+{
+"id": "PMC3051306",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"IJD-55-390-g001.jpg"
+]
+},
+{
+"id": "PMC3083527",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"JCytol-28-1-g003.jpg",
+"JCytol-28-1-g006.jpg"
+]
+},
+{
+"id": "PMC3088931",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"IJD-56-33-g004.jpg"
+]
+},
+{
+"id": "PMC3129122",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"IJT-3-31-g002.jpg",
+"IJT-3-31-g004.jpg"
+]
+},
+{
+"id": "PMC3148539",
+"group": "benign",
+"site": "",
+"diagnosis": "Hidradenoma papilliferum",
+"pictures": [
+"jbc-14-153-g003.jpg"
+]
+},
+{
+"id": "PMC3169502",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"pictures": [
+"1758-3284-3-36-1.jpg",
+"1758-3284-3-36-2.jpg"
+]
+},
+{
+"id": "PMC3173382",
+"group": "carcinoma",
+"site": "mouth or throat, and skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"1752-1947-5-396-3.jpg"
+]
+},
+{
+"id": "PMC3173968",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"CRIM2011-589680.003.jpg",
+"CRIM2011-589680.004.jpg",
+"CRIM2011-589680.005.jpg"
+]
+},
+{
+"id": "PMC3188722",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"jgo-22-211-g001.jpg"
+]
+},
+{
+"id": "PMC3206843",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"1477-7819-9-130-3.jpg",
+"1477-7819-9-130-4.jpg"
+]
+},
+{
+"id": "PMC3221232",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"IJD-56-585-g002.jpg",
+"IJD-56-585-g003.jpg"
+]
+},
+{
+"id": "PMC3227255",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-15-288-g003.jpg"
+]
+},
+{
+"id": "PMC3229053",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"pictures": [
+"ad-23-S151-g002.jpg"
+]
+},
+{
+"id": "PMC3229058",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"pictures": [
+"ad-23-S175-g002.jpg",
+"ad-23-S175-g003.jpg",
+"ad-23-S175-g004.jpg"
+]
+},
+{
+"id": "PMC3229063",
+"group": "benign",
+"site": "",
+"diagnosis": "Fibrofolliculoma",
+"pictures": [
+"ad-23-S193-g002.jpg"
+]
+},
+{
+"id": "PMC3229064",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine spiradenoma",
+"pictures": [
+"ad-23-S197-g002.jpg"
+]
+},
+{
+"id": "PMC3229079",
+"group": "benign",
+"site": "",
+"diagnosis": "Hidradenoma papilliferum",
+"pictures": [
+"ad-23-S254-g002.jpg"
+]
+},
+{
+"id": "PMC3229080",
+"group": "cyst",
+"site": "",
+"diagnosis": "Steatocystomas",
+"pictures": [
+"ad-23-S258-g002.jpg"
+]
+},
+{
+"id": "PMC3250021",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"IJT-3-133-g001.jpg"
+]
+},
+{
+"id": "PMC3276777",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"ad-23-S285-g003.jpg"
+]
+},
+{
+"id": "PMC3282455",
+"group": "benign",
+"site": "",
+"diagnosis": "Hidradenoma papilliferum",
+"pictures": [
+"rt-2011-4-e50-g002.jpg",
+"rt-2011-4-e50-g004.jpg"
+]
+},
+{
+"id": "PMC3287129",
+"group": "carcinoma",
+"site": "mouth or throat, and skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"1752-1947-6-23-5.jpg"
+]
+},
+{
+"id": "PMC3303514",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-16-153-g002.jpg",
+"JOMFP-16-153-g004.jpg"
+]
+},
+{
+"id": "PMC3358935",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichoepithelioma",
+"pictures": [
+"IJT-4-29-g003.jpg"
+]
+},
+{
+"id": "PMC3385299",
+"group": "cyst",
+"site": "",
+"diagnosis": "Hidrocystoma",
+"pictures": [
+"aps-39-86-g002.jpg"
+]
+},
+{
+"id": "PMC3412182",
+"group": "cyst",
+"site": "",
+"diagnosis": "Epidermal inclusion cyst",
+"pictures": [
+"jkss-83-107-g003.jpg"
+]
+},
+{
+"id": "PMC3414780",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"1758-3284-4-25-4.jpg"
+]
+},
+{
+"id": "PMC3424951",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-16-288-g002.jpg",
+"JOMFP-16-288-g003.jpg"
+]
+},
+{
+"id": "PMC3426184",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"CRIM.OTOLARYNGOLOGY2012-548340.004.jpg"
+]
+},
+{
+"id": "PMC3433011",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cro-0005-0434-g02.jpg"
+]
+},
+{
+"id": "PMC3481823",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"IDOJ-2-75-g002.jpg"
+]
+},
+{
+"id": "PMC3483590",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"JCAS-5-222-g004.jpg"
+]
+},
+{
+"id": "PMC3483657",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"CRIM.DENTISTRY2012-197273.005.jpg"
+]
+},
+{
+"id": "PMC3504261",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"CRIM.DM2012-257405.002.jpg"
+]
+},
+{
+"id": "PMC3505788",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"ad-24-484-g002.jpg"
+]
+},
+{
+"id": "PMC3505790",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"ad-24-488-g002.jpg"
+]
+},
+{
+"id": "PMC3534183",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"isd-42-265-g004.jpg"
+]
+},
+{
+"id": "PMC3582936",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"ad-25-92-g002.jpg"
+]
+},
+{
+"id": "PMC3615882",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"pictures": [
+"ott-6-233Fig2.jpg"
+]
+},
+{
+"id": "PMC3624713",
+"group": "cyst",
+"site": "",
+"diagnosis": "Pilar cyst",
+"pictures": [
+"NAJMS-5-124-g002.jpg",
+"NAJMS-5-124-g003.jpg"
+]
+},
+{
+"id": "PMC3639154",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"1749-8090-8-50-4.jpg"
+]
+},
+{
+"id": "PMC3657229",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"IJD-58-157e-g003.jpg"
+]
+},
+{
+"id": "PMC3662925",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"ad-25-247-g002.jpg"
+]
+},
+{
+"id": "PMC3667324",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"IJD-58-245a-g004.jpg"
+]
+},
+{
+"id": "PMC3676980",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"pictures": [
+"CRIM.OTOLARYNGOLOGY2013-541679.002.jpg"
+]
+},
+{
+"id": "PMC3681113",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"IJT-4-280-g003.jpg"
+]
+},
+{
+"id": "PMC3687164",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-17-110-g002.jpg"
+]
+},
+{
+"id": "PMC3687176",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"JOMFP-17-148b-g003.jpg"
+]
+},
+{
+"id": "PMC3687426",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"WO-16-19115-g001.jpg"
+]
+},
+{
+"id": "PMC3707326",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"SNI-4-80-g004.jpg"
+]
+},
+{
+"id": "PMC3708441",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JSC2013-752864.007.jpg",
+"JSC2013-752864.009.jpg",
+"JSC2013-752864.012.jpg",
+"JSC2013-752864.018.jpg",
+"JSC2013-752864.022.jpg"
+]
+},
+{
+"id": "PMC3726900",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"IJD-58-326e-g011.jpg",
+"IJD-58-326e-g013.jpg"
+]
+},
+{
+"id": "PMC3746225",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"IJT-5-32-g004.jpg"
+]
+},
+{
+"id": "PMC3750902",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"abd-88-0293-g03.jpg"
+]
+},
+{
+"id": "PMC3752480",
+"group": "cyst",
+"site": "",
+"diagnosis": "Vellus hair cyst",
+"pictures": [
+"IDOJ-4-213-g002.jpg",
+"IDOJ-4-213-g003.jpg"
+]
+},
+{
+"id": "PMC3752494",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichoadenoma",
+"pictures": [
+"IDOJ-4-251-g002.jpg",
+"IDOJ-4-251-g003.jpg"
+]
+},
+{
+"id": "PMC3771476",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"CRIM.DM2013-418794.002.jpg"
+]
+},
+{
+"id": "PMC3778789",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"pictures": [
+"IJD-58-405b-g002.jpg"
+]
+},
+{
+"id": "PMC3778791",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"IJD-58-405d-g004.jpg"
+]
+},
+{
+"id": "PMC3783667",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"IJABMR-3-129-g002.jpg"
+]
+},
+{
+"id": "PMC3786534",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"CRIM.UROLOGY2013-807346.002.jpg"
+]
+},
+{
+"id": "PMC3800420",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JISP-17-523-g004.jpg"
+]
+},
+{
+"id": "PMC3821436",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"JNRP-4-345-g002.jpg"
+]
+},
+{
+"id": "PMC3848054",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"CRIM.PATHOLOGY2013-375193.002.jpg"
+]
+},
+{
+"id": "PMC3850338",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"Int-J-Fertil-Steril-7-134-g01.jpg"
+]
+},
+{
+"id": "PMC3876652",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichoepithelioma",
+"pictures": [
+"SAJC-2-54b-g005.jpg",
+"SAJC-2-54b-g006.jpg"
+]
+},
+{
+"id": "PMC3886055",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"jomr-01-e6-g002.jpg"
+]
+},
+{
+"id": "PMC3892654",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"idr-2012-1-e2-g002.jpg"
+]
+},
+{
+"id": "PMC3900359",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"abd-88-06-0997-g02.jpg"
+]
+},
+{
+"id": "PMC3927338",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-17-374-g002.jpg",
+"JOMFP-17-374-g003.jpg"
+]
+},
+{
+"id": "PMC3969648",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"JLP-6-60-g003.jpg"
+]
+},
+{
+"id": "PMC3969683",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"IJD-59-193-g002.jpg"
+]
+},
+{
+"id": "PMC3997691",
+"group": "carcinoma",
+"site": "mouth or throat, and skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"OL-07-05-1391-g03.jpg"
+]
+},
+{
+"id": "PMC4006557",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"CRIDM2014-205638.003.jpg"
+]
+},
+{
+"id": "PMC4029256",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichoepithelioma",
+"pictures": [
+"dp0402a11g003.jpg",
+"dp0402a11g004.jpg",
+"dp0402a11g005.jpg"
+]
+},
+{
+"id": "PMC4049558",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"btrt-2-39-g004.jpg"
+]
+},
+{
+"id": "PMC4065435",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-18-143-g002.jpg"
+]
+},
+{
+"id": "PMC4065436",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-18-146-g001.jpg",
+"JOMFP-18-146-g002.jpg"
+]
+},
+{
+"id": "PMC4083669",
+"group": "benign",
+"site": "",
+"diagnosis": "Cutaneous lymphadenoma",
+"pictures": [
+"rt-2014-2-5358-g001.jpg"
+]
+},
+{
+"id": "PMC4118727",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"can-8-447fig5.jpg"
+]
+},
+{
+"id": "PMC4121936",
+"group": "cyst",
+"site": "",
+"diagnosis": "Epidermal inclusion cyst",
+"pictures": [
+"JNSBM-5-460-g002.jpg"
+]
+},
+{
+"id": "PMC4144289",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"yjbm_87_3_349_g02.jpg",
+"yjbm_87_3_349_g03.jpg"
+]
+},
+{
+"id": "PMC4155959",
+"group": "benign",
+"site": "",
+"diagnosis": "Desmoplastic trichilemmoma",
+"pictures": [
+"abd-89-05-0796-g04.jpg",
+"abd-89-05-0796-g06.jpg"
+]
+},
+{
+"id": "PMC4171926",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"IJD-59-507-g002.jpg"
+]
+},
+{
+"id": "PMC4196284",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-18-183-g001.jpg",
+"JOMFP-18-183-g002.jpg",
+"JOMFP-18-183-g003.jpg",
+"JOMFP-18-183-g004.jpg",
+"JOMFP-18-183-g005.jpg",
+"JOMFP-18-183-g006.jpg"
+]
+},
+{
+"id": "PMC4211221",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-18-128-g003.jpg",
+"JOMFP-18-128-g004.jpg"
+]
+},
+{
+"id": "PMC4228226",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"aps-41-775-g004.jpg"
+]
+},
+{
+"id": "PMC4228661",
+"group": "benign",
+"site": "",
+"diagnosis": "Hidradenoma papilliferum",
+"pictures": [
+"IDOJ-5-523-g002.jpg"
+]
+},
+{
+"id": "PMC4230666",
+"group": "benign",
+"site": "",
+"diagnosis": "Tumor of follicular infundibulum",
+"pictures": [
+"abd-89-06-0964-g03.jpg",
+"abd-89-06-0964-g04.jpg"
+]
+},
+{
+"id": "PMC4274532",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"JCytol-31-171-g002.jpg"
+]
+},
+{
+"id": "PMC4323429",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"ce-48-31-g009.jpg"
+]
+},
+{
+"id": "PMC4339831",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"CRIRA2015-590742.004.jpg",
+"CRIRA2015-590742.005.jpg"
+]
+},
+{
+"id": "PMC4352436",
+"group": "cyst",
+"site": "",
+"diagnosis": "Median raphe cyst",
+"pictures": [
+"CRIDM2015-487814.001.jpg",
+"CRIDM2015-487814.002.jpg",
+"CRIDM2015-487814.004.jpg"
+]
+},
+{
+"id": "PMC4359763",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"12886_2015_4_Fig2_HTML.jpg"
+]
+},
+{
+"id": "PMC4367051",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JNSBM-6-245-g002.jpg"
+]
+},
+{
+"id": "PMC4409181",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-18-372-g001.jpg"
+]
+},
+{
+"id": "PMC4411732",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"jkaoms-41-78-g004.jpg",
+"jkaoms-41-78-g005.jpg"
+]
+},
+{
+"id": "PMC4424979",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"ijms-16-06621-g001.jpg"
+]
+},
+{
+"id": "PMC4451667",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-19-42-g005.jpg",
+"JOMFP-19-42-g007.jpg"
+]
+},
+{
+"id": "PMC4456892",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine acrospiroma",
+"pictures": [
+"IJABMR-5-145-g004.jpg"
+]
+},
+{
+"id": "PMC4458941",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichoepithelioma",
+"pictures": [
+"IJD-60-280-g002.jpg"
+]
+},
+{
+"id": "PMC4466292",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"ad-27-332-g001.jpg"
+]
+},
+{
+"id": "PMC4470423",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"eplasty15ic30_fig1.jpg"
+]
+},
+{
+"id": "PMC4479718",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"jkns-57-364-g002.jpg"
+]
+},
+{
+"id": "PMC4513423",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"IDOJ-6-304-g002.jpg"
+]
+},
+{
+"id": "PMC4520047",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"pictures": [
+"JCytol-32-130-g002.jpg"
+]
+},
+{
+"id": "PMC4530155",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine spiradenoma",
+"pictures": [
+"ad-27-435-g002.jpg"
+]
+},
+{
+"id": "PMC4533545",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringofibroadenoma",
+"pictures": [
+"IJD-60-403-g003.jpg"
+]
+},
+{
+"id": "PMC4533563",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"IJD-60-420f-g002.jpg"
+]
+},
+{
+"id": "PMC4540519",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"abd-90-03-s1-0094-g03.jpg",
+"abd-90-03-s1-0094-g04.jpg",
+"abd-90-03-s1-0094-g05.jpg"
+]
+},
+{
+"id": "PMC4540561",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringofibroadenoma",
+"pictures": [
+"abd-90-03-s1-0235-g04.jpg"
+]
+},
+{
+"id": "PMC4540562",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"abd-90-03-s1-0242-g02.jpg"
+]
+},
+{
+"id": "PMC4550996",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"pictures": [
+"IJO-63-550-g002.jpg"
+]
+},
+{
+"id": "PMC4555910",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"IJSTD-36-89-g003.jpg"
+]
+},
+{
+"id": "PMC4560314",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"cde-0007-0171-g03.jpg"
+]
+},
+{
+"id": "PMC4560320",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cde-0007-0178-g01.jpg"
+]
+},
+{
+"id": "PMC4560541",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichofolliculoma",
+"pictures": [
+"abd-90-04-0519-g01.jpg",
+"abd-90-04-0519-g02.jpg",
+"abd-90-04-0519-g03.jpg",
+"abd-90-04-0519-g04.jpg"
+]
+},
+{
+"id": "PMC4578120",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"etm-10-04-1364-g05.jpg"
+]
+},
+{
+"id": "PMC4579907",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"ol-10-04-2161-g03.jpg"
+]
+},
+{
+"id": "PMC4611944",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-19-267b-g003.jpg",
+"JOMFP-19-267b-g004.jpg",
+"JOMFP-19-267b-g005.jpg"
+]
+},
+{
+"id": "PMC4612547",
+"group": "benign",
+"site": "",
+"diagnosis": "Hidroacanthoma simplex",
+"pictures": [
+"cde-0007-0241-g02.jpg"
+]
+},
+{
+"id": "PMC4629581",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"OpenVetJ-3-64-g007.jpg"
+]
+},
+{
+"id": "PMC4681228",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"pictures": [
+"IJD-60-637a-g003.jpg"
+]
+},
+{
+"id": "PMC4689083",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"pictures": [
+"abd-90-06-0900-g02.jpg"
+]
+},
+{
+"id": "PMC4698785",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"CRIPA2015-327487.001.jpg",
+"CRIPA2015-327487.009.jpg"
+]
+},
+{
+"id": "PMC4738490",
+"group": "benign",
+"site": "",
+"diagnosis": "Acanthoma, Pilar Sheath",
+"pictures": [
+"IJT-7-187-g002.jpg",
+"IJT-7-187-g003.jpg"
+]
+},
+{
+"id": "PMC4743265",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"SNI-7-67-g004.jpg"
+]
+},
+{
+"id": "PMC4763703",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"IJD-61-88-g006.jpg"
+]
+},
+{
+"id": "PMC4772919",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"ott-9-945Fig1.jpg"
+]
+},
+{
+"id": "PMC4773725",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"kjim-2015-081f1.jpg"
+]
+},
+{
+"id": "PMC4774301",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-19-406a-g006.jpg"
+]
+},
+{
+"id": "PMC4818383",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"JFRH-9-199-g002.jpg",
+"JFRH-9-199-g003.jpg"
+]
+},
+{
+"id": "PMC4860924",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-20-163a-g004.jpg"
+]
+},
+{
+"id": "PMC4868933",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"cde-0008-0080-g02.jpg",
+"cde-0008-0080-g03.jpg"
+]
+},
+{
+"id": "PMC4872925",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"1679-4508-eins-14-1-0104-gf02.jpg"
+]
+},
+{
+"id": "PMC4922243",
+"group": "cyst",
+"site": "",
+"diagnosis": "Epidermal inclusion cyst",
+"pictures": [
+"NJMS-6-244-g001.jpg"
+]
+},
+{
+"id": "PMC4966403",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"IJD-61-430-g002.jpg"
+]
+},
+{
+"id": "PMC4969489",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichofolliculoma",
+"pictures": [
+"ad-28-511-g002.jpg"
+]
+},
+{
+"id": "PMC4989541",
+"group": "carcinoma",
+"site": "mouth or throat, and skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-20-170-g001.jpg",
+"JOMFP-20-170-g002.jpg",
+"JOMFP-20-170-g003.jpg"
+]
+},
+{
+"id": "PMC4989568",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-20-316-g001.jpg",
+"JOMFP-20-316-g002.jpg",
+"JOMFP-20-316-g003.jpg",
+"JOMFP-20-316-g004.jpg",
+"JOMFP-20-316-g005.jpg",
+"JOMFP-20-316-g006.jpg",
+"JOMFP-20-316-g007.jpg",
+"JOMFP-20-316-g008.jpg",
+"JOMFP-20-316-g009.jpg"
+]
+},
+{
+"id": "PMC5006553",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichoepithelioma",
+"pictures": [
+"dp0603a10g003.jpg"
+]
+},
+{
+"id": "PMC5006555",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"dp0603a12g003.jpg"
+]
+},
+{
+"id": "PMC5016499",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"jmm-22-114-g002.jpg"
+]
+},
+{
+"id": "PMC5041521",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"13256_2016_1052_Fig7_HTML.jpg"
+]
+},
+{
+"id": "PMC5051278",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-20-342-g008.jpg"
+]
+},
+{
+"id": "PMC5051296",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-20-467-g001.jpg"
+]
+},
+{
+"id": "PMC5051310",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-20-545b-g006.jpg"
+]
+},
+{
+"id": "PMC5116350",
+"group": "cyst",
+"site": "",
+"diagnosis": "Hidrocystoma",
+"pictures": [
+"CRIOT2016-5902547.004.jpg",
+"CRIOT2016-5902547.005.jpg"
+]
+},
+{
+"id": "PMC5121571",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cde-0008-0272-g02.jpg",
+"cde-0008-0272-g03.jpg",
+"cde-0008-0272-g04.jpg"
+]
+},
+{
+"id": "PMC5123657",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"ott-9-7177Fig3.jpg"
+]
+},
+{
+"id": "PMC5125961",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringofibroadenoma",
+"pictures": [
+"ad-28-765-g002.jpg"
+]
+},
+{
+"id": "PMC5134180",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"IDOJ-7-546-g002.jpg"
+]
+},
+{
+"id": "PMC5139838",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"gr-03-039-g001.jpg"
+]
+},
+{
+"id": "PMC5193197",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"abd-91-06-0817-g02.jpg"
+]
+},
+{
+"id": "PMC5200841",
+"group": "cyst",
+"site": "",
+"diagnosis": "Hidrocystoma",
+"pictures": [
+"TJO-46-251-g4.jpg"
+]
+},
+{
+"id": "PMC5259928",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine spiradenoma",
+"pictures": [
+"JCytol-34-39-g002.jpg"
+]
+},
+{
+"id": "PMC5279087",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"medi-96-e5857-g002.jpg"
+]
+},
+{
+"id": "PMC5324992",
+"group": "cyst",
+"site": "",
+"diagnosis": "Steatocystomas",
+"pictures": [
+"abd-91-05-s1-0051-g05.jpg"
+]
+},
+{
+"id": "PMC5343612",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"ABR-6-16-g002.jpg",
+"ABR-6-16-g004.jpg"
+]
+},
+{
+"id": "PMC5356347",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"12957_2017_1129_Fig2_HTML.jpg"
+]
+},
+{
+"id": "PMC5362275",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0008-00000000862-i02.jpg"
+]
+},
+{
+"id": "PMC5387884",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"IJT-8-191-g005.jpg"
+]
+},
+{
+"id": "PMC5396452",
+"group": "cyst",
+"site": "",
+"diagnosis": "Steatocystomas",
+"pictures": [
+"CRIDM2017-3861972.002.jpg",
+"CRIDM2017-3861972.004.jpg"
+]
+},
+{
+"id": "PMC5406803",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-21-168-g001.jpg",
+"JOMFP-21-168-g002.jpg",
+"JOMFP-21-168-g004.jpg",
+"JOMFP-21-168-g005.jpg"
+]
+},
+{
+"id": "PMC5406810",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-21-182-g004.jpg"
+]
+},
+{
+"id": "PMC5414439",
+"group": "benign",
+"site": "",
+"diagnosis": "Hidradenoma papilliferum",
+"pictures": [
+"AMHSR-6-280-g005.jpg"
+]
+},
+{
+"id": "PMC5453657",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"autopsy-03-04023-g02.jpg"
+]
+},
+{
+"id": "PMC5460556",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"IJMR-145-112-g002.jpg"
+]
+},
+{
+"id": "PMC5482258",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"1678-7757-jaos-25-3-0341-gf03.jpg"
+]
+},
+{
+"id": "PMC5486210",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"eplasty15e54_fig3.jpg"
+]
+},
+{
+"id": "PMC5498771",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"OpenVetJ-7-192-g002.jpg"
+]
+},
+{
+"id": "PMC5512416",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"NJMS-8-81-g004.jpg",
+"NJMS-8-81-g005.jpg"
+]
+},
+{
+"id": "PMC5525067",
+"group": "cyst",
+"site": "",
+"diagnosis": "Hidrocystoma",
+"pictures": [
+"CRID2017-9382812.002.jpg"
+]
+},
+{
+"id": "PMC5530309",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"mco-07-03-0341-g00.jpg"
+]
+},
+{
+"id": "PMC5556708",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"acfs-15-22-g002.jpg",
+"acfs-15-22-g003.jpg"
+]
+},
+{
+"id": "PMC5556718",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"acfs-17-25-g004.jpg"
+]
+},
+{
+"id": "PMC5556721",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"acfs-17-35-g004.jpg"
+]
+},
+{
+"id": "PMC5556733",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"acfs-15-142-g004.jpg"
+]
+},
+{
+"id": "PMC5556742",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"acfs-18-44-g002.jpg"
+]
+},
+{
+"id": "PMC5556809",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"acfs-17-173-g003.jpg",
+"acfs-17-173-g004.jpg"
+]
+},
+{
+"id": "PMC5556879",
+"group": "benign",
+"site": "",
+"diagnosis": "Sebaceoma",
+"pictures": [
+"acfs-17-93-g005.jpg"
+]
+},
+{
+"id": "PMC5596693",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-21-320a-g004.jpg",
+"JOMFP-21-320a-g005.jpg"
+]
+},
+{
+"id": "PMC5613271",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"NCI-4-195-g003.jpg"
+]
+},
+{
+"id": "PMC5615876",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"SAJC-6-105-g004.jpg"
+]
+},
+{
+"id": "PMC5618856",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringofibroadenoma",
+"pictures": [
+"IJD-62-548c-g002.jpg"
+]
+},
+{
+"id": "PMC5621199",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichoepithelioma",
+"pictures": [
+"IDOJ-8-358-g002.jpg"
+]
+},
+{
+"id": "PMC5624705",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"wjon-07-085-g001.jpg"
+]
+},
+{
+"id": "PMC5644323",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"IJRI-27-302-g004.jpg"
+]
+},
+{
+"id": "PMC5647852",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine spiradenoma",
+"pictures": [
+"acfs-18-211-g003.jpg"
+]
+},
+{
+"id": "PMC5649431",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"NJS-23-138-g003.jpg"
+]
+},
+{
+"id": "PMC5662976",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"cde-0009-0190-g02.jpg"
+]
+},
+{
+"id": "PMC5663785",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"ejohg-07-092-g002.jpg"
+]
+},
+{
+"id": "PMC5674711",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"pictures": [
+"abd-92-05-0721-g02.jpg",
+"abd-92-05-0721-g03.jpg"
+]
+},
+{
+"id": "PMC5707851",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"pictures": [
+"IDOJ-8-497-g003.jpg"
+]
+},
+{
+"id": "PMC5724318",
+"group": "cyst",
+"site": "",
+"diagnosis": "Steatocystomas",
+"pictures": [
+"IJD-62-661-g007.jpg"
+]
+},
+{
+"id": "PMC5758271",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"medi-96-e9423-g002.jpg"
+]
+},
+{
+"id": "PMC5763411",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"JCU-46-3-g006.jpg"
+]
+},
+{
+"id": "PMC5770472",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"jkaoms-43-S14-g010.jpg"
+]
+},
+{
+"id": "PMC5772686",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"mco-08-01-0068-g02.jpg"
+]
+},
+{
+"id": "PMC5786400",
+"group": "benign",
+"site": "",
+"diagnosis": "Desmoplastic trichilemmoma",
+"pictures": [
+"abd-92-06-0836-g02.jpg",
+"abd-92-06-0836-g03.jpg"
+]
+},
+{
+"id": "PMC5803851",
+"group": "cyst",
+"site": "",
+"diagnosis": "Vellus hair cyst",
+"pictures": [
+"IJT-10-31-g002.jpg",
+"IJT-10-31-g003.jpg"
+]
+},
+{
+"id": "PMC5808369",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"pictures": [
+"dp0801a07g003.jpg"
+]
+},
+{
+"id": "PMC5817347",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JDS-19-68-g003.jpg"
+]
+},
+{
+"id": "PMC5839896",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"ad-30-222-g002.jpg"
+]
+},
+{
+"id": "PMC5871370",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"abd-93-01-0096-g02.jpg"
+]
+},
+{
+"id": "PMC5899793",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"jced-10-e196-g004.jpg"
+]
+},
+{
+"id": "PMC5933066",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"CRIOT2018-7959230.003.jpg"
+]
+},
+{
+"id": "PMC5956884",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichoepithelioma",
+"pictures": [
+"IDOJ-9-222-g003.jpg"
+]
+},
+{
+"id": "PMC5962287",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"1413-7852-aob-26-02-00108-gf3.jpg"
+]
+},
+{
+"id": "PMC5988202",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0010-00000002430-i03.jpg"
+]
+},
+{
+"id": "PMC6001074",
+"group": "benign",
+"site": "",
+"diagnosis": "Hidradenoma papilliferum",
+"pictures": [
+"abd-93-03-0474-g02.jpg",
+"abd-93-03-0474-g03.jpg"
+]
+},
+{
+"id": "PMC6006647",
+"group": "benign",
+"site": "",
+"diagnosis": "Desmoplastic Trichoepithelioma",
+"pictures": [
+"cde-0010-0133-g03.jpg"
+]
+},
+{
+"id": "PMC6031952",
+"group": "cyst",
+"site": "",
+"diagnosis": "Steatocystomas",
+"pictures": [
+"dpa-0005-0058-g03.jpg",
+"dpa-0005-0058-g04.jpg"
+]
+},
+{
+"id": "PMC6042195",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"IDOJ-9-259-g003.jpg"
+]
+},
+{
+"id": "PMC6051555",
+"group": "cyst",
+"site": "",
+"diagnosis": "Epidermal inclusion cyst",
+"pictures": [
+"cureus-0010-00000002650-i06.jpg",
+"cureus-0010-00000002650-i07.jpg"
+]
+},
+{
+"id": "PMC6097377",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-22-285b-g002.jpg",
+"JOMFP-22-285b-g004.jpg"
+]
+},
+{
+"id": "PMC6114043",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"13000_2018_738_Fig4_HTML.jpg"
+]
+},
+{
+"id": "PMC6147829",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"asm-1-46f2.jpg"
+]
+},
+{
+"id": "PMC6160086",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichoepithelioma",
+"pictures": [
+"medi-97-e12252-g002.jpg"
+]
+},
+{
+"id": "PMC6173826",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"eplasty18ic20_fig3.jpg"
+]
+},
+{
+"id": "PMC6217864",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0010-00000003244-i03.jpg"
+]
+},
+{
+"id": "PMC6256207",
+"group": "benign",
+"site": "",
+"diagnosis": "Adenoma, Sweat Gland",
+"pictures": [
+"abd-93-06-0896-g02.jpg"
+]
+},
+{
+"id": "PMC6299294",
+"group": "cyst",
+"site": "",
+"diagnosis": "Pilar cyst",
+"pictures": [
+"10.1177_1179550618815917-fig3.jpg"
+]
+},
+{
+"id": "PMC6306575",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"JOMFP-22-415-g001.jpg"
+]
+},
+{
+"id": "PMC6306603",
+"group": "benign",
+"site": "",
+"diagnosis": "Benign chondroid syringoma",
+"pictures": [
+"JOMFP-22-401-g004.jpg",
+"JOMFP-22-401-g005.jpg",
+"JOMFP-22-401-g006.jpg",
+"JOMFP-22-401-g007.jpg"
+]
+},
+{
+"id": "PMC6311229",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"CHSJ-44-03-03-fig1.jpg"
+]
+},
+{
+"id": "PMC6344065",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"cureus-0010-00000003619-i04.jpg"
+]
+},
+{
+"id": "PMC6421909",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-23-90-g002.jpg"
+]
+},
+{
+"id": "PMC6465725",
+"group": "cyst",
+"site": "",
+"diagnosis": "Steatocystomas",
+"pictures": [
+"cde-0011-0071-g03.jpg"
+]
+},
+{
+"id": "PMC6477930",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"dr-11-1-7999-g003.jpg"
+]
+},
+{
+"id": "PMC6486694",
+"group": "cyst",
+"site": "",
+"diagnosis": "Epidermal inclusion cyst",
+"pictures": [
+"13256_2019_2035_Fig3_HTML.jpg"
+]
+},
+{
+"id": "PMC6487125",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"CRIS2019-8360357.003.jpg"
+]
+},
+{
+"id": "PMC6497915",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"CCID-12-209-g0004.jpg"
+]
+},
+{
+"id": "PMC6503791",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-23-156-g002.jpg"
+]
+},
+{
+"id": "PMC6503792",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-23-157b-g001.jpg",
+"JOMFP-23-157b-g002.jpg"
+]
+},
+{
+"id": "PMC6503799",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-23-163a-g008.jpg"
+]
+},
+{
+"id": "PMC6503806",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-23-162b-g001.jpg",
+"JOMFP-23-162b-g002.jpg",
+"JOMFP-23-162b-g003.jpg",
+"JOMFP-23-162b-g004.jpg"
+]
+},
+{
+"id": "PMC6505437",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"acfs-2018-02320f6.jpg"
+]
+},
+{
+"id": "PMC6537059",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"10.1177_2050313X19847359-fig3.jpg"
+]
+},
+{
+"id": "PMC6626626",
+"group": "cyst",
+"site": "",
+"diagnosis": "Median raphe cyst",
+"pictures": [
+"13256_2019_2133_Fig4_HTML.jpg"
+]
+},
+{
+"id": "PMC6629271",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"autopsy-09-03e2019095-g04.jpg"
+]
+},
+{
+"id": "PMC6631357",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"vetsci-06-00050-g001.jpg",
+"vetsci-06-00050-g002.jpg",
+"vetsci-06-00050-g003.jpg",
+"vetsci-06-00050-g004.jpg"
+]
+},
+{
+"id": "PMC6676843",
+"group": "cyst",
+"site": "",
+"diagnosis": "Median raphe cyst",
+"pictures": [
+"UA-11-314-g001.jpg",
+"UA-11-314-g002.jpg"
+]
+},
+{
+"id": "PMC6820478",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"2093-6966-v22-n03-200f2.jpg"
+]
+},
+{
+"id": "PMC6822390",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"12903_2019_928_Fig1_HTML.jpg"
+]
+},
+{
+"id": "PMC6848154",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"fmed-06-00249-g0002.jpg"
+]
+},
+{
+"id": "PMC6852818",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"APJCP-20-2327-g001.jpg",
+"APJCP-20-2327-g003.jpg",
+"APJCP-20-2327-g005.jpg"
+]
+},
+{
+"id": "PMC6882799",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"41598_2019_54435_Fig1_HTML.jpg"
+]
+},
+{
+"id": "PMC6910792",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"OAMJMS-7-3061-g003.jpg"
+]
+},
+{
+"id": "PMC6941837",
+"group": "cyst",
+"site": "",
+"diagnosis": "Steatocystomas",
+"pictures": [
+"isd-49-317-g003.jpg"
+]
+},
+{
+"id": "PMC6947739",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"JCytol-37-62-g002.jpg"
+]
+},
+{
+"id": "PMC6957034",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0011-00000006383-i02.jpg"
+]
+},
+{
+"id": "PMC6968711",
+"group": "cyst",
+"site": "",
+"diagnosis": "Epidermal inclusion cyst",
+"pictures": [
+"ICRP_A_1564314_F0004_C.jpg"
+]
+},
+{
+"id": "PMC6968723",
+"group": "benign",
+"site": "",
+"diagnosis": "Hidradenoma papilliferum",
+"pictures": [
+"ac-2018-08-03f2.jpg"
+]
+},
+{
+"id": "PMC7059462",
+"group": "benign",
+"site": "",
+"diagnosis": "Hidradenoma papilliferum",
+"pictures": [
+"IJD-65-151-g003.jpg"
+]
+},
+{
+"id": "PMC7060998",
+"group": "cyst",
+"site": "",
+"diagnosis": "Epidermal inclusion cyst",
+"pictures": [
+"kjim-2018-358f2.jpg"
+]
+},
+{
+"id": "PMC7217868",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"41598_2020_64014_Fig2_HTML.jpg"
+]
+},
+{
+"id": "PMC7247623",
+"group": "cyst",
+"site": "",
+"diagnosis": "Median raphe cyst",
+"pictures": [
+"IDOJ-11-216-g003.jpg",
+"IDOJ-11-216-g004.jpg"
+]
+},
+{
+"id": "PMC7247632",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichilemmoma",
+"pictures": [
+"IDOJ-11-253-g002.jpg"
+]
+},
+{
+"id": "PMC7269303",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-24-131-g001.jpg",
+"JOMFP-24-131-g002.jpg",
+"JOMFP-24-131-g003.jpg"
+]
+},
+{
+"id": "PMC7279684",
+"group": "cyst",
+"site": "",
+"diagnosis": "Hidrocystoma",
+"pictures": [
+"cureus-0012-00000008012-i03.jpg"
+]
+},
+{
+"id": "PMC7319792",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"dp1003a59g001.jpg"
+]
+},
+{
+"id": "PMC7349135",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"acfs-2019-00710f5.jpg"
+]
+},
+{
+"id": "PMC7349141",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichoepithelioma",
+"pictures": [
+"acfs-2020-00157f2.jpg"
+]
+},
+{
+"id": "PMC7354069",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"ijp-15-189-g001.jpg"
+]
+},
+{
+"id": "PMC7362972",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"IJT-12-82-g002.jpg"
+]
+},
+{
+"id": "PMC7384454",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"cureus-0012-00000008773-i02.jpg"
+]
+},
+{
+"id": "PMC7389938",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"cureus-0012-00000008906-i02.jpg"
+]
+},
+{
+"id": "PMC7402879",
+"group": "cyst",
+"site": "",
+"diagnosis": "Pilar cyst",
+"pictures": [
+"medi-99-e21519-g002.jpg",
+"medi-99-e21519-g003.jpg"
+]
+},
+{
+"id": "PMC7416828",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"omaa059f2.jpg"
+]
+},
+{
+"id": "PMC7499335",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichoepithelioma",
+"pictures": [
+"CRID2020-5648647.005.jpg",
+"CRID2020-5648647.006.jpg"
+]
+},
+{
+"id": "PMC7583240",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"13256_2020_2520_Fig4_HTML.jpg"
+]
+},
+{
+"id": "PMC7691066",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"12885_2020_7644_Fig2_HTML.jpg"
+]
+},
+{
+"id": "PMC7703371",
+"group": "cyst",
+"site": "",
+"diagnosis": "Epidermal inclusion cyst",
+"pictures": [
+"rjaa488f2.jpg"
+]
+},
+{
+"id": "PMC7728029",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"IJO-68-2245-g002.jpg"
+]
+},
+{
+"id": "PMC7734985",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"IDOJ-11-1010-g002.jpg"
+]
+},
+{
+"id": "PMC7735405",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"dp1101a97g005.jpg"
+]
+},
+{
+"id": "PMC7749934",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"SNI-11-429-g003.jpg"
+]
+},
+{
+"id": "PMC7752640",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"CCR3-8-3204-g003.jpg"
+]
+},
+{
+"id": "PMC7774156",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"IJO-68-2522-g001.jpg"
+]
+},
+{
+"id": "PMC7802865",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-24-397a-g006.jpg"
+]
+},
+{
+"id": "PMC7810092",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringofibroadenoma",
+"pictures": [
+"IJD-65-560-g002.jpg"
+]
+},
+{
+"id": "PMC7847138",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"13256_2020_2570_Fig5_HTML.jpg"
+]
+},
+{
+"id": "PMC7875240",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"ad-32-516-g002.jpg"
+]
+},
+{
+"id": "PMC7933721",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"acfs-2020-00381f5.jpg"
+]
+},
+{
+"id": "PMC7969119",
+"group": "benign",
+"site": "",
+"diagnosis": "Cutaneous lymphadenoma",
+"pictures": [
+"CRIDM2021-5543404.002.jpg"
+]
+},
+{
+"id": "PMC7981708",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"CCR3-9-1060-g001.jpg"
+]
+},
+{
+"id": "PMC7987891",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"fonc-11-637226-g001.jpg"
+]
+},
+{
+"id": "PMC7992576",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"ad-32-422-g002.jpg"
+]
+},
+{
+"id": "PMC7992593",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichofolliculoma",
+"pictures": [
+"ad-31-662-g002.jpg"
+]
+},
+{
+"id": "PMC7992663",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"ad-31-251-g002.jpg"
+]
+},
+{
+"id": "PMC7997070",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"ad-31-S44-g002.jpg"
+]
+},
+{
+"id": "PMC8010015",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"12105_2020_1201_Fig2_HTML.jpg"
+]
+},
+{
+"id": "PMC8025535",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"12917_2021_2843_Fig6_HTML.jpg"
+]
+},
+{
+"id": "PMC8052164",
+"group": "cyst",
+"site": "",
+"diagnosis": "Hidrocystoma",
+"pictures": [
+"CRIDM2021-5543803.002.jpg"
+]
+},
+{
+"id": "PMC8060007",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"dp1102a34g003.jpg"
+]
+},
+{
+"id": "PMC8061640",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine papillary adenoma",
+"pictures": [
+"JCAS-13-370-g002.jpg"
+]
+},
+{
+"id": "PMC8078619",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"JCytol-38-54-g002.jpg"
+]
+},
+{
+"id": "PMC8083398",
+"group": "benign",
+"site": "",
+"diagnosis": "Hidradenoma papilliferum",
+"pictures": [
+"JOMFP-24-554-g003.jpg",
+"JOMFP-24-554-g004.jpg"
+]
+},
+{
+"id": "PMC8083408",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-24-581-g002.jpg",
+"JOMFP-24-581-g003.jpg",
+"JOMFP-24-581-g005.jpg",
+"JOMFP-24-581-g006.jpg"
+]
+},
+{
+"id": "PMC8083440",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-24-484-g001.jpg",
+"JOMFP-24-484-g002.jpg",
+"JOMFP-24-484-g003.jpg"
+]
+},
+{
+"id": "PMC8084740",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"jkaoms-47-2-120-f4.jpg"
+]
+},
+{
+"id": "PMC8101680",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"autopsy-11-e2020219-gf02.jpg"
+]
+},
+{
+"id": "PMC8110697",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"eplasty21ic04_fig1.jpg",
+"eplasty21ic04_fig2.jpg"
+]
+},
+{
+"id": "PMC8137075",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"medi-100-e25971-g002.jpg",
+"medi-100-e25971-g003.jpg"
+]
+},
+{
+"id": "PMC8182605",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"ACTA-92-75-g001.jpg"
+]
+},
+{
+"id": "PMC8214883",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"autopsy-11-e2021249-gf02.jpg"
+]
+},
+{
+"id": "PMC8215995",
+"group": "benign",
+"site": "",
+"diagnosis": "Sebaceoma",
+"pictures": [
+"cde-0013-0271-g03.jpg",
+"cde-0013-0271-g04.jpg",
+"cde-0013-0271-g05.jpg",
+"cde-0013-0271-g06.jpg"
+]
+},
+{
+"id": "PMC8222302",
+"group": "carcinoma",
+"site": "mouth or throat, and skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"41598_2021_92335_Fig6_HTML.jpg"
+]
+},
+{
+"id": "PMC8223827",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"pictures": [
+"WJCC-9-4772-g003.jpg"
+]
+},
+{
+"id": "PMC8232379",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"autopsy-11-e2021282-gf03.jpg"
+]
+},
+{
+"id": "PMC8272494",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-25-74-g002.jpg",
+"JOMFP-25-74-g003.jpg",
+"JOMFP-25-74-g004.jpg"
+]
+},
+{
+"id": "PMC8323619",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"cureus-0013-00000016064-i01.jpg",
+"cureus-0013-00000016064-i02.jpg",
+"cureus-0013-00000016064-i03.jpg"
+]
+},
+{
+"id": "PMC8324346",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"CRID2021-5570092.003.jpg",
+"CRID2021-5570092.004.jpg"
+]
+},
+{
+"id": "PMC8337058",
+"group": "cyst",
+"site": "",
+"diagnosis": "Epidermal inclusion cyst",
+"pictures": [
+"gox-9-e3724-g002.jpg",
+"gox-9-e3724-g003.jpg"
+]
+},
+{
+"id": "PMC8413918",
+"group": "benign",
+"site": "",
+"diagnosis": "Fibrofolliculoma",
+"pictures": [
+"acfs-2021-00276f2.jpg",
+"acfs-2021-00276f3.jpg"
+]
+},
+{
+"id": "PMC8423203",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine acrospiroma",
+"pictures": [
+"JCAS-14-238-g003.jpg"
+]
+},
+{
+"id": "PMC8432356",
+"group": "cyst",
+"site": "",
+"diagnosis": "Epidermal inclusion cyst",
+"pictures": [
+"autopsy-11-e2021318-g03.jpg"
+]
+},
+{
+"id": "PMC8491325",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-25-253-g001.jpg",
+"JOMFP-25-253-g002.jpg",
+"JOMFP-25-253-g003.jpg"
+]
+},
+{
+"id": "PMC8531791",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"CRIVEM2021-3070559.002.jpg",
+"CRIVEM2021-3070559.003.jpg"
+]
+},
+{
+"id": "PMC8543051",
+"group": "carcinoma",
+"site": "mouth or throat, and skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"CCR3-9-e05004-g008.jpg",
+"CCR3-9-e05004-g010.jpg"
+]
+},
+{
+"id": "PMC8582024",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"CCR3-9-e05062-g001.jpg"
+]
+},
+{
+"id": "PMC8613885",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"10.1177_11795476211060177-fig3.jpg"
+]
+},
+{
+"id": "PMC8637365",
+"group": "cyst",
+"site": "",
+"diagnosis": "Steatocystomas",
+"pictures": [
+"10.1177_12034754211010145-fig3.jpg"
+]
+},
+{
+"id": "PMC8637976",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"JIAPS-26-462-g002.jpg"
+]
+},
+{
+"id": "PMC8648414",
+"group": "benign",
+"site": "",
+"diagnosis": "Hidradenoma papilliferum",
+"pictures": [
+"dp1104a70g002.jpg"
+]
+},
+{
+"id": "PMC8751719",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"IJD-66-525-g001.jpg"
+]
+},
+{
+"id": "PMC8825690",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0014-00000021083-i05.jpg"
+]
+},
+{
+"id": "PMC8835982",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichilemmoma",
+"pictures": [
+"CCID-15-185-g0004.jpg"
+]
+},
+{
+"id": "PMC8840796",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0014-00000021204-i03.jpg"
+]
+},
+{
+"id": "PMC8859600",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-25-552-g001.jpg"
+]
+},
+{
+"id": "PMC8883959",
+"group": "benign",
+"site": "",
+"diagnosis": "Benign chondroid syringoma",
+"pictures": [
+"dermatopathology-09-00008-g001.jpg",
+"dermatopathology-09-00008-g002.jpg"
+]
+},
+{
+"id": "PMC8883970",
+"group": "benign",
+"site": "",
+"diagnosis": "Dermal duct tumor",
+"pictures": [
+"dermatopathology-09-00007-g003.jpg",
+"dermatopathology-09-00007-g004.jpg",
+"dermatopathology-09-00007-g005.jpg"
+]
+},
+{
+"id": "PMC8901341",
+"group": "cyst",
+"site": "",
+"diagnosis": "Median raphe cyst",
+"pictures": [
+"CRIRA2022-8899541.004.jpg"
+]
+},
+{
+"id": "PMC8923142",
+"group": "cyst",
+"site": "",
+"diagnosis": "Vellus hair cyst",
+"pictures": [
+"IJT-14-31-g002.jpg"
+]
+},
+{
+"id": "PMC8956501",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0014-00000022547-i01.jpg"
+]
+},
+{
+"id": "PMC8987923",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"etm-23-05-11263-g05.jpg"
+]
+},
+{
+"id": "PMC9063536",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"JWACS-9-21-g005.jpg"
+]
+},
+{
+"id": "PMC9081419",
+"group": "benign",
+"site": "",
+"diagnosis": "Desmoplastic trichilemmoma",
+"pictures": [
+"acfs-2022-00101f3.jpg"
+]
+},
+{
+"id": "PMC9106233",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"JOMFP-26-129a-g003.jpg"
+]
+},
+{
+"id": "PMC9153335",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0014-00000025508-i03.jpg"
+]
+},
+{
+"id": "PMC9178688",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"ol-24-01-13322-g01.jpg"
+]
+},
+{
+"id": "PMC9189159",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"tcr-11-05-1457-f2.jpg"
+]
+},
+{
+"id": "PMC9200516",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0014-00000025057-i02.jpg",
+"cureus-0014-00000025057-i06.jpg"
+]
+},
+{
+"id": "PMC9205272",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0014-00000025111-i01.jpg",
+"cureus-0014-00000025111-i02.jpg"
+]
+},
+{
+"id": "PMC9210272",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine spiradenoma",
+"pictures": [
+"CASE21505f3.jpg"
+]
+},
+{
+"id": "PMC9282696",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"IJSTD-43-74-g003.jpg",
+"IJSTD-43-74-g004.jpg"
+]
+},
+{
+"id": "PMC9317353",
+"group": "cyst",
+"site": "",
+"diagnosis": "Hidrocystoma",
+"pictures": [
+"medicina-58-00840-g004.jpg"
+]
+},
+{
+"id": "PMC9332070",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cancers-14-03571-g001.jpg"
+]
+},
+{
+"id": "PMC9341348",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"autopsy-12-e2021388-g02.jpg"
+]
+},
+{
+"id": "PMC9343981",
+"group": "benign",
+"site": "",
+"diagnosis": "Cutaneous lymphadenoma",
+"pictures": [
+"acr-06-22-2-f1.jpg"
+]
+},
+{
+"id": "PMC9364461",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"pictures": [
+"JCAS-15-199-g003.jpg",
+"JCAS-15-199-g004.jpg"
+]
+},
+{
+"id": "PMC9406335",
+"group": "carcinoma",
+"site": "mouth or throat, and skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cancers-14-04044-g003.jpg"
+]
+},
+{
+"id": "PMC9417919",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0014-00000027372-i04.jpg"
+]
+},
+{
+"id": "PMC9418621",
+"group": "cyst",
+"site": "",
+"diagnosis": "Epidermal inclusion cyst",
+"pictures": [
+"cureus-0014-00000027385-i04.jpg"
+]
+},
+{
+"id": "PMC9435458",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatricoma",
+"pictures": [
+"SKI2-2-e115-g001.jpg"
+]
+},
+{
+"id": "PMC9455101",
+"group": "benign",
+"site": "",
+"diagnosis": "Sebaceoma",
+"pictures": [
+"IJD-67-209b-g003.jpg"
+]
+},
+{
+"id": "PMC9462656",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0014-00000027845-i02.jpg"
+]
+},
+{
+"id": "PMC9484469",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"autopsy-12-e2021387-g02.jpg"
+]
+},
+{
+"id": "PMC9527690",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"dr-14-3-9082-g003.jpg"
+]
+},
+{
+"id": "PMC9560571",
+"group": "carcinoma",
+"site": "mouth or throat, and skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0014-00000029123-i02.jpg"
+]
+},
+{
+"id": "PMC9596167",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringocystadenoma papilliferum",
+"pictures": [
+"rjac470f2.jpg",
+"rjac470f3.jpg",
+"rjac470f4.jpg",
+"rjac470f5.jpg",
+"rjac470f6.jpg",
+"rjac470f7.jpg"
+]
+},
+{
+"id": "PMC9634882",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"eajm-54-2-204_f002.jpg"
+]
+},
+{
+"id": "PMC9644795",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"IJD-67-300-g001.jpg"
+]
+},
+{
+"id": "PMC9667698",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"tao-60-173-g3.jpg"
+]
+},
+{
+"id": "PMC9699848",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"SNI-13-500-g002.jpg",
+"SNI-13-500-g003.jpg"
+]
+},
+{
+"id": "PMC9718607",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"10-1055-s-0041-1735592-i2160507-2.jpg",
+"10-1055-s-0041-1735592-i2160507-3.jpg"
+]
+},
+{
+"id": "PMC9764956",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringofibroadenoma",
+"pictures": [
+"JCAS-15-335-g002.jpg",
+"JCAS-15-335-g003.jpg",
+"JCAS-15-335-g004.jpg"
+]
+},
+{
+"id": "PMC9830079",
+"group": "benign",
+"site": "",
+"diagnosis": "Syringoma",
+"pictures": [
+"CCID-16-17-g0001.jpg"
+]
+},
+{
+"id": "PMC9831617",
+"group": "benign",
+"site": "",
+"diagnosis": "Pilomatrixoma",
+"pictures": [
+"cureus-0014-00000032370-i02.jpg"
+]
+},
+{
+"id": "PMC9844244",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0014-00000032660-i02.jpg",
+"cureus-0014-00000032660-i03.jpg"
+]
+},
+{
+"id": "PMC9848785",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"CRIDM2023-8002896.003.jpg"
+]
+},
+{
+"id": "PMC9865302",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"ijms-24-01627-g001.jpg"
+]
+},
+{
+"id": "PMC9892421",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichoepithelioma",
+"pictures": [
+"SKI2-3-e177-g002.jpg"
+]
+},
+{
+"id": "PMC9900233",
+"group": "carcinoma",
+"site": "site not named",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"CCR3-11-e6893-g003.jpg"
+]
+},
+{
+"id": "PMC9902027",
+"group": "cyst",
+"site": "",
+"diagnosis": "Dermoid cyst",
+"pictures": [
+"jomr-13-e4-g004.jpg"
+]
+},
+{
+"id": "PMC9907611",
+"group": "benign",
+"site": "",
+"diagnosis": "Sebaceoma",
+"pictures": [
+"SRT-28-886-g001.jpg"
+]
+},
+{
+"id": "PMC9910816",
+"group": "carcinoma",
+"site": "skin",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0015-00000033610-i03.jpg"
+]
+},
+{
+"id": "PMC9968393",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0015-00000034256-i01.jpg"
+]
+},
+{
+"id": "PMC9971758",
+"group": "benign",
+"site": "",
+"diagnosis": "Trichofolliculoma",
+"pictures": [
+"IJD-67-625a-g002.jpg"
+]
+},
+{
+"id": "PMC9971797",
+"group": "benign",
+"site": "",
+"diagnosis": "Eccrine Poroma",
+"pictures": [
+"IJD-67-592-g002.jpg"
+]
+},
+{
+"id": "PMC9971801",
+"group": "benign",
+"site": "",
+"diagnosis": "Desmoplastic Trichoepithelioma",
+"pictures": [
+"IJD-67-589-g003.jpg"
+]
+},
+{
+"id": "PMC9990959",
+"group": "carcinoma",
+"site": "mouth or throat",
+"diagnosis": "Squamous cell carcinoma",
+"pictures": [
+"cureus-0015-00000034650-i04.jpg",
+"cureus-0015-00000034650-i05.jpg"
+]
+}
+]
