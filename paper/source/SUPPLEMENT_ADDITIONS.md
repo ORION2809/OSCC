@@ -1,4 +1,4 @@
-# Additions to the Supplement (sections S2.14 to S2.39, and a new S3)
+# Additions to the Supplement (sections S2.14 to S2.40, and a new S3)
 
 *To be appended to the existing Supplement (S1 to S4, Tables S1 to S19), which otherwise stands; the checklist at the end replaces its S3. Every analysis in S2.14 to S2.25 and S2.27 to S2.34 was run on 22 December 2026 on the stored features of the repository at commit 786540f, after all datasets of the main text had been scored; the plan was written before each result was seen and is in `analysis/PLAN_22DEC.md`. All of these are post hoc and descriptive; S2.26, S2.35 and S2.38 are planned tests on new slides. Sections S2.27 to S2.34 answer two critical readings of the draft; some of their figures were known when their plan was written, as it says. Operating points here average 1,000 draws of the reference images, those of S1.7 200. The scripts are in `analysis/`. The refitted method reproduced the recorded AUROC of every test set to within 0.002.*
 
@@ -816,6 +816,44 @@ Between the tenth and the ninetieth percentile of draws, sensitivity ranged as f
 
 **Reading.** For a laboratory in which carcinoma is rare, the safest reading of these figures is to take the ensemble on many tiles and to leave out self-training. The benign-aware classifier is worth its cost only where gland, hair-follicle or jaw tumors are expected, and this has been shown in development alone and, for one tumor type, in dogs (S2.35).
 
+## S2.40 The benign-aware classifier on published figures: not informative (analysis A35)
+
+**Question and collection.** The ensemble that knows no benign tumor and the benign-aware classifier had been compared on gland and hair-follicle tumors only in development and on dogs. DermpathNet (Zenodo record 17650963) holds 7,772 pictures cut from open-access articles, with labels of 152 diagnoses, so that its cases come from many laboratories. It has no set of non-neoplastic slides from one laboratory. It can therefore test ranking alone, not the threshold or self-training, and it contains no benign tumor of the jaws.
+
+**Plan.** The plan, the criterion and the code were committed on December 28, 2026 and were public in the project's repository before any picture was downloaded (`docs/portability/PLAN_DERMPATH.md`). Two scores were compared: the ensemble (P), and the lower of the ensemble and the benign-aware classifier taught by SinaiU-OMP and Gdańsk (Q), the first step of both forms of the repair. Criterion S required, for squamous cell carcinoma against benign adnexal tumors, that the AUROC of Q exceed that of P with a 95% interval above zero, and by at least 0.03. Two further conditions, on cysts and on carcinomas of the skin alone, applied only with at least 40 and 30 articles. The test was to be read as not informative with fewer than 80 articles with carcinoma or 60 with benign tumors, or if a model trained within the collection stayed below 0.80. On development slides cut down to 2 to 8 tiles, 80 carcinomas and 60 benign tumors would have shown the gain in 99% to 100% of draws on COBRA's adnexal tumors and in 53% to 90% on Gdańsk's benign tumors.
+
+**Selection, and its correction.** Articles were chosen by software from the collection's labels, captions and titles: the caption had to name hematoxylin and eosin and no other method, and carcinomas had to be of the mouth, throat or skin or of no named site. The rules were changed once, after a first list had been made and 24 captions of each group had been read, and before any picture was downloaded. A picture filed under two labels of the same group was now counted once instead of being dropped; carcinomas without a named site were kept; captions describing full-thickness change were left out. The least number of articles with carcinoma was lowered from 100 to 80 at the same time. The first list held 131 articles with carcinoma, 166 with benign tumors and 74 with cysts, the final one 177, 175 and 74.
+
+**Table S61. From the list to the articles scored.**
+
+| Step | Number |
+|---|---|
+| Pictures listed | 578 |
+| Pictures without a panel of at least 224 pixels | 41 |
+| Panels left out as not stained with hematoxylin and eosin, by color | 109 |
+| Panels kept | 561 |
+| Panels without an estimable resolution | 18 |
+| Panels outside 0.1 to 1.1 µm per pixel | 468 |
+| Panels scored | 75 |
+| Articles with carcinoma (mouth or throat 16, skin 3, both 1, no site named 5) | 25 |
+| Articles with benign adnexal tumors | 18 |
+| Articles with cysts | 6 |
+
+**Result.** The test is not informative: 25 and 18 articles could be used, where the plan asked for 80 and 60. Of the panels, 83% lay outside the range of resolution in which the method had been developed. The range was part of the plan and was not widened afterwards.
+
+**Table S62. AUROC [95% interval, articles resampled]. Not informative by the plan.**
+
+| Carcinoma against benign adnexal tumors | Articles | Ensemble (P) | With the benign-aware classifier (Q) | Q − P | Benign-aware classifier alone | A: label-free method |
+|---|---|---|---|---|---|---|
+| All carcinomas | 25 / 18 | 0.778 [0.627 to 0.907] | 0.813 [0.671 to 0.933] | 0.036 [−0.040 to 0.122] | 0.771 [0.620 to 0.898] | 0.807 [0.664 to 0.927] |
+| Carcinomas of the mouth or throat | 16 / 18 | 0.806 [0.625 to 0.948] | 0.813 [0.639 to 0.951] | 0.007 [−0.083 to 0.104] | 0.753 [0.573 to 0.903] | 0.799 [0.618 to 0.941] |
+
+A model trained within the collection reached 0.884. Carcinoma against cysts, carcinomas of the skin alone and single diagnoses were not scored, because each held fewer than ten articles on one side.
+
+**Reading.** The point estimate has the direction seen in development and is somewhat smaller (0.05 to 0.11 there), but the interval includes both no gain and a gain three times as large. The result neither supports nor contradicts the classifier. It does show that most published figures are too far from the resolution of diagnostic images to serve as test material for this method.
+
+**Deviations and limits.** The lookup of files was changed in the code after the pictures were downloaded, because the archive names its files differently from its tables; no rule or setting was touched. The resolution of panels under 448 pixels was estimated from six tiles at full size, a shortcut that had not been validated. An article stands for a patient, labels come from the articles, and published pictures are chosen to look typical. No picture of the collection is reproduced here or stored in the repository.
+
 ## S3. TRIPOD+AI checklist, revised (replaces S3)
 
 Items follow the TRIPOD+AI checklist (version of January 11, 2024). Section names are those of the revised manuscript; page numbers are to be added on the journal's form.
@@ -856,8 +894,8 @@ Items follow the TRIPOD+AI checklist (version of January 11, 2024). Section name
 | 17 | Ethical approval | Ethics statement [to be completed by the authors] |
 | 18a | Funding | Funding [to be completed] |
 | 18b | Conflicts of interest | Declarations of interest [to be completed] |
-| 18c | Protocol | Methods, Pre-specification; protocol in the repository; S1.8; S2.26; S2.35 |
-| 18d | Registration | Methods, Pre-specification: not registered; the plans of S2.26 and S2.35 were in local commits only |
+| 18c | Protocol | Methods, Pre-specification; protocol in the repository; S1.8; S2.26; S2.35; S2.38 to S2.40 |
+| 18d | Registration | Methods, Pre-specification: not registered; the plans of S2.26, S2.35, S2.38 and S2.39 were in local commits only, that of S2.40 was public before the images were downloaded |
 | 18e | Data sharing | Data availability |
 | 18f | Code sharing | Code availability |
 | 19 | Patient and public involvement | No patients or members of the public were involved |

@@ -7,7 +7,7 @@ Read this first. It is written for whoever picks the work up next, on any comput
 | What | Where |
 |---|---|
 | The current paper | `paper/OSCC_manuscript_revised.pdf` and `.docx` |
-| Additions to the supplement (S2.14 to S2.39, Tables S20 to S60, Figures S1 to S3, TRIPOD+AI checklist) | `paper/OSCC_supplement_additions.pdf` and `.docx` |
+| Additions to the supplement (S2.14 to S2.40, Tables S20 to S62, Figures S1 to S3, TRIPOD+AI checklist) | `paper/OSCC_supplement_additions.pdf` and `.docx` |
 | The text to edit | `paper/source/MANUSCRIPT.src.md`, `paper/source/SUPPLEMENT_ADDITIONS.md` |
 | Build Word and PDF | `python3 paper/source/build.py` (needs pandoc, LibreOffice, python-docx) |
 | Plan of the analyses of 22 December, written before each was computed | `paper/analysis/PLAN_22DEC.md` |
@@ -68,3 +68,12 @@ Supplement generators run in this order: supp_catch.py, supp_r25.py, supp_r30.py
 - Open: a test on gland, hair-follicle or jaw tumors of a new laboratory. The plan for the Addis Ababa photomicrographs is fixed in the same file, `tools/portability/addis_features.py` reads them, no picture
   has been opened. The table of patients has to be made from file names first and committed.
 - `paper/source/SUPPLEMENT_ADDITIONS.md` now holds S2.39 as text; do not rerun the older supplement generators over it.
+
+## State on 28 December 2026
+
+- DermpathNet (published skin and oral figures) was scored once under `docs/portability/PLAN_DERMPATH.md`: not informative. 468 of 561 panels lay outside the fixed range of resolution; 25 articles with
+  carcinoma and 18 with benign tumors were left, 80 and 60 were asked for. In the paper as undecided (S2.40, Tables S61 and S62). Results: `docs/portability/evidence/dermpath*`; code: `tools/portability/dermpath.py`.
+  The range is part of the plan: do not widen it and score again.
+- R43 (`paper/analysis/dec26/`): how many cases such a test needs, worked out on development slides.
+- Still open: the test on Addis Ababa's photomicrographs (plan fixed in PLAN_SECOND.md; the 3.6 GB archive has not been downloaded).
+- `paper/source/SUPPLEMENT_ADDITIONS.md` is edited by hand from S2.39 on.
