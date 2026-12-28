@@ -181,11 +181,12 @@ def panels(folder: Path) -> int:
     for q in rows:
         for f in q["pictures"]:
             count["pictures listed"] += 1
-            if f not in at:
+            f_at = f if f in at else f"{q['id']}-{f}"                # the archive names a file "<pmcid>-<file name of the tables>"
+            if f_at not in at:
                 count["picture not in the archive"] += 1
                 continue
             try:
-                im = Image.open(at[f]).convert("RGB")
+                im = Image.open(at[f_at]).convert("RGB")
             except Exception:
                 count["picture unreadable"] += 1
                 continue
